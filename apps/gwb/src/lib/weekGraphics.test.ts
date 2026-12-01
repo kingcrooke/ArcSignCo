@@ -250,6 +250,24 @@ describe('getWeekGraphicsSections week 4', () => {
     expect(getWeekGraphicsSlides(11)[0]?.id).toBe('results-w11-m1')
   })
 
+  it('lists Results then Matchups for finished Week 12 at Muse card size', () => {
+    const sections = getWeekGraphicsSections(12)
+    expect(sections.map((s) => s.kind)).toEqual(['results'])
+    expect(sections.map((s) => s.heading)).toEqual(['Results'])
+    const results = sections.find((s) => s.kind === 'results')
+    expect(results?.slides.map((s) => [s.id, s.basename, s.title])).toEqual([
+      ['results-w12-m1', 'results-w12-m1', 'Mauricio beats Crooke 142.07-117.48'],
+      ['results-w12-m2', 'results-w12-m2', 'Hady beats Kayser 190.66-112.78'],
+      ['results-w12-m3', 'results-w12-m3', 'Matt beats Narking 159.53-127.59'],
+      ['results-w12-m4', 'results-w12-m4', 'Jamil beats Danny 195.14-156.39'],
+      ['results-w12-m5', 'results-w12-m5', 'Steven beats Frankie 184.92-43.55'],
+      ['results-w12-m6', 'results-w12-m6', 'Manny beats Eric 166.92-125.60'],
+    ])
+    expect(results?.slides[0]).toMatchObject(MUSE_CARD_SLIDE_SIZE)
+    expect(sections[0]?.slides[0]?.id).toBe('results-w12-m1')
+    expect(getWeekGraphicsSlides(12)[0]?.id).toBe('results-w12-m1')
+  })
+
   it('publishes the six final result cards with approved headlines', () => {
     const results = getWeekGraphicsSections(4).find((s) => s.kind === 'results')
     expect(results?.slides.map((s) => [s.id, s.title])).toEqual([
