@@ -9,14 +9,82 @@ import {
 } from './weekGraphics'
 
 describe('weekGraphics manifest', () => {
-  it('lists results for 2026 weeks 1–4', () => {
-    for (const week of [1, 2, 3, 4]) {
-      const sections = getWeekGraphicsSections(2026, week)
-      expect(sections).toHaveLength(1)
-      expect(sections[0].kind).toBe('results')
-      expect(sections[0].slides).toHaveLength(6)
-      expect(sections[0].slides[0].id).toBe(`results-w${week}-m1`)
-    }
+  it('week 1 has results and week 1 and 2 matchup previews', () => {
+    const sections = getWeekGraphicsSections(2026, 1)
+    expect(sections.map((s) => s.kind)).toEqual(['results', 'matchups', 'matchups'])
+    expect(sections[0].slides).toHaveLength(6)
+    expect(sections[0].slides[0].id).toBe('results-w1-m1')
+    expect(sections[1].slides.map((s) => s.id)).toEqual([
+      'vs-w1-m1',
+      'vs-w1-m2',
+      'vs-w1-m3',
+      'vs-w1-m4',
+      'vs-w1-m5',
+      'vs-w1-m6',
+    ])
+    expect(sections[1].slides[0].title).toBe('Chase’n Dubs vs Rubuilding')
+    expect(sections[1].heading).toBe('Week 1 matchup previews')
+    expect(sections[1].previewWeek).toBe(1)
+    expect(sections[2].slides.map((s) => s.id)).toEqual([
+      'vs-w2-m1',
+      'vs-w2-m2',
+      'vs-w2-m3',
+      'vs-w2-m4',
+      'vs-w2-m5',
+      'vs-w2-m6',
+    ])
+    expect(sections[2].slides[0].title).toBe('Wolf Pack vs Chase’n Dubs')
+    expect(sections[2].heading).toBe('Week 2 matchup previews')
+    expect(sections[2].previewWeek).toBe(2)
+  })
+
+  it('week 2 has results and week 3 matchup previews', () => {
+    const sections = getWeekGraphicsSections(2026, 2)
+    expect(sections.map((s) => s.kind)).toEqual(['results', 'matchups'])
+    expect(sections[0].slides[0].id).toBe('results-w2-m1')
+    expect(sections[1].slides.map((s) => s.id)).toEqual([
+      'vs-w3-m1',
+      'vs-w3-m2',
+      'vs-w3-m3',
+      'vs-w3-m4',
+      'vs-w3-m5',
+      'vs-w3-m6',
+    ])
+    expect(sections[1].slides[0].title).toBe('Chase’n Dubs vs Team Name Hoes')
+    expect(sections[1].heading).toBe('Week 3 matchup previews')
+    expect(sections[1].previewWeek).toBe(3)
+  })
+
+  it('week 3 has results and week 4 matchup previews', () => {
+    const sections = getWeekGraphicsSections(2026, 3)
+    expect(sections.map((s) => s.kind)).toEqual(['results', 'matchups'])
+    expect(sections[1].slides.map((s) => s.id)).toEqual([
+      'vs-w4-m1',
+      'vs-w4-m2',
+      'vs-w4-m3',
+      'vs-w4-m4',
+      'vs-w4-m5',
+      'vs-w4-m6',
+    ])
+    expect(sections[1].slides[0].title).toBe('Saints & Sinners vs Chase’n Dubs')
+    expect(sections[1].heading).toBe('Week 4 matchup previews')
+    expect(sections[1].previewWeek).toBe(4)
+  })
+
+  it('week 4 has results and week 5 matchup previews', () => {
+    const sections = getWeekGraphicsSections(2026, 4)
+    expect(sections.map((s) => s.kind)).toEqual(['results', 'matchups'])
+    expect(sections[1].slides.map((s) => s.id)).toEqual([
+      'vs-w5-m1',
+      'vs-w5-m2',
+      'vs-w5-m3',
+      'vs-w5-m4',
+      'vs-w5-m5',
+      'vs-w5-m6',
+    ])
+    expect(sections[1].slides[0].title).toBe('BigBlue vs Chase’n Dubs')
+    expect(sections[1].heading).toBe('Week 5 matchup previews')
+    expect(sections[1].previewWeek).toBe(5)
   })
 
   it('week 5 has results and week 6 matchup previews', () => {
@@ -230,16 +298,18 @@ describe('weekGraphics manifest', () => {
   })
 
   it('every matchup section has previewWeek and a week-specific heading', () => {
-    for (const week of [5, 6, 7, 8, 9, 10, 11, 12, 13]) {
-      const matchups = getWeekGraphicsSections(2026, week).find(
+    for (const week of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]) {
+      const matchupSections = getWeekGraphicsSections(2026, week).filter(
         (s) => s.kind === 'matchups',
       )
-      expect(matchups, `week ${week}`).toBeDefined()
-      expect(matchups!.previewWeek, `week ${week}`).toBeDefined()
-      expect(matchups!.heading, `week ${week}`).toMatch(
-        /^Week \d+ matchup previews$/,
-      )
-      expect(matchups!.heading, `week ${week}`).not.toBe('Matchups')
+      expect(matchupSections.length, `week ${week}`).toBeGreaterThan(0)
+      for (const matchups of matchupSections) {
+        expect(matchups.previewWeek, `week ${week}`).toBeDefined()
+        expect(matchups.heading, `week ${week}`).toMatch(
+          /^Week \d+ matchup previews$/,
+        )
+        expect(matchups.heading, `week ${week}`).not.toBe('Matchups')
+      }
     }
   })
 
@@ -360,6 +430,17 @@ describe('weekGraphics manifest', () => {
   })
 
   it('flattens slides in section order', () => {
+    const week1 = getWeekGraphicsSlides(2026, 1)
+    expect(week1[0].id).toMatch(/^results-w1/)
+    expect(week1[6].id).toMatch(/^vs-w1/)
+    expect(week1[12].id).toMatch(/^vs-w2/)
+    const week2 = getWeekGraphicsSlides(2026, 2)
+    expect(week2[0].id).toMatch(/^results-w2/)
+    expect(week2[6].id).toMatch(/^vs-w3/)
+    const week3 = getWeekGraphicsSlides(2026, 3)
+    expect(week3[6].id).toMatch(/^vs-w4/)
+    const week4 = getWeekGraphicsSlides(2026, 4)
+    expect(week4[6].id).toMatch(/^vs-w5/)
     const week5 = getWeekGraphicsSlides(2026, 5)
     expect(week5[0].id).toMatch(/^results-w5/)
     expect(week5[6].id).toMatch(/^vs-w6/)

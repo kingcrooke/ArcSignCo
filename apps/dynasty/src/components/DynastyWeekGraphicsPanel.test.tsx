@@ -44,6 +44,25 @@ describe('DynastyWeekGraphicsPanel empty week', () => {
     expect(dialogTitle?.className).not.toContain('truncate')
   })
 
+  it('labels week 1 results and week 1 and 2 matchup previews', () => {
+    render(
+      <DynastyWeekGraphicsPanel
+        season="2026"
+        week={1}
+        weekComplete
+        teams={new Map()}
+      />,
+    )
+    expect(screen.getByRole('heading', { name: 'Results' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Week 1 matchup previews' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Week 2 matchup previews' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Matchups' })).toBeNull()
+  })
+
   it('labels week 11 results and week 12 matchup previews', () => {
     render(
       <DynastyWeekGraphicsPanel
