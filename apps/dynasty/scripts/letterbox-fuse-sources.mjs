@@ -14,7 +14,7 @@ const TARGET_H = 1350
 const BG = { r: 11, g: 13, b: 19, alpha: 1 }
 
 const DEFAULT_BASENAMES = [
-  ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].flatMap((w) =>
+  ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].flatMap((w) =>
     [1, 2, 3, 4, 5, 6].map((m) => `results-w${w}-m${m}`),
   ),
   ...[1, 2, 3, 4, 5, 6].map((m) => `vs-w6-m${m}`),
@@ -23,6 +23,8 @@ const DEFAULT_BASENAMES = [
   ...[1, 2, 3, 4, 5, 6].map((m) => `vs-w9-m${m}`),
   ...[1, 2, 3, 4, 5, 6].map((m) => `vs-w10-m${m}`),
   ...[1, 2, 3, 4, 5, 6].map((m) => `vs-w11-m${m}`),
+  ...[1, 2, 3, 4, 5, 6].map((m) => `vs-w12-m${m}`),
+  ...[1, 2, 3, 4, 5, 6].map((m) => `vs-w13-m${m}`),
 ]
 
 async function letterboxOne(basename) {
