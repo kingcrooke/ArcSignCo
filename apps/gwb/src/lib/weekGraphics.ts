@@ -36,6 +36,7 @@ export function getWeekGraphicsSections(week: number): WeekGraphicsSection[] {
     9: publish(WEEK_9_MATCHUPS),
     10: publish(WEEK_10_MATCHUPS),
     11: publish(WEEK_11_MATCHUPS),
+    13: publish(WEEK_13_MATCHUPS),
   }
   const resultsByWeek: Record<number, PublishedSlide[]> = {
     1: publish(RESULTS_W1),
@@ -270,6 +271,15 @@ const WEEK_11_MATCHUPS: PublishedSlide[] = [
   vs('vs-w11-m4', 'Narking vs Frankie'),
   vs('vs-w11-m5', 'Danny vs Eric'),
   vs('vs-w11-m6', 'Steven vs Manny'),
+]
+
+const WEEK_13_MATCHUPS: PublishedSlide[] = [
+  vs('vs-w13-m1', 'Hady vs Crooke'),
+  vs('vs-w13-m2', 'Mauricio vs Narking'),
+  vs('vs-w13-m3', 'Danny vs Kayser'),
+  vs('vs-w13-m4', 'Steven vs Matt'),
+  vs('vs-w13-m5', 'Manny vs Jamil'),
+  vs('vs-w13-m6', 'Eric vs Frankie'),
 ]
 
 const WEEK_4_REPORT: PublishedSlide[] = [

@@ -253,4 +253,29 @@ describe('commissioner recaps timeline', () => {
     expect(final?.bodyMarkdown).toBe(week12Source)
     expect(final?.bodyMarkdown).not.toMatch(/Hadi|HADI|Kaiser/)
   })
+
+  it('lists the week 13 predictions bubble report', () => {
+    const week13Source = readFileSync(
+      join(fixtures, 'week13-commissioner-recap.md'),
+      'utf-8',
+    )
+    const week13 = filterCommissionerRecapsByWeek(recaps, 13)
+    const ids = week13.map((r) => r.id)
+    expect(ids).toEqual(['recap-24'])
+    const bubble = week13[0]
+    expect(bubble?.label).toBe('Predictions')
+    expect(bubble?.week).toBe(13)
+    expect(bubble?.reconstructed).toBe(false)
+    expect(bubble?.index).toBe(24)
+    expect(bubble?.postedAt).toBe('2026-12-01')
+    expect(bubble?.title.startsWith('GWB WEEK 13 PLAYOFF BUBBLE REPORT')).toBe(
+      true,
+    )
+    expect(bubble?.title.startsWith('😭')).toBe(false)
+    expect(bubble?.bodyMarkdown).toBe(week13Source)
+    expect(bubble?.bodyMarkdown.startsWith('Week 12 is final.')).toBe(true)
+    expect(bubble?.bodyMarkdown).not.toContain('Week 13 is final.')
+    expect(bubble?.bodyMarkdown).not.toMatch(/Hadi|HADI/)
+    expect(bubble?.bodyMarkdown).toContain('Kayser')
+  })
 })
