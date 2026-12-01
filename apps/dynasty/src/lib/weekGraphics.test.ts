@@ -230,7 +230,7 @@ describe('weekGraphics manifest', () => {
   })
 
   it('every matchup section has previewWeek and a week-specific heading', () => {
-    for (const week of [5, 6, 7, 8, 9, 10, 11]) {
+    for (const week of [5, 6, 7, 8, 9, 10, 11, 12, 13]) {
       const matchups = getWeekGraphicsSections(2026, week).find(
         (s) => s.kind === 'matchups',
       )
@@ -243,24 +243,120 @@ describe('weekGraphics manifest', () => {
     }
   })
 
-  it('week 11 shows matchup cards only', () => {
+  it('week 11 has results and week 12 matchup previews', () => {
     const sections = getWeekGraphicsSections(2026, 11)
+    expect(sections.map((s) => s.kind)).toEqual(['results', 'matchups'])
+    expect(sections[0].slides.map((s) => s.id)).toEqual([
+      'results-w11-m1',
+      'results-w11-m2',
+      'results-w11-m3',
+      'results-w11-m4',
+      'results-w11-m5',
+      'results-w11-m6',
+    ])
+    expect(sections[0].slides[0].title).toBe(
+      'Love Thy Nabers 122.66 - Chase’n Dubs 96.22',
+    )
+    expect(sections[0].slides[1].title).toBe(
+      'ramonguaraguao 115.26 - Rubuilding 95.96',
+    )
+    expect(sections[0].slides[2].title).toBe('Wolf Pack 148.20 - BigBlue 75.48')
+    expect(sections[0].slides[3].title).toBe(
+      'Team Name Hoes 96.00 - Saints & Sinners 67.28',
+    )
+    expect(sections[0].slides[4].title).toBe(
+      'MahomiesRidley4MooreJeffe 152.26 - Nix in 5 123.26',
+    )
+    expect(sections[0].slides[5].title).toBe(
+      'A-Lamb-e que tengo hambre 141.24 - Chalupa Batman 132.60',
+    )
+    expect(sections[1].slides.map((s) => s.id)).toEqual([
+      'vs-w12-m1',
+      'vs-w12-m2',
+      'vs-w12-m3',
+      'vs-w12-m4',
+      'vs-w12-m5',
+      'vs-w12-m6',
+    ])
+    expect(sections[1].slides[0].title).toBe('Chase’n Dubs vs Rubuilding')
+    expect(sections[1].slides[1].title).toBe('Wolf Pack vs Team Name Hoes')
+    expect(sections[1].slides[2].title).toBe('Saints & Sinners vs BigBlue')
+    expect(sections[1].slides[3].title).toBe(
+      'A-Lamb-e que tengo hambre vs MahomiesRidley4MooreJeffe',
+    )
+    expect(sections[1].slides[4].title).toBe('Nix in 5 vs Chalupa Batman')
+    expect(sections[1].slides[5].title).toBe('Love Thy Nabers vs ramonguaraguao')
+    expect(sections[1].heading).toBe('Week 12 matchup previews')
+    expect(sections[1].previewWeek).toBe(12)
+  })
+
+  it('week 12 has results and week 13 matchup previews', () => {
+    const sections = getWeekGraphicsSections(2026, 12)
+    expect(sections.map((s) => s.kind)).toEqual(['results', 'matchups'])
+    expect(sections[0].slides.map((s) => s.id)).toEqual([
+      'results-w12-m1',
+      'results-w12-m2',
+      'results-w12-m3',
+      'results-w12-m4',
+      'results-w12-m5',
+      'results-w12-m6',
+    ])
+    expect(sections[0].slides[0].title).toBe(
+      'Chase’n Dubs 129.24 - Rubuilding 97.42',
+    )
+    expect(sections[0].slides[1].title).toBe(
+      'Wolf Pack 166.34 - Team Name Hoes 123.96',
+    )
+    expect(sections[0].slides[2].title).toBe(
+      'Saints & Sinners 111.62 - BigBlue 106.70',
+    )
+    expect(sections[0].slides[3].title).toBe(
+      'MahomiesRidley4MooreJeffe 138.16 - A-Lamb-e que tengo hambre 116.62',
+    )
+    expect(sections[0].slides[4].title).toBe(
+      'Chalupa Batman 154.84 - Nix in 5 133.20',
+    )
+    expect(sections[0].slides[5].title).toBe(
+      'ramonguaraguao 148.04 - Love Thy Nabers 147.64',
+    )
+    expect(sections[1].slides.map((s) => s.id)).toEqual([
+      'vs-w13-m1',
+      'vs-w13-m2',
+      'vs-w13-m3',
+      'vs-w13-m4',
+      'vs-w13-m5',
+      'vs-w13-m6',
+    ])
+    expect(sections[1].slides[0].title).toBe('Wolf Pack vs Chase’n Dubs')
+    expect(sections[1].slides[1].title).toBe('Team Name Hoes vs Rubuilding')
+    expect(sections[1].slides[2].title).toBe(
+      'Saints & Sinners vs MahomiesRidley4MooreJeffe',
+    )
+    expect(sections[1].slides[3].title).toBe(
+      'BigBlue vs A-Lamb-e que tengo hambre',
+    )
+    expect(sections[1].slides[4].title).toBe('Chalupa Batman vs ramonguaraguao')
+    expect(sections[1].slides[5].title).toBe('Nix in 5 vs Love Thy Nabers')
+    expect(sections[1].heading).toBe('Week 13 matchup previews')
+    expect(sections[1].previewWeek).toBe(13)
+  })
+
+  it('week 13 shows matchup cards only', () => {
+    const sections = getWeekGraphicsSections(2026, 13)
     expect(sections).toHaveLength(1)
     expect(sections[0].kind).toBe('matchups')
-    expect(sections[0].heading).toBe('Week 11 matchup previews')
-    expect(sections[0].previewWeek).toBe(11)
+    expect(sections[0].heading).toBe('Week 13 matchup previews')
+    expect(sections[0].previewWeek).toBe(13)
     expect(sections[0].slides.map((s) => s.id)).toEqual([
-      'vs-w11-m1',
-      'vs-w11-m2',
-      'vs-w11-m3',
-      'vs-w11-m4',
-      'vs-w11-m5',
-      'vs-w11-m6',
+      'vs-w13-m1',
+      'vs-w13-m2',
+      'vs-w13-m3',
+      'vs-w13-m4',
+      'vs-w13-m5',
+      'vs-w13-m6',
     ])
-    expect(sections[0].slides[0].title).toBe('Chase’n Dubs vs Love Thy Nabers')
-    expect(sections[0].slides[5].title).toBe(
-      'A-Lamb-e que tengo hambre vs Chalupa Batman',
-    )
+    expect(sections[0].slides[0].title).toBe('Wolf Pack vs Chase’n Dubs')
+    expect(sections[0].slides[5].title).toBe('Nix in 5 vs Love Thy Nabers')
   })
 
   it('flattens slides in section order', () => {
@@ -282,21 +378,29 @@ describe('weekGraphics manifest', () => {
     const week10 = getWeekGraphicsSlides(2026, 10)
     expect(week10[0].id).toMatch(/^results-w10/)
     expect(week10[6].id).toMatch(/^vs-w11/)
+    const week11 = getWeekGraphicsSlides(2026, 11)
+    expect(week11[0].id).toMatch(/^results-w11/)
+    expect(week11[6].id).toMatch(/^vs-w12/)
+    const week12 = getWeekGraphicsSlides(2026, 12)
+    expect(week12[0].id).toMatch(/^results-w12/)
+    expect(week12[6].id).toMatch(/^vs-w13/)
   })
 
-  it('empty state for 2026 week 12 and 2025 week 5', () => {
-    expect(getWeekGraphicsSections(2026, 12)).toEqual([])
+  it('empty state for 2026 week 14 and 2025 week 5', () => {
+    expect(getWeekGraphicsSections(2026, 14)).toEqual([])
     expect(getWeekGraphicsSections(2025, 5)).toEqual([])
-    expect(weekGraphicsEmptyMessage(12)).toBe("Week 12 cards aren't posted yet.")
+    expect(weekGraphicsEmptyMessage(14)).toBe("Week 14 cards aren't posted yet.")
     expect(weekGraphicsEmptyMessage(5)).toBe("Week 5 cards aren't posted yet.")
   })
 
   it('defaults the graphics week to the latest week with a report or cards', () => {
-    expect(latestGraphicsContentWeek(2026)).toBe(11)
+    expect(latestGraphicsContentWeek(2026)).toBe(13)
     expect(weekHasPublishedGraphics(2026, 8)).toBe(true)
     expect(weekHasPublishedGraphics(2026, 9)).toBe(true)
     expect(weekHasPublishedGraphics(2026, 10)).toBe(true)
     expect(weekHasPublishedGraphics(2026, 11)).toBe(true)
+    expect(weekHasPublishedGraphics(2026, 12)).toBe(true)
+    expect(weekHasPublishedGraphics(2026, 13)).toBe(true)
     expect(latestGraphicsContentWeek(2025)).toBeNull()
     expect(
       resolveGraphicsWeek({
@@ -314,21 +418,21 @@ describe('weekGraphics manifest', () => {
     ).toBe(5)
     expect(
       resolveGraphicsWeek({
-        selectedWeek: 12,
+        selectedWeek: 14,
         pinnedWeek: null,
         season: 2026,
       }),
-    ).toBe(11)
+    ).toBe(13)
   })
 
   it('keeps an explicit empty week so the empty state can link back', () => {
     expect(
       resolveGraphicsWeek({
         selectedWeek: 6,
-        pinnedWeek: 12,
+        pinnedWeek: 14,
         season: 2026,
       }),
-    ).toBe(12)
+    ).toBe(14)
     expect(
       resolveGraphicsWeek({
         selectedWeek: 7,

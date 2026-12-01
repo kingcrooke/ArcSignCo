@@ -8,17 +8,17 @@ describe('DynastyWeekGraphicsPanel empty week', () => {
     render(
       <DynastyWeekGraphicsPanel
         season="2026"
-        week={12}
+        week={14}
         weekComplete={false}
-        latestContentWeek={11}
+        latestContentWeek={13}
         onSelectWeek={onSelectWeek}
       />,
     )
-    const links = screen.getAllByRole('button', { name: 'View Week 11' })
+    const links = screen.getAllByRole('button', { name: 'View Week 13' })
     expect(links.length).toBeGreaterThan(0)
-    expect(screen.getByText(/Week 12 cards aren't posted yet/)).toBeInTheDocument()
+    expect(screen.getByText(/Week 14 cards aren't posted yet/)).toBeInTheDocument()
     fireEvent.click(links[0])
-    expect(onSelectWeek).toHaveBeenCalledWith(11)
+    expect(onSelectWeek).toHaveBeenCalledWith(13)
   })
 
   it('wraps long matchup titles under Graphics thumbnails', () => {
@@ -44,18 +44,51 @@ describe('DynastyWeekGraphicsPanel empty week', () => {
     expect(dialogTitle?.className).not.toContain('truncate')
   })
 
-  it('labels week 11 matchup previews with the preview week heading', () => {
+  it('labels week 11 results and week 12 matchup previews', () => {
     render(
       <DynastyWeekGraphicsPanel
         season="2026"
         week={11}
+        weekComplete
+        teams={new Map()}
+      />,
+    )
+    expect(screen.getByRole('heading', { name: 'Results' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Week 12 matchup previews' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Matchups' })).toBeNull()
+  })
+
+  it('labels week 12 results and week 13 matchup previews', () => {
+    render(
+      <DynastyWeekGraphicsPanel
+        season="2026"
+        week={12}
+        weekComplete
+        teams={new Map()}
+      />,
+    )
+    expect(screen.getByRole('heading', { name: 'Results' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Week 13 matchup previews' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Matchups' })).toBeNull()
+  })
+
+  it('labels week 13 matchup previews with the preview week heading', () => {
+    render(
+      <DynastyWeekGraphicsPanel
+        season="2026"
+        week={13}
         weekComplete={false}
         teams={new Map()}
       />,
     )
     expect(
-      screen.getByRole('heading', { name: 'Week 11 matchup previews' }),
+      screen.getByRole('heading', { name: 'Week 13 matchup previews' }),
     ).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Results' })).toBeNull()
     expect(screen.queryByRole('heading', { name: 'Matchups' })).toBeNull()
   })
 
