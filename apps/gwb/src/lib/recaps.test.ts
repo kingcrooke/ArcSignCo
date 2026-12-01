@@ -215,4 +215,42 @@ describe('commissioner recaps timeline', () => {
     expect(final?.bodyMarkdown).toBe(week10Source)
     expect(final?.bodyMarkdown).not.toMatch(/Hadi|HADI|Kaiser/)
   })
+
+  it('lists the week 11 final report', () => {
+    const week11Source = readFileSync(
+      join(fixtures, 'week11-commissioner-recap.md'),
+      'utf-8',
+    )
+    const week11 = filterCommissionerRecapsByWeek(recaps, 11)
+    const ids = week11.map((r) => r.id)
+    expect(ids).toEqual(['recap-22'])
+    const final = week11[0]
+    expect(final?.label).toBe('Final')
+    expect(final?.week).toBe(11)
+    expect(final?.reconstructed).toBe(false)
+    expect(final?.index).toBe(22)
+    expect(final?.postedAt).toBe('2026-12-01')
+    expect(final?.title).toContain('TEN STRAIGHT')
+    expect(final?.bodyMarkdown).toBe(week11Source)
+    expect(final?.bodyMarkdown).not.toMatch(/Hadi|HADI|Kaiser/)
+  })
+
+  it('lists the week 12 final report', () => {
+    const week12Source = readFileSync(
+      join(fixtures, 'week12-commissioner-recap.md'),
+      'utf-8',
+    )
+    const week12 = filterCommissionerRecapsByWeek(recaps, 12)
+    const ids = week12.map((r) => r.id)
+    expect(ids).toEqual(['recap-23'])
+    const final = week12[0]
+    expect(final?.label).toBe('Final')
+    expect(final?.week).toBe(12)
+    expect(final?.reconstructed).toBe(false)
+    expect(final?.index).toBe(23)
+    expect(final?.postedAt).toBe('2026-12-01')
+    expect(final?.title).toContain('ELEVEN STRAIGHT')
+    expect(final?.bodyMarkdown).toBe(week12Source)
+    expect(final?.bodyMarkdown).not.toMatch(/Hadi|HADI|Kaiser/)
+  })
 })
