@@ -268,6 +268,23 @@ describe('getWeekGraphicsSections week 4', () => {
     expect(getWeekGraphicsSlides(12)[0]?.id).toBe('results-w12-m1')
   })
 
+  it('lists Matchups only for upcoming Week 13 at Muse card size', () => {
+    const sections = getWeekGraphicsSections(13)
+    expect(sections.map((s) => s.kind)).toEqual(['matchups'])
+    expect(sections.map((s) => s.heading)).toEqual(['Matchups'])
+    const matchups = sections.find((s) => s.kind === 'matchups')
+    expect(matchups?.slides.map((s) => [s.id, s.basename, s.title])).toEqual([
+      ['vs-w13-m1', 'vs-w13-m1', 'Hady vs Crooke'],
+      ['vs-w13-m2', 'vs-w13-m2', 'Mauricio vs Narking'],
+      ['vs-w13-m3', 'vs-w13-m3', 'Danny vs Kayser'],
+      ['vs-w13-m4', 'vs-w13-m4', 'Steven vs Matt'],
+      ['vs-w13-m5', 'vs-w13-m5', 'Manny vs Jamil'],
+      ['vs-w13-m6', 'vs-w13-m6', 'Eric vs Frankie'],
+    ])
+    expect(matchups?.slides[0]).toMatchObject(MUSE_CARD_SLIDE_SIZE)
+    expect(getWeekGraphicsSlides(13)[0]?.id).toBe('vs-w13-m1')
+  })
+
   it('publishes the six final result cards with approved headlines', () => {
     const results = getWeekGraphicsSections(4).find((s) => s.kind === 'results')
     expect(results?.slides.map((s) => [s.id, s.title])).toEqual([
