@@ -51,6 +51,7 @@ export function getWeekGraphicsSections(week: number): WeekGraphicsSection[] {
     10: publish(RESULTS_W10),
     11: publish(RESULTS_W11),
     12: publish(RESULTS_W12),
+    13: publish(RESULTS_W13),
   }
   const results = resultsByWeek[week]
   if (results?.length) {
@@ -426,4 +427,13 @@ const RESULTS_W12: PublishedSlide[] = [
   result('results-w12-m4', 'Jamil beats Danny 195.14-156.39'),
   result('results-w12-m5', 'Steven beats Frankie 184.92-43.55'),
   result('results-w12-m6', 'Manny beats Eric 166.92-125.60'),
+]
+
+const RESULTS_W13: PublishedSlide[] = [
+  result('results-w13-m1', 'Crooke beats Hady 91.45-87.25'),
+  result('results-w13-m2', 'Narking beats Mauricio 172.74-166.19'),
+  result('results-w13-m3', 'Danny beats Kayser 102.98-72.24'),
+  result('results-w13-m4', 'Matt beats Steven 144.34-54.00'),
+  result('results-w13-m5', 'Manny beats Jamil 174.98-116.98'),
+  result('results-w13-m6', 'Eric beats Frankie 157.75-129.40'),
 ]

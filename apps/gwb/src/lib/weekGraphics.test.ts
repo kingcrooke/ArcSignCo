@@ -268,10 +268,20 @@ describe('getWeekGraphicsSections week 4', () => {
     expect(getWeekGraphicsSlides(12)[0]?.id).toBe('results-w12-m1')
   })
 
-  it('lists Matchups only for upcoming Week 13 at Muse card size', () => {
+  it('lists Results then Matchups for finished Week 13 at Muse card size', () => {
     const sections = getWeekGraphicsSections(13)
-    expect(sections.map((s) => s.kind)).toEqual(['matchups'])
-    expect(sections.map((s) => s.heading)).toEqual(['Matchups'])
+    expect(sections.map((s) => s.kind)).toEqual(['results', 'matchups'])
+    expect(sections.map((s) => s.heading)).toEqual(['Results', 'Matchups'])
+    const results = sections.find((s) => s.kind === 'results')
+    expect(results?.slides.map((s) => [s.id, s.basename, s.title])).toEqual([
+      ['results-w13-m1', 'results-w13-m1', 'Crooke beats Hady 91.45-87.25'],
+      ['results-w13-m2', 'results-w13-m2', 'Narking beats Mauricio 172.74-166.19'],
+      ['results-w13-m3', 'results-w13-m3', 'Danny beats Kayser 102.98-72.24'],
+      ['results-w13-m4', 'results-w13-m4', 'Matt beats Steven 144.34-54.00'],
+      ['results-w13-m5', 'results-w13-m5', 'Manny beats Jamil 174.98-116.98'],
+      ['results-w13-m6', 'results-w13-m6', 'Eric beats Frankie 157.75-129.40'],
+    ])
+    expect(results?.slides[0]).toMatchObject(MUSE_CARD_SLIDE_SIZE)
     const matchups = sections.find((s) => s.kind === 'matchups')
     expect(matchups?.slides.map((s) => [s.id, s.basename, s.title])).toEqual([
       ['vs-w13-m1', 'vs-w13-m1', 'Hady vs Crooke'],
@@ -282,7 +292,8 @@ describe('getWeekGraphicsSections week 4', () => {
       ['vs-w13-m6', 'vs-w13-m6', 'Eric vs Frankie'],
     ])
     expect(matchups?.slides[0]).toMatchObject(MUSE_CARD_SLIDE_SIZE)
-    expect(getWeekGraphicsSlides(13)[0]?.id).toBe('vs-w13-m1')
+    expect(sections[0]?.slides[0]?.id).toBe('results-w13-m1')
+    expect(getWeekGraphicsSlides(13)[0]?.id).toBe('results-w13-m1')
   })
 
   it('publishes the six final result cards with approved headlines', () => {
