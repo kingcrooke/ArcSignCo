@@ -716,32 +716,58 @@
       }
     },
     "13": {
+      "results": [
+        {
+          "id": "results-w13-m1",
+          "title": "Chase’n Dubs 120.20 - Wolf Pack 91.74"
+        },
+        {
+          "id": "results-w13-m2",
+          "title": "Rubuilding 95.22 - Team Name Hoes 75.94"
+        },
+        {
+          "id": "results-w13-m3",
+          "title": "Saints & Sinners 159.16 - MahomiesRidley4MooreJeffe 143.40"
+        },
+        {
+          "id": "results-w13-m4",
+          "title": "A-Lamb-e que tengo hambre 104.16 - BigBlue 77.10"
+        },
+        {
+          "id": "results-w13-m5",
+          "title": "ramonguaraguao 154.88 - Chalupa Batman 81.22"
+        },
+        {
+          "id": "results-w13-m6",
+          "title": "Nix in 5 121.90 - Love Thy Nabers 76.92"
+        }
+      ],
       "matchups": {
-        "previewWeek": 13,
+        "previewWeek": 14,
         "slides": [
           {
-            "id": "vs-w13-m1",
-            "title": "Wolf Pack vs Chase’n Dubs"
+            "id": "vs-w14-m1",
+            "title": "Chase’n Dubs vs Team Name Hoes"
           },
           {
-            "id": "vs-w13-m2",
-            "title": "Team Name Hoes vs Rubuilding"
+            "id": "vs-w14-m2",
+            "title": "Wolf Pack vs Rubuilding"
           },
           {
-            "id": "vs-w13-m3",
-            "title": "Saints & Sinners vs MahomiesRidley4MooreJeffe"
+            "id": "vs-w14-m3",
+            "title": "Saints & Sinners vs A-Lamb-e que tengo hambre"
           },
           {
-            "id": "vs-w13-m4",
-            "title": "BigBlue vs A-Lamb-e que tengo hambre"
+            "id": "vs-w14-m4",
+            "title": "BigBlue vs MahomiesRidley4MooreJeffe"
           },
           {
-            "id": "vs-w13-m5",
-            "title": "Chalupa Batman vs ramonguaraguao"
+            "id": "vs-w14-m5",
+            "title": "Love Thy Nabers vs Chalupa Batman"
           },
           {
-            "id": "vs-w13-m6",
-            "title": "Nix in 5 vs Love Thy Nabers"
+            "id": "vs-w14-m6",
+            "title": "Nix in 5 vs ramonguaraguao"
           }
         ]
       }

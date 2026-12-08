@@ -95,20 +95,30 @@ describe('DynastyWeekGraphicsPanel empty week', () => {
     expect(screen.queryByRole('heading', { name: 'Matchups' })).toBeNull()
   })
 
-  it('labels week 13 matchup previews with the preview week heading', () => {
+  it('labels week 13 results and week 14 matchup previews', () => {
     render(
       <DynastyWeekGraphicsPanel
         season="2026"
         week={13}
-        weekComplete={false}
+        weekComplete
         teams={new Map()}
       />,
     )
+    expect(screen.getByRole('heading', { name: 'Results' })).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { name: 'Week 13 matchup previews' }),
+      screen.getByRole('heading', { name: 'Week 14 matchup previews' }),
     ).toBeInTheDocument()
-    expect(screen.queryByRole('heading', { name: 'Results' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Week 13 matchup previews' })).toBeNull()
     expect(screen.queryByRole('heading', { name: 'Matchups' })).toBeNull()
+    expect(
+      screen.getByText('Chase’n Dubs 120.20 - Wolf Pack 91.74'),
+    ).toBeInTheDocument()
+    expect(screen.getByText('BigBlue vs MahomiesRidley4MooreJeffe')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Report' })).toBeInTheDocument()
+    expect(screen.getByText(/High score Saints & Sinners 159\.16/)).toBeInTheDocument()
+    expect(
+      screen.getByText(/Top player: Justin Jefferson 42\.90 \(MahomiesRidley4MooreJeffe, started\)/),
+    ).toBeInTheDocument()
   })
 
   it('does not offer a jump link on a week that already has cards', () => {

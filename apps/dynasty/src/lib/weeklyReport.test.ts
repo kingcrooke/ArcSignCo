@@ -6,8 +6,8 @@ import {
 } from './weeklyReport'
 
 describe('weekly reports', () => {
-  it('has a Sleeper-backed report for 2026 weeks 1–12 and none after', () => {
-    for (const week of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
+  it('has a Sleeper-backed report for 2026 weeks 1–13 and none after', () => {
+    for (const week of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]) {
       const report = getWeeklyReport(2026, week)
       expect(report?.week).toBe(week)
       expect(report?.leagueId).toBe('1312077668782473216')
@@ -30,9 +30,9 @@ describe('weekly reports', () => {
         }
       }
     }
-    expect(getWeeklyReport(2026, 13)).toBeNull()
+    expect(getWeeklyReport(2026, 14)).toBeNull()
     expect(getWeeklyReport(2025, 5)).toBeNull()
-    expect(weeklyReportEmptyMessage(13)).toBe("Week 13 report isn't posted yet.")
+    expect(weeklyReportEmptyMessage(14)).toBe("Week 14 report isn't posted yet.")
   })
 
   it('records week 5 lines that match Sleeper scores', () => {
@@ -352,8 +352,57 @@ describe('weekly reports', () => {
     ])
   })
 
+  it('records week 13 final scores and league highlights', () => {
+    const report = getWeeklyReport('2026', 13)
+    expect(report?.highScore).toMatchObject({ name: 'Saints & Sinners', points: 159.16 })
+    expect(report?.lowScore).toMatchObject({ name: 'Team Name Hoes', points: 75.94 })
+    expect(report?.topPlayer).toMatchObject({
+      name: 'Justin Jefferson',
+      points: 42.9,
+      manager: 'MahomiesRidley4MooreJeffe',
+      started: true,
+    })
+    expect(report?.closest).toMatchObject({ margin: 15.76, matchupId: 3 })
+    expect(report?.blowout).toMatchObject({ margin: 73.66, matchupId: 5 })
+    expect(report?.waivers).toHaveLength(13)
+    expect(report?.trades).toHaveLength(1)
+    expect(report?.trades[0]?.sides.map((s) => s.manager).sort()).toEqual([
+      'Nix in 5',
+      'Rubuilding',
+    ])
+    const line = (winner: string, w: number, loser: string, l: number, margin: number) => {
+      const game = report?.matchups.find(
+        (g) => g.winner.name === winner && g.loser.name === loser,
+      )
+      expect(game?.winner.score).toBe(w)
+      expect(game?.loser.score).toBe(l)
+      expect(game?.margin).toBe(margin)
+      expect(game?.tie).toBe(false)
+    }
+    line('Chase’n Dubs', 120.2, 'Wolf Pack', 91.74, 28.46)
+    line('Rubuilding', 95.22, 'Team Name Hoes', 75.94, 19.28)
+    line('Saints & Sinners', 159.16, 'MahomiesRidley4MooreJeffe', 143.4, 15.76)
+    line('A-Lamb-e que tengo hambre', 104.16, 'BigBlue', 77.1, 27.06)
+    line('ramonguaraguao', 154.88, 'Chalupa Batman', 81.22, 73.66)
+    line('Nix in 5', 121.9, 'Love Thy Nabers', 76.92, 44.98)
+    expect(report?.standings.map((s) => [s.name, s.wins, s.losses, s.pointsFor])).toEqual([
+      ['ramonguaraguao', 10, 3, 1797.52],
+      ['Chase’n Dubs', 10, 3, 1751.94],
+      ['Nix in 5', 9, 4, 1939.98],
+      ['Wolf Pack', 8, 5, 1757.08],
+      ['Saints & Sinners', 8, 5, 1711.36],
+      ['A-Lamb-e que tengo hambre', 7, 6, 1718.42],
+      ['MahomiesRidley4MooreJeffe', 7, 6, 1592],
+      ['Chalupa Batman', 6, 7, 1619.82],
+      ['Love Thy Nabers', 5, 8, 1440.02],
+      ['Rubuilding', 4, 9, 1338.56],
+      ['Team Name Hoes', 2, 11, 1407.96],
+      ['BigBlue', 2, 11, 1351.64],
+    ])
+  })
+
   it('sorts every week by Sleeper matchup_id, matching graphics m1..m6', () => {
-    for (const week of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
+    for (const week of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]) {
       const report = getWeeklyReport(2026, week)!
       const ordered = reportMatchupsBySleeperId(report.matchups)
       expect(ordered.map((g) => g.matchupId)).toEqual([1, 2, 3, 4, 5, 6])

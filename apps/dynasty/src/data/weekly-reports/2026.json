@@ -9879,6 +9879,820 @@
         }
       ],
       "trades": []
+    },
+    "13": {
+      "season": "2026",
+      "leagueId": "1312077668782473216",
+      "week": 13,
+      "source": "sleeper",
+      "matchups": [
+        {
+          "matchupId": 3,
+          "margin": 15.76,
+          "upset": false,
+          "tie": false,
+          "recap": "Saints & Sinners 159.16 defeated MahomiesRidley4MooreJeffe 143.40 by 15.76. Saints & Sinners top scorers: Carnell Tate 34.70, Jordan Love 27.76. MahomiesRidley4MooreJeffe top scorers: Justin Jefferson 42.90, Ladd McConkey 17.20.",
+          "winner": {
+            "rosterId": 1,
+            "userId": "401754707162333184",
+            "name": "Saints & Sinners",
+            "score": 159.16,
+            "recordAfter": "8-5",
+            "topScorers": [
+              {
+                "playerId": "13279",
+                "name": "Carnell Tate",
+                "points": 34.7,
+                "started": true
+              },
+              {
+                "playerId": "6804",
+                "name": "Jordan Love",
+                "points": 27.76,
+                "started": true
+              }
+            ]
+          },
+          "loser": {
+            "rosterId": 11,
+            "userId": "429316063394541568",
+            "name": "MahomiesRidley4MooreJeffe",
+            "score": 143.4,
+            "topScorers": [
+              {
+                "playerId": "6794",
+                "name": "Justin Jefferson",
+                "points": 42.9,
+                "started": true
+              },
+              {
+                "playerId": "11635",
+                "name": "Ladd McConkey",
+                "points": 17.2,
+                "started": true
+              }
+            ]
+          }
+        },
+        {
+          "matchupId": 6,
+          "margin": 44.98,
+          "upset": false,
+          "tie": false,
+          "recap": "Nix in 5 121.90 defeated Love Thy Nabers 76.92 by 44.98. Nix in 5 top scorers: Saquon Barkley 25.80, Jahmyr Gibbs 25.50. Love Thy Nabers top scorers: DeVonta Smith 16.00, C.J. Stroud 12.82.",
+          "winner": {
+            "rosterId": 2,
+            "userId": "735615874752483328",
+            "name": "Nix in 5",
+            "score": 121.9,
+            "recordAfter": "9-4",
+            "topScorers": [
+              {
+                "playerId": "4866",
+                "name": "Saquon Barkley",
+                "points": 25.8,
+                "started": true
+              },
+              {
+                "playerId": "9221",
+                "name": "Jahmyr Gibbs",
+                "points": 25.5,
+                "started": true
+              }
+            ]
+          },
+          "loser": {
+            "rosterId": 7,
+            "userId": "427945970563559424",
+            "name": "Love Thy Nabers",
+            "score": 76.92,
+            "topScorers": [
+              {
+                "playerId": "7525",
+                "name": "DeVonta Smith",
+                "points": 16,
+                "started": true
+              },
+              {
+                "playerId": "9758",
+                "name": "C.J. Stroud",
+                "points": 12.82,
+                "started": true
+              }
+            ]
+          }
+        },
+        {
+          "matchupId": 1,
+          "margin": 28.46,
+          "upset": false,
+          "tie": false,
+          "recap": "Chase’n Dubs 120.20 defeated Wolf Pack 91.74 by 28.46. Chase’n Dubs top scorers: Ja'Marr Chase 29.20, Cam Ward 29.10. Wolf Pack top scorers: Christian Watson 22.30, Aaron Jones Sr. 16.80.",
+          "winner": {
+            "rosterId": 5,
+            "userId": "427906596501213184",
+            "name": "Chase’n Dubs",
+            "score": 120.2,
+            "recordAfter": "10-3",
+            "topScorers": [
+              {
+                "playerId": "7564",
+                "name": "Ja'Marr Chase",
+                "points": 29.2,
+                "started": true
+              },
+              {
+                "playerId": "12522",
+                "name": "Cam Ward",
+                "points": 29.1,
+                "started": true
+              }
+            ]
+          },
+          "loser": {
+            "rosterId": 3,
+            "userId": "427899269689647104",
+            "name": "Wolf Pack",
+            "score": 91.74,
+            "topScorers": [
+              {
+                "playerId": "8167",
+                "name": "Christian Watson",
+                "points": 22.3,
+                "started": true
+              },
+              {
+                "playerId": "4199",
+                "name": "Aaron Jones Sr.",
+                "points": 16.8,
+                "started": true
+              }
+            ]
+          }
+        },
+        {
+          "matchupId": 4,
+          "margin": 27.06,
+          "upset": false,
+          "tie": false,
+          "recap": "A-Lamb-e que tengo hambre 104.16 defeated BigBlue 77.10 by 27.06. A-Lamb-e que tengo hambre top scorers: Tetairoa McMillan 24.40, CeeDee Lamb 22.90. BigBlue top scorers: Drake London 22.80, Joe Milton 12.80.",
+          "winner": {
+            "rosterId": 6,
+            "userId": "427930731889565696",
+            "name": "A-Lamb-e que tengo hambre",
+            "score": 104.16,
+            "recordAfter": "7-6",
+            "topScorers": [
+              {
+                "playerId": "12526",
+                "name": "Tetairoa McMillan",
+                "points": 24.4,
+                "started": true
+              },
+              {
+                "playerId": "6786",
+                "name": "CeeDee Lamb",
+                "points": 22.9,
+                "started": true
+              }
+            ]
+          },
+          "loser": {
+            "rosterId": 4,
+            "userId": "427903132685574144",
+            "name": "BigBlue",
+            "score": 77.1,
+            "topScorers": [
+              {
+                "playerId": "8112",
+                "name": "Drake London",
+                "points": 22.8,
+                "started": true
+              },
+              {
+                "playerId": "11557",
+                "name": "Joe Milton",
+                "points": 12.8,
+                "started": true
+              }
+            ]
+          }
+        },
+        {
+          "matchupId": 5,
+          "margin": 73.66,
+          "upset": false,
+          "tie": false,
+          "recap": "ramonguaraguao 154.88 defeated Chalupa Batman 81.22 by 73.66. ramonguaraguao top scorers: Josh Allen 25.68, Christian McCaffrey 24.80. Chalupa Batman top scorers: Seattle Seahawks 13.00, Amon-Ra St. Brown 12.10.",
+          "winner": {
+            "rosterId": 10,
+            "userId": "570012643529134080",
+            "name": "ramonguaraguao",
+            "score": 154.88,
+            "recordAfter": "10-3",
+            "topScorers": [
+              {
+                "playerId": "4984",
+                "name": "Josh Allen",
+                "points": 25.68,
+                "started": true
+              },
+              {
+                "playerId": "4034",
+                "name": "Christian McCaffrey",
+                "points": 24.8,
+                "started": true
+              }
+            ]
+          },
+          "loser": {
+            "rosterId": 8,
+            "userId": "427956169848401920",
+            "name": "Chalupa Batman",
+            "score": 81.22,
+            "topScorers": [
+              {
+                "playerId": "SEA",
+                "name": "Seattle Seahawks",
+                "points": 13,
+                "started": true
+              },
+              {
+                "playerId": "7547",
+                "name": "Amon-Ra St. Brown",
+                "points": 12.1,
+                "started": true
+              }
+            ]
+          }
+        },
+        {
+          "matchupId": 2,
+          "margin": 19.28,
+          "upset": false,
+          "tie": false,
+          "recap": "Rubuilding 95.22 defeated Team Name Hoes 75.94 by 19.28. Rubuilding top scorers: Khalil Shakir 22.00, Jared Goff 15.32. Team Name Hoes top scorers: Zach Charbonnet 25.50, Jason Myers 12.00.",
+          "winner": {
+            "rosterId": 12,
+            "userId": "429321092230815744",
+            "name": "Rubuilding",
+            "score": 95.22,
+            "recordAfter": "4-9",
+            "topScorers": [
+              {
+                "playerId": "8134",
+                "name": "Khalil Shakir",
+                "points": 22,
+                "started": true
+              },
+              {
+                "playerId": "3163",
+                "name": "Jared Goff",
+                "points": 15.32,
+                "started": true
+              }
+            ]
+          },
+          "loser": {
+            "rosterId": 9,
+            "userId": "420639669546385408",
+            "name": "Team Name Hoes",
+            "score": 75.94,
+            "topScorers": [
+              {
+                "playerId": "9753",
+                "name": "Zach Charbonnet",
+                "points": 25.5,
+                "started": true
+              },
+              {
+                "playerId": "2747",
+                "name": "Jason Myers",
+                "points": 12,
+                "started": true
+              }
+            ]
+          }
+        }
+      ],
+      "highScore": {
+        "rosterId": 1,
+        "userId": "401754707162333184",
+        "name": "Saints & Sinners",
+        "points": 159.16
+      },
+      "lowScore": {
+        "rosterId": 9,
+        "userId": "420639669546385408",
+        "name": "Team Name Hoes",
+        "points": 75.94
+      },
+      "closest": {
+        "margin": 15.76,
+        "winnerName": "Saints & Sinners",
+        "winnerScore": 159.16,
+        "loserName": "MahomiesRidley4MooreJeffe",
+        "loserScore": 143.4,
+        "matchupId": 3
+      },
+      "blowout": {
+        "margin": 73.66,
+        "winnerName": "ramonguaraguao",
+        "winnerScore": 154.88,
+        "loserName": "Chalupa Batman",
+        "loserScore": 81.22,
+        "matchupId": 5
+      },
+      "topPlayer": {
+        "playerId": "6794",
+        "name": "Justin Jefferson",
+        "points": 42.9,
+        "started": true,
+        "rosterId": 11,
+        "userId": "429316063394541568",
+        "manager": "MahomiesRidley4MooreJeffe"
+      },
+      "mostBench": {
+        "rosterId": 12,
+        "userId": "429321092230815744",
+        "name": "Rubuilding",
+        "points": 94.5
+      },
+      "bestGame": {
+        "matchupId": 3,
+        "winnerName": "Saints & Sinners",
+        "winnerScore": 159.16,
+        "loserName": "MahomiesRidley4MooreJeffe",
+        "loserScore": 143.4,
+        "margin": 15.76,
+        "upset": false
+      },
+      "standings": [
+        {
+          "rank": 1,
+          "rosterId": 10,
+          "userId": "570012643529134080",
+          "name": "ramonguaraguao",
+          "wins": 10,
+          "losses": 3,
+          "ties": 0,
+          "pointsFor": 1797.52
+        },
+        {
+          "rank": 2,
+          "rosterId": 5,
+          "userId": "427906596501213184",
+          "name": "Chase’n Dubs",
+          "wins": 10,
+          "losses": 3,
+          "ties": 0,
+          "pointsFor": 1751.94
+        },
+        {
+          "rank": 3,
+          "rosterId": 2,
+          "userId": "735615874752483328",
+          "name": "Nix in 5",
+          "wins": 9,
+          "losses": 4,
+          "ties": 0,
+          "pointsFor": 1939.98
+        },
+        {
+          "rank": 4,
+          "rosterId": 3,
+          "userId": "427899269689647104",
+          "name": "Wolf Pack",
+          "wins": 8,
+          "losses": 5,
+          "ties": 0,
+          "pointsFor": 1757.08
+        },
+        {
+          "rank": 5,
+          "rosterId": 1,
+          "userId": "401754707162333184",
+          "name": "Saints & Sinners",
+          "wins": 8,
+          "losses": 5,
+          "ties": 0,
+          "pointsFor": 1711.36
+        },
+        {
+          "rank": 6,
+          "rosterId": 6,
+          "userId": "427930731889565696",
+          "name": "A-Lamb-e que tengo hambre",
+          "wins": 7,
+          "losses": 6,
+          "ties": 0,
+          "pointsFor": 1718.42
+        },
+        {
+          "rank": 7,
+          "rosterId": 11,
+          "userId": "429316063394541568",
+          "name": "MahomiesRidley4MooreJeffe",
+          "wins": 7,
+          "losses": 6,
+          "ties": 0,
+          "pointsFor": 1592
+        },
+        {
+          "rank": 8,
+          "rosterId": 8,
+          "userId": "427956169848401920",
+          "name": "Chalupa Batman",
+          "wins": 6,
+          "losses": 7,
+          "ties": 0,
+          "pointsFor": 1619.82
+        },
+        {
+          "rank": 9,
+          "rosterId": 7,
+          "userId": "427945970563559424",
+          "name": "Love Thy Nabers",
+          "wins": 5,
+          "losses": 8,
+          "ties": 0,
+          "pointsFor": 1440.02
+        },
+        {
+          "rank": 10,
+          "rosterId": 12,
+          "userId": "429321092230815744",
+          "name": "Rubuilding",
+          "wins": 4,
+          "losses": 9,
+          "ties": 0,
+          "pointsFor": 1338.56
+        },
+        {
+          "rank": 11,
+          "rosterId": 9,
+          "userId": "420639669546385408",
+          "name": "Team Name Hoes",
+          "wins": 2,
+          "losses": 11,
+          "ties": 0,
+          "pointsFor": 1407.96
+        },
+        {
+          "rank": 12,
+          "rosterId": 4,
+          "userId": "427903132685574144",
+          "name": "BigBlue",
+          "wins": 2,
+          "losses": 11,
+          "ties": 0,
+          "pointsFor": 1351.64
+        }
+      ],
+      "waivers": [
+        {
+          "transactionId": "1435396016248467456",
+          "type": "free_agent",
+          "status": "complete",
+          "rosterId": 11,
+          "userId": "429316063394541568",
+          "manager": "MahomiesRidley4MooreJeffe",
+          "faab": null,
+          "adds": [
+            {
+              "playerId": "BUF",
+              "name": "Buffalo Bills",
+              "rosterId": 11
+            }
+          ],
+          "drops": [
+            {
+              "playerId": "6819",
+              "name": "Michael Pittman Jr.",
+              "rosterId": 11
+            }
+          ],
+          "statusUpdated": 1796587587944
+        },
+        {
+          "transactionId": "1435068821852401664",
+          "type": "free_agent",
+          "status": "complete",
+          "rosterId": 8,
+          "userId": "427956169848401920",
+          "manager": "Chalupa Batman",
+          "faab": null,
+          "adds": [
+            {
+              "playerId": "11435",
+              "name": "Emanuel Wilson",
+              "rosterId": 8
+            }
+          ],
+          "drops": [
+            {
+              "playerId": "4177",
+              "name": "Mack Hollins",
+              "rosterId": 8
+            }
+          ],
+          "statusUpdated": 1796509578720
+        },
+        {
+          "transactionId": "1434692980303724544",
+          "type": "free_agent",
+          "status": "complete",
+          "rosterId": 8,
+          "userId": "427956169848401920",
+          "manager": "Chalupa Batman",
+          "faab": null,
+          "adds": [
+            {
+              "playerId": "6130",
+              "name": "Devin Singletary",
+              "rosterId": 8
+            }
+          ],
+          "drops": [
+            {
+              "playerId": "6806",
+              "name": "J.K. Dobbins",
+              "rosterId": 8
+            }
+          ],
+          "statusUpdated": 1796419971112
+        },
+        {
+          "transactionId": "1434619085475303424",
+          "type": "free_agent",
+          "status": "complete",
+          "rosterId": 12,
+          "userId": "429321092230815744",
+          "manager": "Rubuilding",
+          "faab": null,
+          "adds": [
+            {
+              "playerId": "12499",
+              "name": "Elic Ayomanor",
+              "rosterId": 12
+            }
+          ],
+          "drops": [
+            {
+              "playerId": "9501",
+              "name": "DeMario Douglas",
+              "rosterId": 12
+            }
+          ],
+          "statusUpdated": 1796402353213
+        },
+        {
+          "transactionId": "1434491058317709312",
+          "type": "free_agent",
+          "status": "complete",
+          "rosterId": 11,
+          "userId": "429316063394541568",
+          "manager": "MahomiesRidley4MooreJeffe",
+          "faab": null,
+          "adds": [
+            {
+              "playerId": "11603",
+              "name": "AJ Barner",
+              "rosterId": 11
+            }
+          ],
+          "drops": [
+            {
+              "playerId": "9754",
+              "name": "Quentin Johnston",
+              "rosterId": 11
+            }
+          ],
+          "statusUpdated": 1796371829160
+        },
+        {
+          "transactionId": "1434292368252608512",
+          "type": "free_agent",
+          "status": "complete",
+          "rosterId": 12,
+          "userId": "429321092230815744",
+          "manager": "Rubuilding",
+          "faab": null,
+          "adds": [
+            {
+              "playerId": "9506",
+              "name": "Sean Tucker",
+              "rosterId": 12
+            }
+          ],
+          "drops": [
+            {
+              "playerId": "8194",
+              "name": "Jashaun Corbin",
+              "rosterId": 12
+            }
+          ],
+          "statusUpdated": 1796324457757
+        },
+        {
+          "transactionId": "1434216880788209664",
+          "type": "free_agent",
+          "status": "complete",
+          "rosterId": 7,
+          "userId": "427945970563559424",
+          "manager": "Love Thy Nabers",
+          "faab": null,
+          "adds": [
+            {
+              "playerId": "8111",
+              "name": "Cade Otton",
+              "rosterId": 7
+            }
+          ],
+          "drops": [
+            {
+              "playerId": "6865",
+              "name": "Colby Parkinson",
+              "rosterId": 7
+            }
+          ],
+          "statusUpdated": 1796306460142
+        },
+        {
+          "transactionId": "1434216611891396608",
+          "type": "free_agent",
+          "status": "complete",
+          "rosterId": 7,
+          "userId": "427945970563559424",
+          "manager": "Love Thy Nabers",
+          "faab": null,
+          "adds": [
+            {
+              "playerId": "13413",
+              "name": "Cyrus Allen",
+              "rosterId": 7
+            }
+          ],
+          "drops": [
+            {
+              "playerId": "3271",
+              "name": "Tyler Higbee",
+              "rosterId": 7
+            }
+          ],
+          "statusUpdated": 1796306396033
+        },
+        {
+          "transactionId": "1433961854899585024",
+          "type": "free_agent",
+          "status": "complete",
+          "rosterId": 12,
+          "userId": "429321092230815744",
+          "manager": "Rubuilding",
+          "faab": null,
+          "adds": [
+            {
+              "playerId": "4147",
+              "name": "Samaje Perine",
+              "rosterId": 12
+            }
+          ],
+          "drops": [
+            {
+              "playerId": "11729",
+              "name": "Sione Vaki",
+              "rosterId": 12
+            }
+          ],
+          "statusUpdated": 1796245657232
+        },
+        {
+          "transactionId": "1433895454382247936",
+          "type": "free_agent",
+          "status": "complete",
+          "rosterId": 8,
+          "userId": "427956169848401920",
+          "manager": "Chalupa Batman",
+          "faab": null,
+          "adds": [
+            {
+              "playerId": "4037",
+              "name": "Chris Godwin Jr.",
+              "rosterId": 8
+            }
+          ],
+          "drops": [
+            {
+              "playerId": "11630",
+              "name": "Roman Wilson",
+              "rosterId": 8
+            }
+          ],
+          "statusUpdated": 1796229826115
+        },
+        {
+          "transactionId": "1433781912610029568",
+          "type": "waiver",
+          "status": "complete",
+          "rosterId": 1,
+          "userId": "401754707162333184",
+          "manager": "Saints & Sinners",
+          "faab": 0,
+          "adds": [
+            {
+              "playerId": "TB",
+              "name": "Tampa Bay Buccaneers",
+              "rosterId": 1
+            }
+          ],
+          "drops": [
+            {
+              "playerId": "10218",
+              "name": "Xavier Hutchinson",
+              "rosterId": 1
+            }
+          ],
+          "statusUpdated": 1796369062502
+        },
+        {
+          "transactionId": "1433769325059121152",
+          "type": "free_agent",
+          "status": "complete",
+          "rosterId": 12,
+          "userId": "429321092230815744",
+          "manager": "Rubuilding",
+          "faab": null,
+          "adds": [
+            {
+              "playerId": "8194",
+              "name": "Jashaun Corbin",
+              "rosterId": 12
+            }
+          ],
+          "drops": [
+            {
+              "playerId": "11783",
+              "name": "Ryan Flournoy",
+              "rosterId": 12
+            }
+          ],
+          "statusUpdated": 1796199754542
+        },
+        {
+          "transactionId": "1433768745922203649",
+          "type": "free_agent",
+          "status": "complete",
+          "rosterId": 12,
+          "userId": "429321092230815744",
+          "manager": "Rubuilding",
+          "faab": null,
+          "adds": [
+            {
+              "playerId": "9501",
+              "name": "DeMario Douglas",
+              "rosterId": 12
+            }
+          ],
+          "drops": [
+            {
+              "playerId": "13264",
+              "name": "Dohnte Meyers",
+              "rosterId": 12
+            }
+          ],
+          "statusUpdated": 1796199616464
+        }
+      ],
+      "trades": [
+        {
+          "transactionId": "1435837628632027136",
+          "statusUpdated": 1796693327576,
+          "sides": [
+            {
+              "rosterId": 2,
+              "userId": "735615874752483328",
+              "manager": "Nix in 5",
+              "receivedPlayers": [],
+              "sentPlayers": [
+                "Brenton Strange"
+              ],
+              "receivedPicks": [
+                "27 Rd 2 (Nix in 5)"
+              ]
+            },
+            {
+              "rosterId": 12,
+              "userId": "429321092230815744",
+              "manager": "Rubuilding",
+              "receivedPlayers": [
+                "Brenton Strange"
+              ],
+              "sentPlayers": [],
+              "receivedPicks": []
+            }
+          ]
+        }
+      ]
     }
   }
 }
