@@ -269,7 +269,8 @@ def swap_preview(card_id: str, side: str, panel: Image.Image, footer: str | None
     composite_panel(base, panel, frame, anchor_y=anchor_y)
     stamp_pill(base, master, pill)
     if footer:
-        paint_footer(base, footer, clear=(30, 1188, 720, 1228), x=41, baseline=1218, fill=(175, 176, 181))
+        flat_plate(base, (28, 1178, 720, 1234))
+        paint_footer(base, footer, clear=(30, 1190, 720, 1228), x=41, baseline=1218, fill=(175, 176, 181))
     save_src(card_id, base)
 
 
