@@ -2,23 +2,169 @@ Week 13 is final.
 
 Monday night is done. The scores are locked.
 
-Eleven straight wins.
+The commissioner scored the tenth-best total in the league.
 
-Then Crooke.
+And lost.
 
-91.45 to 87.25.
+Last Tuesday morning, 8:25 AM, Hady:
 
-Crooke started three players who scored zero.
+"I basically have the next 3 weeks off"
 
-And still won.
+Eleven straight is over.
 
 😭🦬🔥
+
+⸻
+
+## 😱 CROOKE 91.45 — HADY 87.25
+
+CLOSEST GAME OF THE WEEK: 4.20
+
+Last Tuesday, 8:24 AM, Hady:
+
+"Already secured bye week"
+
+Monday, 6:10 PM, Crooke:
+
+"I slept thru sunday games im cooked"
+
+Crooke led 79.85 to 76.75 going into Monday night.
+
+Monday night added 11.60 for Crooke and 10.50 for Hady.
+
+Crooke won by 4.20.
+
+Ja'Marr Chase:
+
+🔥 31.2
+
+C.J. Stroud:
+
+19.25
+
+Caleb Douglas:
+
+11.0
+
+Crooke started three players who scored 0.00.
+
+Justice Hill, on the Baltimore bye.
+
+Parker Washington. Again.
+
+Colston Loveland.
+
+Darren Waller sat on Crooke's bench with 12.1.
+
+Monday, 10:51 PM, Manny:
+
+"looks like your going to pull it off"
+
+"With 3 players out"
+
+Hady's best was J.J. McCarthy at 23.45.
+
+Aaron Jones Sr. added 16.8.
+
+Chuba Hubbard, Jaxon Smith-Njigba and Jalen Coker scored 108.0 combined last week.
+
+This week they scored 20.4.
+
+Hady started Cam Skattebo: 0.00.
+
+RJ Harvey sat on his bench: 17.6.
+
+Swap them and Hady wins by 13.40.
+
+Monday, 11:47 PM, Jamil:
+
+"meanwhile Hady has skatt on his lineup"
+
+"and rj harvey with 17 pts"
+
+"Skatt was ruled out beginning of the league"
+
+Hady, 2:00 AM:
+
+"I’m preparing for week 16 since 2 weeks ago"
+
+Crooke improves to:
+
+7-6
+
+Hady falls to:
+
+11-2
+
+ELEVEN STRAIGHT WINS.
+
+The only man to beat Hady this season was Kayser, back in Week 1.
+
+Now it's two.
+
+⸻
+
+## ⚖️ THE W HEARING
+
+Tuesday morning, 12:20 AM, Manny:
+
+"Are we allowed to have a player that’s been ruled out a week prior to the game stay in our lineups?"
+
+7:06 AM, Eric:
+
+"Lol not only has Hady auto drafted not showed up for the draft worse commissioner in GWB history and colluding smh"
+
+7:20 AM, Hady:
+
+"You forgot to add tied for longest winning streak in GWB history"
+
+7:21 AM, Hady:
+
+"He started a player that was one BYE. I think we can call it even and let him have his W"
+
+8:00 AM, Mauricio:
+
+"took a week off and forgot to start players"
+
+8:05 AM:
+
+"had a player on bye and 2 players that didnt even play due to injury"
+
+"and still won"
+
+8:16 AM, Eric:
+
+"Cheaters"
+
+"Colluding"
+
+8:41 AM, Hady:
+
+"That’s a tough sell bro. He won with 3 players that didn’t play lol"
+
+9:43 AM, Crooke:
+
+"I thought i was done"
+
+"But the gods favor me"
+
+"WE RIDE AT DAWN!!!"
+
+Eric is seventh in the standings.
+
+He's eighth in points.
 
 ⸻
 
 ## 👑🔥 MANNY 174.98 — JAMIL 116.98
 
 HIGHEST SCORE OF THE WEEK.
+
+Sunday, 10:45 AM, Eric:
+
+"Jamil about to crush playoff dreams"
+
+Jamil scored 116.98 and lost by 58.00.
 
 Caleb Williams:
 
@@ -32,15 +178,15 @@ Tetairoa McMillan:
 
 22.4
 
-Saturday morning, Eric:
+Manny left Kirk Cousins' 38.99 and Patrick Mahomes' 23.71 on the bench.
 
-"Jamil about to crush playoff dreams"
+Jamil's best was Bucky Irving at 20.8.
 
-Jamil did not.
+Kenneth Walker III added 19.0. DeVonta Smith added 16.0.
 
-Sam Darnold scored 8.98.
+Sam Darnold scored 8.98 at quarterback.
 
-Kenneth Walker III had 19.0. Bucky Irving had 20.8.
+Baker Mayfield scored 27.68 on his bench.
 
 Manny improves to:
 
@@ -48,13 +194,27 @@ Manny improves to:
 
 FIVE STRAIGHT WINS.
 
+He was 2-6.
+
+The economic recovery is complete.
+
 Jamil falls to:
 
 4-9
 
+Eliminated.
+
 ⸻
 
-## 🔥 NARKING 172.74 — MAURICIO 166.19
+## 💀 NARKING 172.74 — MAURICIO 166.19
+
+Mauricio led 166.19 to 157.74 going into Monday night.
+
+Seattle defense:
+
+🔥 15.0
+
+Narking won by 6.55.
 
 Brock Purdy:
 
@@ -64,35 +224,81 @@ Carnell Tate:
 
 🔥 35.7
 
-Seattle defense added 15.0.
+KC Concepcion Jr.:
 
-Mauricio had the highest-scoring player in GWB this week.
+20.4
 
-Justin Jefferson:
+Ashton Jeanty and Jack Bech were on the Las Vegas bye.
+
+Put em down Jeanty, sitting down.
+
+Narking didn't need him.
+
+Mauricio had Justin Jefferson:
 
 🔥 48.9
 
-Christian McCaffrey added 24.8.
+The highest-scoring player in GWB this week.
 
-And Cam Ward scored 39.8 on Mauricio's bench.
+Christian McCaffrey added 24.8. Jared Goff added 22.29.
 
-Swap the quarterbacks and Mauricio has 183.70.
+Cam Ward scored 39.8 on Mauricio's bench.
 
-He lost by 6.55.
+Swap Ward for Goff and Mauricio wins by 10.96.
+
+Tuesday, 7:02 AM, Mauricio:
+
+"so glad to not be a part of this"
+
+"nothing worse than going into the last week thinking you got it"
 
 Narking improves to:
 
 5-8
 
+Eliminated.
+
 Mauricio falls to:
 
 8-5
 
+The three-game win streak is over.
+
 ⸻
 
-## 💀 MATT 144.34 — STEVEN 54.00
+## 🔥 MATT 144.34 — STEVEN 54.00
 
 BIGGEST MARGIN OF THE WEEK: 90.34
+
+Fourth-biggest of the season.
+
+Steven scored 184.92 last week.
+
+This week he scored 54.00.
+
+That's the second-lowest score of the season.
+
+Only Frankie's 43.55 is lower.
+
+Jayden Daniels:
+
+-0.60
+
+Steven's best was Bijan Robinson at 15.2.
+
+Tony Pollard added 13.7.
+
+Steven picked up Bo Nix last Wednesday.
+
+Nix scored 34.39.
+
+On the bench.
+
+Tuesday, 12:25 AM, Matt:
+
+"I’m in Abu Dhabi I can’t even open sleeper"
+
+He won by 90.34.
 
 Josh Allen:
 
@@ -106,16 +312,6 @@ Jahmyr Gibbs:
 
 23.5
 
-Steven's quarterback, Jayden Daniels:
-
--0.6
-
-Bo Nix scored 34.39 on Steven's bench.
-
-Steven's 54.00 is the second-lowest score of the season.
-
-Only Frankie's 43.55 in Week 12 is lower.
-
 Matt improves to:
 
 8-5
@@ -124,23 +320,45 @@ Steven falls to:
 
 9-4
 
+Matt takes back the points lead at 1,969.77.
+
 ⸻
 
-## 🧪 ERIC 157.75 — FRANKIE 129.40
+## 🔥 ERIC 157.75 — FRANKIE 129.40
 
-Jordan Love:
-
-🔥 42.05
+Eric led 129.25 to 127.20 going into Monday night.
 
 Zach Charbonnet:
 
 🔥 28.5
 
-Khalil Shakir added 23.0. Drake London added 22.8.
+Jordan Love:
 
-Frankie got 23.8 from Tyler Allgeier and 22.9 from Keenan Allen.
+🔥 42.05
 
-Saquon Barkley scored 28.8 on Frankie's bench.
+Khalil Shakir:
+
+23.0
+
+Drake London:
+
+22.8
+
+Eric won by 28.35.
+
+Monday, 5:59 PM, Frankie:
+
+"Hoping I can do my part"
+
+Frankie's best was Tyler Allgeier at 23.8.
+
+Keenan Allen added 22.9.
+
+Saquon Barkley scored 28.8 on his bench.
+
+Bryce Young scored 28.09 on his bench.
+
+Start those two over Kyle Monangai and Joe Burrow and Frankie wins by 5.24.
 
 Eric improves to:
 
@@ -150,29 +368,43 @@ Frankie falls to:
 
 3-10
 
-FIVE STRAIGHT LOSSES.
-
-The Frankie Zone is still open.
+Five straight losses.
 
 ⸻
 
-## 🐑 DANNY 102.98 — KAYSER 72.24
+## 😬 DANNY 102.98 — KAYSER 72.24
+
+Danny led 79.08 to 72.24 going into Monday night.
+
+CeeDee Lamb added 23.9 Monday night.
 
 Christian Watson:
 
 🔥 25.3
 
-CeeDee Lamb:
+Trey McBride:
 
-23.9
+13.4
 
-Kayser's best starter was Matthew Stafford at 12.64.
+Kayser's 72.24 is the third-lowest score of the season.
 
-Shedeur Sanders scored 32.5 on Kayser's bench.
+Sam Roush at tight end:
+
+0.00
+
+Shedeur Sanders scored 32.5.
+
+On Kayser's bench.
+
+Kayser picked him up Saturday, and dropped Justin Herbert to do it.
+
+Didn't matter.
 
 Danny improves to:
 
 5-8
+
+Three-game losing streak, done.
 
 Kayser falls to:
 
@@ -180,89 +412,101 @@ Kayser falls to:
 
 Three straight losses.
 
+Both teams are out.
+
 ⸻
 
-## 🏆 CROOKE 91.45 — HADY 87.25
+## 📜 THE SLEEPER ORIGIN STORY
 
-CLOSEST GAME OF THE WEEK: 4.20
+Tuesday night, 7:20 PM, Eric:
 
-THE STREAK ENDS.
+"Sleeper app greatest fantasy apps ever. Yall are welcome lol"
 
-Ja'Marr Chase:
+7:31 PM, Narking:
 
-🔥 31.2
+"You literally had no influence in that decision lol"
 
-Crooke's other starters included three zeros.
+7:32 PM, Manny:
 
-Justice Hill:
+"I don’t remember how sleeper came in. but definitely wasn’t Eric"
 
-0.0
+7:40 PM, Narking:
 
-Baltimore was on bye.
+"Danny presented to me and I brought it as commish."
 
-Parker Washington:
+7:58 PM, Eric:
 
-0.0
+"Actually I stand corrected."
 
-Colston Loveland:
+10:35 PM, Manny:
 
-0.0
+"Eric has all the receipts!"
 
-Hady's Cam Skattebo:
+Wednesday, 4:38 AM, Mauricio:
 
-0.0
+"one of the greatest gifts and betterment of the league brought to you by your former commissioner."
 
-RJ Harvey scored 17.6 on Hady's bench.
+⸻
 
-Monday night, Manny:
+## 🔮 HOW THE BUBBLE REPORT AGED
 
-"looks like your going to pull it off"
+Last Tuesday's report made six leans.
 
-"With 3 players out"
+It went 4-2.
 
-"Wild"
+✅ MATT over STEVEN
 
-Jamil:
+Projection: 153.5 to 141.7.
 
-"meanwhile Hady has skatt on his lineup"
+Actual: 144.34 to 54.00.
 
-"and rj harvey with 17 pts"
+✅ MANNY over JAMIL
 
-Tuesday morning, Mauricio:
+Projection: 131.2 to 130.5.
 
-"wild, just saw, Jesus had a player on bye and 2 players that didnt even play due to injury"
+Actual: 174.98 to 116.98.
 
-"and still won"
+The coin flip landed.
 
-Hady:
+✅ DANNY over KAYSER
 
-"That's a tough sell bro. He won with 3 players that didn’t play lol"
+Projection: 108.7 to 101.1.
 
-The chat argued about the lineup.
+Actual: 102.98 to 72.24.
 
-The score did not.
+✅ ERIC over FRANKIE
 
-Crooke 91.45. Hady 87.25.
+Projection: 115.7 to 110.3.
 
-Tuesday morning, Jesus:
+Actual: 157.75 to 129.40.
 
-"I thought i was done"
+❌ MAURICIO over NARKING
 
-"But the gods favor me"
+Projection: 159.6 to 93.9.
 
-"WE RIDE AT DAWN!!!"
+Actual: 166.19 to 172.74.
 
-Crooke improves to:
+Seattle defense, Monday night.
 
-7-6
+❌ HADY over CROOKE
 
-Hady falls to:
+Projection: 126.3 to 113.5.
 
-11-2
+Actual: 87.25 to 91.45.
 
-Eleven straight wins, done.
+The report said the bye was locked.
 
-The only other man to beat him this season is still Kayser, back in Week 1.
+It is.
+
+Hady is now the one seed. Steven can't get past 10-4.
+
+The report said Eric was out by 60.03.
+
+He's 14.12 out now.
+
+The report said Danny and Kayser were playing for one spot.
+
+Neither got it.
 
 ⸻
 
@@ -288,9 +532,9 @@ The only other man to beat him this season is still Kayser, back in Week 1.
 
 🔟 Hady — 87.25 ❌
 
-11️⃣ Kayser — 72.24 ❌
+1️⃣1️⃣ Kayser — 72.24 ❌
 
-12️⃣ Steven — 54.00 ❌
+1️⃣2️⃣ Steven — 54.00 ❌
 
 Wait.
 
@@ -300,9 +544,15 @@ Mauricio scored the third-highest total of the week…
 
 and LOST.
 
-Steven scored 54.00.
+Frankie scored the sixth-highest…
 
-Second-lowest of the season.
+and LOST.
+
+Crooke scored the ninth-highest…
+
+and WON.
+
+That's the whole sport in three lines.
 
 😭
 
@@ -310,11 +560,13 @@ Second-lowest of the season.
 
 ## 📈 STANDINGS AFTER WEEK 13
 
+Records, then points.
+
 👑 11-2
 
 1️⃣ Hady — 1,934.10
 
-The bye is locked. Nobody else can get to 11 wins.
+IN. The one seed. Locked.
 
 ⸻
 
@@ -322,19 +574,19 @@ The bye is locked. Nobody else can get to 11 wins.
 
 2️⃣ Steven — 1,896.02
 
+IN.
+
 ⸻
 
-📈 8-5
+⚖️ 8-5
 
 3️⃣ Matt — 1,969.77
 
 4️⃣ Mauricio — 1,857.03
 
-Matt leads the league in total points.
-
 ⸻
 
-🚗 7-6
+🚗 7-6 TRAFFIC JAM
 
 5️⃣ Manny — 1,871.60
 
@@ -346,9 +598,7 @@ THREE TEAMS.
 
 SAME RECORD.
 
-Tuesday morning, Eric:
-
-"Umm this is the defining week I believe so that last spot is till up for grabs btwn manny me and jesus. Playoffs start next week"
+Two of them are in.
 
 ⸻
 
@@ -358,19 +608,59 @@ Tuesday morning, Eric:
 
 9️⃣ Danny — 1,729.95
 
+Narking leads Danny by 0.09.
+
+Both are out.
+
 ⸻
 
 📉 4-9
 
 🔟 Jamil — 1,840.70
 
-11️⃣ Kayser — 1,514.35
+1️⃣1️⃣ Kayser — 1,514.35
+
+Both are out.
 
 ⸻
 
 📉 3-10 BASEMENT
 
-12️⃣ Frankie — 1,608.02
+1️⃣2️⃣ Frankie — 1,608.02
+
+⸻
+
+## 🧮 THE MATH
+
+Seven teams already have seven wins or more.
+
+Six spots.
+
+A 5-8 team can finish 6-8 at best.
+
+Narking, Danny, Jamil, Kayser and Frankie are eliminated.
+
+Seven teams. Six spots. One week.
+
+🏆 HADY: IN. The one seed is locked. Steven can't catch 11.
+
+🔥 STEVEN: IN. The worst he can finish is 9-5. Only Hady, Matt and Mauricio can reach nine wins. Beat Mauricio and the two seed and the bye are his.
+
+📈 MATT: win and he's in.
+
+📈 MAURICIO: win and he's in.
+
+A loss puts either of them at 8-6, and points could decide it.
+
+🏢 MANNY: win and he's in. Lose and he's out only if Crooke and Eric both win.
+
+⚔️ CROOKE: win and he's in on the record, unless Manny and Eric also win. Then it's points, and Crooke is 14.12 ahead of Eric.
+
+Lose and he needs Matt to beat Eric, and the points to hold.
+
+📉 ERIC: has to beat Matt. If he does and Crooke and Manny both win too, he's the one who gets left out on points.
+
+Sleeper breaks ties on points for.
 
 ⸻
 
@@ -380,31 +670,33 @@ Tuesday morning, Eric:
 
 🎯 PLAYER OF THE WEEK: Justin Jefferson — 48.9
 
-💀 UNLUCKIEST MAN: Mauricio — 166.19 and an L, with Cam Ward's 39.8 on the bench
+💀 UNLUCKIEST MAN: Mauricio — 166.19, third-highest, and an L
 
 🔥 BIGGEST MARGIN: Matt over Steven, 90.34
 
 😬 CLOSEST GAME: Crooke over Hady, 4.20
 
-📉 SECOND-LOWEST OF THE SEASON: Steven — 54.00
+📉 LOWEST OF THE WEEK: Steven — 54.00, second-lowest of the season
 
-🪑 BENCH OF THE WEEK: Mauricio — Cam Ward 39.8
+🪑 BENCH OF THE WEEK: Mauricio — Cam Ward 39.8, lost by 6.55
 
-🧯 STREAK SNAPPED: Hady — eleven straight, ended by Crooke
+👻 GHOST LINEUP: Crooke — three starters at 0.00, still won
 
-🏢 FIVE STRAIGHT: Manny — 7-6
+🧯 STREAK SNAPPED: Hady — eleven straight, done
 
-🚽 FIVE STRAIGHT LOSSES: Frankie — 3-10
+🏢 RECOVERY: Manny — five straight, from 2-6 to 7-6
+
+🛒 WIRE WARS: Pat Bryant drew five claims. Four came from teams that were already out. Frankie won it.
 
 ⸻
 
 ## 👀 WEEK 14
 
-Narking vs Crooke
-
-Danny vs Hady
+Hady vs Danny
 
 Mauricio vs Steven
+
+Narking vs Crooke
 
 Kayser vs Manny
 
@@ -412,42 +704,42 @@ Eric vs Matt
 
 Jamil vs Frankie
 
-Byes: Dallas and Arizona.
+Byes: Arizona and Dallas.
 
-One week left in the regular season. Six playoff spots.
+Mauricio vs Steven is the one that sorts out the two seed.
 
-Seven teams can still get in: Hady, Steven, Matt, Mauricio, Manny, Crooke and Eric.
+Crooke needs one win and gets Narking, who is already out.
 
-Narking, Danny, Jamil, Kayser and Frankie cannot catch seven wins.
+Manny gets Kayser.
 
-The last spots run through Manny, Crooke and Eric, all 7-6.
-
-Monday night, Mauricio:
-
-"It’s quiet here….lots of playoff dreams being crushed tonight"
+Eric gets Matt, and Matt needs one more win.
 
 ⸻
 
 ## 🦬 FINAL WORD
 
-Hady is 11-2. The eleven-game streak is over. The bye is locked.
+Hady is 11-2, has the one seed locked, and lost for the first time since Week 1.
 
-Crooke beat him 91.45 to 87.25 with three starters at zero.
+Crooke started three zeros and beat him by 4.20.
 
-Steven scored 54.00 and fell to 9-4.
+Steven scored 54.00, the second-lowest score of the season.
 
-Matt beat him by 90.34 and leads the league in points.
+Matt scored 144.34 from Abu Dhabi and took back the points lead.
 
-Manny scored 174.98, the highest of the week, and has won five straight.
+Manny has won five straight and went from 2-6 to 7-6.
 
-Narking beat Mauricio by 6.55, and Mauricio left 39.8 from Cam Ward on the bench.
+Mauricio had Cam Ward on the bench and lost by 6.55.
 
-Eric beat Frankie. Frankie has lost five straight.
+Narking won it on Seattle's defense.
 
-Danny beat Kayser.
+Danny and Kayser played for one spot. Nobody got it.
 
-One week left.
+Frankie had both Barkley and Young on the bench and lost by 28.35.
 
-THE JUICE DID NOT RUN OUT.
+Seven teams. Six spots. One week.
+
+Week 13 is closed.
+
+THE JUICE RAN OUT.
 
 😭🦬🔥

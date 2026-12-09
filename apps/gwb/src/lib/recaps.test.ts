@@ -272,7 +272,7 @@ describe('commissioner recaps timeline', () => {
     expect(final?.reconstructed).toBe(false)
     expect(final?.index).toBe(25)
     expect(final?.postedAt).toBe('2026-12-09')
-    expect(final?.title).toContain('ELEVEN STRAIGHT IS OVER')
+    expect(final?.title).toContain('THE STREAK DIES AT ELEVEN')
     expect(final?.title.startsWith('😭')).toBe(false)
     expect(final?.bodyMarkdown).toBe(week13FinalSource)
     expect(final?.bodyMarkdown.startsWith('Week 13 is final.')).toBe(true)
