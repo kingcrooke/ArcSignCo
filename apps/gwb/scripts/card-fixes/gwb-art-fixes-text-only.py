@@ -70,8 +70,12 @@ def draw_pct_bar(base: Image.Image, left_pct: float = 0.43) -> None:
     d.rectangle([split, y0, x1, y1], fill=dark)
 
 
+CLAUSE_MUTED = (168, 174, 182)
+
+
 def draw_clause_center(img: Image.Image, text: str, ref: Image.Image) -> None:
-    muted = sample_text_color(ref, (72, 1210, 980, 1242))
+    del ref
+    muted = CLAUSE_MUTED
     size = fit_size("inter", text, target_h=28, min_s=20, max_s=30)
     draw_text(img, (500, 1225), text, FontSpec("inter", size, muted), anchor="mm")
 
@@ -95,9 +99,8 @@ def fix_vs_w9_m3() -> None:
     )
     inpaint_region(base, (32, 1192, 968, 1245))
     draw_clause_center(base, "STAFFORD VS PRESCOTT · KAYSER HUNTS THE UPSET", master)
-    inpaint_region(base, (360, 1330, 700, 1380))
-    base.paste(master.crop((32, 1258, 360, 1298)), (32, 1258))
-    base.paste(master.crop((700, 1258, 968, 1298)), (700, 1258))
+    base.paste(master.crop((32, 1258, 968, 1298)), (32, 1258))
+    inpaint_region(base, (380, 1335, 680, 1375))
     save_src("vs-w9-m3", base)
 
 
