@@ -1,0 +1,44 @@
+[
+  {
+    "matchupNum": 1,
+    "left": { "name": "Mauricio", "record": "7-4", "panel": "mauricio-goff.jpg" },
+    "right": { "name": "Crooke", "record": "6-5", "panel": "crooke-stroud.jpg" },
+    "title": "BUBBLE TROUBLE IN WEEK 12",
+    "tagline": "GOFF VS STROUD · 7-4 VS 6-5"
+  },
+  {
+    "matchupNum": 2,
+    "left": { "name": "Kayser", "record": "4-7", "panel": "kayser-stafford.jpg" },
+    "right": { "name": "Hady", "record": "10-1", "panel": "hady-mccarthy.jpg" },
+    "title": "CAN KAYSER STOP THE STREAK?",
+    "tagline": "STAFFORD VS MCCARTHY · 4-7 VS 10-1"
+  },
+  {
+    "matchupNum": 3,
+    "left": { "name": "Narking", "record": "4-7", "panel": "narking-watson.jpg" },
+    "right": { "name": "Matt", "record": "6-5", "panel": "matt-allen.jpg" },
+    "title": "NARKING NEEDS A MIRACLE",
+    "tagline": "WATSON VS ALLEN · 4-7 VS 6-5"
+  },
+  {
+    "matchupNum": 4,
+    "left": { "name": "Danny", "record": "4-7", "panel": "danny-lawrence.jpg" },
+    "right": { "name": "Jamil", "record": "3-8", "panel": "jamil-mayfield.jpg" },
+    "title": "BASEMENT BRAWL",
+    "tagline": "LAWRENCE VS MAYFIELD · 4-7 VS 3-8"
+  },
+  {
+    "matchupNum": 5,
+    "left": { "name": "Steven", "record": "8-3", "panel": "steven-daniels.jpg" },
+    "right": { "name": "Frankie", "record": "3-8", "panel": "frankie-burrow.jpg" },
+    "title": "STEVEN CHASES THE BYE",
+    "tagline": "DANIELS VS BURROW · 8-3 VS 3-8"
+  },
+  {
+    "matchupNum": 6,
+    "left": { "name": "Eric", "record": "6-5", "panel": "eric-prescott.jpg" },
+    "right": { "name": "Manny", "record": "5-6", "panel": "manny-caleb.jpg" },
+    "title": "EVERY WIN COUNTS NOW",
+    "tagline": "PRESCOTT VS WILLIAMS · 6-5 VS 5-6"
+  }
+]
