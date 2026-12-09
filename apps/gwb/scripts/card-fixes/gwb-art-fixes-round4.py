@@ -14,18 +14,25 @@ SRC = GWB / "scripts/slide-sources"
 UPLOADS = Path("/home/ubuntu/.cursor/projects/agent-repos-ArcSignCo/uploads")
 W12_ASSETS = GWB / "scripts/w12-preview-cards/assets"
 ART = Path(__file__).resolve().parent / "round4-assets"
-FONT_BOLD = GWB / "scripts/fonts-local/Inter-Bold.ttf"
+FOOTER_DEJAVU = GWB / "scripts/fonts-local/DejaVuSans-Bold.ttf"
+if not FOOTER_DEJAVU.is_file():
+    import shutil
 
-# Main vs-w11 clause: left-aligned bold, flush with vote bar (~x=60), Inter default tracking.
-FOOTER_FONT = FONT_BOLD
-FOOTER_RENDER_PX = 32
+    shutil.copy(
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        FOOTER_DEJAVU,
+    )
+
+# Main vs-w11 clause (DejaVu Sans Bold — matches live PNG; see dejavu-test proof).
+FOOTER_FONT = FOOTER_DEJAVU
+FOOTER_RENDER_PX = 28
 FOOTER_X = 60
 FOOTER_FILL = (160, 168, 182)
-FOOTER_BASELINE = 1191
+FOOTER_BASELINE = 1188
+FOOTER_PLATE = (11, 13, 17)
 FOOTER_CLEAR = (28, 1162, 990, 1198)
 FOOTER_PROOF_CROP = (40, 1150, 960, 1200)
-BAR_LEFT_X = 67
-BAR_RIGHT_X = 1013
+BAR_MAX_WIDTH = 953
 
 R2 = __import__("runpy").run_path(str(Path(__file__).resolve().parent / "gwb-art-fixes-round2.py"))
 master_png = R2["master_png"]
@@ -55,21 +62,15 @@ W11_MAIN_CLAUSES = {
 }
 
 
-def clause_font_size(text: str) -> int:
-    max_w = BAR_RIGHT_X - FOOTER_X
-    size = FOOTER_RENDER_PX
-    while size >= 28:
-        fnt = ImageFont.truetype(str(FOOTER_FONT), size)
-        if fnt.getlength(text) <= max_w:
-            return size
-        size -= 1
-    return 28
+def clause_width_px(text: str) -> float:
+    fnt = ImageFont.truetype(str(FOOTER_FONT), FOOTER_RENDER_PX)
+    return float(fnt.getlength(text))
 
 
 def paint_clause_left(base: Image.Image, text: str) -> None:
-    flat_plate(base, FOOTER_CLEAR)
-    fsize = clause_font_size(text)
-    fnt = ImageFont.truetype(str(FOOTER_FONT), fsize)
+    x0, y0, x1, y1 = FOOTER_CLEAR
+    ImageDraw.Draw(base).rectangle([x0, y0, x1 - 1, y1 - 1], fill=FOOTER_PLATE)
+    fnt = ImageFont.truetype(str(FOOTER_FONT), FOOTER_RENDER_PX)
     ImageDraw.Draw(base).text(
         (FOOTER_X, FOOTER_BASELINE),
         text,
@@ -129,8 +130,9 @@ def fix_w11_footers_only() -> float:
         base = load_rgb(path)
         paint_clause_left(base, W11_CLAUSES[card_id])
         save_src(card_id, base)
-        fnt = ImageFont.truetype(str(FOOTER_FONT), clause_font_size(W11_CLAUSES[card_id]))
-        print(card_id, "clause width", int(fnt.getlength(W11_CLAUSES[card_id])), "max", BAR_RIGHT_X - FOOTER_X)
+        w = clause_width_px(W11_CLAUSES[card_id])
+        flag = " WIDER THAN 953" if w > BAR_MAX_WIDTH else ""
+        print(card_id, "clause width", round(w, 1), "max", BAR_MAX_WIDTH, flag)
     return prove_stafford_overlay()
 
 
