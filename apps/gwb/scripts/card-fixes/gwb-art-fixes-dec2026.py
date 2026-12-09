@@ -245,9 +245,9 @@ def prepare_w12_assets() -> None:
 def main() -> None:
     import runpy
 
-    ns = runpy.run_path(str(Path(__file__).resolve().parent / "gwb-art-fixes-round3.py"), run_name="gwb_r3")
+    ns = runpy.run_path(str(Path(__file__).resolve().parent / "gwb-art-fixes-round4.py"), run_name="gwb_r4")
     ns["main"]()
-    print("art fixes complete (round3)")
+    print("art fixes complete (round4)")
 
 
 if __name__ == "__main__":
