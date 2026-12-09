@@ -166,6 +166,18 @@ def stamp_pill(base: Image.Image, master: Image.Image, box: tuple[int, int, int,
     base.paste(Image.fromarray(arr))
 
 
+def restamp_preview_pill(
+    base: Image.Image, master: Image.Image, box: tuple[int, int, int, int, int]
+) -> None:
+    """Opaque preview name pill (border, fill, label) from master — stays above panel art."""
+    x0, y0, x1, y1, radius = box
+    w, h = x1 - x0, y1 - y0
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, fill=255)
+    patch = master.crop((x0, y0, x1, y1))
+    base.paste(patch, (x0, y0), mask)
+
+
 def render_footer_glyph(text: str, fill: tuple[int, int, int], cap: int) -> Image.Image:
     sup = 4
     fnt = ImageFont.truetype(str(FONT_SB), 22 * sup)

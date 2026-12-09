@@ -39,6 +39,7 @@ master_png = R2["master_png"]
 save_src = R2["save_src"]
 composite_panel = R2["composite_panel"]
 stamp_pill = R2["stamp_pill"]
+restamp_preview_pill = R2["restamp_preview_pill"]
 PREVIEW_LEFT = R2["PREVIEW_LEFT"]
 PREVIEW_RIGHT = R2["PREVIEW_RIGHT"]
 PILL_LEFT = R2["PILL_LEFT"]
@@ -109,7 +110,7 @@ def swap_left_panel(card_id: str, art_name: str, anchor_y: float) -> None:
     master = base.copy()
     panel = load_rgb(ART / art_name)
     composite_panel(base, panel, PREVIEW_LEFT, anchor_y=anchor_y)
-    stamp_pill(base, master, PILL_LEFT)
+    restamp_preview_pill(base, master, PILL_LEFT)
     paint_clause_left(base, W11_CLAUSES[card_id])
     save_src(card_id, base)
 
