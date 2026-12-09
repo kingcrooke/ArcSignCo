@@ -29,9 +29,20 @@ async function renderOne(page, m) {
 
 async function main() {
   await mkdir(OUT, { recursive: true })
+  const onlyArg = process.argv.find((a) => a.startsWith('--only='))
+  const only = onlyArg
+    ? new Set(
+        onlyArg
+          .slice('--only='.length)
+          .split(',')
+          .map((s) => parseInt(s.trim(), 10))
+          .filter((n) => !Number.isNaN(n)),
+      )
+    : null
   const browser = await chromium.launch()
   const page = await browser.newPage({ viewport: { width: 1000, height: 1400 } })
   for (const m of loadMatchups()) {
+    if (only && !only.has(m.matchupNum)) continue
     await renderOne(page, m)
   }
   await browser.close()
