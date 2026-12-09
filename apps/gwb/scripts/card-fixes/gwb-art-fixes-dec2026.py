@@ -243,30 +243,11 @@ def prepare_w12_assets() -> None:
 
 
 def main() -> None:
-    fix_w4_hadi()
-    fix_vs_w9_m3()
+    import runpy
 
-    kayser_herbert = paint_number(shift_jersey_hue(crop_panel(SRC / "vs-w11-m1.png", "left"), "lac"), "10")
-    swap_preview_panel("vs-w11-m1", "left", kayser_herbert)
-
-    mauricio_ward = paint_number(shift_jersey_hue(crop_panel(SRC / "vs-w11-m2.png", "left"), "ten"), "1")
-    swap_preview_panel("vs-w11-m2", "left", mauricio_ward)
-    img = load_rgb(SRC / "vs-w11-m2.png")
-    paint_footer(img, "GOFF VS ALLEN · WINNER LEAVES 7-4")
-    img.save(SRC / "vs-w11-m2.png", optimize=True)
-
-    swap_preview_panel("vs-w11-m3", "left", crop_panel(SRC / "vs-w13-m1.png", "left"))
-    img = load_rgb(SRC / "vs-w11-m3.png")
-    paint_footer(img, "MCCARTHY VS RODGERS · HADY DEFENDS FIRST PLACE")
-    img.save(SRC / "vs-w11-m3.png", optimize=True)
-
-    swap_preview_panel("vs-w11-m4", "left", crop_panel(SRC / "vs-w8-m6.png", "left"))
-    img = load_rgb(SRC / "vs-w11-m4.png")
-    paint_footer(img, "NIX VS BURROW · SOMEBODY LEAVES 4-7")
-    img.save(SRC / "vs-w11-m4.png", optimize=True)
-
-    prepare_w12_assets()
-    print("art fixes complete")
+    ns = runpy.run_path(str(Path(__file__).resolve().parent / "gwb-art-fixes-round2.py"), run_name="gwb_round2")
+    ns["main"]()
+    print("art fixes complete (round2)")
 
 
 if __name__ == "__main__":

@@ -107,6 +107,18 @@ body { background: #000; }
 }
 .pill.left { left: 16px; }
 .pill.right { right: 16px; }
+.vs-disc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: #0a0c10;
+  border: 6px solid #0a0c10;
+  z-index: 4;
+}
 .vs-badge {
   position: absolute;
   left: 50%;
@@ -124,6 +136,7 @@ body { background: #000; }
   font-size: 38px;
   color: #111;
   z-index: 5;
+  box-shadow: 0 0 0 6px #0a0c10;
 }
 .mid {
   text-align: center;
@@ -188,6 +201,7 @@ body { background: #000; }
       <div class="pill left">${leftLabel}</div>
       <img src="file://${leftImg}" alt=""/>
     </div>
+    <div class="vs-disc" aria-hidden="true"></div>
     <div class="vs-badge">VS</div>
     <div class="panel right">
       <div class="pill right">${rightLabel}</div>
