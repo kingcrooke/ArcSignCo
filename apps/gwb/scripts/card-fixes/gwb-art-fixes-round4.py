@@ -14,17 +14,18 @@ SRC = GWB / "scripts/slide-sources"
 UPLOADS = Path("/home/ubuntu/.cursor/projects/agent-repos-ArcSignCo/uploads")
 W12_ASSETS = GWB / "scripts/w12-preview-cards/assets"
 ART = Path(__file__).resolve().parent / "round4-assets"
-FONT_SB = GWB / "scripts/fonts-local/Inter-SemiBold.ttf"
+FONT_BOLD = GWB / "scripts/fonts-local/Inter-Bold.ttf"
 
-# Measured on main vs-w11-m* masters (designer PNG, 1000×1400): Inter SemiBold, no tracking squeeze.
-# (W13 PR #186 uses 24px × 0.72 for smaller left-aligned caps on different cards.)
-FOOTER_FONT = FONT_SB
-FOOTER_RENDER_PX = 34
-FOOTER_SCALE_X = 1.0
-FOOTER_CAP = 20
+# Main vs-w11 clause: left-aligned bold, flush with vote bar (~x=60), Inter default tracking.
+FOOTER_FONT = FONT_BOLD
+FOOTER_RENDER_PX = 32
+FOOTER_X = 60
 FOOTER_FILL = (160, 168, 182)
-FOOTER_BASELINE = 1187
+FOOTER_BASELINE = 1191
 FOOTER_CLEAR = (28, 1162, 990, 1198)
+FOOTER_PROOF_CROP = (40, 1150, 960, 1200)
+BAR_LEFT_X = 67
+BAR_RIGHT_X = 1013
 
 R2 = __import__("runpy").run_path(str(Path(__file__).resolve().parent / "gwb-art-fixes-round2.py"))
 master_png = R2["master_png"]
@@ -54,35 +55,52 @@ W11_MAIN_CLAUSES = {
 }
 
 
-def render_clause_glyph(text: str) -> Image.Image:
-    fnt = ImageFont.truetype(str(FOOTER_FONT), FOOTER_RENDER_PX)
-    width = int(fnt.getlength(text) + 20)
-    height = FOOTER_RENDER_PX + 16
-    canvas = Image.new("RGB", (width, height), (0, 0, 0))
-    ImageDraw.Draw(canvas).text((0, 0), text, font=fnt, fill=FOOTER_FILL)
-    arr = np.array(canvas)
-    ink = arr.max(axis=2) > 16
-    ys, xs = np.where(ink)
-    glyph = Image.fromarray(arr[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1])
-    nw = max(1, int(round(glyph.width * FOOTER_SCALE_X)))
-    nh = glyph.height
-    if FOOTER_SCALE_X != 1.0:
-        glyph = glyph.resize((nw, nh), Image.Resampling.LANCZOS)
-    if glyph.height != FOOTER_CAP and glyph.height > 0:
-        glyph = glyph.resize((glyph.width, FOOTER_CAP), Image.Resampling.LANCZOS)
-    return glyph
+def clause_font_size(text: str) -> int:
+    max_w = BAR_RIGHT_X - FOOTER_X
+    size = FOOTER_RENDER_PX
+    while size >= 28:
+        fnt = ImageFont.truetype(str(FOOTER_FONT), size)
+        if fnt.getlength(text) <= max_w:
+            return size
+        size -= 1
+    return 28
 
 
-def paint_clause_centered(base: Image.Image, text: str) -> None:
+def paint_clause_left(base: Image.Image, text: str) -> None:
     flat_plate(base, FOOTER_CLEAR)
-    glyph = render_clause_glyph(text)
-    x = (base.width - glyph.width) // 2
-    top = FOOTER_BASELINE - (glyph.height - 1)
-    rgba = glyph.convert("RGBA")
-    px = np.array(rgba)
-    lum = px[:, :, :3].max(axis=2)
-    px[:, :, 3] = np.clip((lum.astype(np.int16) - 24) * 3, 0, 255).astype(np.uint8)
-    base.paste(Image.fromarray(px), (x, top), Image.fromarray(px[:, :, 3]))
+    fsize = clause_font_size(text)
+    fnt = ImageFont.truetype(str(FOOTER_FONT), fsize)
+    ImageDraw.Draw(base).text(
+        (FOOTER_X, FOOTER_BASELINE),
+        text,
+        font=fnt,
+        fill=FOOTER_FILL,
+        anchor="ls",
+    )
+
+
+def footer_crop_mean_diff(main: Image.Image, rendered: Image.Image) -> float:
+    x0, y0, x1, y1 = FOOTER_PROOF_CROP
+    a = np.array(main.crop(FOOTER_PROOF_CROP))
+    b = np.array(rendered.crop(FOOTER_PROOF_CROP))
+    return float(np.abs(a.astype(int) - b.astype(int)).mean())
+
+
+def prove_stafford_overlay() -> float:
+    """Redraw main m1 clause on main master; return mean diff on footer crop."""
+    main = master_png("vs-w11-m1")
+    test = main.copy()
+    paint_clause_left(test, W11_MAIN_CLAUSES["vs-w11-m1"])
+    mean = footer_crop_mean_diff(main, test)
+    out = Path("/opt/cursor/artifacts/gwb-footer-research")
+    out.mkdir(parents=True, exist_ok=True)
+    ref = main.crop(FOOTER_PROOF_CROP)
+    band = test.crop(FOOTER_PROOF_CROP)
+    combo = Image.new("RGB", (ref.width, ref.height * 2))
+    combo.paste(ref, (0, 0))
+    combo.paste(band, (0, ref.height))
+    combo.save(out / "vs-w11-m1-stafford-proof.jpg", quality=95)
+    return mean
 
 
 def swap_left_panel(card_id: str, art_name: str, anchor_y: float) -> None:
@@ -91,15 +109,29 @@ def swap_left_panel(card_id: str, art_name: str, anchor_y: float) -> None:
     panel = load_rgb(ART / art_name)
     composite_panel(base, panel, PREVIEW_LEFT, anchor_y=anchor_y)
     stamp_pill(base, master, PILL_LEFT)
-    paint_clause_centered(base, W11_CLAUSES[card_id])
+    paint_clause_left(base, W11_CLAUSES[card_id])
     save_src(card_id, base)
 
 
 def refresh_w11_footer_only(card_id: str) -> None:
     path = SRC / f"{card_id}.png"
     base = load_rgb(path) if path.is_file() else master_png(card_id)
-    paint_clause_centered(base, W11_CLAUSES[card_id])
+    paint_clause_left(base, W11_CLAUSES[card_id])
     save_src(card_id, base)
+
+
+def fix_w11_footers_only() -> float:
+    """Repaint clause lines on current vs-w11 masters; no panel changes."""
+    for card_id in W11_CLAUSES:
+        path = SRC / f"{card_id}.png"
+        if not path.is_file():
+            raise FileNotFoundError(path)
+        base = load_rgb(path)
+        paint_clause_left(base, W11_CLAUSES[card_id])
+        save_src(card_id, base)
+        fnt = ImageFont.truetype(str(FOOTER_FONT), clause_font_size(W11_CLAUSES[card_id]))
+        print(card_id, "clause width", int(fnt.getlength(W11_CLAUSES[card_id])), "max", BAR_RIGHT_X - FOOTER_X)
+    return prove_stafford_overlay()
 
 
 def install_w12_assets() -> None:
@@ -121,27 +153,6 @@ def render_w12(only: tuple[int, ...]) -> None:
     subprocess.check_call(["node", str(script), f"--only={only_s}"], cwd=GWB)
 
 
-def prove_footer_style(out_dir: Path) -> dict:
-    """Render main clause text on main masters; return per-card diff stats."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-    stats = {}
-    for card_id, line in W11_MAIN_CLAUSES.items():
-        main = master_png(card_id)
-        test = main.copy()
-        paint_clause_centered(test, line)
-        band_m = np.array(main.crop((40, 1155, 960, 1198)))
-        band_t = np.array(test.crop((40, 1155, 960, 1198)))
-        diff = np.abs(band_m.astype(int) - band_t.astype(int))
-        ink = band_m.max(axis=2) > 50
-        mean_ink = float(diff[ink].mean()) if ink.any() else float(diff.mean())
-        stats[card_id] = {"mean_diff_on_ink": round(mean_ink, 2), "max_diff": int(diff.max())}
-        combo = Image.new("RGB", (1840, band_m.shape[0]))
-        combo.paste(Image.fromarray(band_m), (0, 0))
-        combo.paste(Image.fromarray(band_t), (920, 0))
-        combo.save(out_dir / f"{card_id}-footer-proof.jpg", quality=95)
-    return stats
-
-
 def stage_buffalo_art() -> None:
     ART.mkdir(parents=True, exist_ok=True)
     for name in (
@@ -155,6 +166,13 @@ def stage_buffalo_art() -> None:
 
 
 def main() -> None:
+    import sys
+
+    if "--footers-only" in sys.argv:
+        mean = fix_w11_footers_only()
+        print("STAFFORD proof mean diff", round(mean, 4))
+        return
+
     stage_buffalo_art()
     swap_left_panel("vs-w11-m1", "buffalo-chargers-10-vs-w11-m1_1e8d.png", anchor_y=0.10)
     swap_left_panel("vs-w11-m2", "buffalo-titans-1-vs-w11-m2_0db9.png", anchor_y=0.0)
@@ -162,8 +180,8 @@ def main() -> None:
     refresh_w11_footer_only("vs-w11-m4")
     install_w12_assets()
     render_w12((3, 4))
-    stats = prove_footer_style(Path("/opt/cursor/artifacts/gwb-footer-research"))
-    print("footer proof", stats)
+    mean = prove_stafford_overlay()
+    print("STAFFORD proof mean diff", round(mean, 4))
     print("round4 done")
 
 
