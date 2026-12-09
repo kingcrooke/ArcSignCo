@@ -252,8 +252,8 @@ describe('getWeekGraphicsSections week 4', () => {
 
   it('lists Results then Matchups for finished Week 12 at Muse card size', () => {
     const sections = getWeekGraphicsSections(12)
-    expect(sections.map((s) => s.kind)).toEqual(['results'])
-    expect(sections.map((s) => s.heading)).toEqual(['Results'])
+    expect(sections.map((s) => s.kind)).toEqual(['results', 'matchups'])
+    expect(sections.map((s) => s.heading)).toEqual(['Results', 'Matchups'])
     const results = sections.find((s) => s.kind === 'results')
     expect(results?.slides.map((s) => [s.id, s.basename, s.title])).toEqual([
       ['results-w12-m1', 'results-w12-m1', 'Mauricio beats Crooke 142.07-117.48'],
@@ -264,6 +264,16 @@ describe('getWeekGraphicsSections week 4', () => {
       ['results-w12-m6', 'results-w12-m6', 'Manny beats Eric 166.92-125.60'],
     ])
     expect(results?.slides[0]).toMatchObject(MUSE_CARD_SLIDE_SIZE)
+    const matchups = sections.find((s) => s.kind === 'matchups')
+    expect(matchups?.slides.map((s) => [s.id, s.basename, s.title])).toEqual([
+      ['vs-w12-m1', 'vs-w12-m1', 'Mauricio vs Crooke'],
+      ['vs-w12-m2', 'vs-w12-m2', 'Kayser vs Hady'],
+      ['vs-w12-m3', 'vs-w12-m3', 'Narking vs Matt'],
+      ['vs-w12-m4', 'vs-w12-m4', 'Danny vs Jamil'],
+      ['vs-w12-m5', 'vs-w12-m5', 'Steven vs Frankie'],
+      ['vs-w12-m6', 'vs-w12-m6', 'Eric vs Manny'],
+    ])
+    expect(matchups?.slides[0]).toMatchObject(MUSE_CARD_SLIDE_SIZE)
     expect(sections[0]?.slides[0]?.id).toBe('results-w12-m1')
     expect(getWeekGraphicsSlides(12)[0]?.id).toBe('results-w12-m1')
   })
