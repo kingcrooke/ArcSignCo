@@ -254,15 +254,30 @@ describe('commissioner recaps timeline', () => {
     expect(final?.bodyMarkdown).not.toMatch(/Hadi|HADI|Kaiser/)
   })
 
-  it('lists the week 13 predictions bubble report', () => {
-    const week13Source = readFileSync(
+  it('lists the week 13 final report and predictions bubble report', () => {
+    const week13FinalSource = readFileSync(
+      join(fixtures, 'week13-final-commissioner-recap.md'),
+      'utf-8',
+    )
+    const week13BubbleSource = readFileSync(
       join(fixtures, 'week13-commissioner-recap.md'),
       'utf-8',
     )
     const week13 = filterCommissionerRecapsByWeek(recaps, 13)
     const ids = week13.map((r) => r.id)
-    expect(ids).toEqual(['recap-24'])
-    const bubble = week13[0]
+    expect(ids).toEqual(['recap-25', 'recap-24'])
+    const final = week13[0]
+    expect(final?.label).toBe('Final')
+    expect(final?.week).toBe(13)
+    expect(final?.reconstructed).toBe(false)
+    expect(final?.index).toBe(25)
+    expect(final?.postedAt).toBe('2026-12-09')
+    expect(final?.title).toContain('ELEVEN STRAIGHT IS OVER')
+    expect(final?.title.startsWith('😭')).toBe(false)
+    expect(final?.bodyMarkdown).toBe(week13FinalSource)
+    expect(final?.bodyMarkdown.startsWith('Week 13 is final.')).toBe(true)
+    expect(final?.bodyMarkdown).not.toMatch(/Hadi|HADI|Kaiser/)
+    const bubble = week13[1]
     expect(bubble?.label).toBe('Predictions')
     expect(bubble?.week).toBe(13)
     expect(bubble?.reconstructed).toBe(false)
@@ -272,7 +287,7 @@ describe('commissioner recaps timeline', () => {
       true,
     )
     expect(bubble?.title.startsWith('😭')).toBe(false)
-    expect(bubble?.bodyMarkdown).toBe(week13Source)
+    expect(bubble?.bodyMarkdown).toBe(week13BubbleSource)
     expect(bubble?.bodyMarkdown.startsWith('Week 12 is final.')).toBe(true)
     expect(bubble?.bodyMarkdown).not.toContain('Week 13 is final.')
     expect(bubble?.bodyMarkdown).not.toMatch(/Hadi|HADI/)
