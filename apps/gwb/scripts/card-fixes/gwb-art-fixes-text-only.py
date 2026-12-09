@@ -85,7 +85,7 @@ def fix_vs_w9_m3() -> None:
     stamp_pill(base, master, PAINTED_PILL_RIGHT)
 
     flat_plate(base, (32, 1005, 968, 1248))
-    base.paste(master.crop((32, 1084, 968, 1154)), (32, 1084))
+    base.paste(master.crop((32, 1084, 968, 1148)), (32, 1084))
     draw_pct_bar(base, left_pct=0.43)
     repaint_bebas_center(
         base,
