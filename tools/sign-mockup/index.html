@@ -57,6 +57,8 @@
 .cta-band p:has(.hours) { margin-top: 6px; font-size: 13px; font-weight: 700; line-height: 1.4; color: #b9c7d8; }
 </style>
 <script src="/assets/js/arc-site-config.js"></script>
+<link rel="stylesheet" href="/assets/css/nav-services-mega.css">
+<script src="/assets/js/nav-services.js" defer></script>
 </head>
 <body class="sm-page">
 <a class="skip-link" href="#tool">Skip to the mockup tool</a>
@@ -73,23 +75,60 @@
         <a href="/about/">About</a>
         <div class="nav-services-group">
           <a href="/#services" class="nav-services-label">Services</a>
-          <div class="nav-services-sub" aria-label="Service pages">
-            <a href="/sign-permits-shop-drawings/">Sign permits &amp; shop drawings</a>
-            <a href="/ada-signs/">ADA &amp; tactile signs</a>
-            <a href="/channel-letters/">Channel letters</a>
-            <a href="/construction-signs/">Construction site signs</a>
-            <a href="/wayfinding-signs/">Interior wayfinding</a>
-            <a href="/digital-signage/">Digital signage</a>
-            <a href="/awnings/">Storefront awnings</a>
-            <a href="/winter-enclosures/">Winter enclosures</a>
-            <a href="/window-graphics/">Window graphics</a>
-            <a href="/vehicle-wraps/">Vehicle wraps</a>
-            <a href="/traffic-signs/">Traffic signs</a>
-            <a href="/blade-signs/">Blade signs</a>
-            <a href="/sign-repair-maintenance/">Sign repair &amp; maintenance</a>
-            <a href="/restaurant-storefront-signs/">Restaurant storefront signs</a>
-            <a href="/design-consulting/">Design consulting</a>
-            <a href="/agencies-institutions/">Agencies &amp; institutions</a>
+          <button type="button" class="nav-services-mega-toggle" aria-expanded="false" aria-controls="nav-services-mega" id="navServicesMegaToggle">
+            <span class="nav-services-mega-toggle-text">Browse categories</span>
+          </button>
+          <div class="nav-services-sub nav-services-mega" id="nav-services-mega" aria-label="Services by category" role="region">
+            <div class="nav-mega-grid">
+              <section class="nav-mega-col">
+                <button type="button" class="nav-mega-cat-toggle" aria-expanded="true" aria-controls="nav-mega-storefronts-exterior" id="nav-mega-storefronts-exterior-btn">Storefronts &amp; Exterior</button>
+                <div class="nav-mega-cat-panel" id="nav-mega-storefronts-exterior" role="region" aria-labelledby="nav-mega-storefronts-exterior-btn">
+                  <p class="nav-mega-cat-lead">High-visibility exterior signage for NYC streetscapes and landlord approvals.</p>
+                  <ul class="nav-mega-list">
+                    <li><a href="/channel-letters/"><span class="nav-mega-item-title">Channel Letters &amp; Illuminated Signs</span><span class="nav-mega-item-desc">Front-lit, halo-lit, and non-illuminated dimensional lettering for facades.</span></a></li>
+                    <li><a href="/blade-signs/"><span class="nav-mega-item-title">Blade &amp; Projecting Signs</span><span class="nav-mega-item-desc">Double-sided pedestrian signs built for high foot-traffic corridors.</span></a></li>
+                    <li><a href="/awnings/"><span class="nav-mega-item-title">Awnings &amp; Canopies</span><span class="nav-mega-item-desc">Custom storefront awnings, recovers, and branded entrance canopies.</span></a></li>
+                    <li><a href="/window-graphics/"><span class="nav-mega-item-title">Window Graphics &amp; Storefront Vinyl</span><span class="nav-mega-item-desc">Cut vinyl lettering, frosted privacy film, and full-window graphics.</span></a></li>
+                  </ul>
+                </div>
+              </section>
+              <section class="nav-mega-col">
+                <button type="button" class="nav-mega-cat-toggle" aria-expanded="true" aria-controls="nav-mega-interior-ada-wayfinding" id="nav-mega-interior-ada-wayfinding-btn">Interior, ADA &amp; Wayfinding</button>
+                <div class="nav-mega-cat-panel" id="nav-mega-interior-ada-wayfinding" role="region" aria-labelledby="nav-mega-interior-ada-wayfinding-btn">
+                  <p class="nav-mega-cat-lead">Code-compliant interior packages for offices, retail, and multi-family buildings.</p>
+                  <ul class="nav-mega-list">
+                    <li><a href="/ada-signs/"><span class="nav-mega-item-title">ADA &amp; Tactile Braille Signage</span><span class="nav-mega-item-desc">Grade 2 Braille room IDs, restroom signs, and egress signage.</span></a></li>
+                    <li><a href="/wayfinding-signs/"><span class="nav-mega-item-title">Lobby &amp; Reception Signs</span><span class="nav-mega-item-desc">Dimensional logos, metal/acrylic plaques, and branded feature walls.</span></a></li>
+                    <li><a href="/wayfinding-signs/"><span class="nav-mega-item-title">Wayfinding &amp; Directories</span><span class="nav-mega-item-desc">Multi-floor directional systems, tenant directories, and suite numbers.</span></a></li>
+                    <li><a href="/wayfinding-signs/"><span class="nav-mega-item-title">Wall Murals &amp; Environmental Graphics</span><span class="nav-mega-item-desc">Large-format printed wall wraps and custom interior brand graphics.</span></a></li>
+                  </ul>
+                </div>
+              </section>
+              <section class="nav-mega-col">
+                <button type="button" class="nav-mega-cat-toggle" aria-expanded="true" aria-controls="nav-mega-construction-code-permits" id="nav-mega-construction-code-permits-btn">Construction, Code &amp; Permits</button>
+                <div class="nav-mega-cat-panel" id="nav-mega-construction-code-permits" role="region" aria-labelledby="nav-mega-construction-code-permits-btn">
+                  <p class="nav-mega-cat-lead">Jobsite-ready signage and documentation for GCs, architects, and developers.</p>
+                  <ul class="nav-mega-list">
+                    <li><a href="/construction-signs/"><span class="nav-mega-item-title">Construction &amp; Site Safety Signs</span><span class="nav-mega-item-desc">DOB-compliant sidewalk shed signs, fence wraps, and safety boards.</span></a></li>
+                    <li><a href="/sign-permits-shop-drawings/"><span class="nav-mega-item-title">Code &amp; Submittal Packages</span><span class="nav-mega-item-desc">Code-aware shop drawings, sign schedules, and submittal coordination.</span></a></li>
+                    <li><a href="/traffic-signs/"><span class="nav-mega-item-title">Traffic &amp; Parking Signs</span><span class="nav-mega-item-desc">Reflective aluminum regulatory, loading zone, and parking signage.</span></a></li>
+                    <li><a href="/winter-enclosures/"><span class="nav-mega-item-title">Winter Enclosures &amp; Temporary Signage</span><span class="nav-mega-item-desc">Seasonal enclosures, barricade graphics, and coming-soon banners.</span></a></li>
+                  </ul>
+                </div>
+              </section>
+              <section class="nav-mega-col">
+                <button type="button" class="nav-mega-cat-toggle" aria-expanded="true" aria-controls="nav-mega-specialty-consulting" id="nav-mega-specialty-consulting-btn">Specialty &amp; Consulting</button>
+                <div class="nav-mega-cat-panel" id="nav-mega-specialty-consulting" role="region" aria-labelledby="nav-mega-specialty-consulting-btn">
+                  <p class="nav-mega-cat-lead">Flexible branding solutions and pre-construction advisory.</p>
+                  <ul class="nav-mega-list">
+                    <li><a href="/vehicle-wraps/"><span class="nav-mega-item-title">Vehicle Wraps &amp; Fleet Graphics</span><span class="nav-mega-item-desc">Commercial van lettering, DOT numbers, and partial or full wraps.</span></a></li>
+                    <li><a href="/construction-signs/"><span class="nav-mega-item-title">Banners &amp; Event Signage</span><span class="nav-mega-item-desc">Heavy-duty vinyl banners, mesh fence banners, and event displays.</span></a></li>
+                    <li><a href="/#quote"><span class="nav-mega-item-title">3D-Printed &amp; Custom Small Parts</span><span class="nav-mega-item-desc">In-house rapid prototyping, custom standoffs, and small parts.</span></a></li>
+                    <li><a href="/design-consulting/"><span class="nav-mega-item-title">Design &amp; Signage Consulting</span><span class="nav-mega-item-desc">Pre-construction budgeting, site surveys, and value engineering.</span></a></li>
+                  </ul>
+                </div>
+              </section>
+            </div>
           </div>
         </div>
         <a href="/#work">Scopes</a>
@@ -428,7 +467,7 @@
         <source type="image/webp" srcset="/assets/img/logo-lockup-white-280.v2.webp 280w, /assets/img/logo-lockup-white-560.v2.webp 560w" sizes="134px">
         <img src="/assets/img/logo-lockup-white-280.v2.png" srcset="/assets/img/logo-lockup-white-280.v2.png 280w, /assets/img/logo-lockup-white-560.v2.png 560w" sizes="134px" width="847" height="174" loading="lazy" decoding="async" alt="Arc Signage Co">
       </picture>
-      <p>Full-service signage for New York and the tri-state area: design, permit coordination, and ADA signage. Larger fabrication is through Arc's licensed partners. Vinyl, window graphics, and wrap installation are in-house. Electrical and structural installation are through Arc's licensed partners. Arc does not file permits or stamp drawings.</p>
+      <p>Design, shop drawings, ADA packages, and vinyl/window graphics are handled in-house. Large-scale fabrication, permit filing, PE stamping, and licensed electrical or structural installation are executed through licensed trade partners.</p>
       <div class="footer-social">
         <a href="https://www.instagram.com/arcsignco" target="_blank" rel="noopener" aria-label="Arc Signage Co on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://www.facebook.com/1201574029704014" target="_blank" rel="noopener" aria-label="Arc Signage Co on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg></a>
@@ -450,27 +489,28 @@
   </div>
   <nav class="wrap footer-services" aria-label="Service pages">
     <span>Services</span>
-    <a href="/sign-permits-shop-drawings/">Sign permits &amp; shop drawings</a>
-    <a href="/ada-signs/">ADA &amp; tactile signs</a>
     <a href="/channel-letters/">Channel letters</a>
-    <a href="/construction-signs/">Construction site signs</a>
-    <a href="/wayfinding-signs/">Interior wayfinding</a>
-    <a href="/digital-signage/">Digital signage</a>
-    <a href="/awnings/">Storefront awnings</a>
-    <a href="/winter-enclosures/">Winter enclosures</a>
-    <a href="/window-graphics/">Window graphics</a>
-    <a href="/vehicle-wraps/">Vehicle wraps</a>
-    <a href="/traffic-signs/">Traffic signs</a>
     <a href="/blade-signs/">Blade signs</a>
-    <a href="/sign-repair-maintenance/">Sign repair &amp; maintenance</a>
-    <a href="/restaurant-storefront-signs/">Restaurant storefront signs</a>
+    <a href="/awnings/">Awnings</a>
+    <a href="/window-graphics/">Window graphics</a>
+    <a href="/ada-signs/">ADA signs</a>
+    <a href="/wayfinding-signs/">Lobby signs</a>
+    <a href="/construction-signs/">Construction signs</a>
+    <a href="/sign-permits-shop-drawings/">Code submittals</a>
+    <a href="/traffic-signs/">Traffic signs</a>
+    <a href="/winter-enclosures/">Winter enclosures</a>
+    <a href="/vehicle-wraps/">Vehicle wraps</a>
+    <a href="/#quote">3D-printed parts</a>
     <a href="/design-consulting/">Design consulting</a>
+    <a href="/digital-signage/">Digital signage</a>
+    <a href="/sign-repair-maintenance/">Sign repair</a>
+    <a href="/restaurant-storefront-signs/">Restaurant storefronts</a>
     <a href="/agencies-institutions/">Agencies &amp; institutions</a>
   </nav>
-    <div class="wrap footer-meta">
+          <div class="wrap footer-meta">
     <span>&copy; 2026 Arc Signage Co. LLC &mdash; New York / Tri-State</span>
     <span>1974 Crotona Ave A, Bronx, NY 10457</span>
-    <span><a href="tel:+13474502110">(347) 450-2110</a> &nbsp;|&nbsp; <a href="mailto:arc@arcsignco.com">arc@arcsignco.com</a></span>
+    <span><a href="tel:+13474502110">(347) 450-2110</a> &nbsp;|&nbsp; <a href="sms:+13474502110">Text</a> &nbsp;|&nbsp; <a href="mailto:arc@arcsignco.com">arc@arcsignco.com</a> &nbsp;|&nbsp; <a href="https://www.instagram.com/arcsignco" target="_blank" rel="noopener">@arcsignco</a></span>
     <span><a href="/privacy/">Privacy</a> &nbsp;|&nbsp; <a href="/terms/">Terms</a></span>
   </div>
 </footer>

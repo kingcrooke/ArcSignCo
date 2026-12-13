@@ -1,0 +1,116 @@
+{
+  "navigation": {
+    "label": "Services",
+    "layout": "mega-menu-4-col",
+    "categories": [
+      {
+        "id": "storefronts-exterior",
+        "title": "Storefronts & Exterior",
+        "summary": "High-visibility exterior signage for NYC streetscapes and landlord approvals.",
+        "items": [
+          {
+            "name": "Channel Letters & Illuminated Signs",
+            "description": "Front-lit, halo-lit, and non-illuminated dimensional lettering for facades.",
+            "slug": "/services/channel-letters-illuminated"
+          },
+          {
+            "name": "Blade & Projecting Signs",
+            "description": "Double-sided pedestrian signs built for high foot-traffic corridors.",
+            "slug": "/services/blade-projecting-signs"
+          },
+          {
+            "name": "Awnings & Canopies",
+            "description": "Custom storefront awnings, recovers, and branded entrance canopies.",
+            "slug": "/services/awnings-canopies"
+          },
+          {
+            "name": "Window Graphics & Storefront Vinyl",
+            "description": "Cut vinyl lettering, frosted privacy film, and full-window graphics.",
+            "slug": "/services/window-graphics"
+          }
+        ]
+      },
+      {
+        "id": "interior-ada-wayfinding",
+        "title": "Interior, ADA & Wayfinding",
+        "summary": "Code-compliant interior packages for offices, retail, and multi-family buildings.",
+        "items": [
+          {
+            "name": "ADA & Tactile Braille Signage",
+            "description": "Grade 2 Braille room IDs, restroom signs, and egress signage.",
+            "slug": "/services/ada-braille-signage"
+          },
+          {
+            "name": "Lobby & Reception Signs",
+            "description": "Dimensional logos, metal/acrylic plaques, and branded feature walls.",
+            "slug": "/services/lobby-reception-signs"
+          },
+          {
+            "name": "Wayfinding & Directories",
+            "description": "Multi-floor directional systems, tenant directories, and suite numbers.",
+            "slug": "/services/wayfinding-directories"
+          },
+          {
+            "name": "Wall Murals & Environmental Graphics",
+            "description": "Large-format printed wall wraps and custom interior brand graphics.",
+            "slug": "/services/wall-murals"
+          }
+        ]
+      },
+      {
+        "id": "construction-code-permits",
+        "title": "Construction, Code & Permits",
+        "summary": "Jobsite-ready signage and documentation for GCs, architects, and developers.",
+        "items": [
+          {
+            "name": "Construction & Site Safety Signs",
+            "description": "DOB-compliant sidewalk shed signs, fence wraps, and safety boards.",
+            "slug": "/services/construction-site-signs"
+          },
+          {
+            "name": "Code & Submittal Packages",
+            "description": "Code-aware shop drawings, sign schedules, and submittal coordination.",
+            "slug": "/services/code-submittal-packages"
+          },
+          {
+            "name": "Traffic & Parking Signs",
+            "description": "Reflective aluminum regulatory, loading zone, and parking signage.",
+            "slug": "/services/traffic-parking-signs"
+          },
+          {
+            "name": "Winter Enclosures & Temporary Signage",
+            "description": "Seasonal enclosures, barricade graphics, and coming-soon banners.",
+            "slug": "/services/winter-enclosures-temporary"
+          }
+        ]
+      },
+      {
+        "id": "specialty-consulting",
+        "title": "Specialty & Consulting",
+        "summary": "Flexible branding solutions and pre-construction advisory.",
+        "items": [
+          {
+            "name": "Vehicle Wraps & Fleet Graphics",
+            "description": "Commercial van lettering, DOT numbers, and partial or full wraps.",
+            "slug": "/services/vehicle-wraps"
+          },
+          {
+            "name": "Banners & Event Signage",
+            "description": "Heavy-duty vinyl banners, mesh fence banners, and event displays.",
+            "slug": "/services/banners-event-signage"
+          },
+          {
+            "name": "3D-Printed & Custom Small Parts",
+            "description": "In-house rapid prototyping, custom standoffs, and small parts.",
+            "slug": "/services/3d-printed-custom-parts"
+          },
+          {
+            "name": "Design & Signage Consulting",
+            "description": "Pre-construction budgeting, site surveys, and value engineering.",
+            "slug": "/services/design-consulting"
+          }
+        ]
+      }
+    ]
+  }
+}

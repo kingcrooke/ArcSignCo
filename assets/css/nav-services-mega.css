@@ -1,0 +1,178 @@
+@media (min-width: 1041px) {
+  .nav-services-group { position: static; }
+  .navlinks { position: relative; }
+}
+.nav-services-mega-toggle {
+  display: none;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.06);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+.nav-services-mega-toggle:hover,
+.nav-services-mega-toggle:focus-visible {
+  background: rgba(255,255,255,0.12);
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.nav-services-sub.nav-services-mega {
+  display: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(100% + 6px);
+  min-width: min(960px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  padding: 16px 18px 18px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  z-index: 45;
+}
+.nav-services-group:hover .nav-services-sub.nav-services-mega,
+.nav-services-group:focus-within .nav-services-sub.nav-services-mega,
+.nav-services-group.mega-open .nav-services-sub.nav-services-mega {
+  display: block;
+}
+.nav-mega-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+.nav-mega-cat-toggle {
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold-ink, #f0d080);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: default;
+  pointer-events: none;
+}
+.nav-mega-cat-lead {
+  margin: 0 0 10px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #cfdae8;
+}
+.nav-mega-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.nav-mega-list a {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  white-space: normal;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.nav-mega-list a:hover,
+.nav-mega-list a:focus-visible {
+  background: rgba(255,255,255,0.1);
+}
+.nav-mega-item-title {
+  font-weight: 800;
+  color: var(--white);
+}
+.nav-mega-item-desc {
+  font-size: 11px;
+  font-weight: 500;
+  color: #b8c5d6;
+  line-height: 1.4;
+}
+@media (max-width: 1040px) {
+  .nav-services-group { position: relative; flex-direction: column; align-items: stretch; width: 100%; }
+  .nav-services-mega-toggle {
+    display: block;
+  }
+  .nav-services-sub.nav-services-mega {
+    position: static;
+    transform: none;
+    left: auto;
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 8px 8px;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 8px;
+    background: rgba(0,0,0,0.15);
+    max-height: min(58vh, 420px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-services-group:not(.mega-open) .nav-services-sub.nav-services-mega {
+    display: none !important;
+  }
+  .nav-services-group:hover .nav-services-sub.nav-services-mega,
+  .nav-services-group:focus-within .nav-services-sub.nav-services-mega {
+    display: none;
+  }
+  .nav-services-group.mega-open .nav-services-sub.nav-services-mega {
+    display: block !important;
+  }
+  .nav-mega-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .nav-mega-cat-toggle {
+    pointer-events: auto;
+    cursor: pointer;
+    padding: 10px 8px;
+    margin: 0;
+    border-radius: 6px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+  .nav-mega-cat-toggle:hover,
+  .nav-mega-cat-toggle:focus-visible {
+    background: rgba(255,255,255,0.08);
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+  }
+  .nav-mega-cat-toggle::after {
+    content: "";
+    float: right;
+    width: 0.45em;
+    height: 0.45em;
+    margin-top: 0.15em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.15s ease;
+  }
+  .nav-mega-cat-toggle[aria-expanded="true"]::after {
+    transform: rotate(-135deg);
+    margin-top: 0.35em;
+  }
+  .nav-mega-cat-panel {
+    padding: 0 4px 8px 8px;
+  }
+  .nav-mega-cat-panel[hidden] {
+    display: none;
+  }
+}
+
+@media (min-width: 1041px) {
+  .nav-mega-cat-panel[hidden] {
+    display: block !important;
+  }
+}
