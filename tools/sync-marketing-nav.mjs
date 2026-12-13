@@ -54,6 +54,25 @@ const files = [
     "design-consulting",
     "agencies-institutions",
   ].map((s) => `${s}/index.html`),
+  "services/index.html",
+  ...[
+    "channel-letters-illuminated",
+    "blade-projecting-signs",
+    "awnings-canopies",
+    "window-graphics",
+    "ada-braille-signage",
+    "lobby-reception-signs",
+    "wayfinding-directories",
+    "wall-murals",
+    "construction-site-signs",
+    "code-submittal-packages",
+    "traffic-parking-signs",
+    "winter-enclosures-temporary",
+    "vehicle-wraps",
+    "banners-event-signage",
+    "3d-printed-custom-parts",
+    "design-consulting",
+  ].map((s) => `services/${s}/index.html`),
 ];
 
 function ensureLegalFooterLinks(html) {
