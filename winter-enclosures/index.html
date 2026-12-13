@@ -31,7 +31,7 @@
   "@id": "https://arcsignco.com/winter-enclosures/#service",
   "name": "Winter vestibules and enclosures",
   "serviceType": "Winter vestibules and entrance enclosures",
-  "description": "Storefront winter vestibules and clear-panel enclosures for New York and the tri-state area. Arc surveys, prepares drawings, and coordinates licensed partners for fabrication and installation. Arc does not file permits or stamp drawings.",
+  "description": "Storefront winter vestibules and clear-panel enclosures for New York and the tri-state area. Arc surveys, prepares drawings, and coordinates licensed partners for fabrication and installation. ",
   "url": "https://arcsignco.com/winter-enclosures/",
   "provider": {
     "@type": "ProfessionalService",
@@ -92,7 +92,7 @@
       "name": "What if the building is a landmark or in a historic district?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A vestibule, awning, cover, or conduit attached to the building needs a Landmarks Preservation Commission permit, filed through Portico. The storefronts page says any change to the exterior of a storefront requires a permit, and it still says an unenclosed sidewalk cafe needs a permit from LPC and from the Department of Transportation. The May 2024 amendment to 63 RCNY §2-23 says a sidewalk or roadway cafe that meets the Department of Transportation rules, and is not physically attached to the building or the historic paving, does not need an LPC application. Enclosed sidewalk cafes are not covered by that exception. Check the address on the LPC map. Arc does not file permits; licensed partners file."
+        "text": "A vestibule, awning, cover, or conduit attached to the building needs a Landmarks Preservation Commission permit, filed through Portico. The storefronts page says any change to the exterior of a storefront requires a permit, and it still says an unenclosed sidewalk cafe needs a permit from LPC and from the Department of Transportation. The May 2024 amendment to 63 RCNY §2-23 says a sidewalk or roadway cafe that meets the Department of Transportation rules, and is not physically attached to the building or the historic paving, does not need an LPC application. Enclosed sidewalk cafes are not covered by that exception. Check the address on the LPC map. "
       }
     },
     {
@@ -124,7 +124,7 @@
       "name": "Who files the permits?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Arc does not file permits; licensed partners file. Arc coordinates the survey, the drawings, and the fabrication and install partners. A registered architect or professional engineer files with the Department of Buildings when the work requires it. A Dining Out license and revocable consent are Department of Transportation filings. Landmark applications go through Portico."
+        "text": " Arc coordinates the survey, the drawings, and the fabrication and install partners. A registered architect or professional engineer files with the Department of Buildings when the work requires it. A Dining Out license and revocable consent are Department of Transportation filings. Landmark applications go through Portico."
       }
     }
   ]
@@ -146,14 +146,15 @@
 })();
 </script>
 <script src="/assets/js/arc-site-config.js"></script>
+<link rel="stylesheet" href="/assets/css/nav-services-mega.css">
+<script src="/assets/js/nav-services.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="topbar">
   <div class="wrap nav">
     <a class="brand" href="/" aria-label="Arc Signage Co home">
-      <picture>
-        <source type="image/webp" srcset="/assets/img/logo-lockup-white-280.v2.webp 280w, /assets/img/logo-lockup-white-360.v2.webp 360w, /assets/img/logo-lockup-white-560.v2.webp 560w, /assets/img/logo-lockup-white-847.v2.webp 847w" sizes="(max-width: 720px) 168px, 265px">
+      <picture><source type="image/webp" srcset="/assets/img/logo-lockup-white-280.v2.webp 280w, /assets/img/logo-lockup-white-360.v2.webp 360w, /assets/img/logo-lockup-white-560.v2.webp 560w, /assets/img/logo-lockup-white-847.v2.webp 847w" sizes="(max-width: 720px) 168px, 265px">
         <img class="brand-logo" src="/assets/img/logo-lockup-white-560.v2.png" srcset="/assets/img/logo-lockup-white-280.v2.png 280w, /assets/img/logo-lockup-white-360.v2.png 360w, /assets/img/logo-lockup-white-560.v2.png 560w, /assets/img/logo-lockup-white-847.v2.png 847w" sizes="(max-width: 720px) 168px, 265px" width="847" height="174" alt="Arc Signage Co">
       </picture>
     </a>
@@ -162,23 +163,60 @@
         <a href="/about/">About</a>
         <div class="nav-services-group">
           <a href="/#services" class="nav-services-label">Services</a>
-          <div class="nav-services-sub" aria-label="Service pages">
-            <a href="/sign-permits-shop-drawings/">Sign permits &amp; shop drawings</a>
-            <a href="/ada-signs/">ADA &amp; tactile signs</a>
-            <a href="/channel-letters/">Channel letters</a>
-            <a href="/construction-signs/">Construction site signs</a>
-            <a href="/wayfinding-signs/">Interior wayfinding</a>
-            <a href="/digital-signage/">Digital signage</a>
-            <a href="/awnings/">Storefront awnings</a>
-            <a href="/winter-enclosures/">Winter enclosures</a>
-            <a href="/window-graphics/">Window graphics</a>
-            <a href="/vehicle-wraps/">Vehicle wraps</a>
-            <a href="/traffic-signs/">Traffic signs</a>
-            <a href="/blade-signs/">Blade signs</a>
-            <a href="/sign-repair-maintenance/">Sign repair &amp; maintenance</a>
-            <a href="/restaurant-storefront-signs/">Restaurant storefront signs</a>
-            <a href="/design-consulting/">Design consulting</a>
-            <a href="/agencies-institutions/">Agencies &amp; institutions</a>
+          <button type="button" class="nav-services-mega-toggle" aria-expanded="false" aria-controls="nav-services-mega" id="navServicesMegaToggle">
+            <span class="nav-services-mega-toggle-text">Browse categories</span>
+          </button>
+          <div class="nav-services-sub nav-services-mega" id="nav-services-mega" aria-label="Services by category" role="region">
+            <div class="nav-mega-grid">
+              <section class="nav-mega-col">
+                <button type="button" class="nav-mega-cat-toggle" aria-expanded="true" aria-controls="nav-mega-storefronts-exterior" id="nav-mega-storefronts-exterior-btn">Storefronts &amp; Exterior</button>
+                <div class="nav-mega-cat-panel" id="nav-mega-storefronts-exterior" role="region" aria-labelledby="nav-mega-storefronts-exterior-btn">
+                  <p class="nav-mega-cat-lead">High-visibility exterior signage for NYC streetscapes and landlord approvals.</p>
+                  <ul class="nav-mega-list">
+                    <li><a href="/channel-letters/"><span class="nav-mega-item-title">Channel Letters &amp; Illuminated Signs</span><span class="nav-mega-item-desc">Front-lit, halo-lit, and non-illuminated dimensional lettering for facades.</span></a></li>
+                    <li><a href="/blade-signs/"><span class="nav-mega-item-title">Blade &amp; Projecting Signs</span><span class="nav-mega-item-desc">Double-sided pedestrian signs built for high foot-traffic corridors.</span></a></li>
+                    <li><a href="/awnings/"><span class="nav-mega-item-title">Awnings &amp; Canopies</span><span class="nav-mega-item-desc">Custom storefront awnings, recovers, and branded entrance canopies.</span></a></li>
+                    <li><a href="/window-graphics/"><span class="nav-mega-item-title">Window Graphics &amp; Storefront Vinyl</span><span class="nav-mega-item-desc">Cut vinyl lettering, frosted privacy film, and full-window graphics.</span></a></li>
+                  </ul>
+                </div>
+              </section>
+              <section class="nav-mega-col">
+                <button type="button" class="nav-mega-cat-toggle" aria-expanded="true" aria-controls="nav-mega-interior-ada-wayfinding" id="nav-mega-interior-ada-wayfinding-btn">Interior, ADA &amp; Wayfinding</button>
+                <div class="nav-mega-cat-panel" id="nav-mega-interior-ada-wayfinding" role="region" aria-labelledby="nav-mega-interior-ada-wayfinding-btn">
+                  <p class="nav-mega-cat-lead">Code-compliant interior packages for offices, retail, and multi-family buildings.</p>
+                  <ul class="nav-mega-list">
+                    <li><a href="/ada-signs/"><span class="nav-mega-item-title">ADA &amp; Tactile Braille Signage</span><span class="nav-mega-item-desc">Grade 2 Braille room IDs, restroom signs, and egress signage.</span></a></li>
+                    <li><a href="/wayfinding-signs/"><span class="nav-mega-item-title">Lobby &amp; Reception Signs</span><span class="nav-mega-item-desc">Dimensional logos, metal/acrylic plaques, and branded feature walls.</span></a></li>
+                    <li><a href="/wayfinding-signs/"><span class="nav-mega-item-title">Wayfinding &amp; Directories</span><span class="nav-mega-item-desc">Multi-floor directional systems, tenant directories, and suite numbers.</span></a></li>
+                    <li><a href="/wayfinding-signs/"><span class="nav-mega-item-title">Wall Murals &amp; Environmental Graphics</span><span class="nav-mega-item-desc">Large-format printed wall wraps and custom interior brand graphics.</span></a></li>
+                  </ul>
+                </div>
+              </section>
+              <section class="nav-mega-col">
+                <button type="button" class="nav-mega-cat-toggle" aria-expanded="true" aria-controls="nav-mega-construction-code-permits" id="nav-mega-construction-code-permits-btn">Construction, Code &amp; Permits</button>
+                <div class="nav-mega-cat-panel" id="nav-mega-construction-code-permits" role="region" aria-labelledby="nav-mega-construction-code-permits-btn">
+                  <p class="nav-mega-cat-lead">Jobsite-ready signage and documentation for GCs, architects, and developers.</p>
+                  <ul class="nav-mega-list">
+                    <li><a href="/construction-signs/"><span class="nav-mega-item-title">Construction &amp; Site Safety Signs</span><span class="nav-mega-item-desc">DOB-compliant sidewalk shed signs, fence wraps, and safety boards.</span></a></li>
+                    <li><a href="/sign-permits-shop-drawings/"><span class="nav-mega-item-title">Code &amp; Submittal Packages</span><span class="nav-mega-item-desc">Code-aware shop drawings, sign schedules, and submittal coordination.</span></a></li>
+                    <li><a href="/traffic-signs/"><span class="nav-mega-item-title">Traffic &amp; Parking Signs</span><span class="nav-mega-item-desc">Reflective aluminum regulatory, loading zone, and parking signage.</span></a></li>
+                    <li><a href="/winter-enclosures/"><span class="nav-mega-item-title">Winter Enclosures &amp; Temporary Signage</span><span class="nav-mega-item-desc">Seasonal enclosures, barricade graphics, and coming-soon banners.</span></a></li>
+                  </ul>
+                </div>
+              </section>
+              <section class="nav-mega-col">
+                <button type="button" class="nav-mega-cat-toggle" aria-expanded="true" aria-controls="nav-mega-specialty-consulting" id="nav-mega-specialty-consulting-btn">Specialty &amp; Consulting</button>
+                <div class="nav-mega-cat-panel" id="nav-mega-specialty-consulting" role="region" aria-labelledby="nav-mega-specialty-consulting-btn">
+                  <p class="nav-mega-cat-lead">Flexible branding solutions and pre-construction advisory.</p>
+                  <ul class="nav-mega-list">
+                    <li><a href="/vehicle-wraps/"><span class="nav-mega-item-title">Vehicle Wraps &amp; Fleet Graphics</span><span class="nav-mega-item-desc">Commercial van lettering, DOT numbers, and partial or full wraps.</span></a></li>
+                    <li><a href="/construction-signs/"><span class="nav-mega-item-title">Banners &amp; Event Signage</span><span class="nav-mega-item-desc">Heavy-duty vinyl banners, mesh fence banners, and event displays.</span></a></li>
+                    <li><a href="/#quote"><span class="nav-mega-item-title">3D-Printed &amp; Custom Small Parts</span><span class="nav-mega-item-desc">In-house rapid prototyping, custom standoffs, and small parts.</span></a></li>
+                    <li><a href="/design-consulting/"><span class="nav-mega-item-title">Design &amp; Signage Consulting</span><span class="nav-mega-item-desc">Pre-construction budgeting, site surveys, and value engineering.</span></a></li>
+                  </ul>
+                </div>
+              </section>
+            </div>
           </div>
         </div>
         <a href="/#work">Scopes</a>
@@ -213,7 +251,7 @@
           <li>NYC / tri-state</li>
           <li>Entry vestibules and dining covers</li>
           <li>Shop drawings with fabrication partners</li>
-          <li>Arc does not file permits</li>
+          <li> </li>
           <li>Seasonal sidewalk vestibules: Nov 15–Apr 15</li>
         </ul>
         <div class="hero-actions" id="heroActions">
@@ -222,8 +260,7 @@
         </div>
       </div>
       <figure class="hero-photo">
-        <picture>
-          <source type="image/webp" srcset="/assets/img/enclosure-roof-640.v1.webp 640w, /assets/img/enclosure-roof-960.v1.webp 960w, /assets/img/enclosure-roof-1400.v1.webp 1400w" sizes="(max-width: 1040px) 100vw, 420px">
+        <picture><source type="image/webp" srcset="/assets/img/enclosure-roof-640.v1.webp 640w, /assets/img/enclosure-roof-960.v1.webp 960w, /assets/img/enclosure-roof-1400.v1.webp 1400w" sizes="(max-width: 1040px) 100vw, 420px">
           <img src="/assets/img/enclosure-roof-960.v1.jpg" srcset="/assets/img/enclosure-roof-640.v1.jpg 640w, /assets/img/enclosure-roof-960.v1.jpg 960w, /assets/img/enclosure-roof-1400.v1.jpg 1400w" sizes="(max-width: 1040px) 100vw, 420px" width="960" height="641" fetchpriority="high" decoding="sync" alt="Patio with a transparent roof beside a building. Style example, not an Arc Signage Co project.">
         </picture>
       </figure>
@@ -241,7 +278,7 @@
           <li>Landlord, landmark, and filing coordination</li>
           <li>Licensed partner fabrication and install</li>
         </ul>
-        <p>Arc does not file permits or stamp drawings. A registered architect or professional engineer files with the Department of Buildings when the work requires it. Dining Out licenses are Department of Transportation filings.</p>
+        <p>A registered architect or professional engineer files with the Department of Buildings when the work requires it. Dining Out licenses are Department of Transportation filings.</p>
       </aside>
     </div>
   </section>
@@ -268,28 +305,7 @@
           <div class="preview-frame" id="stylePreview">
 <svg class="enclosure-svg" viewBox="0 0 320 480" role="img" aria-label="Small entry vestibule">
   <g transform="translate(144.4 283.2) scale(30.0)">
-    <path class="pad" d="M0.8 -1.1L6.8 2.3L1.1 5.6L-4.8 2.1Z"/>
-    <path class="facade" d="M-4.0 2.0L1.2 5.0L1.2 -3.3L-4.0 -6.3Z"/>
-    <path class="mullion" d="M-3.9 -2.5L1.1 0.4"/>
-    <path class="glass" d="M-0.4 -0.8L-3.3 0.9L-3.3 -3.4L-0.4 -5.1Z"/>
-    <path class="side" fill-rule="evenodd" d="M0.0 0.0L-3.6 2.1L-3.6 -5.3L0.0 -7.4Z M-0.4 -0.8L-3.3 0.9L-3.3 -3.4L-0.4 -5.1Z"/>
-    <path class="panel" d="M0.0 0.0L4.7 2.7L4.7 -4.7L0.0 -7.4Z"/>
-    <path class="frame" d="M0.8 4.8L1.0 4.7L1.0 -2.7L0.8 -2.6Z"/>
-    <path class="frame" d="M1.0 4.7L1.2 4.8L1.2 -2.6L1.0 -2.7Z"/>
-    <path class="frame" d="M-3.8 2.1L-3.6 2.0L-3.6 -5.4L-3.8 -5.3Z"/>
-    <path class="frame" d="M-3.6 2.0L-3.4 2.1L-3.4 -5.3L-3.6 -5.4Z"/>
-    <path class="frame" d="M4.5 2.7L4.7 2.6L4.7 -4.8L4.5 -4.7Z"/>
-    <path class="frame" d="M4.7 2.6L4.9 2.7L4.9 -4.7L4.7 -4.8Z"/>
-    <path class="frame" d="M-0.2 0.0L0.0 -0.1L0.0 -7.5L-0.2 -7.4Z"/>
-    <path class="frame" d="M0.0 -0.1L0.2 0.0L0.2 -7.4L0.0 -7.5Z"/>
-    <path class="roof" d="M0.0 -7.7L5.2 -4.7L1.0 -2.3L-4.1 -5.3Z"/>
-    <path class="frame" d="M0.0 -7.5L5.2 -4.5L5.2 -4.7L0.0 -7.7Z"/>
-    <path class="goldline" d="M0.0 -7.7L5.2 -4.7"/>
-    <path class="header" d="M0.2 -5.8L4.5 -3.3L4.5 -4.4L0.2 -6.8Z"/>
-    <path class="glass" d="M1.1 -1.2L3.4 0.1L3.4 -3.0L1.1 -4.3Z"/>
-    <path class="frame" fill-rule="evenodd" d="M0.7 0.4L3.8 2.2L3.8 -3.3L0.7 -5.1Z M1.1 -1.2L3.4 0.1L3.4 -3.0L1.1 -4.3Z"/>
-    <path class="header" d="M3.3 -0.8L3.2 -0.8L3.2 -0.7L3.1 -0.7L3.0 -0.7L3.0 -0.8L2.9 -0.8L3.0 -0.9L3.0 -1.0L3.1 -1.0L3.2 -1.0L3.2 -0.9Z"/>
-  </g>
+    <path class="pad" d="M0.8 -1.1L6.8 2.3L1.1 5.6L-4.8 2.1Z"/><path class="facade" d="M-4.0 2.0L1.2 5.0L1.2 -3.3L-4.0 -6.3Z"/><path class="mullion" d="M-3.9 -2.5L1.1 0.4"/><path class="glass" d="M-0.4 -0.8L-3.3 0.9L-3.3 -3.4L-0.4 -5.1Z"/><path class="side" fill-rule="evenodd" d="M0.0 0.0L-3.6 2.1L-3.6 -5.3L0.0 -7.4Z M-0.4 -0.8L-3.3 0.9L-3.3 -3.4L-0.4 -5.1Z"/><path class="panel" d="M0.0 0.0L4.7 2.7L4.7 -4.7L0.0 -7.4Z"/><path class="frame" d="M0.8 4.8L1.0 4.7L1.0 -2.7L0.8 -2.6Z"/><path class="frame" d="M1.0 4.7L1.2 4.8L1.2 -2.6L1.0 -2.7Z"/><path class="frame" d="M-3.8 2.1L-3.6 2.0L-3.6 -5.4L-3.8 -5.3Z"/><path class="frame" d="M-3.6 2.0L-3.4 2.1L-3.4 -5.3L-3.6 -5.4Z"/><path class="frame" d="M4.5 2.7L4.7 2.6L4.7 -4.8L4.5 -4.7Z"/><path class="frame" d="M4.7 2.6L4.9 2.7L4.9 -4.7L4.7 -4.8Z"/><path class="frame" d="M-0.2 0.0L0.0 -0.1L0.0 -7.5L-0.2 -7.4Z"/><path class="frame" d="M0.0 -0.1L0.2 0.0L0.2 -7.4L0.0 -7.5Z"/><path class="roof" d="M0.0 -7.7L5.2 -4.7L1.0 -2.3L-4.1 -5.3Z"/><path class="frame" d="M0.0 -7.5L5.2 -4.5L5.2 -4.7L0.0 -7.7Z"/><path class="goldline" d="M0.0 -7.7L5.2 -4.7"/><path class="header" d="M0.2 -5.8L4.5 -3.3L4.5 -4.4L0.2 -6.8Z"/><path class="glass" d="M1.1 -1.2L3.4 0.1L3.4 -3.0L1.1 -4.3Z"/><path class="frame" fill-rule="evenodd" d="M0.7 0.4L3.8 2.2L3.8 -3.3L0.7 -5.1Z M1.1 -1.2L3.4 0.1L3.4 -3.0L1.1 -4.3Z"/><path class="header" d="M3.3 -0.8L3.2 -0.8L3.2 -0.7L3.1 -0.7L3.0 -0.7L3.0 -0.8L2.9 -0.8L3.0 -0.9L3.0 -1.0L3.1 -1.0L3.2 -1.0L3.2 -0.9Z"/></g>
   <text class="name" x="214.6" y="130.6" text-anchor="middle" dominant-baseline="middle" font-size="16">NAME</text>
 </svg>
 </div>
@@ -336,28 +352,7 @@
 <a class="style-card" href="#enclosure-quote" data-style-id="small-entry" data-style-name="Small entry vestibule">
   <svg class="enclosure-svg" viewBox="0 0 320 480" aria-hidden="true">
   <g transform="translate(144.4 283.2) scale(30.0)">
-    <path class="pad" d="M0.8 -1.1L6.8 2.3L1.1 5.6L-4.8 2.1Z"/>
-    <path class="facade" d="M-4.0 2.0L1.2 5.0L1.2 -3.3L-4.0 -6.3Z"/>
-    <path class="mullion" d="M-3.9 -2.5L1.1 0.4"/>
-    <path class="glass" d="M-0.4 -0.8L-3.3 0.9L-3.3 -3.4L-0.4 -5.1Z"/>
-    <path class="side" fill-rule="evenodd" d="M0.0 0.0L-3.6 2.1L-3.6 -5.3L0.0 -7.4Z M-0.4 -0.8L-3.3 0.9L-3.3 -3.4L-0.4 -5.1Z"/>
-    <path class="panel" d="M0.0 0.0L4.7 2.7L4.7 -4.7L0.0 -7.4Z"/>
-    <path class="frame" d="M0.8 4.8L1.0 4.7L1.0 -2.7L0.8 -2.6Z"/>
-    <path class="frame" d="M1.0 4.7L1.2 4.8L1.2 -2.6L1.0 -2.7Z"/>
-    <path class="frame" d="M-3.8 2.1L-3.6 2.0L-3.6 -5.4L-3.8 -5.3Z"/>
-    <path class="frame" d="M-3.6 2.0L-3.4 2.1L-3.4 -5.3L-3.6 -5.4Z"/>
-    <path class="frame" d="M4.5 2.7L4.7 2.6L4.7 -4.8L4.5 -4.7Z"/>
-    <path class="frame" d="M4.7 2.6L4.9 2.7L4.9 -4.7L4.7 -4.8Z"/>
-    <path class="frame" d="M-0.2 0.0L0.0 -0.1L0.0 -7.5L-0.2 -7.4Z"/>
-    <path class="frame" d="M0.0 -0.1L0.2 0.0L0.2 -7.4L0.0 -7.5Z"/>
-    <path class="roof" d="M0.0 -7.7L5.2 -4.7L1.0 -2.3L-4.1 -5.3Z"/>
-    <path class="frame" d="M0.0 -7.5L5.2 -4.5L5.2 -4.7L0.0 -7.7Z"/>
-    <path class="goldline" d="M0.0 -7.7L5.2 -4.7"/>
-    <path class="header" d="M0.2 -5.8L4.5 -3.3L4.5 -4.4L0.2 -6.8Z"/>
-    <path class="glass" d="M1.1 -1.2L3.4 0.1L3.4 -3.0L1.1 -4.3Z"/>
-    <path class="frame" fill-rule="evenodd" d="M0.7 0.4L3.8 2.2L3.8 -3.3L0.7 -5.1Z M1.1 -1.2L3.4 0.1L3.4 -3.0L1.1 -4.3Z"/>
-    <path class="header" d="M3.3 -0.8L3.2 -0.8L3.2 -0.7L3.1 -0.7L3.0 -0.7L3.0 -0.8L2.9 -0.8L3.0 -0.9L3.0 -1.0L3.1 -1.0L3.2 -1.0L3.2 -0.9Z"/>
-  </g>
+    <path class="pad" d="M0.8 -1.1L6.8 2.3L1.1 5.6L-4.8 2.1Z"/><path class="facade" d="M-4.0 2.0L1.2 5.0L1.2 -3.3L-4.0 -6.3Z"/><path class="mullion" d="M-3.9 -2.5L1.1 0.4"/><path class="glass" d="M-0.4 -0.8L-3.3 0.9L-3.3 -3.4L-0.4 -5.1Z"/><path class="side" fill-rule="evenodd" d="M0.0 0.0L-3.6 2.1L-3.6 -5.3L0.0 -7.4Z M-0.4 -0.8L-3.3 0.9L-3.3 -3.4L-0.4 -5.1Z"/><path class="panel" d="M0.0 0.0L4.7 2.7L4.7 -4.7L0.0 -7.4Z"/><path class="frame" d="M0.8 4.8L1.0 4.7L1.0 -2.7L0.8 -2.6Z"/><path class="frame" d="M1.0 4.7L1.2 4.8L1.2 -2.6L1.0 -2.7Z"/><path class="frame" d="M-3.8 2.1L-3.6 2.0L-3.6 -5.4L-3.8 -5.3Z"/><path class="frame" d="M-3.6 2.0L-3.4 2.1L-3.4 -5.3L-3.6 -5.4Z"/><path class="frame" d="M4.5 2.7L4.7 2.6L4.7 -4.8L4.5 -4.7Z"/><path class="frame" d="M4.7 2.6L4.9 2.7L4.9 -4.7L4.7 -4.8Z"/><path class="frame" d="M-0.2 0.0L0.0 -0.1L0.0 -7.5L-0.2 -7.4Z"/><path class="frame" d="M0.0 -0.1L0.2 0.0L0.2 -7.4L0.0 -7.5Z"/><path class="roof" d="M0.0 -7.7L5.2 -4.7L1.0 -2.3L-4.1 -5.3Z"/><path class="frame" d="M0.0 -7.5L5.2 -4.5L5.2 -4.7L0.0 -7.7Z"/><path class="goldline" d="M0.0 -7.7L5.2 -4.7"/><path class="header" d="M0.2 -5.8L4.5 -3.3L4.5 -4.4L0.2 -6.8Z"/><path class="glass" d="M1.1 -1.2L3.4 0.1L3.4 -3.0L1.1 -4.3Z"/><path class="frame" fill-rule="evenodd" d="M0.7 0.4L3.8 2.2L3.8 -3.3L0.7 -5.1Z M1.1 -1.2L3.4 0.1L3.4 -3.0L1.1 -4.3Z"/><path class="header" d="M3.3 -0.8L3.2 -0.8L3.2 -0.7L3.1 -0.7L3.0 -0.7L3.0 -0.8L2.9 -0.8L3.0 -0.9L3.0 -1.0L3.1 -1.0L3.2 -1.0L3.2 -0.9Z"/></g>
   <text class="name" x="214.6" y="130.6" text-anchor="middle" dominant-baseline="middle" font-size="16">NAME</text>
 </svg>
   <span class="style-copy">
@@ -369,29 +364,7 @@
 <a class="style-card" href="#enclosure-quote" data-style-id="lobby" data-style-name="Medium lobby vestibule">
   <svg class="enclosure-svg" viewBox="0 0 320 480" aria-hidden="true">
   <g transform="translate(121.7 248.6) scale(22.1)">
-    <path class="pad" d="M0.8 -1.1L9.7 4.0L3.6 7.6L-5.4 2.4Z"/>
-    <path class="facade" d="M-4.6 2.3L3.7 7.0L3.7 -1.2L-4.6 -5.9Z"/>
-    <path class="mullion" d="M-4.4 -2.1L3.5 2.4"/>
-    <path class="side" d="M0.0 0.0L-4.2 2.4L-4.2 -4.9L0.0 -7.3Z"/>
-    <path class="glass" d="M0.6 -0.5L7.0 3.2L7.0 -1.2L0.6 -4.9Z"/>
-    <path class="panel" fill-rule="evenodd" d="M0.0 0.0L7.6 4.4L7.6 -2.9L0.0 -7.3Z M0.6 -0.5L7.0 3.2L7.0 -1.2L0.6 -4.9Z"/>
-    <path class="frame" d="M3.3 6.8L3.5 6.7L3.5 -0.6L3.3 -0.5Z"/>
-    <path class="frame" d="M3.5 6.7L3.7 6.8L3.7 -0.5L3.5 -0.6Z"/>
-    <path class="frame" d="M-4.3 2.4L-4.2 2.3L-4.2 -5.0L-4.3 -4.9Z"/>
-    <path class="frame" d="M-4.2 2.3L-4.0 2.4L-4.0 -4.9L-4.2 -5.0Z"/>
-    <path class="frame" d="M7.4 4.4L7.6 4.3L7.6 -3.0L7.4 -2.9Z"/>
-    <path class="frame" d="M7.6 4.3L7.8 4.4L7.8 -2.9L7.6 -3.0Z"/>
-    <path class="frame" d="M-0.2 0.0L0.0 -0.1L0.0 -7.4L-0.2 -7.3Z"/>
-    <path class="frame" d="M0.0 -0.1L0.2 0.0L0.2 -7.3L0.0 -7.4Z"/>
-    <path class="roof" d="M0.0 -7.6L8.1 -2.9L3.5 -0.2L-4.6 -4.9Z"/>
-    <path class="frame" d="M0.0 -7.4L8.1 -2.7L8.1 -2.9L0.0 -7.6Z"/>
-    <path class="goldline" d="M0.0 -7.6L8.1 -2.9"/>
-    <path class="header" d="M0.3 -5.7L7.3 -1.6L7.3 -2.6L0.3 -6.7Z"/>
-    <path class="glass" d="M-1.3 -1.3L-3.4 -1.6L-3.4 -4.6L-1.3 -4.3Z"/>
-    <path class="frame" fill-rule="evenodd" d="M-0.9 0.5L-3.8 0.1L-3.8 -5.2L-0.9 -4.7Z M-1.3 -1.3L-3.4 -1.6L-3.4 -4.6L-1.3 -4.3Z"/>
-    <path class="header" d="M-3.0 -2.3L-3.0 -2.3L-3.0 -2.2L-3.1 -2.2L-3.2 -2.2L-3.3 -2.3L-3.3 -2.3L-3.3 -2.4L-3.2 -2.5L-3.1 -2.5L-3.0 -2.5L-3.0 -2.4Z"/>
-    <path class="goldline" d="M-3.0 1.6L-3.2 1.5L-3.5 1.3L-3.6 1.1L-3.8 0.9L-3.8 0.7L-3.9 0.4L-3.8 0.2L-3.8 0.0"/>
-  </g>
+    <path class="pad" d="M0.8 -1.1L9.7 4.0L3.6 7.6L-5.4 2.4Z"/><path class="facade" d="M-4.6 2.3L3.7 7.0L3.7 -1.2L-4.6 -5.9Z"/><path class="mullion" d="M-4.4 -2.1L3.5 2.4"/><path class="side" d="M0.0 0.0L-4.2 2.4L-4.2 -4.9L0.0 -7.3Z"/><path class="glass" d="M0.6 -0.5L7.0 3.2L7.0 -1.2L0.6 -4.9Z"/><path class="panel" fill-rule="evenodd" d="M0.0 0.0L7.6 4.4L7.6 -2.9L0.0 -7.3Z M0.6 -0.5L7.0 3.2L7.0 -1.2L0.6 -4.9Z"/><path class="frame" d="M3.3 6.8L3.5 6.7L3.5 -0.6L3.3 -0.5Z"/><path class="frame" d="M3.5 6.7L3.7 6.8L3.7 -0.5L3.5 -0.6Z"/><path class="frame" d="M-4.3 2.4L-4.2 2.3L-4.2 -5.0L-4.3 -4.9Z"/><path class="frame" d="M-4.2 2.3L-4.0 2.4L-4.0 -4.9L-4.2 -5.0Z"/><path class="frame" d="M7.4 4.4L7.6 4.3L7.6 -3.0L7.4 -2.9Z"/><path class="frame" d="M7.6 4.3L7.8 4.4L7.8 -2.9L7.6 -3.0Z"/><path class="frame" d="M-0.2 0.0L0.0 -0.1L0.0 -7.4L-0.2 -7.3Z"/><path class="frame" d="M0.0 -0.1L0.2 0.0L0.2 -7.3L0.0 -7.4Z"/><path class="roof" d="M0.0 -7.6L8.1 -2.9L3.5 -0.2L-4.6 -4.9Z"/><path class="frame" d="M0.0 -7.4L8.1 -2.7L8.1 -2.9L0.0 -7.6Z"/><path class="goldline" d="M0.0 -7.6L8.1 -2.9"/><path class="header" d="M0.3 -5.7L7.3 -1.6L7.3 -2.6L0.3 -6.7Z"/><path class="glass" d="M-1.3 -1.3L-3.4 -1.6L-3.4 -4.6L-1.3 -4.3Z"/><path class="frame" fill-rule="evenodd" d="M-0.9 0.5L-3.8 0.1L-3.8 -5.2L-0.9 -4.7Z M-1.3 -1.3L-3.4 -1.6L-3.4 -4.6L-1.3 -4.3Z"/><path class="header" d="M-3.0 -2.3L-3.0 -2.3L-3.0 -2.2L-3.1 -2.2L-3.2 -2.2L-3.3 -2.3L-3.3 -2.3L-3.3 -2.4L-3.2 -2.5L-3.1 -2.5L-3.0 -2.5L-3.0 -2.4Z"/><path class="goldline" d="M-3.0 1.6L-3.2 1.5L-3.5 1.3L-3.6 1.1L-3.8 0.9L-3.8 0.7L-3.9 0.4L-3.8 0.2L-3.8 0.0"/></g>
   <text class="name" x="205.9" y="156.9" text-anchor="middle" dominant-baseline="middle" font-size="16">NAME</text>
 </svg>
   <span class="style-copy">
@@ -403,30 +376,7 @@
 <a class="style-card" href="#enclosure-quote" data-style-id="cafe-room" data-style-name="Large cafe room">
   <svg class="enclosure-svg" viewBox="0 0 320 480" aria-hidden="true">
   <g transform="translate(109.9 227.1) scale(17.0)">
-    <path class="pad" d="M0.8 -1.1L12.8 5.8L6.0 9.8L-6.1 2.8Z"/>
-    <path class="facade" d="M-5.3 2.7L6.1 9.2L6.1 1.1L-5.3 -5.4Z"/>
-    <path class="mullion" d="M-5.1 -1.7L5.9 4.7"/>
-    <path class="glass" d="M-0.4 -0.8L-4.5 1.6L-4.5 -2.5L-0.4 -4.8Z"/>
-    <path class="side" fill-rule="evenodd" d="M0.0 0.0L-4.8 2.8L-4.8 -4.4L0.0 -7.2Z M-0.4 -0.8L-4.5 1.6L-4.5 -2.5L-0.4 -4.8Z"/>
-    <path class="glass" d="M0.5 -0.7L3.0 0.7L3.0 -3.3L0.5 -4.7Z"/>
-    <path class="glass" d="M6.4 2.7L10.1 4.8L10.1 0.8L6.4 -1.3Z"/>
-    <path class="panel" fill-rule="evenodd" d="M0.0 0.0L10.7 6.2L10.7 -1.0L0.0 -7.2Z M0.5 -0.7L3.0 0.7L3.0 -3.3L0.5 -4.7Z M6.4 2.7L10.1 4.8L10.1 0.8L6.4 -1.3Z"/>
-    <path class="frame" d="M5.7 9.0L5.9 8.9L5.9 1.7L5.7 1.8Z"/>
-    <path class="frame" d="M5.9 8.9L6.1 9.0L6.1 1.8L5.9 1.7Z"/>
-    <path class="frame" d="M-5.0 2.8L-4.8 2.7L-4.8 -4.5L-5.0 -4.4Z"/>
-    <path class="frame" d="M-4.8 2.7L-4.7 2.8L-4.7 -4.4L-4.8 -4.5Z"/>
-    <path class="frame" d="M10.5 6.2L10.7 6.1L10.7 -1.1L10.5 -1.0Z"/>
-    <path class="frame" d="M10.7 6.1L10.9 6.2L10.9 -1.0L10.7 -1.1Z"/>
-    <path class="frame" d="M-0.2 0.0L0.0 -0.1L0.0 -7.3L-0.2 -7.2Z"/>
-    <path class="frame" d="M0.0 -0.1L0.2 0.0L0.2 -7.2L0.0 -7.3Z"/>
-    <path class="roof" d="M0.0 -7.5L11.2 -1.0L5.9 2.1L-5.3 -4.4Z"/>
-    <path class="frame" d="M0.0 -7.3L11.2 -0.8L11.2 -1.0L0.0 -7.5Z"/>
-    <path class="goldline" d="M0.0 -7.5L11.2 -1.0"/>
-    <path class="header" d="M0.4 -5.5L10.3 0.2L10.3 -0.8L0.4 -6.5Z"/>
-    <path class="glass" d="M4.0 0.5L5.5 1.4L5.5 -1.6L4.0 -2.5Z"/>
-    <path class="frame" fill-rule="evenodd" d="M3.7 2.2L5.7 3.3L5.7 -2.0L3.7 -3.2Z M4.0 0.5L5.5 1.4L5.5 -1.6L4.0 -2.5Z"/>
-    <path class="header" d="M5.4 0.5L5.4 0.6L5.4 0.6L5.3 0.6L5.2 0.6L5.1 0.6L5.1 0.5L5.1 0.4L5.2 0.4L5.3 0.3L5.4 0.4L5.4 0.4Z"/>
-  </g>
+    <path class="pad" d="M0.8 -1.1L12.8 5.8L6.0 9.8L-6.1 2.8Z"/><path class="facade" d="M-5.3 2.7L6.1 9.2L6.1 1.1L-5.3 -5.4Z"/><path class="mullion" d="M-5.1 -1.7L5.9 4.7"/><path class="glass" d="M-0.4 -0.8L-4.5 1.6L-4.5 -2.5L-0.4 -4.8Z"/><path class="side" fill-rule="evenodd" d="M0.0 0.0L-4.8 2.8L-4.8 -4.4L0.0 -7.2Z M-0.4 -0.8L-4.5 1.6L-4.5 -2.5L-0.4 -4.8Z"/><path class="glass" d="M0.5 -0.7L3.0 0.7L3.0 -3.3L0.5 -4.7Z"/><path class="glass" d="M6.4 2.7L10.1 4.8L10.1 0.8L6.4 -1.3Z"/><path class="panel" fill-rule="evenodd" d="M0.0 0.0L10.7 6.2L10.7 -1.0L0.0 -7.2Z M0.5 -0.7L3.0 0.7L3.0 -3.3L0.5 -4.7Z M6.4 2.7L10.1 4.8L10.1 0.8L6.4 -1.3Z"/><path class="frame" d="M5.7 9.0L5.9 8.9L5.9 1.7L5.7 1.8Z"/><path class="frame" d="M5.9 8.9L6.1 9.0L6.1 1.8L5.9 1.7Z"/><path class="frame" d="M-5.0 2.8L-4.8 2.7L-4.8 -4.5L-5.0 -4.4Z"/><path class="frame" d="M-4.8 2.7L-4.7 2.8L-4.7 -4.4L-4.8 -4.5Z"/><path class="frame" d="M10.5 6.2L10.7 6.1L10.7 -1.1L10.5 -1.0Z"/><path class="frame" d="M10.7 6.1L10.9 6.2L10.9 -1.0L10.7 -1.1Z"/><path class="frame" d="M-0.2 0.0L0.0 -0.1L0.0 -7.3L-0.2 -7.2Z"/><path class="frame" d="M0.0 -0.1L0.2 0.0L0.2 -7.2L0.0 -7.3Z"/><path class="roof" d="M0.0 -7.5L11.2 -1.0L5.9 2.1L-5.3 -4.4Z"/><path class="frame" d="M0.0 -7.3L11.2 -0.8L11.2 -1.0L0.0 -7.5Z"/><path class="goldline" d="M0.0 -7.5L11.2 -1.0"/><path class="header" d="M0.4 -5.5L10.3 0.2L10.3 -0.8L0.4 -6.5Z"/><path class="glass" d="M4.0 0.5L5.5 1.4L5.5 -1.6L4.0 -2.5Z"/><path class="frame" fill-rule="evenodd" d="M3.7 2.2L5.7 3.3L5.7 -2.0L3.7 -3.2Z M4.0 0.5L5.5 1.4L5.5 -1.6L4.0 -2.5Z"/><path class="header" d="M5.4 0.5L5.4 0.6L5.4 0.6L5.3 0.6L5.2 0.6L5.1 0.6L5.1 0.5L5.1 0.4L5.2 0.4L5.3 0.3L5.4 0.4L5.4 0.4Z"/></g>
   <text class="name" x="201.2" y="173.3" text-anchor="middle" dominant-baseline="middle" font-size="16">NAME</text>
 </svg>
   <span class="style-copy">
@@ -438,30 +388,7 @@
 <a class="style-card" href="#enclosure-quote" data-style-id="gable" data-style-name="Peaked gable vestibule">
   <svg class="enclosure-svg" viewBox="0 0 320 480" aria-hidden="true">
   <g transform="translate(137.5 274.0) scale(28.9)">
-    <path class="pad" d="M0.8 -1.1L7.4 2.7L1.6 6.1L-5.0 2.2Z"/>
-    <path class="facade" d="M-4.2 2.1L1.8 5.5L1.8 -1.5L-4.2 -4.9Z"/>
-    <path class="mullion" d="M-4.0 -1.7L1.6 1.6"/>
-    <path class="glass" d="M-0.5 -0.8L-3.4 0.8L-3.4 -2.2L-0.5 -3.9Z"/>
-    <path class="side" fill-rule="evenodd" d="M0.0 0.0L-3.8 2.2L-3.8 -3.9L0.0 -6.1Z M-0.5 -0.8L-3.4 0.8L-3.4 -2.2L-0.5 -3.9Z"/>
-    <path class="panel" d="M0.0 0.0L5.4 3.1L5.4 -3.0L0.0 -6.1Z"/>
-    <path class="frame" d="M1.4 5.3L1.6 5.2L1.6 -0.9L1.4 -0.8Z"/>
-    <path class="frame" d="M1.6 5.2L1.7 5.3L1.7 -0.8L1.6 -0.9Z"/>
-    <path class="frame" d="M-4.0 2.2L-3.8 2.1L-3.8 -4.0L-4.0 -3.9Z"/>
-    <path class="frame" d="M-3.8 2.1L-3.6 2.2L-3.6 -3.9L-3.8 -4.0Z"/>
-    <path class="frame" d="M5.2 3.1L5.4 3.0L5.4 -3.1L5.2 -3.0Z"/>
-    <path class="frame" d="M5.4 3.0L5.6 3.1L5.6 -3.0L5.4 -3.1Z"/>
-    <path class="frame" d="M-0.2 0.0L0.0 -0.1L0.0 -6.2L-0.2 -6.1Z"/>
-    <path class="frame" d="M0.0 -0.1L0.2 0.0L0.2 -6.1L0.0 -6.2Z"/>
-    <path class="roof" d="M0.0 -6.1L2.7 -7.6L-1.1 -5.4L-3.8 -3.9Z"/>
-    <path class="roofside" d="M5.4 -3.0L1.6 -0.8L-1.1 -5.4L2.7 -7.6Z"/>
-    <path class="panel" d="M0.0 -6.1L5.4 -3.0L2.7 -7.6Z"/>
-    <path class="goldline" d="M0.0 -6.1L2.7 -7.6L5.4 -3.0"/>
-    <path class="goldline" d="M2.7 -7.6L-1.1 -5.4"/>
-    <path class="header" d="M0.2 -4.1L5.2 -1.3L5.2 -2.3L0.2 -5.1Z"/>
-    <path class="glass" d="M1.4 -0.7L3.7 0.6L3.7 -1.9L1.4 -3.3Z"/>
-    <path class="frame" fill-rule="evenodd" d="M1.0 0.6L4.1 2.4L4.1 -2.1L1.0 -3.9Z M1.4 -0.7L3.7 0.6L3.7 -1.9L1.4 -3.3Z"/>
-    <path class="header" d="M3.6 -0.2L3.6 -0.1L3.5 0.0L3.4 0.0L3.3 0.0L3.3 -0.1L3.3 -0.2L3.3 -0.3L3.3 -0.3L3.4 -0.3L3.5 -0.3L3.6 -0.3Z"/>
-  </g>
+    <path class="pad" d="M0.8 -1.1L7.4 2.7L1.6 6.1L-5.0 2.2Z"/><path class="facade" d="M-4.2 2.1L1.8 5.5L1.8 -1.5L-4.2 -4.9Z"/><path class="mullion" d="M-4.0 -1.7L1.6 1.6"/><path class="glass" d="M-0.5 -0.8L-3.4 0.8L-3.4 -2.2L-0.5 -3.9Z"/><path class="side" fill-rule="evenodd" d="M0.0 0.0L-3.8 2.2L-3.8 -3.9L0.0 -6.1Z M-0.5 -0.8L-3.4 0.8L-3.4 -2.2L-0.5 -3.9Z"/><path class="panel" d="M0.0 0.0L5.4 3.1L5.4 -3.0L0.0 -6.1Z"/><path class="frame" d="M1.4 5.3L1.6 5.2L1.6 -0.9L1.4 -0.8Z"/><path class="frame" d="M1.6 5.2L1.7 5.3L1.7 -0.8L1.6 -0.9Z"/><path class="frame" d="M-4.0 2.2L-3.8 2.1L-3.8 -4.0L-4.0 -3.9Z"/><path class="frame" d="M-3.8 2.1L-3.6 2.2L-3.6 -3.9L-3.8 -4.0Z"/><path class="frame" d="M5.2 3.1L5.4 3.0L5.4 -3.1L5.2 -3.0Z"/><path class="frame" d="M5.4 3.0L5.6 3.1L5.6 -3.0L5.4 -3.1Z"/><path class="frame" d="M-0.2 0.0L0.0 -0.1L0.0 -6.2L-0.2 -6.1Z"/><path class="frame" d="M0.0 -0.1L0.2 0.0L0.2 -6.1L0.0 -6.2Z"/><path class="roof" d="M0.0 -6.1L2.7 -7.6L-1.1 -5.4L-3.8 -3.9Z"/><path class="roofside" d="M5.4 -3.0L1.6 -0.8L-1.1 -5.4L2.7 -7.6Z"/><path class="panel" d="M0.0 -6.1L5.4 -3.0L2.7 -7.6Z"/><path class="goldline" d="M0.0 -6.1L2.7 -7.6L5.4 -3.0"/><path class="goldline" d="M2.7 -7.6L-1.1 -5.4"/><path class="header" d="M0.2 -4.1L5.2 -1.3L5.2 -2.3L0.2 -5.1Z"/><path class="glass" d="M1.4 -0.7L3.7 0.6L3.7 -1.9L1.4 -3.3Z"/><path class="frame" fill-rule="evenodd" d="M1.0 0.6L4.1 2.4L4.1 -2.1L1.0 -3.9Z M1.4 -0.7L3.7 0.6L3.7 -1.9L1.4 -3.3Z"/><path class="header" d="M3.6 -0.2L3.6 -0.1L3.5 0.0L3.4 0.0L3.3 0.0L3.3 -0.1L3.3 -0.2L3.3 -0.3L3.3 -0.3L3.4 -0.3L3.5 -0.3L3.6 -0.3Z"/></g>
   <text class="name" x="215.1" y="181.2" text-anchor="middle" dominant-baseline="middle" font-size="16">NAME</text>
 </svg>
   <span class="style-copy">
@@ -473,37 +400,7 @@
 <a class="style-card" href="#enclosure-quote" data-style-id="glass-entry" data-style-name="Glass and aluminum entry">
   <svg class="enclosure-svg" viewBox="0 0 320 480" aria-hidden="true">
   <g transform="translate(118.1 256.5) scale(24.2)">
-    <path class="pad" d="M0.7 -1.0L9.1 3.9L3.6 7.1L-4.8 2.2Z"/>
-    <path class="facade" d="M-4.2 2.1L3.7 6.7L3.7 -2.0L-4.2 -6.6Z"/>
-    <path class="mullion" d="M-4.1 -2.6L3.6 1.8"/>
-    <path class="glass" d="M-0.1 -0.1L-3.7 2.0L-3.7 -3.9L-0.1 -6.0Z"/>
-    <path class="frame" d="M-0.9 0.4L-1.0 0.4L-1.0 -5.5L-0.9 -5.6Z"/>
-    <path class="frame" d="M-1.8 0.9L-2.0 1.0L-2.0 -4.9L-1.8 -5.0Z"/>
-    <path class="frame" d="M-2.8 1.5L-2.9 1.5L-2.9 -4.4L-2.8 -4.5Z"/>
-    <path class="frame" d="M-0.1 -1.9L-3.7 0.1L-3.7 -0.1L-0.1 -2.2Z"/>
-    <path class="frame" d="M-0.1 -3.9L-3.7 -1.8L-3.7 -2.1L-0.1 -4.2Z"/>
-    <path class="glass" d="M0.2 0.0L7.1 3.9L7.1 -2.0L0.2 -6.0Z"/>
-    <path class="frame" d="M1.7 0.8L1.9 1.0L1.9 -5.0L1.7 -5.1Z"/>
-    <path class="frame" d="M3.5 1.9L3.8 2.0L3.8 -3.9L3.5 -4.1Z"/>
-    <path class="frame" d="M5.3 2.9L5.6 3.1L5.6 -2.9L5.3 -3.0Z"/>
-    <path class="frame" d="M0.2 -1.9L7.1 2.1L7.1 1.8L0.2 -2.1Z"/>
-    <path class="frame" d="M0.2 -3.9L7.1 0.1L7.1 -0.2L0.2 -4.1Z"/>
-    <path class="frame" d="M3.4 6.4L3.5 6.3L3.5 -1.3L3.4 -1.2Z"/>
-    <path class="frame" d="M3.5 6.3L3.6 6.4L3.6 -1.2L3.5 -1.3Z"/>
-    <path class="frame" d="M-3.9 2.2L-3.8 2.1L-3.8 -5.5L-3.9 -5.4Z"/>
-    <path class="frame" d="M-3.8 2.1L-3.7 2.2L-3.7 -5.4L-3.8 -5.5Z"/>
-    <path class="frame" d="M7.2 4.2L7.3 4.1L7.3 -3.5L7.2 -3.4Z"/>
-    <path class="frame" d="M7.3 4.1L7.4 4.2L7.4 -3.4L7.3 -3.5Z"/>
-    <path class="frame" d="M-0.1 0.0L0.0 -0.1L0.0 -7.7L-0.1 -7.6Z"/>
-    <path class="frame" d="M0.0 -0.1L0.1 0.0L0.1 -7.6L0.0 -7.7Z"/>
-    <path class="roof" d="M0.0 -7.8L7.6 -3.4L3.5 -1.0L-4.1 -5.4Z"/>
-    <path class="frame" d="M0.0 -7.5L7.6 -3.2L7.6 -3.4L0.0 -7.8Z"/>
-    <path class="goldline" d="M0.0 -7.8L7.6 -3.4"/>
-    <path class="header" d="M0.3 -6.2L7.0 -2.4L7.0 -3.3L0.3 -7.1Z"/>
-    <path class="glass" d="M2.7 -0.3L4.3 0.6L4.3 -2.5L2.7 -3.4Z"/>
-    <path class="frame" fill-rule="evenodd" d="M2.5 1.4L4.5 2.6L4.5 -2.9L2.5 -4.0Z M2.7 -0.3L4.3 0.6L4.3 -2.5L2.7 -3.4Z"/>
-    <path class="header" d="M4.2 -0.3L4.2 -0.2L4.1 -0.1L4.1 -0.1L4.0 -0.1L3.9 -0.2L3.9 -0.3L3.9 -0.4L4.0 -0.4L4.1 -0.4L4.1 -0.4L4.2 -0.4Z"/>
-  </g>
+    <path class="pad" d="M0.7 -1.0L9.1 3.9L3.6 7.1L-4.8 2.2Z"/><path class="facade" d="M-4.2 2.1L3.7 6.7L3.7 -2.0L-4.2 -6.6Z"/><path class="mullion" d="M-4.1 -2.6L3.6 1.8"/><path class="glass" d="M-0.1 -0.1L-3.7 2.0L-3.7 -3.9L-0.1 -6.0Z"/><path class="frame" d="M-0.9 0.4L-1.0 0.4L-1.0 -5.5L-0.9 -5.6Z"/><path class="frame" d="M-1.8 0.9L-2.0 1.0L-2.0 -4.9L-1.8 -5.0Z"/><path class="frame" d="M-2.8 1.5L-2.9 1.5L-2.9 -4.4L-2.8 -4.5Z"/><path class="frame" d="M-0.1 -1.9L-3.7 0.1L-3.7 -0.1L-0.1 -2.2Z"/><path class="frame" d="M-0.1 -3.9L-3.7 -1.8L-3.7 -2.1L-0.1 -4.2Z"/><path class="glass" d="M0.2 0.0L7.1 3.9L7.1 -2.0L0.2 -6.0Z"/><path class="frame" d="M1.7 0.8L1.9 1.0L1.9 -5.0L1.7 -5.1Z"/><path class="frame" d="M3.5 1.9L3.8 2.0L3.8 -3.9L3.5 -4.1Z"/><path class="frame" d="M5.3 2.9L5.6 3.1L5.6 -2.9L5.3 -3.0Z"/><path class="frame" d="M0.2 -1.9L7.1 2.1L7.1 1.8L0.2 -2.1Z"/><path class="frame" d="M0.2 -3.9L7.1 0.1L7.1 -0.2L0.2 -4.1Z"/><path class="frame" d="M3.4 6.4L3.5 6.3L3.5 -1.3L3.4 -1.2Z"/><path class="frame" d="M3.5 6.3L3.6 6.4L3.6 -1.2L3.5 -1.3Z"/><path class="frame" d="M-3.9 2.2L-3.8 2.1L-3.8 -5.5L-3.9 -5.4Z"/><path class="frame" d="M-3.8 2.1L-3.7 2.2L-3.7 -5.4L-3.8 -5.5Z"/><path class="frame" d="M7.2 4.2L7.3 4.1L7.3 -3.5L7.2 -3.4Z"/><path class="frame" d="M7.3 4.1L7.4 4.2L7.4 -3.4L7.3 -3.5Z"/><path class="frame" d="M-0.1 0.0L0.0 -0.1L0.0 -7.7L-0.1 -7.6Z"/><path class="frame" d="M0.0 -0.1L0.1 0.0L0.1 -7.6L0.0 -7.7Z"/><path class="roof" d="M0.0 -7.8L7.6 -3.4L3.5 -1.0L-4.1 -5.4Z"/><path class="frame" d="M0.0 -7.5L7.6 -3.2L7.6 -3.4L0.0 -7.8Z"/><path class="goldline" d="M0.0 -7.8L7.6 -3.4"/><path class="header" d="M0.3 -6.2L7.0 -2.4L7.0 -3.3L0.3 -7.1Z"/><path class="glass" d="M2.7 -0.3L4.3 0.6L4.3 -2.5L2.7 -3.4Z"/><path class="frame" fill-rule="evenodd" d="M2.5 1.4L4.5 2.6L4.5 -2.9L2.5 -4.0Z M2.7 -0.3L4.3 0.6L4.3 -2.5L2.7 -3.4Z"/><path class="header" d="M4.2 -0.3L4.2 -0.2L4.1 -0.1L4.1 -0.1L4.0 -0.1L3.9 -0.2L3.9 -0.3L3.9 -0.4L4.0 -0.4L4.1 -0.4L4.1 -0.4L4.2 -0.4Z"/></g>
   <text class="name" x="206.1" y="141.8" text-anchor="middle" dominant-baseline="middle" font-size="16">NAME</text>
 </svg>
   <span class="style-copy">
@@ -515,38 +412,7 @@
 <a class="style-card" href="#enclosure-quote" data-style-id="wood" data-style-name="Wood-frame vestibule">
   <svg class="enclosure-svg" viewBox="0 0 320 480" aria-hidden="true">
   <g transform="translate(138.4 270.3) scale(27.6)">
-    <path class="pad" d="M0.8 -1.1L7.4 2.7L1.6 6.1L-5.0 2.2Z"/>
-    <path class="facade" d="M-4.2 2.1L1.8 5.5L1.8 -2.6L-4.2 -6.0Z"/>
-    <path class="mullion" d="M-4.0 -2.3L1.6 1.0"/>
-    <path class="glass" d="M-0.6 -1.7L-3.2 -0.2L-3.2 -2.9L-0.6 -4.4Z"/>
-    <path class="side" fill-rule="evenodd" d="M0.0 0.0L-3.8 2.2L-3.8 -5.0L0.0 -7.2Z M-0.6 -1.7L-3.2 -0.2L-3.2 -2.9L-0.6 -4.4Z"/>
-    <path class="siding" d="M-0.3 -1.3L-3.5 0.6L-3.5 0.3L-0.3 -1.6Z"/>
-    <path class="siding" d="M-0.3 -2.4L-3.5 -0.6L-3.5 -0.9L-0.3 -2.7Z"/>
-    <path class="siding" d="M-0.3 -3.6L-3.5 -1.7L-3.5 -2.0L-0.3 -3.9Z"/>
-    <path class="siding" d="M-0.3 -4.7L-3.5 -2.9L-3.5 -3.2L-0.3 -5.0Z"/>
-    <path class="panel" d="M0.0 0.0L5.4 3.1L5.4 -4.1L0.0 -7.2Z"/>
-    <path class="siding" d="M0.3 -1.1L0.9 -0.8L0.9 -1.1L0.3 -1.5Z"/>
-    <path class="siding" d="M4.2 1.1L5.1 1.6L5.1 1.3L4.2 0.8Z"/>
-    <path class="siding" d="M0.3 -2.3L0.9 -2.0L0.9 -2.3L0.3 -2.6Z"/>
-    <path class="siding" d="M4.2 0.0L5.1 0.5L5.1 0.2L4.2 -0.4Z"/>
-    <path class="siding" d="M0.3 -3.4L0.9 -3.1L0.9 -3.4L0.3 -3.8Z"/>
-    <path class="siding" d="M4.2 -1.2L5.1 -0.7L5.1 -1.0L4.2 -1.5Z"/>
-    <path class="frame" d="M1.1 5.3L1.6 5.0L1.6 -2.2L1.1 -1.9Z"/>
-    <path class="frame" d="M1.6 5.0L2.1 5.3L2.1 -1.9L1.6 -2.2Z"/>
-    <path class="frame" d="M-4.3 2.2L-3.8 1.9L-3.8 -5.3L-4.3 -5.0Z"/>
-    <path class="frame" d="M-3.8 1.9L-3.3 2.2L-3.3 -5.0L-3.8 -5.3Z"/>
-    <path class="frame" d="M4.9 3.1L5.4 2.8L5.4 -4.4L4.9 -4.1Z"/>
-    <path class="frame" d="M5.4 2.8L5.9 3.1L5.9 -4.1L5.4 -4.4Z"/>
-    <path class="frame" d="M-0.5 0.0L0.0 -0.3L0.0 -7.5L-0.5 -7.2Z"/>
-    <path class="frame" d="M0.0 -0.3L0.5 0.0L0.5 -7.2L0.0 -7.5Z"/>
-    <path class="roof" d="M0.0 -7.5L5.9 -4.1L1.6 -1.6L-4.3 -5.0Z"/>
-    <path class="frame" d="M0.0 -7.3L5.9 -3.9L5.9 -4.1L0.0 -7.5Z"/>
-    <path class="goldline" d="M0.0 -7.5L5.9 -4.1"/>
-    <path class="header" d="M0.2 -5.6L5.2 -2.8L5.2 -3.8L0.2 -6.6Z"/>
-    <path class="glass" d="M1.5 -0.9L3.6 0.3L3.6 -2.7L1.5 -3.9Z"/>
-    <path class="frame" fill-rule="evenodd" d="M1.2 0.7L3.9 2.3L3.9 -3.1L1.2 -4.7Z M1.5 -0.9L3.6 0.3L3.6 -2.7L1.5 -3.9Z"/>
-    <path class="header" d="M3.5 -0.6L3.5 -0.6L3.4 -0.5L3.3 -0.5L3.3 -0.5L3.2 -0.6L3.2 -0.6L3.2 -0.7L3.3 -0.8L3.3 -0.8L3.4 -0.8L3.5 -0.7Z"/>
-  </g>
+    <path class="pad" d="M0.8 -1.1L7.4 2.7L1.6 6.1L-5.0 2.2Z"/><path class="facade" d="M-4.2 2.1L1.8 5.5L1.8 -2.6L-4.2 -6.0Z"/><path class="mullion" d="M-4.0 -2.3L1.6 1.0"/><path class="glass" d="M-0.6 -1.7L-3.2 -0.2L-3.2 -2.9L-0.6 -4.4Z"/><path class="side" fill-rule="evenodd" d="M0.0 0.0L-3.8 2.2L-3.8 -5.0L0.0 -7.2Z M-0.6 -1.7L-3.2 -0.2L-3.2 -2.9L-0.6 -4.4Z"/><path class="siding" d="M-0.3 -1.3L-3.5 0.6L-3.5 0.3L-0.3 -1.6Z"/><path class="siding" d="M-0.3 -2.4L-3.5 -0.6L-3.5 -0.9L-0.3 -2.7Z"/><path class="siding" d="M-0.3 -3.6L-3.5 -1.7L-3.5 -2.0L-0.3 -3.9Z"/><path class="siding" d="M-0.3 -4.7L-3.5 -2.9L-3.5 -3.2L-0.3 -5.0Z"/><path class="panel" d="M0.0 0.0L5.4 3.1L5.4 -4.1L0.0 -7.2Z"/><path class="siding" d="M0.3 -1.1L0.9 -0.8L0.9 -1.1L0.3 -1.5Z"/><path class="siding" d="M4.2 1.1L5.1 1.6L5.1 1.3L4.2 0.8Z"/><path class="siding" d="M0.3 -2.3L0.9 -2.0L0.9 -2.3L0.3 -2.6Z"/><path class="siding" d="M4.2 0.0L5.1 0.5L5.1 0.2L4.2 -0.4Z"/><path class="siding" d="M0.3 -3.4L0.9 -3.1L0.9 -3.4L0.3 -3.8Z"/><path class="siding" d="M4.2 -1.2L5.1 -0.7L5.1 -1.0L4.2 -1.5Z"/><path class="frame" d="M1.1 5.3L1.6 5.0L1.6 -2.2L1.1 -1.9Z"/><path class="frame" d="M1.6 5.0L2.1 5.3L2.1 -1.9L1.6 -2.2Z"/><path class="frame" d="M-4.3 2.2L-3.8 1.9L-3.8 -5.3L-4.3 -5.0Z"/><path class="frame" d="M-3.8 1.9L-3.3 2.2L-3.3 -5.0L-3.8 -5.3Z"/><path class="frame" d="M4.9 3.1L5.4 2.8L5.4 -4.4L4.9 -4.1Z"/><path class="frame" d="M5.4 2.8L5.9 3.1L5.9 -4.1L5.4 -4.4Z"/><path class="frame" d="M-0.5 0.0L0.0 -0.3L0.0 -7.5L-0.5 -7.2Z"/><path class="frame" d="M0.0 -0.3L0.5 0.0L0.5 -7.2L0.0 -7.5Z"/><path class="roof" d="M0.0 -7.5L5.9 -4.1L1.6 -1.6L-4.3 -5.0Z"/><path class="frame" d="M0.0 -7.3L5.9 -3.9L5.9 -4.1L0.0 -7.5Z"/><path class="goldline" d="M0.0 -7.5L5.9 -4.1"/><path class="header" d="M0.2 -5.6L5.2 -2.8L5.2 -3.8L0.2 -6.6Z"/><path class="glass" d="M1.5 -0.9L3.6 0.3L3.6 -2.7L1.5 -3.9Z"/><path class="frame" fill-rule="evenodd" d="M1.2 0.7L3.9 2.3L3.9 -3.1L1.2 -4.7Z M1.5 -0.9L3.6 0.3L3.6 -2.7L1.5 -3.9Z"/><path class="header" d="M3.5 -0.6L3.5 -0.6L3.4 -0.5L3.3 -0.5L3.3 -0.5L3.2 -0.6L3.2 -0.6L3.2 -0.7L3.3 -0.8L3.3 -0.8L3.4 -0.8L3.5 -0.7Z"/></g>
   <text class="name" x="212.7" y="139.9" text-anchor="middle" dominant-baseline="middle" font-size="16">NAME</text>
 </svg>
   <span class="style-copy">
@@ -558,30 +424,7 @@
 <a class="style-card" href="#enclosure-quote" data-style-id="swing" data-style-name="Swing-door vestibule">
   <svg class="enclosure-svg" viewBox="0 0 320 480" aria-hidden="true">
   <g transform="translate(137.1 266.1) scale(26.4)">
-    <path class="pad" d="M0.8 -1.1L7.8 2.9L1.8 6.4L-5.2 2.3Z"/>
-    <path class="facade" d="M-4.4 2.2L1.9 5.8L1.9 -2.4L-4.4 -6.0Z"/>
-    <path class="mullion" d="M-4.2 -2.2L1.8 1.2"/>
-    <path class="glass" d="M-0.5 -1.0L-3.5 0.7L-3.5 -3.1L-0.5 -4.8Z"/>
-    <path class="side" fill-rule="evenodd" d="M0.0 0.0L-4.0 2.3L-4.0 -5.0L0.0 -7.3Z M-0.5 -1.0L-3.5 0.7L-3.5 -3.1L-0.5 -4.8Z"/>
-    <path class="glass" d="M3.3 0.5L5.3 1.6L5.3 -1.9L3.3 -3.1Z"/>
-    <path class="panel" fill-rule="evenodd" d="M0.0 0.0L5.7 3.3L5.7 -4.0L0.0 -7.3Z M3.3 0.5L5.3 1.6L5.3 -1.9L3.3 -3.1Z"/>
-    <path class="frame" d="M1.5 5.6L1.7 5.5L1.7 -1.8L1.5 -1.7Z"/>
-    <path class="frame" d="M1.7 5.5L1.9 5.6L1.9 -1.7L1.7 -1.8Z"/>
-    <path class="frame" d="M-4.2 2.3L-4.0 2.2L-4.0 -5.1L-4.2 -5.0Z"/>
-    <path class="frame" d="M-4.0 2.2L-3.8 2.3L-3.8 -5.0L-4.0 -5.1Z"/>
-    <path class="frame" d="M5.5 3.3L5.7 3.2L5.7 -4.1L5.5 -4.0Z"/>
-    <path class="frame" d="M5.7 3.2L5.9 3.3L5.9 -4.0L5.7 -4.1Z"/>
-    <path class="frame" d="M-0.2 0.0L0.0 -0.1L0.0 -7.4L-0.2 -7.3Z"/>
-    <path class="frame" d="M0.0 -0.1L0.2 0.0L0.2 -7.3L0.0 -7.4Z"/>
-    <path class="roof" d="M0.0 -7.6L6.2 -4.0L1.7 -1.4L-4.5 -5.0Z"/>
-    <path class="frame" d="M0.0 -7.4L6.2 -3.8L6.2 -4.0L0.0 -7.6Z"/>
-    <path class="goldline" d="M0.0 -7.6L6.2 -4.0"/>
-    <path class="header" d="M0.2 -5.7L5.5 -2.7L5.5 -3.7L0.2 -6.7Z"/>
-    <path class="glass" d="M1.0 -1.5L3.3 -2.0L3.3 -5.1L1.0 -4.5Z"/>
-    <path class="frame" fill-rule="evenodd" d="M0.7 0.4L3.7 -0.3L3.7 -5.7L0.7 -5.0Z M1.0 -1.5L3.3 -2.0L3.3 -5.1L1.0 -4.5Z"/>
-    <path class="header" d="M3.2 -2.7L3.2 -2.6L3.1 -2.6L3.0 -2.6L3.0 -2.6L2.9 -2.6L2.9 -2.7L2.9 -2.8L3.0 -2.9L3.0 -2.9L3.1 -2.9L3.2 -2.8Z"/>
-    <path class="goldline" d="M3.0 1.6L3.2 1.5L3.4 1.3L3.6 1.1L3.7 0.9L3.8 0.7L3.9 0.5L3.9 0.3L3.9 0.1L3.8 -0.1L3.7 -0.3"/>
-  </g>
+    <path class="pad" d="M0.8 -1.1L7.8 2.9L1.8 6.4L-5.2 2.3Z"/><path class="facade" d="M-4.4 2.2L1.9 5.8L1.9 -2.4L-4.4 -6.0Z"/><path class="mullion" d="M-4.2 -2.2L1.8 1.2"/><path class="glass" d="M-0.5 -1.0L-3.5 0.7L-3.5 -3.1L-0.5 -4.8Z"/><path class="side" fill-rule="evenodd" d="M0.0 0.0L-4.0 2.3L-4.0 -5.0L0.0 -7.3Z M-0.5 -1.0L-3.5 0.7L-3.5 -3.1L-0.5 -4.8Z"/><path class="glass" d="M3.3 0.5L5.3 1.6L5.3 -1.9L3.3 -3.1Z"/><path class="panel" fill-rule="evenodd" d="M0.0 0.0L5.7 3.3L5.7 -4.0L0.0 -7.3Z M3.3 0.5L5.3 1.6L5.3 -1.9L3.3 -3.1Z"/><path class="frame" d="M1.5 5.6L1.7 5.5L1.7 -1.8L1.5 -1.7Z"/><path class="frame" d="M1.7 5.5L1.9 5.6L1.9 -1.7L1.7 -1.8Z"/><path class="frame" d="M-4.2 2.3L-4.0 2.2L-4.0 -5.1L-4.2 -5.0Z"/><path class="frame" d="M-4.0 2.2L-3.8 2.3L-3.8 -5.0L-4.0 -5.1Z"/><path class="frame" d="M5.5 3.3L5.7 3.2L5.7 -4.1L5.5 -4.0Z"/><path class="frame" d="M5.7 3.2L5.9 3.3L5.9 -4.0L5.7 -4.1Z"/><path class="frame" d="M-0.2 0.0L0.0 -0.1L0.0 -7.4L-0.2 -7.3Z"/><path class="frame" d="M0.0 -0.1L0.2 0.0L0.2 -7.3L0.0 -7.4Z"/><path class="roof" d="M0.0 -7.6L6.2 -4.0L1.7 -1.4L-4.5 -5.0Z"/><path class="frame" d="M0.0 -7.4L6.2 -3.8L6.2 -4.0L0.0 -7.6Z"/><path class="goldline" d="M0.0 -7.6L6.2 -4.0"/><path class="header" d="M0.2 -5.7L5.5 -2.7L5.5 -3.7L0.2 -6.7Z"/><path class="glass" d="M1.0 -1.5L3.3 -2.0L3.3 -5.1L1.0 -4.5Z"/><path class="frame" fill-rule="evenodd" d="M0.7 0.4L3.7 -0.3L3.7 -5.7L0.7 -5.0Z M1.0 -1.5L3.3 -2.0L3.3 -5.1L1.0 -4.5Z"/><path class="header" d="M3.2 -2.7L3.2 -2.6L3.1 -2.6L3.0 -2.6L3.0 -2.6L2.9 -2.6L2.9 -2.7L2.9 -2.8L3.0 -2.9L3.0 -2.9L3.1 -2.9L3.2 -2.8Z"/><path class="goldline" d="M3.0 1.6L3.2 1.5L3.4 1.3L3.6 1.1L3.7 0.9L3.8 0.7L3.9 0.5L3.9 0.3L3.9 0.1L3.8 -0.1L3.7 -0.3"/></g>
   <text class="name" x="212.6" y="142.1" text-anchor="middle" dominant-baseline="middle" font-size="16">NAME</text>
 </svg>
   <span class="style-copy">
@@ -593,33 +436,7 @@
 <a class="style-card" href="#enclosure-quote" data-style-id="slide" data-style-name="Sliding-door vestibule">
   <svg class="enclosure-svg" viewBox="0 0 320 480" aria-hidden="true">
   <g transform="translate(118.1 251.3) scale(23.0)">
-    <path class="pad" d="M0.8 -1.1L9.5 3.9L3.7 7.3L-5.0 2.2Z"/>
-    <path class="facade" d="M-4.2 2.1L3.8 6.7L3.8 -1.4L-4.2 -6.0Z"/>
-    <path class="mullion" d="M-4.0 -2.3L3.7 2.2"/>
-    <path class="glass" d="M-0.5 -1.1L-3.3 0.5L-3.3 -3.0L-0.5 -4.6Z"/>
-    <path class="side" fill-rule="evenodd" d="M0.0 0.0L-3.8 2.2L-3.8 -5.0L0.0 -7.2Z M-0.5 -1.1L-3.3 0.5L-3.3 -3.0L-0.5 -4.6Z"/>
-    <path class="panel" d="M0.0 0.0L7.4 4.3L7.4 -2.9L0.0 -7.2Z"/>
-    <path class="frame" d="M3.4 6.5L3.6 6.4L3.6 -0.8L3.4 -0.7Z"/>
-    <path class="frame" d="M3.6 6.4L3.8 6.5L3.8 -0.7L3.6 -0.8Z"/>
-    <path class="frame" d="M-4.0 2.2L-3.8 2.1L-3.8 -5.1L-4.0 -5.0Z"/>
-    <path class="frame" d="M-3.8 2.1L-3.6 2.2L-3.6 -5.0L-3.8 -5.1Z"/>
-    <path class="frame" d="M7.3 4.3L7.4 4.2L7.4 -3.0L7.3 -2.9Z"/>
-    <path class="frame" d="M7.4 4.2L7.6 4.3L7.6 -2.9L7.4 -3.0Z"/>
-    <path class="frame" d="M-0.2 0.0L0.0 -0.1L0.0 -7.3L-0.2 -7.2Z"/>
-    <path class="frame" d="M0.0 -0.1L0.2 0.0L0.2 -7.2L0.0 -7.3Z"/>
-    <path class="roof" d="M0.0 -7.5L7.9 -2.9L3.6 -0.4L-4.3 -5.0Z"/>
-    <path class="frame" d="M0.0 -7.3L7.9 -2.7L7.9 -2.9L0.0 -7.5Z"/>
-    <path class="goldline" d="M0.0 -7.5L7.9 -2.9"/>
-    <path class="header" d="M0.3 -5.9L7.1 -1.9L7.1 -2.8L0.3 -6.7Z"/>
-    <path class="glass" d="M0.8 -1.4L3.2 0.0L3.2 -3.1L0.8 -4.5Z"/>
-    <path class="frame" fill-rule="evenodd" d="M0.4 0.3L3.6 2.1L3.6 -3.4L0.4 -5.2Z M0.8 -1.4L3.2 0.0L3.2 -3.1L0.8 -4.5Z"/>
-    <path class="header" d="M3.0 -1.0L3.0 -0.9L3.0 -0.8L2.9 -0.8L2.8 -0.8L2.7 -0.9L2.7 -1.0L2.7 -1.0L2.8 -1.1L2.9 -1.1L3.0 -1.1L3.0 -1.0Z"/>
-    <path class="glass" d="M3.8 -0.2L6.2 1.2L6.2 -1.9L3.8 -3.3Z"/>
-    <path class="frame" fill-rule="evenodd" d="M3.5 1.4L6.6 3.3L6.6 -2.2L3.5 -4.0Z M3.8 -0.2L6.2 1.2L6.2 -1.9L3.8 -3.3Z"/>
-    <path class="header" d="M6.1 0.2L6.0 0.3L6.0 0.4L5.9 0.4L5.8 0.4L5.8 0.3L5.7 0.2L5.8 0.1L5.8 0.1L5.9 0.1L6.0 0.1L6.0 0.1Z"/>
-    <path class="goldline" d="M0.3 -5.4L7.1 -1.5"/>
-    <path class="goldline" d="M0.3 -5.2L7.1 -1.2"/>
-  </g>
+    <path class="pad" d="M0.8 -1.1L9.5 3.9L3.7 7.3L-5.0 2.2Z"/><path class="facade" d="M-4.2 2.1L3.8 6.7L3.8 -1.4L-4.2 -6.0Z"/><path class="mullion" d="M-4.0 -2.3L3.7 2.2"/><path class="glass" d="M-0.5 -1.1L-3.3 0.5L-3.3 -3.0L-0.5 -4.6Z"/><path class="side" fill-rule="evenodd" d="M0.0 0.0L-3.8 2.2L-3.8 -5.0L0.0 -7.2Z M-0.5 -1.1L-3.3 0.5L-3.3 -3.0L-0.5 -4.6Z"/><path class="panel" d="M0.0 0.0L7.4 4.3L7.4 -2.9L0.0 -7.2Z"/><path class="frame" d="M3.4 6.5L3.6 6.4L3.6 -0.8L3.4 -0.7Z"/><path class="frame" d="M3.6 6.4L3.8 6.5L3.8 -0.7L3.6 -0.8Z"/><path class="frame" d="M-4.0 2.2L-3.8 2.1L-3.8 -5.1L-4.0 -5.0Z"/><path class="frame" d="M-3.8 2.1L-3.6 2.2L-3.6 -5.0L-3.8 -5.1Z"/><path class="frame" d="M7.3 4.3L7.4 4.2L7.4 -3.0L7.3 -2.9Z"/><path class="frame" d="M7.4 4.2L7.6 4.3L7.6 -2.9L7.4 -3.0Z"/><path class="frame" d="M-0.2 0.0L0.0 -0.1L0.0 -7.3L-0.2 -7.2Z"/><path class="frame" d="M0.0 -0.1L0.2 0.0L0.2 -7.2L0.0 -7.3Z"/><path class="roof" d="M0.0 -7.5L7.9 -2.9L3.6 -0.4L-4.3 -5.0Z"/><path class="frame" d="M0.0 -7.3L7.9 -2.7L7.9 -2.9L0.0 -7.5Z"/><path class="goldline" d="M0.0 -7.5L7.9 -2.9"/><path class="header" d="M0.3 -5.9L7.1 -1.9L7.1 -2.8L0.3 -6.7Z"/><path class="glass" d="M0.8 -1.4L3.2 0.0L3.2 -3.1L0.8 -4.5Z"/><path class="frame" fill-rule="evenodd" d="M0.4 0.3L3.6 2.1L3.6 -3.4L0.4 -5.2Z M0.8 -1.4L3.2 0.0L3.2 -3.1L0.8 -4.5Z"/><path class="header" d="M3.0 -1.0L3.0 -0.9L3.0 -0.8L2.9 -0.8L2.8 -0.8L2.7 -0.9L2.7 -1.0L2.7 -1.0L2.8 -1.1L2.9 -1.1L3.0 -1.1L3.0 -1.0Z"/><path class="glass" d="M3.8 -0.2L6.2 1.2L6.2 -1.9L3.8 -3.3Z"/><path class="frame" fill-rule="evenodd" d="M3.5 1.4L6.6 3.3L6.6 -2.2L3.5 -4.0Z M3.8 -0.2L6.2 1.2L6.2 -1.9L3.8 -3.3Z"/><path class="header" d="M6.1 0.2L6.0 0.3L6.0 0.4L5.9 0.4L5.8 0.4L5.8 0.3L5.7 0.2L5.8 0.1L5.8 0.1L5.9 0.1L6.0 0.1L6.0 0.1Z"/><path class="goldline" d="M0.3 -5.4L7.1 -1.5"/><path class="goldline" d="M0.3 -5.2L7.1 -1.2"/></g>
   <text class="name" x="203.9" y="151.6" text-anchor="middle" dominant-baseline="middle" font-size="16">NAME</text>
 </svg>
   <span class="style-copy">
@@ -631,42 +448,7 @@
 <a class="style-card" href="#enclosure-quote" data-style-id="corner" data-style-name="Corner wraparound">
   <svg class="enclosure-svg" viewBox="0 0 320 480" aria-hidden="true">
   <g transform="translate(141.9 244.0) scale(17.4)">
-    <path class="pad" d="M0.6 -1.1L11.2 5.0L2.4 10.0L-8.1 3.9Z"/>
-    <path class="facade" d="M-6.8 3.7L2.2 8.9L2.2 0.7L-6.8 -4.5Z"/>
-    <path class="mullion" d="M-6.7 -0.8L2.0 4.2"/>
-    <path class="glass" d="M-3.4 0.7L-6.3 2.4L-6.3 -1.3L-3.4 -3.0Z"/>
-    <path class="side" fill-rule="evenodd" d="M-2.9 1.7L-6.8 3.9L-6.8 -3.2L-2.9 -5.4Z M-3.4 0.7L-6.3 2.4L-6.3 -1.3L-3.4 -3.0Z"/>
-    <path class="panel" d="M-2.9 1.7L1.0 4.0L1.0 -3.1L-2.9 -5.4Z"/>
-    <path class="frame" d="M-3.0 6.2L-2.8 6.1L-2.8 -1.0L-3.0 -0.9Z"/>
-    <path class="frame" d="M-2.8 6.1L-2.6 6.2L-2.6 -0.9L-2.8 -1.0Z"/>
-    <path class="frame" d="M-6.9 3.9L-6.8 3.8L-6.8 -3.3L-6.9 -3.2Z"/>
-    <path class="frame" d="M-6.8 3.8L-6.6 3.9L-6.6 -3.2L-6.8 -3.3Z"/>
-    <path class="frame" d="M0.8 4.0L1.0 3.9L1.0 -3.2L0.8 -3.1Z"/>
-    <path class="frame" d="M1.0 3.9L1.2 4.0L1.2 -3.1L1.0 -3.2Z"/>
-    <path class="frame" d="M-3.1 1.7L-2.9 1.6L-2.9 -5.5L-3.1 -5.4Z"/>
-    <path class="frame" d="M-2.9 1.6L-2.8 1.7L-2.8 -5.4L-2.9 -5.5Z"/>
-    <path class="roof" d="M-2.9 -5.6L1.3 -3.1L-2.8 -0.7L-7.0 -3.2Z"/>
-    <path class="frame" d="M-2.9 -5.3L1.3 -2.9L1.3 -3.1L-2.9 -5.6Z"/>
-    <path class="goldline" d="M-2.9 -5.6L1.3 -3.1"/>
-    <path class="side" d="M0.0 0.0L-2.9 1.7L-2.9 -5.4L0.0 -7.1Z"/>
-    <path class="glass" d="M3.7 1.0L8.1 3.6L8.1 -0.3L3.7 -2.8Z"/>
-    <path class="panel" fill-rule="evenodd" d="M0.0 0.0L8.8 5.1L8.8 -2.0L0.0 -7.1Z M3.7 1.0L8.1 3.6L8.1 -0.3L3.7 -2.8Z"/>
-    <path class="frame" d="M5.7 6.8L5.9 6.7L5.9 -0.4L5.7 -0.3Z"/>
-    <path class="frame" d="M5.9 6.7L6.1 6.8L6.1 -0.3L5.9 -0.4Z"/>
-    <path class="frame" d="M-3.1 1.7L-2.9 1.6L-2.9 -5.5L-3.1 -5.4Z"/>
-    <path class="frame" d="M-2.9 1.6L-2.8 1.7L-2.8 -5.4L-2.9 -5.5Z"/>
-    <path class="frame" d="M8.6 5.1L8.8 5.0L8.8 -2.1L8.6 -2.0Z"/>
-    <path class="frame" d="M8.8 5.0L9.0 5.1L9.0 -2.0L8.8 -2.1Z"/>
-    <path class="frame" d="M-0.2 0.0L0.0 -0.1L0.0 -7.2L-0.2 -7.1Z"/>
-    <path class="frame" d="M0.0 -0.1L0.2 0.0L0.2 -7.1L0.0 -7.2Z"/>
-    <path class="roof" d="M0.0 -7.3L9.1 -2.0L5.9 -0.1L-3.2 -5.4Z"/>
-    <path class="frame" d="M0.0 -7.0L9.1 -1.8L9.1 -2.0L0.0 -7.3Z"/>
-    <path class="goldline" d="M0.0 -7.3L9.1 -2.0"/>
-    <path class="header" d="M0.4 -5.5L8.5 -0.8L8.5 -1.8L0.4 -6.5Z"/>
-    <path class="glass" d="M-2.1 0.5L-0.4 1.4L-0.4 -1.5L-2.1 -2.4Z"/>
-    <path class="frame" fill-rule="evenodd" d="M-2.3 2.1L-0.2 3.3L-0.2 -1.8L-2.3 -3.1Z M-2.1 0.5L-0.4 1.4L-0.4 -1.5L-2.1 -2.4Z"/>
-    <path class="header" d="M-0.5 0.6L-0.5 0.7L-0.6 0.7L-0.6 0.7L-0.7 0.7L-0.8 0.7L-0.8 0.6L-0.8 0.5L-0.7 0.4L-0.6 0.4L-0.6 0.4L-0.5 0.5Z"/>
-  </g>
+    <path class="pad" d="M0.6 -1.1L11.2 5.0L2.4 10.0L-8.1 3.9Z"/><path class="facade" d="M-6.8 3.7L2.2 8.9L2.2 0.7L-6.8 -4.5Z"/><path class="mullion" d="M-6.7 -0.8L2.0 4.2"/><path class="glass" d="M-3.4 0.7L-6.3 2.4L-6.3 -1.3L-3.4 -3.0Z"/><path class="side" fill-rule="evenodd" d="M-2.9 1.7L-6.8 3.9L-6.8 -3.2L-2.9 -5.4Z M-3.4 0.7L-6.3 2.4L-6.3 -1.3L-3.4 -3.0Z"/><path class="panel" d="M-2.9 1.7L1.0 4.0L1.0 -3.1L-2.9 -5.4Z"/><path class="frame" d="M-3.0 6.2L-2.8 6.1L-2.8 -1.0L-3.0 -0.9Z"/><path class="frame" d="M-2.8 6.1L-2.6 6.2L-2.6 -0.9L-2.8 -1.0Z"/><path class="frame" d="M-6.9 3.9L-6.8 3.8L-6.8 -3.3L-6.9 -3.2Z"/><path class="frame" d="M-6.8 3.8L-6.6 3.9L-6.6 -3.2L-6.8 -3.3Z"/><path class="frame" d="M0.8 4.0L1.0 3.9L1.0 -3.2L0.8 -3.1Z"/><path class="frame" d="M1.0 3.9L1.2 4.0L1.2 -3.1L1.0 -3.2Z"/><path class="frame" d="M-3.1 1.7L-2.9 1.6L-2.9 -5.5L-3.1 -5.4Z"/><path class="frame" d="M-2.9 1.6L-2.8 1.7L-2.8 -5.4L-2.9 -5.5Z"/><path class="roof" d="M-2.9 -5.6L1.3 -3.1L-2.8 -0.7L-7.0 -3.2Z"/><path class="frame" d="M-2.9 -5.3L1.3 -2.9L1.3 -3.1L-2.9 -5.6Z"/><path class="goldline" d="M-2.9 -5.6L1.3 -3.1"/><path class="side" d="M0.0 0.0L-2.9 1.7L-2.9 -5.4L0.0 -7.1Z"/><path class="glass" d="M3.7 1.0L8.1 3.6L8.1 -0.3L3.7 -2.8Z"/><path class="panel" fill-rule="evenodd" d="M0.0 0.0L8.8 5.1L8.8 -2.0L0.0 -7.1Z M3.7 1.0L8.1 3.6L8.1 -0.3L3.7 -2.8Z"/><path class="frame" d="M5.7 6.8L5.9 6.7L5.9 -0.4L5.7 -0.3Z"/><path class="frame" d="M5.9 6.7L6.1 6.8L6.1 -0.3L5.9 -0.4Z"/><path class="frame" d="M-3.1 1.7L-2.9 1.6L-2.9 -5.5L-3.1 -5.4Z"/><path class="frame" d="M-2.9 1.6L-2.8 1.7L-2.8 -5.4L-2.9 -5.5Z"/><path class="frame" d="M8.6 5.1L8.8 5.0L8.8 -2.1L8.6 -2.0Z"/><path class="frame" d="M8.8 5.0L9.0 5.1L9.0 -2.0L8.8 -2.1Z"/><path class="frame" d="M-0.2 0.0L0.0 -0.1L0.0 -7.2L-0.2 -7.1Z"/><path class="frame" d="M0.0 -0.1L0.2 0.0L0.2 -7.1L0.0 -7.2Z"/><path class="roof" d="M0.0 -7.3L9.1 -2.0L5.9 -0.1L-3.2 -5.4Z"/><path class="frame" d="M0.0 -7.0L9.1 -1.8L9.1 -2.0L0.0 -7.3Z"/><path class="goldline" d="M0.0 -7.3L9.1 -2.0"/><path class="header" d="M0.4 -5.5L8.5 -0.8L8.5 -1.8L0.4 -6.5Z"/><path class="glass" d="M-2.1 0.5L-0.4 1.4L-0.4 -1.5L-2.1 -2.4Z"/><path class="frame" fill-rule="evenodd" d="M-2.3 2.1L-0.2 3.3L-0.2 -1.8L-2.3 -3.1Z M-2.1 0.5L-0.4 1.4L-0.4 -1.5L-2.1 -2.4Z"/><path class="header" d="M-0.5 0.6L-0.5 0.7L-0.6 0.7L-0.6 0.7L-0.7 0.7L-0.8 0.7L-0.8 0.6L-0.8 0.5L-0.7 0.4L-0.6 0.4L-0.6 0.4L-0.5 0.5Z"/></g>
   <text class="name" x="218.9" y="180.7" text-anchor="middle" dominant-baseline="middle" font-size="16">NAME</text>
 </svg>
   <span class="style-copy">
@@ -680,51 +462,7 @@
 <a class="style-card" href="#enclosure-quote" data-style-id="curtains" data-style-name="Awning with roll-down curtains">
   <svg class="enclosure-svg" viewBox="0 0 320 480" aria-hidden="true">
   <g transform="translate(90.8 255.5) scale(23.0)">
-    <path class="pad" d="M1.0 -1.2L11.2 4.6L6.1 7.6L-4.1 1.7Z"/>
-    <path class="facade" d="M-3.4 1.7L6.1 7.2L6.1 -1.4L-3.4 -6.9Z"/>
-    <path class="mullion" d="M-3.3 -2.9L5.9 2.4"/>
-    <path class="roof" d="M-3.1 -6.3L5.9 -1.1L9.1 -1.3L0.1 -6.5Z"/>
-    <path class="header" d="M0.3 -5.9L9.0 -0.8L9.0 -1.4L0.3 -6.4Z"/>
-    <path class="frame" d="M0.4 -4.7L2.3 -3.7L2.5 -4.4L0.7 -5.5Z"/>
-    <path class="frame" d="M0.6 -5.9L0.5 -5.7L0.3 -5.5L0.3 -5.3L0.2 -5.0L0.3 -4.8L0.3 -4.7L0.5 -4.6L0.6 -4.6L0.8 -4.8L0.9 -5.0L1.0 -5.2L1.0 -5.5L1.0 -5.7L0.9 -5.8L0.8 -5.9Z"/>
-    <path class="glass" d="M0.6 -5.6L0.5 -5.6L0.4 -5.4L0.4 -5.3L0.4 -5.1L0.4 -5.0L0.4 -4.9L0.5 -4.8L0.6 -4.9L0.7 -4.9L0.8 -5.1L0.8 -5.2L0.8 -5.4L0.8 -5.5L0.8 -5.6L0.7 -5.7Z"/>
-    <path class="header" d="M0.6 -5.4L0.6 -5.4L0.5 -5.3L0.5 -5.3L0.5 -5.2L0.5 -5.1L0.5 -5.1L0.6 -5.1L0.6 -5.1L0.6 -5.1L0.7 -5.2L0.7 -5.2L0.7 -5.3L0.7 -5.4L0.7 -5.4L0.6 -5.4Z"/>
-    <path class="frame" d="M1.4 -5.4L1.2 -5.3L1.1 -5.1L1.0 -4.8L1.0 -4.6L1.0 -4.4L1.1 -4.2L1.2 -4.2L1.4 -4.2L1.5 -4.3L1.6 -4.5L1.7 -4.8L1.7 -5.0L1.7 -5.3L1.6 -5.4L1.5 -5.5Z"/>
-    <path class="glass" d="M1.4 -5.2L1.3 -5.1L1.2 -5.0L1.1 -4.8L1.1 -4.7L1.1 -4.5L1.2 -4.4L1.3 -4.4L1.4 -4.4L1.5 -4.5L1.5 -4.6L1.6 -4.8L1.6 -4.9L1.6 -5.1L1.5 -5.2L1.5 -5.2Z"/>
-    <path class="header" d="M1.4 -5.0L1.3 -4.9L1.3 -4.9L1.3 -4.8L1.3 -4.8L1.3 -4.7L1.3 -4.6L1.3 -4.6L1.4 -4.6L1.4 -4.7L1.4 -4.7L1.5 -4.8L1.5 -4.9L1.5 -4.9L1.4 -5.0L1.4 -5.0Z"/>
-    <path class="frame" d="M2.3 -4.9L2.1 -4.8L2.0 -4.6L1.9 -4.3L1.9 -4.1L1.9 -3.9L2.0 -3.7L2.1 -3.6L2.3 -3.7L2.4 -3.8L2.5 -4.0L2.6 -4.3L2.6 -4.5L2.6 -4.7L2.5 -4.9L2.4 -5.0Z"/>
-    <path class="glass" d="M2.3 -4.7L2.2 -4.6L2.1 -4.5L2.0 -4.3L2.0 -4.2L2.0 -4.0L2.1 -3.9L2.2 -3.9L2.3 -3.9L2.3 -4.0L2.4 -4.1L2.5 -4.3L2.5 -4.4L2.5 -4.6L2.4 -4.7L2.3 -4.7Z"/>
-    <path class="header" d="M2.3 -4.5L2.2 -4.4L2.2 -4.4L2.2 -4.3L2.1 -4.2L2.2 -4.2L2.2 -4.1L2.2 -4.1L2.3 -4.1L2.3 -4.2L2.3 -4.2L2.3 -4.3L2.4 -4.4L2.3 -4.4L2.3 -4.5L2.3 -4.5Z"/>
-    <path class="frame" d="M2.6 -3.5L4.5 -2.4L4.7 -3.1L2.9 -4.2Z"/>
-    <path class="frame" d="M2.8 -4.6L2.7 -4.5L2.5 -4.3L2.5 -4.0L2.4 -3.8L2.5 -3.5L2.5 -3.4L2.7 -3.3L2.8 -3.4L3.0 -3.5L3.1 -3.7L3.2 -3.9L3.2 -4.2L3.2 -4.4L3.1 -4.6L3.0 -4.6Z"/>
-    <path class="glass" d="M2.8 -4.4L2.7 -4.3L2.6 -4.2L2.6 -4.0L2.6 -3.8L2.6 -3.7L2.6 -3.6L2.7 -3.6L2.8 -3.6L2.9 -3.7L3.0 -3.8L3.0 -4.0L3.0 -4.1L3.0 -4.2L3.0 -4.3L2.9 -4.4Z"/>
-    <path class="header" d="M2.8 -4.1L2.8 -4.1L2.7 -4.1L2.7 -4.0L2.7 -3.9L2.7 -3.9L2.7 -3.8L2.8 -3.8L2.8 -3.8L2.9 -3.8L2.9 -3.9L2.9 -4.0L2.9 -4.0L2.9 -4.1L2.9 -4.1L2.9 -4.2Z"/>
-    <path class="frame" d="M3.6 -4.2L3.4 -4.0L3.3 -3.8L3.2 -3.6L3.2 -3.3L3.2 -3.1L3.3 -2.9L3.4 -2.9L3.6 -2.9L3.7 -3.0L3.8 -3.3L3.9 -3.5L3.9 -3.8L3.9 -4.0L3.8 -4.1L3.7 -4.2Z"/>
-    <path class="glass" d="M3.6 -3.9L3.5 -3.8L3.4 -3.7L3.4 -3.6L3.3 -3.4L3.4 -3.3L3.4 -3.2L3.5 -3.1L3.6 -3.2L3.7 -3.2L3.7 -3.4L3.8 -3.5L3.8 -3.7L3.8 -3.8L3.7 -3.9L3.7 -3.9Z"/>
-    <path class="header" d="M3.6 -3.7L3.5 -3.7L3.5 -3.6L3.5 -3.5L3.5 -3.5L3.5 -3.4L3.5 -3.4L3.5 -3.4L3.6 -3.4L3.6 -3.4L3.6 -3.5L3.7 -3.5L3.7 -3.6L3.7 -3.7L3.6 -3.7L3.6 -3.7Z"/>
-    <path class="frame" d="M4.5 -3.6L4.3 -3.5L4.2 -3.3L4.1 -3.1L4.1 -2.8L4.1 -2.6L4.2 -2.4L4.3 -2.4L4.5 -2.4L4.6 -2.5L4.7 -2.7L4.8 -3.0L4.8 -3.2L4.8 -3.5L4.7 -3.6L4.6 -3.7Z"/>
-    <path class="glass" d="M4.5 -3.4L4.4 -3.3L4.3 -3.2L4.2 -3.0L4.2 -2.9L4.2 -2.8L4.3 -2.7L4.4 -2.6L4.5 -2.6L4.5 -2.7L4.6 -2.8L4.7 -3.0L4.7 -3.2L4.7 -3.3L4.6 -3.4L4.5 -3.4Z"/>
-    <path class="header" d="M4.5 -3.2L4.4 -3.2L4.4 -3.1L4.4 -3.0L4.4 -3.0L4.4 -2.9L4.4 -2.9L4.4 -2.8L4.5 -2.9L4.5 -2.9L4.5 -2.9L4.6 -3.0L4.6 -3.1L4.6 -3.1L4.5 -3.2L4.5 -3.2Z"/>
-    <path class="frame" d="M4.8 -2.2L5.9 -1.6L6.2 -2.3L5.1 -2.9Z"/>
-    <path class="frame" d="M5.0 -3.3L4.9 -3.2L4.8 -3.0L4.7 -2.7L4.6 -2.5L4.7 -2.3L4.8 -2.1L4.9 -2.0L5.0 -2.1L5.2 -2.2L5.3 -2.4L5.4 -2.7L5.4 -2.9L5.4 -3.1L5.3 -3.3L5.2 -3.4Z"/>
-    <path class="glass" d="M5.0 -3.1L4.9 -3.0L4.9 -2.9L4.8 -2.7L4.8 -2.6L4.8 -2.4L4.9 -2.3L4.9 -2.3L5.0 -2.3L5.1 -2.4L5.2 -2.5L5.2 -2.7L5.3 -2.8L5.2 -3.0L5.2 -3.1L5.1 -3.1Z"/>
-    <path class="header" d="M5.0 -2.9L5.0 -2.8L4.9 -2.8L4.9 -2.7L4.9 -2.6L4.9 -2.6L4.9 -2.5L5.0 -2.5L5.0 -2.5L5.1 -2.6L5.1 -2.6L5.1 -2.7L5.1 -2.8L5.1 -2.8L5.1 -2.9L5.1 -2.9Z"/>
-    <path class="frame" d="M5.4 -3.1L5.2 -3.0L5.1 -2.8L5.0 -2.5L5.0 -2.3L5.0 -2.0L5.1 -1.9L5.2 -1.8L5.4 -1.9L5.5 -2.0L5.7 -2.2L5.7 -2.5L5.8 -2.7L5.7 -2.9L5.7 -3.1L5.5 -3.1Z"/>
-    <path class="glass" d="M5.4 -2.9L5.3 -2.8L5.2 -2.7L5.2 -2.5L5.2 -2.4L5.2 -2.2L5.2 -2.1L5.3 -2.1L5.4 -2.1L5.5 -2.2L5.6 -2.3L5.6 -2.5L5.6 -2.6L5.6 -2.8L5.6 -2.9L5.5 -2.9Z"/>
-    <path class="header" d="M5.4 -2.7L5.4 -2.6L5.3 -2.6L5.3 -2.5L5.3 -2.4L5.3 -2.4L5.3 -2.3L5.4 -2.3L5.4 -2.3L5.4 -2.4L5.5 -2.4L5.5 -2.5L5.5 -2.5L5.5 -2.6L5.5 -2.7L5.4 -2.7Z"/>
-    <path class="frame" d="M5.9 -2.8L5.7 -2.7L5.6 -2.5L5.5 -2.2L5.5 -2.0L5.5 -1.8L5.6 -1.6L5.7 -1.5L5.9 -1.6L6.0 -1.7L6.2 -1.9L6.2 -2.2L6.3 -2.4L6.2 -2.6L6.2 -2.8L6.0 -2.9Z"/>
-    <path class="glass" d="M5.9 -2.6L5.8 -2.5L5.7 -2.4L5.7 -2.2L5.7 -2.1L5.7 -1.9L5.7 -1.8L5.8 -1.8L5.9 -1.8L6.0 -1.9L6.1 -2.0L6.1 -2.2L6.1 -2.3L6.1 -2.5L6.1 -2.6L6.0 -2.6Z"/>
-    <path class="header" d="M5.9 -2.4L5.8 -2.3L5.8 -2.3L5.8 -2.2L5.8 -2.1L5.8 -2.1L5.8 -2.0L5.8 -2.0L5.9 -2.0L5.9 -2.1L6.0 -2.1L6.0 -2.2L6.0 -2.3L6.0 -2.3L6.0 -2.4L5.9 -2.4Z"/>
-    <path class="glass" d="M6.2 3.4L8.6 4.7L8.6 -0.8L6.2 -2.1Z"/>
-    <path class="mullion" d="M6.2 3.4L6.2 -2.1"/>
-    <path class="mullion" d="M8.6 4.7L8.6 -0.8"/>
-    <path class="frame" d="M6.2 3.4L8.7 4.9L8.7 4.6L6.2 3.2Z"/>
-    <path class="zip" d="M7.4 3.9L7.4 -1.3"/>
-    <path class="frame" d="M0.0 0.1L0.1 0.0L0.1 -6.4L0.0 -6.3Z"/>
-    <path class="frame" d="M0.1 0.0L0.3 0.1L0.3 -6.3L0.1 -6.4Z"/>
-    <path class="frame" d="M8.7 5.1L8.9 5.0L8.9 -1.4L8.7 -1.3Z"/>
-    <path class="frame" d="M8.9 5.0L9.0 5.1L9.0 -1.3L8.9 -1.4Z"/>
-  </g>
+    <path class="pad" d="M1.0 -1.2L11.2 4.6L6.1 7.6L-4.1 1.7Z"/><path class="facade" d="M-3.4 1.7L6.1 7.2L6.1 -1.4L-3.4 -6.9Z"/><path class="mullion" d="M-3.3 -2.9L5.9 2.4"/><path class="roof" d="M-3.1 -6.3L5.9 -1.1L9.1 -1.3L0.1 -6.5Z"/><path class="header" d="M0.3 -5.9L9.0 -0.8L9.0 -1.4L0.3 -6.4Z"/><path class="frame" d="M0.4 -4.7L2.3 -3.7L2.5 -4.4L0.7 -5.5Z"/><path class="frame" d="M0.6 -5.9L0.5 -5.7L0.3 -5.5L0.3 -5.3L0.2 -5.0L0.3 -4.8L0.3 -4.7L0.5 -4.6L0.6 -4.6L0.8 -4.8L0.9 -5.0L1.0 -5.2L1.0 -5.5L1.0 -5.7L0.9 -5.8L0.8 -5.9Z"/><path class="glass" d="M0.6 -5.6L0.5 -5.6L0.4 -5.4L0.4 -5.3L0.4 -5.1L0.4 -5.0L0.4 -4.9L0.5 -4.8L0.6 -4.9L0.7 -4.9L0.8 -5.1L0.8 -5.2L0.8 -5.4L0.8 -5.5L0.8 -5.6L0.7 -5.7Z"/><path class="header" d="M0.6 -5.4L0.6 -5.4L0.5 -5.3L0.5 -5.3L0.5 -5.2L0.5 -5.1L0.5 -5.1L0.6 -5.1L0.6 -5.1L0.6 -5.1L0.7 -5.2L0.7 -5.2L0.7 -5.3L0.7 -5.4L0.7 -5.4L0.6 -5.4Z"/><path class="frame" d="M1.4 -5.4L1.2 -5.3L1.1 -5.1L1.0 -4.8L1.0 -4.6L1.0 -4.4L1.1 -4.2L1.2 -4.2L1.4 -4.2L1.5 -4.3L1.6 -4.5L1.7 -4.8L1.7 -5.0L1.7 -5.3L1.6 -5.4L1.5 -5.5Z"/><path class="glass" d="M1.4 -5.2L1.3 -5.1L1.2 -5.0L1.1 -4.8L1.1 -4.7L1.1 -4.5L1.2 -4.4L1.3 -4.4L1.4 -4.4L1.5 -4.5L1.5 -4.6L1.6 -4.8L1.6 -4.9L1.6 -5.1L1.5 -5.2L1.5 -5.2Z"/><path class="header" d="M1.4 -5.0L1.3 -4.9L1.3 -4.9L1.3 -4.8L1.3 -4.8L1.3 -4.7L1.3 -4.6L1.3 -4.6L1.4 -4.6L1.4 -4.7L1.4 -4.7L1.5 -4.8L1.5 -4.9L1.5 -4.9L1.4 -5.0L1.4 -5.0Z"/><path class="frame" d="M2.3 -4.9L2.1 -4.8L2.0 -4.6L1.9 -4.3L1.9 -4.1L1.9 -3.9L2.0 -3.7L2.1 -3.6L2.3 -3.7L2.4 -3.8L2.5 -4.0L2.6 -4.3L2.6 -4.5L2.6 -4.7L2.5 -4.9L2.4 -5.0Z"/><path class="glass" d="M2.3 -4.7L2.2 -4.6L2.1 -4.5L2.0 -4.3L2.0 -4.2L2.0 -4.0L2.1 -3.9L2.2 -3.9L2.3 -3.9L2.3 -4.0L2.4 -4.1L2.5 -4.3L2.5 -4.4L2.5 -4.6L2.4 -4.7L2.3 -4.7Z"/><path class="header" d="M2.3 -4.5L2.2 -4.4L2.2 -4.4L2.2 -4.3L2.1 -4.2L2.2 -4.2L2.2 -4.1L2.2 -4.1L2.3 -4.1L2.3 -4.2L2.3 -4.2L2.3 -4.3L2.4 -4.4L2.3 -4.4L2.3 -4.5L2.3 -4.5Z"/><path class="frame" d="M2.6 -3.5L4.5 -2.4L4.7 -3.1L2.9 -4.2Z"/><path class="frame" d="M2.8 -4.6L2.7 -4.5L2.5 -4.3L2.5 -4.0L2.4 -3.8L2.5 -3.5L2.5 -3.4L2.7 -3.3L2.8 -3.4L3.0 -3.5L3.1 -3.7L3.2 -3.9L3.2 -4.2L3.2 -4.4L3.1 -4.6L3.0 -4.6Z"/><path class="glass" d="M2.8 -4.4L2.7 -4.3L2.6 -4.2L2.6 -4.0L2.6 -3.8L2.6 -3.7L2.6 -3.6L2.7 -3.6L2.8 -3.6L2.9 -3.7L3.0 -3.8L3.0 -4.0L3.0 -4.1L3.0 -4.2L3.0 -4.3L2.9 -4.4Z"/><path class="header" d="M2.8 -4.1L2.8 -4.1L2.7 -4.1L2.7 -4.0L2.7 -3.9L2.7 -3.9L2.7 -3.8L2.8 -3.8L2.8 -3.8L2.9 -3.8L2.9 -3.9L2.9 -4.0L2.9 -4.0L2.9 -4.1L2.9 -4.1L2.9 -4.2Z"/><path class="frame" d="M3.6 -4.2L3.4 -4.0L3.3 -3.8L3.2 -3.6L3.2 -3.3L3.2 -3.1L3.3 -2.9L3.4 -2.9L3.6 -2.9L3.7 -3.0L3.8 -3.3L3.9 -3.5L3.9 -3.8L3.9 -4.0L3.8 -4.1L3.7 -4.2Z"/><path class="glass" d="M3.6 -3.9L3.5 -3.8L3.4 -3.7L3.4 -3.6L3.3 -3.4L3.4 -3.3L3.4 -3.2L3.5 -3.1L3.6 -3.2L3.7 -3.2L3.7 -3.4L3.8 -3.5L3.8 -3.7L3.8 -3.8L3.7 -3.9L3.7 -3.9Z"/><path class="header" d="M3.6 -3.7L3.5 -3.7L3.5 -3.6L3.5 -3.5L3.5 -3.5L3.5 -3.4L3.5 -3.4L3.5 -3.4L3.6 -3.4L3.6 -3.4L3.6 -3.5L3.7 -3.5L3.7 -3.6L3.7 -3.7L3.6 -3.7L3.6 -3.7Z"/><path class="frame" d="M4.5 -3.6L4.3 -3.5L4.2 -3.3L4.1 -3.1L4.1 -2.8L4.1 -2.6L4.2 -2.4L4.3 -2.4L4.5 -2.4L4.6 -2.5L4.7 -2.7L4.8 -3.0L4.8 -3.2L4.8 -3.5L4.7 -3.6L4.6 -3.7Z"/><path class="glass" d="M4.5 -3.4L4.4 -3.3L4.3 -3.2L4.2 -3.0L4.2 -2.9L4.2 -2.8L4.3 -2.7L4.4 -2.6L4.5 -2.6L4.5 -2.7L4.6 -2.8L4.7 -3.0L4.7 -3.2L4.7 -3.3L4.6 -3.4L4.5 -3.4Z"/><path class="header" d="M4.5 -3.2L4.4 -3.2L4.4 -3.1L4.4 -3.0L4.4 -3.0L4.4 -2.9L4.4 -2.9L4.4 -2.8L4.5 -2.9L4.5 -2.9L4.5 -2.9L4.6 -3.0L4.6 -3.1L4.6 -3.1L4.5 -3.2L4.5 -3.2Z"/><path class="frame" d="M4.8 -2.2L5.9 -1.6L6.2 -2.3L5.1 -2.9Z"/><path class="frame" d="M5.0 -3.3L4.9 -3.2L4.8 -3.0L4.7 -2.7L4.6 -2.5L4.7 -2.3L4.8 -2.1L4.9 -2.0L5.0 -2.1L5.2 -2.2L5.3 -2.4L5.4 -2.7L5.4 -2.9L5.4 -3.1L5.3 -3.3L5.2 -3.4Z"/><path class="glass" d="M5.0 -3.1L4.9 -3.0L4.9 -2.9L4.8 -2.7L4.8 -2.6L4.8 -2.4L4.9 -2.3L4.9 -2.3L5.0 -2.3L5.1 -2.4L5.2 -2.5L5.2 -2.7L5.3 -2.8L5.2 -3.0L5.2 -3.1L5.1 -3.1Z"/><path class="header" d="M5.0 -2.9L5.0 -2.8L4.9 -2.8L4.9 -2.7L4.9 -2.6L4.9 -2.6L4.9 -2.5L5.0 -2.5L5.0 -2.5L5.1 -2.6L5.1 -2.6L5.1 -2.7L5.1 -2.8L5.1 -2.8L5.1 -2.9L5.1 -2.9Z"/><path class="frame" d="M5.4 -3.1L5.2 -3.0L5.1 -2.8L5.0 -2.5L5.0 -2.3L5.0 -2.0L5.1 -1.9L5.2 -1.8L5.4 -1.9L5.5 -2.0L5.7 -2.2L5.7 -2.5L5.8 -2.7L5.7 -2.9L5.7 -3.1L5.5 -3.1Z"/><path class="glass" d="M5.4 -2.9L5.3 -2.8L5.2 -2.7L5.2 -2.5L5.2 -2.4L5.2 -2.2L5.2 -2.1L5.3 -2.1L5.4 -2.1L5.5 -2.2L5.6 -2.3L5.6 -2.5L5.6 -2.6L5.6 -2.8L5.6 -2.9L5.5 -2.9Z"/><path class="header" d="M5.4 -2.7L5.4 -2.6L5.3 -2.6L5.3 -2.5L5.3 -2.4L5.3 -2.4L5.3 -2.3L5.4 -2.3L5.4 -2.3L5.4 -2.4L5.5 -2.4L5.5 -2.5L5.5 -2.5L5.5 -2.6L5.5 -2.7L5.4 -2.7Z"/><path class="frame" d="M5.9 -2.8L5.7 -2.7L5.6 -2.5L5.5 -2.2L5.5 -2.0L5.5 -1.8L5.6 -1.6L5.7 -1.5L5.9 -1.6L6.0 -1.7L6.2 -1.9L6.2 -2.2L6.3 -2.4L6.2 -2.6L6.2 -2.8L6.0 -2.9Z"/><path class="glass" d="M5.9 -2.6L5.8 -2.5L5.7 -2.4L5.7 -2.2L5.7 -2.1L5.7 -1.9L5.7 -1.8L5.8 -1.8L5.9 -1.8L6.0 -1.9L6.1 -2.0L6.1 -2.2L6.1 -2.3L6.1 -2.5L6.1 -2.6L6.0 -2.6Z"/><path class="header" d="M5.9 -2.4L5.8 -2.3L5.8 -2.3L5.8 -2.2L5.8 -2.1L5.8 -2.1L5.8 -2.0L5.8 -2.0L5.9 -2.0L5.9 -2.1L6.0 -2.1L6.0 -2.2L6.0 -2.3L6.0 -2.3L6.0 -2.4L5.9 -2.4Z"/><path class="glass" d="M6.2 3.4L8.6 4.7L8.6 -0.8L6.2 -2.1Z"/><path class="mullion" d="M6.2 3.4L6.2 -2.1"/><path class="mullion" d="M8.6 4.7L8.6 -0.8"/><path class="frame" d="M6.2 3.4L8.7 4.9L8.7 4.6L6.2 3.2Z"/><path class="zip" d="M7.4 3.9L7.4 -1.3"/><path class="frame" d="M0.0 0.1L0.1 0.0L0.1 -6.4L0.0 -6.3Z"/><path class="frame" d="M0.1 0.0L0.3 0.1L0.3 -6.3L0.1 -6.4Z"/><path class="frame" d="M8.7 5.1L8.9 5.0L8.9 -1.4L8.7 -1.3Z"/><path class="frame" d="M8.9 5.0L9.0 5.1L9.0 -1.3L8.9 -1.4Z"/></g>
   <text class="name" x="198.3" y="171.6" text-anchor="middle" dominant-baseline="middle" font-size="16">NAME</text>
 </svg>
   <span class="style-copy">
@@ -736,44 +474,7 @@
 <a class="style-card" href="#enclosure-quote" data-style-id="zipper" data-style-name="Zippered vinyl panels">
   <svg class="enclosure-svg" viewBox="0 0 320 480" aria-hidden="true">
   <g transform="translate(99.3 249.1) scale(23.4)">
-    <path class="pad" d="M0.8 -1.0L10.2 4.4L5.3 7.3L-4.2 1.8Z"/>
-    <path class="facade" d="M-3.5 1.7L5.4 6.8L5.4 -1.4L-3.5 -6.5Z"/>
-    <path class="mullion" d="M-3.3 -2.7L5.2 2.2"/>
-    <path class="glass" d="M-0.2 -0.6L-2.9 0.9L-2.9 -3.7L-0.2 -5.2Z"/>
-    <path class="side" fill-rule="evenodd" d="M0.0 0.0L-3.1 1.8L-3.1 -5.4L0.0 -7.2Z M-0.2 -0.6L-2.9 0.9L-2.9 -3.7L-0.2 -5.2Z"/>
-    <path class="glass" d="M0.4 -0.2L7.9 4.1L7.9 -0.9L0.4 -5.2Z"/>
-    <path class="panel" fill-rule="evenodd" d="M0.0 0.0L8.3 4.8L8.3 -2.4L0.0 -7.2Z M0.4 -0.2L7.9 4.1L7.9 -0.9L0.4 -5.2Z"/>
-    <path class="header" d="M2.6 0.8L2.9 1.0L2.9 0.7L2.6 0.5Z"/>
-    <path class="header" d="M2.6 0.2L2.9 0.4L2.9 0.1L2.6 -0.1Z"/>
-    <path class="header" d="M2.6 -0.3L2.9 -0.2L2.9 -0.5L2.6 -0.6Z"/>
-    <path class="header" d="M2.6 -0.9L2.9 -0.7L2.9 -1.0L2.6 -1.2Z"/>
-    <path class="header" d="M2.6 -1.5L2.9 -1.3L2.9 -1.6L2.6 -1.7Z"/>
-    <path class="header" d="M2.6 -2.0L2.9 -1.8L2.9 -2.1L2.6 -2.3Z"/>
-    <path class="header" d="M2.6 -2.6L2.9 -2.4L2.9 -2.7L2.6 -2.9Z"/>
-    <path class="header" d="M2.6 -3.1L2.9 -3.0L2.9 -3.2L2.6 -3.4Z"/>
-    <path class="header" d="M2.7 -1.3L3.0 -1.1L3.0 -1.7L2.7 -1.9Z"/>
-    <path class="header" d="M5.3 2.4L5.6 2.5L5.6 2.2L5.3 2.1Z"/>
-    <path class="header" d="M5.3 1.8L5.6 2.0L5.6 1.7L5.3 1.5Z"/>
-    <path class="header" d="M5.3 1.2L5.6 1.4L5.6 1.1L5.3 1.0Z"/>
-    <path class="header" d="M5.3 0.7L5.6 0.9L5.6 0.6L5.3 0.4Z"/>
-    <path class="header" d="M5.3 0.1L5.6 0.3L5.6 0.0L5.3 -0.2Z"/>
-    <path class="header" d="M5.3 -0.4L5.6 -0.3L5.6 -0.5L5.3 -0.7Z"/>
-    <path class="header" d="M5.3 -1.0L5.6 -0.8L5.6 -1.1L5.3 -1.3Z"/>
-    <path class="header" d="M5.3 -1.5L5.6 -1.4L5.6 -1.7L5.3 -1.8Z"/>
-    <path class="header" d="M5.4 0.3L5.8 0.5L5.8 -0.1L5.4 -0.3Z"/>
-    <path class="frame" d="M5.1 6.6L5.2 6.5L5.2 -0.7L5.1 -0.6Z"/>
-    <path class="frame" d="M5.2 6.5L5.3 6.6L5.3 -0.6L5.2 -0.7Z"/>
-    <path class="frame" d="M-3.3 1.8L-3.1 1.7L-3.1 -5.5L-3.3 -5.4Z"/>
-    <path class="frame" d="M-3.1 1.7L-3.0 1.8L-3.0 -5.4L-3.1 -5.5Z"/>
-    <path class="frame" d="M8.2 4.8L8.3 4.7L8.3 -2.5L8.2 -2.4Z"/>
-    <path class="frame" d="M8.3 4.7L8.5 4.8L8.5 -2.4L8.3 -2.5Z"/>
-    <path class="frame" d="M-0.1 0.0L0.0 -0.1L0.0 -7.3L-0.1 -7.2Z"/>
-    <path class="frame" d="M0.0 -0.1L0.1 0.0L0.1 -7.2L0.0 -7.3Z"/>
-    <path class="roof" d="M0.0 -7.4L8.6 -2.4L5.2 -0.4L-3.4 -5.4Z"/>
-    <path class="frame" d="M0.0 -7.2L8.6 -2.2L8.6 -2.4L0.0 -7.4Z"/>
-    <path class="goldline" d="M0.0 -7.4L8.6 -2.4"/>
-    <path class="header" d="M0.3 -5.7L8.0 -1.3L8.0 -2.2L0.3 -6.6Z"/>
-  </g>
+    <path class="pad" d="M0.8 -1.0L10.2 4.4L5.3 7.3L-4.2 1.8Z"/><path class="facade" d="M-3.5 1.7L5.4 6.8L5.4 -1.4L-3.5 -6.5Z"/><path class="mullion" d="M-3.3 -2.7L5.2 2.2"/><path class="glass" d="M-0.2 -0.6L-2.9 0.9L-2.9 -3.7L-0.2 -5.2Z"/><path class="side" fill-rule="evenodd" d="M0.0 0.0L-3.1 1.8L-3.1 -5.4L0.0 -7.2Z M-0.2 -0.6L-2.9 0.9L-2.9 -3.7L-0.2 -5.2Z"/><path class="glass" d="M0.4 -0.2L7.9 4.1L7.9 -0.9L0.4 -5.2Z"/><path class="panel" fill-rule="evenodd" d="M0.0 0.0L8.3 4.8L8.3 -2.4L0.0 -7.2Z M0.4 -0.2L7.9 4.1L7.9 -0.9L0.4 -5.2Z"/><path class="header" d="M2.6 0.8L2.9 1.0L2.9 0.7L2.6 0.5Z"/><path class="header" d="M2.6 0.2L2.9 0.4L2.9 0.1L2.6 -0.1Z"/><path class="header" d="M2.6 -0.3L2.9 -0.2L2.9 -0.5L2.6 -0.6Z"/><path class="header" d="M2.6 -0.9L2.9 -0.7L2.9 -1.0L2.6 -1.2Z"/><path class="header" d="M2.6 -1.5L2.9 -1.3L2.9 -1.6L2.6 -1.7Z"/><path class="header" d="M2.6 -2.0L2.9 -1.8L2.9 -2.1L2.6 -2.3Z"/><path class="header" d="M2.6 -2.6L2.9 -2.4L2.9 -2.7L2.6 -2.9Z"/><path class="header" d="M2.6 -3.1L2.9 -3.0L2.9 -3.2L2.6 -3.4Z"/><path class="header" d="M2.7 -1.3L3.0 -1.1L3.0 -1.7L2.7 -1.9Z"/><path class="header" d="M5.3 2.4L5.6 2.5L5.6 2.2L5.3 2.1Z"/><path class="header" d="M5.3 1.8L5.6 2.0L5.6 1.7L5.3 1.5Z"/><path class="header" d="M5.3 1.2L5.6 1.4L5.6 1.1L5.3 1.0Z"/><path class="header" d="M5.3 0.7L5.6 0.9L5.6 0.6L5.3 0.4Z"/><path class="header" d="M5.3 0.1L5.6 0.3L5.6 0.0L5.3 -0.2Z"/><path class="header" d="M5.3 -0.4L5.6 -0.3L5.6 -0.5L5.3 -0.7Z"/><path class="header" d="M5.3 -1.0L5.6 -0.8L5.6 -1.1L5.3 -1.3Z"/><path class="header" d="M5.3 -1.5L5.6 -1.4L5.6 -1.7L5.3 -1.8Z"/><path class="header" d="M5.4 0.3L5.8 0.5L5.8 -0.1L5.4 -0.3Z"/><path class="frame" d="M5.1 6.6L5.2 6.5L5.2 -0.7L5.1 -0.6Z"/><path class="frame" d="M5.2 6.5L5.3 6.6L5.3 -0.6L5.2 -0.7Z"/><path class="frame" d="M-3.3 1.8L-3.1 1.7L-3.1 -5.5L-3.3 -5.4Z"/><path class="frame" d="M-3.1 1.7L-3.0 1.8L-3.0 -5.4L-3.1 -5.5Z"/><path class="frame" d="M8.2 4.8L8.3 4.7L8.3 -2.5L8.2 -2.4Z"/><path class="frame" d="M8.3 4.7L8.5 4.8L8.5 -2.4L8.3 -2.5Z"/><path class="frame" d="M-0.1 0.0L0.0 -0.1L0.0 -7.3L-0.1 -7.2Z"/><path class="frame" d="M0.0 -0.1L0.1 0.0L0.1 -7.2L0.0 -7.3Z"/><path class="roof" d="M0.0 -7.4L8.6 -2.4L5.2 -0.4L-3.4 -5.4Z"/><path class="frame" d="M0.0 -7.2L8.6 -2.2L8.6 -2.4L0.0 -7.4Z"/><path class="goldline" d="M0.0 -7.4L8.6 -2.4"/><path class="header" d="M0.3 -5.7L8.0 -1.3L8.0 -2.2L0.3 -6.6Z"/></g>
   <text class="name" x="196.4" y="156.3" text-anchor="middle" dominant-baseline="middle" font-size="16">NAME</text>
 </svg>
   <span class="style-copy">
@@ -785,43 +486,7 @@
 <a class="style-card" href="#enclosure-quote" data-style-id="poly" data-style-name="Polycarbonate panels">
   <svg class="enclosure-svg" viewBox="0 0 320 480" aria-hidden="true">
   <g transform="translate(120.6 243.3) scale(21.7)">
-    <path class="pad" d="M0.7 -1.1L10.0 4.3L3.8 7.8L-5.5 2.4Z"/>
-    <path class="facade" d="M-4.7 2.4L3.9 7.3L3.9 -0.9L-4.7 -5.8Z"/>
-    <path class="mullion" d="M-4.5 -2.0L3.7 2.7"/>
-    <path class="glass" d="M-0.3 -0.5L-4.0 1.6L-4.0 -3.0L-0.3 -5.1Z"/>
-    <path class="side" fill-rule="evenodd" d="M0.0 0.0L-4.3 2.5L-4.3 -4.7L0.0 -7.2Z M-0.3 -0.5L-4.0 1.6L-4.0 -3.0L-0.3 -5.1Z"/>
-    <path class="glass" d="M0.5 -0.3L7.5 3.7L7.5 -1.0L0.5 -5.1Z"/>
-    <path class="panel" fill-rule="evenodd" d="M0.0 0.0L8.0 4.6L8.0 -2.6L0.0 -7.2Z M0.5 -0.3L7.5 3.7L7.5 -1.0L0.5 -5.1Z"/>
-    <path class="mullion" d="M2.7 1.0L2.7 -3.8"/>
-    <path class="mullion" d="M5.3 2.5L5.3 -2.3"/>
-    <path class="mullion" d="M0.5 -2.7L7.5 1.3"/>
-    <path class="rib" d="M0.5 -0.9L7.5 3.2L7.5 3.0L0.5 -1.1Z"/>
-    <path class="rib" d="M0.5 -1.6L7.5 2.5L7.5 2.3L0.5 -1.7Z"/>
-    <path class="rib" d="M0.5 -2.3L7.5 1.8L7.5 1.6L0.5 -2.4Z"/>
-    <path class="rib" d="M0.5 -2.9L7.5 1.1L7.5 0.9L0.5 -3.1Z"/>
-    <path class="rib" d="M0.5 -3.6L7.5 0.4L7.5 0.3L0.5 -3.8Z"/>
-    <path class="rib" d="M0.5 -4.3L7.5 -0.2L7.5 -0.4L0.5 -4.5Z"/>
-    <path class="rib" d="M-0.3 -1.2L-4.0 0.9L-4.0 0.7L-0.3 -1.4Z"/>
-    <path class="rib" d="M-0.3 -2.0L-4.0 0.1L-4.0 0.0L-0.3 -2.1Z"/>
-    <path class="rib" d="M-0.3 -2.7L-4.0 -0.6L-4.0 -0.8L-0.3 -2.9Z"/>
-    <path class="rib" d="M-0.3 -3.5L-4.0 -1.4L-4.0 -1.6L-0.3 -3.7Z"/>
-    <path class="rib" d="M-0.3 -4.3L-4.0 -2.2L-4.0 -2.3L-0.3 -4.4Z"/>
-    <path class="frame" d="M3.3 7.1L3.6 6.9L3.6 -0.3L3.3 -0.1Z"/>
-    <path class="frame" d="M3.6 6.9L4.0 7.1L4.0 -0.1L3.6 -0.3Z"/>
-    <path class="frame" d="M-4.7 2.5L-4.3 2.3L-4.3 -4.9L-4.7 -4.7Z"/>
-    <path class="frame" d="M-4.3 2.3L-4.0 2.5L-4.0 -4.7L-4.3 -4.9Z"/>
-    <path class="frame" d="M7.6 4.6L8.0 4.4L8.0 -2.8L7.6 -2.6Z"/>
-    <path class="frame" d="M8.0 4.4L8.3 4.6L8.3 -2.6L8.0 -2.8Z"/>
-    <path class="frame" d="M-0.3 0.0L0.0 -0.2L0.0 -7.4L-0.3 -7.2Z"/>
-    <path class="frame" d="M0.0 -0.2L0.3 0.0L0.3 -7.2L0.0 -7.4Z"/>
-    <path class="roof" d="M0.0 -7.4L8.3 -2.6L3.6 0.1L-4.7 -4.7Z"/>
-    <path class="frame" d="M0.0 -7.2L8.3 -2.4L8.3 -2.6L0.0 -7.4Z"/>
-    <path class="goldline" d="M0.0 -7.4L8.3 -2.6"/>
-    <path class="header" d="M0.3 -5.6L7.6 -1.3L7.6 -2.4L0.3 -6.6Z"/>
-    <path class="glass" d="M3.4 0.2L4.6 0.9L4.6 -1.9L3.4 -2.6Z"/>
-    <path class="frame" fill-rule="evenodd" d="M3.2 1.8L4.8 2.8L4.8 -2.3L3.2 -3.2Z M3.4 0.2L4.6 0.9L4.6 -1.9L3.4 -2.6Z"/>
-    <path class="header" d="M4.6 0.1L4.6 0.2L4.5 0.3L4.4 0.3L4.3 0.3L4.3 0.2L4.3 0.1L4.3 0.1L4.3 0.0L4.4 0.0L4.5 0.0L4.6 0.1Z"/>
-  </g>
+    <path class="pad" d="M0.7 -1.1L10.0 4.3L3.8 7.8L-5.5 2.4Z"/><path class="facade" d="M-4.7 2.4L3.9 7.3L3.9 -0.9L-4.7 -5.8Z"/><path class="mullion" d="M-4.5 -2.0L3.7 2.7"/><path class="glass" d="M-0.3 -0.5L-4.0 1.6L-4.0 -3.0L-0.3 -5.1Z"/><path class="side" fill-rule="evenodd" d="M0.0 0.0L-4.3 2.5L-4.3 -4.7L0.0 -7.2Z M-0.3 -0.5L-4.0 1.6L-4.0 -3.0L-0.3 -5.1Z"/><path class="glass" d="M0.5 -0.3L7.5 3.7L7.5 -1.0L0.5 -5.1Z"/><path class="panel" fill-rule="evenodd" d="M0.0 0.0L8.0 4.6L8.0 -2.6L0.0 -7.2Z M0.5 -0.3L7.5 3.7L7.5 -1.0L0.5 -5.1Z"/><path class="mullion" d="M2.7 1.0L2.7 -3.8"/><path class="mullion" d="M5.3 2.5L5.3 -2.3"/><path class="mullion" d="M0.5 -2.7L7.5 1.3"/><path class="rib" d="M0.5 -0.9L7.5 3.2L7.5 3.0L0.5 -1.1Z"/><path class="rib" d="M0.5 -1.6L7.5 2.5L7.5 2.3L0.5 -1.7Z"/><path class="rib" d="M0.5 -2.3L7.5 1.8L7.5 1.6L0.5 -2.4Z"/><path class="rib" d="M0.5 -2.9L7.5 1.1L7.5 0.9L0.5 -3.1Z"/><path class="rib" d="M0.5 -3.6L7.5 0.4L7.5 0.3L0.5 -3.8Z"/><path class="rib" d="M0.5 -4.3L7.5 -0.2L7.5 -0.4L0.5 -4.5Z"/><path class="rib" d="M-0.3 -1.2L-4.0 0.9L-4.0 0.7L-0.3 -1.4Z"/><path class="rib" d="M-0.3 -2.0L-4.0 0.1L-4.0 0.0L-0.3 -2.1Z"/><path class="rib" d="M-0.3 -2.7L-4.0 -0.6L-4.0 -0.8L-0.3 -2.9Z"/><path class="rib" d="M-0.3 -3.5L-4.0 -1.4L-4.0 -1.6L-0.3 -3.7Z"/><path class="rib" d="M-0.3 -4.3L-4.0 -2.2L-4.0 -2.3L-0.3 -4.4Z"/><path class="frame" d="M3.3 7.1L3.6 6.9L3.6 -0.3L3.3 -0.1Z"/><path class="frame" d="M3.6 6.9L4.0 7.1L4.0 -0.1L3.6 -0.3Z"/><path class="frame" d="M-4.7 2.5L-4.3 2.3L-4.3 -4.9L-4.7 -4.7Z"/><path class="frame" d="M-4.3 2.3L-4.0 2.5L-4.0 -4.7L-4.3 -4.9Z"/><path class="frame" d="M7.6 4.6L8.0 4.4L8.0 -2.8L7.6 -2.6Z"/><path class="frame" d="M8.0 4.4L8.3 4.6L8.3 -2.6L8.0 -2.8Z"/><path class="frame" d="M-0.3 0.0L0.0 -0.2L0.0 -7.4L-0.3 -7.2Z"/><path class="frame" d="M0.0 -0.2L0.3 0.0L0.3 -7.2L0.0 -7.4Z"/><path class="roof" d="M0.0 -7.4L8.3 -2.6L3.6 0.1L-4.7 -4.7Z"/><path class="frame" d="M0.0 -7.2L8.3 -2.4L8.3 -2.6L0.0 -7.4Z"/><path class="goldline" d="M0.0 -7.4L8.3 -2.6"/><path class="header" d="M0.3 -5.6L7.6 -1.3L7.6 -2.4L0.3 -6.6Z"/><path class="glass" d="M3.4 0.2L4.6 0.9L4.6 -1.9L3.4 -2.6Z"/><path class="frame" fill-rule="evenodd" d="M3.2 1.8L4.8 2.8L4.8 -2.3L3.2 -3.2Z M3.4 0.2L4.6 0.9L4.6 -1.9L3.4 -2.6Z"/><path class="header" d="M4.6 0.1L4.6 0.2L4.5 0.3L4.4 0.3L4.3 0.3L4.3 0.2L4.3 0.1L4.3 0.1L4.3 0.0L4.4 0.0L4.5 0.0L4.6 0.1Z"/></g>
   <text class="name" x="206.9" y="157.3" text-anchor="middle" dominant-baseline="middle" font-size="16">NAME</text>
 </svg>
   <span class="style-copy">
@@ -833,30 +498,7 @@
 <a class="style-card" href="#enclosure-quote" data-style-id="acrylic" data-style-name="Acrylic glass-look">
   <svg class="enclosure-svg" viewBox="0 0 320 480" aria-hidden="true">
   <g transform="translate(119.8 249.3) scale(23.2)">
-    <path class="pad" d="M0.7 -1.1L9.4 4.0L3.6 7.3L-5.1 2.2Z"/>
-    <path class="facade" d="M-4.4 2.2L3.7 6.8L3.7 -1.4L-4.4 -6.0Z"/>
-    <path class="mullion" d="M-4.2 -2.2L3.5 2.2"/>
-    <path class="glass" d="M-0.3 -0.5L-3.7 1.4L-3.7 -3.2L-0.3 -5.1Z"/>
-    <path class="side" fill-rule="evenodd" d="M0.0 0.0L-4.0 2.3L-4.0 -4.9L0.0 -7.2Z M-0.3 -0.5L-3.7 1.4L-3.7 -3.2L-0.3 -5.1Z"/>
-    <path class="glass" d="M0.3 -0.2L7.1 3.8L7.1 -1.5L0.3 -5.4Z"/>
-    <path class="panel" fill-rule="evenodd" d="M0.0 0.0L7.4 4.3L7.4 -2.9L0.0 -7.2Z M0.3 -0.2L7.1 3.8L7.1 -1.5L0.3 -5.4Z"/>
-    <path class="mullion" d="M3.7 1.8L3.7 -3.5"/>
-    <path class="frame" d="M3.4 6.6L3.5 6.5L3.5 -0.7L3.4 -0.6Z"/>
-    <path class="frame" d="M3.5 6.5L3.6 6.6L3.6 -0.6L3.5 -0.7Z"/>
-    <path class="frame" d="M-4.1 2.3L-4.0 2.2L-4.0 -5.0L-4.1 -4.9Z"/>
-    <path class="frame" d="M-4.0 2.2L-3.9 2.3L-3.9 -4.9L-4.0 -5.0Z"/>
-    <path class="frame" d="M7.3 4.3L7.4 4.2L7.4 -3.0L7.3 -2.9Z"/>
-    <path class="frame" d="M7.4 4.2L7.6 4.3L7.6 -2.9L7.4 -3.0Z"/>
-    <path class="frame" d="M-0.1 0.0L0.0 -0.1L0.0 -7.3L-0.1 -7.2Z"/>
-    <path class="frame" d="M0.0 -0.1L0.1 0.0L0.1 -7.2L0.0 -7.3Z"/>
-    <path class="roof" d="M0.0 -7.4L7.8 -2.9L3.5 -0.4L-4.3 -4.9Z"/>
-    <path class="frame" d="M0.0 -7.2L7.8 -2.7L7.8 -2.9L0.0 -7.4Z"/>
-    <path class="goldline" d="M0.0 -7.4L7.8 -2.9"/>
-    <path class="header" d="M0.3 -5.6L7.1 -1.6L7.1 -2.6L0.3 -6.6Z"/>
-    <path class="glass" d="M3.2 0.1L4.3 0.8L4.3 -2.1L3.2 -2.7Z"/>
-    <path class="frame" fill-rule="evenodd" d="M3.0 1.7L4.5 2.6L4.5 -2.5L3.0 -3.3Z M3.2 0.1L4.3 0.8L4.3 -2.1L3.2 -2.7Z"/>
-    <path class="header" d="M4.3 0.0L4.3 0.1L4.2 0.1L4.1 0.1L4.1 0.1L4.0 0.1L4.0 0.0L4.0 -0.1L4.1 -0.2L4.1 -0.2L4.2 -0.2L4.3 -0.1Z"/>
-  </g>
+    <path class="pad" d="M0.7 -1.1L9.4 4.0L3.6 7.3L-5.1 2.2Z"/><path class="facade" d="M-4.4 2.2L3.7 6.8L3.7 -1.4L-4.4 -6.0Z"/><path class="mullion" d="M-4.2 -2.2L3.5 2.2"/><path class="glass" d="M-0.3 -0.5L-3.7 1.4L-3.7 -3.2L-0.3 -5.1Z"/><path class="side" fill-rule="evenodd" d="M0.0 0.0L-4.0 2.3L-4.0 -4.9L0.0 -7.2Z M-0.3 -0.5L-3.7 1.4L-3.7 -3.2L-0.3 -5.1Z"/><path class="glass" d="M0.3 -0.2L7.1 3.8L7.1 -1.5L0.3 -5.4Z"/><path class="panel" fill-rule="evenodd" d="M0.0 0.0L7.4 4.3L7.4 -2.9L0.0 -7.2Z M0.3 -0.2L7.1 3.8L7.1 -1.5L0.3 -5.4Z"/><path class="mullion" d="M3.7 1.8L3.7 -3.5"/><path class="frame" d="M3.4 6.6L3.5 6.5L3.5 -0.7L3.4 -0.6Z"/><path class="frame" d="M3.5 6.5L3.6 6.6L3.6 -0.6L3.5 -0.7Z"/><path class="frame" d="M-4.1 2.3L-4.0 2.2L-4.0 -5.0L-4.1 -4.9Z"/><path class="frame" d="M-4.0 2.2L-3.9 2.3L-3.9 -4.9L-4.0 -5.0Z"/><path class="frame" d="M7.3 4.3L7.4 4.2L7.4 -3.0L7.3 -2.9Z"/><path class="frame" d="M7.4 4.2L7.6 4.3L7.6 -2.9L7.4 -3.0Z"/><path class="frame" d="M-0.1 0.0L0.0 -0.1L0.0 -7.3L-0.1 -7.2Z"/><path class="frame" d="M0.0 -0.1L0.1 0.0L0.1 -7.2L0.0 -7.3Z"/><path class="roof" d="M0.0 -7.4L7.8 -2.9L3.5 -0.4L-4.3 -4.9Z"/><path class="frame" d="M0.0 -7.2L7.8 -2.7L7.8 -2.9L0.0 -7.4Z"/><path class="goldline" d="M0.0 -7.4L7.8 -2.9"/><path class="header" d="M0.3 -5.6L7.1 -1.6L7.1 -2.6L0.3 -6.6Z"/><path class="glass" d="M3.2 0.1L4.3 0.8L4.3 -2.1L3.2 -2.7Z"/><path class="frame" fill-rule="evenodd" d="M3.0 1.7L4.5 2.6L4.5 -2.5L3.0 -3.3Z M3.2 0.1L4.3 0.8L4.3 -2.1L3.2 -2.7Z"/><path class="header" d="M4.3 0.0L4.3 0.1L4.2 0.1L4.1 0.1L4.1 0.1L4.0 0.1L4.0 0.0L4.0 -0.1L4.1 -0.2L4.1 -0.2L4.2 -0.2L4.3 -0.1Z"/></g>
   <text class="name" x="206.3" y="153.7" text-anchor="middle" dominant-baseline="middle" font-size="16">NAME</text>
 </svg>
   <span class="style-copy">
@@ -868,26 +510,7 @@
 <a class="style-card" href="#enclosure-quote" data-style-id="sidewalk" data-style-name="Sidewalk cafe screen">
   <svg class="enclosure-svg" viewBox="0 0 320 480" aria-hidden="true">
   <g transform="translate(112.5 238.2) scale(20.3)">
-    <path class="pad" d="M1.1 -1.1L10.8 4.4L4.9 7.9L-4.8 2.3Z"/>
-    <path class="facade" d="M-4.2 2.2L4.8 7.4L4.8 0.3L-4.2 -4.9Z"/>
-    <path class="mullion" d="M-4.0 -1.6L4.6 3.4"/>
-    <path class="frame" d="M-0.1 0.2L0.0 0.1L0.0 -6.5L-0.1 -6.4Z"/>
-    <path class="frame" d="M0.0 0.1L0.1 0.2L0.1 -6.4L0.0 -6.5Z"/>
-    <path class="frame" d="M8.2 5.0L8.3 4.9L8.3 -1.7L8.2 -1.6Z"/>
-    <path class="frame" d="M8.3 4.9L8.5 5.0L8.5 -1.6L8.3 -1.7Z"/>
-    <path class="frame" d="M-3.8 2.3L-3.7 2.2L-3.7 -4.4L-3.8 -4.3Z"/>
-    <path class="frame" d="M-3.7 2.2L-3.5 2.3L-3.5 -4.3L-3.7 -4.4Z"/>
-    <path class="frame" d="M4.5 7.1L4.6 7.0L4.6 0.4L4.5 0.5Z"/>
-    <path class="frame" d="M4.6 7.0L4.8 7.1L4.8 0.5L4.6 0.4Z"/>
-    <path class="roof" d="M0.0 -6.9L9.3 -1.6L4.7 1.0L-4.6 -4.3Z"/>
-    <path class="frame" d="M0.0 -6.7L9.3 -1.4L9.3 -1.6L0.0 -6.9Z"/>
-    <path class="goldline" d="M0.0 -6.9L9.3 -1.6"/>
-    <path class="frame" d="M0.1 0.2L8.4 4.9L8.4 3.2L0.1 -1.5Z"/>
-    <path class="frame" d="M-0.1 0.2L-3.8 2.3L-3.8 0.6L-0.1 -1.5Z"/>
-    <path class="glass" d="M0.3 -1.6L5.4 1.3L5.4 -0.7L0.3 -3.7Z"/>
-    <path class="mullion" d="M0.3 -3.7L5.4 -0.7"/>
-    <path class="header" d="M1.9 -5.7L7.4 -2.5L7.4 -3.0L1.9 -6.2Z"/>
-  </g>
+    <path class="pad" d="M1.1 -1.1L10.8 4.4L4.9 7.9L-4.8 2.3Z"/><path class="facade" d="M-4.2 2.2L4.8 7.4L4.8 0.3L-4.2 -4.9Z"/><path class="mullion" d="M-4.0 -1.6L4.6 3.4"/><path class="frame" d="M-0.1 0.2L0.0 0.1L0.0 -6.5L-0.1 -6.4Z"/><path class="frame" d="M0.0 0.1L0.1 0.2L0.1 -6.4L0.0 -6.5Z"/><path class="frame" d="M8.2 5.0L8.3 4.9L8.3 -1.7L8.2 -1.6Z"/><path class="frame" d="M8.3 4.9L8.5 5.0L8.5 -1.6L8.3 -1.7Z"/><path class="frame" d="M-3.8 2.3L-3.7 2.2L-3.7 -4.4L-3.8 -4.3Z"/><path class="frame" d="M-3.7 2.2L-3.5 2.3L-3.5 -4.3L-3.7 -4.4Z"/><path class="frame" d="M4.5 7.1L4.6 7.0L4.6 0.4L4.5 0.5Z"/><path class="frame" d="M4.6 7.0L4.8 7.1L4.8 0.5L4.6 0.4Z"/><path class="roof" d="M0.0 -6.9L9.3 -1.6L4.7 1.0L-4.6 -4.3Z"/><path class="frame" d="M0.0 -6.7L9.3 -1.4L9.3 -1.6L0.0 -6.9Z"/><path class="goldline" d="M0.0 -6.9L9.3 -1.6"/><path class="frame" d="M0.1 0.2L8.4 4.9L8.4 3.2L0.1 -1.5Z"/><path class="frame" d="M-0.1 0.2L-3.8 2.3L-3.8 0.6L-0.1 -1.5Z"/><path class="glass" d="M0.3 -1.6L5.4 1.3L5.4 -0.7L0.3 -3.7Z"/><path class="mullion" d="M0.3 -3.7L5.4 -0.7"/><path class="header" d="M1.9 -5.7L7.4 -2.5L7.4 -3.0L1.9 -6.2Z"/></g>
   <text class="name" x="206.6" y="150.3" text-anchor="middle" dominant-baseline="middle" font-size="16">NAME</text>
 </svg>
   <span class="style-copy">
@@ -899,28 +522,7 @@
 <a class="style-card" href="#enclosure-quote" data-style-id="roadway" data-style-name="Roadway dining cover">
   <svg class="enclosure-svg" viewBox="0 0 320 480" aria-hidden="true">
   <g transform="translate(110.7 237.5) scale(22.8)">
-    <path class="pad" d="M0.9 -1.3L10.5 4.2L4.9 7.5L-4.7 1.9Z"/>
-    <path class="facade" d="M-3.8 2.1L4.5 6.9L4.5 0.1L-3.8 -4.7Z"/>
-    <path class="mullion" d="M-3.7 -1.6L4.3 3.0"/>
-    <path class="frame" d="M0.3 -0.2L8.3 4.4L8.3 2.3L0.3 -2.3Z"/>
-    <path class="header" d="M0.4 -2.0L8.3 2.6L8.3 2.3L0.4 -2.3Z"/>
-    <path class="frame" d="M-0.3 -0.1L-3.9 2.0L-3.9 -0.2L-0.3 -2.2Z"/>
-    <path class="frame" d="M8.1 4.8L4.6 6.8L4.6 4.7L8.1 2.6Z"/>
-    <path class="frame" d="M-0.1 -2.0L0.0 -2.1L0.0 -6.3L-0.1 -6.2Z"/>
-    <path class="frame" d="M0.0 -2.1L0.2 -2.0L0.2 -6.2L0.0 -6.3Z"/>
-    <path class="frame" d="M7.5 2.4L7.7 2.3L7.7 -1.9L7.5 -1.8Z"/>
-    <path class="frame" d="M7.7 2.3L7.8 2.4L7.8 -1.8L7.7 -1.9Z"/>
-    <path class="frame" d="M-3.5 2.1L-3.3 2.0L-3.3 -4.4L-3.5 -4.3Z"/>
-    <path class="frame" d="M-3.3 2.0L-3.2 2.1L-3.2 -4.3L-3.3 -4.4Z"/>
-    <path class="frame" d="M4.1 6.5L4.3 6.4L4.3 0.0L4.1 0.1Z"/>
-    <path class="frame" d="M4.3 6.4L4.4 6.5L4.4 0.1L4.3 0.0Z"/>
-    <path class="roof" d="M0.0 -6.6L8.3 -1.8L4.3 0.5L-4.0 -4.3Z"/>
-    <path class="frame" d="M0.0 -6.4L8.3 -1.6L8.3 -1.8L0.0 -6.6Z"/>
-    <path class="goldline" d="M0.0 -6.6L8.3 -1.8"/>
-    <path class="glass" d="M0.5 -2.2L7.9 2.1L7.9 -0.8L0.5 -5.0Z"/>
-    <path class="mullion" d="M0.5 -5.0L7.9 -0.8"/>
-    <path class="header" d="M1.9 -5.7L7.0 -2.8L7.0 -3.2L1.9 -6.1Z"/>
-  </g>
+    <path class="pad" d="M0.9 -1.3L10.5 4.2L4.9 7.5L-4.7 1.9Z"/><path class="facade" d="M-3.8 2.1L4.5 6.9L4.5 0.1L-3.8 -4.7Z"/><path class="mullion" d="M-3.7 -1.6L4.3 3.0"/><path class="frame" d="M0.3 -0.2L8.3 4.4L8.3 2.3L0.3 -2.3Z"/><path class="header" d="M0.4 -2.0L8.3 2.6L8.3 2.3L0.4 -2.3Z"/><path class="frame" d="M-0.3 -0.1L-3.9 2.0L-3.9 -0.2L-0.3 -2.2Z"/><path class="frame" d="M8.1 4.8L4.6 6.8L4.6 4.7L8.1 2.6Z"/><path class="frame" d="M-0.1 -2.0L0.0 -2.1L0.0 -6.3L-0.1 -6.2Z"/><path class="frame" d="M0.0 -2.1L0.2 -2.0L0.2 -6.2L0.0 -6.3Z"/><path class="frame" d="M7.5 2.4L7.7 2.3L7.7 -1.9L7.5 -1.8Z"/><path class="frame" d="M7.7 2.3L7.8 2.4L7.8 -1.8L7.7 -1.9Z"/><path class="frame" d="M-3.5 2.1L-3.3 2.0L-3.3 -4.4L-3.5 -4.3Z"/><path class="frame" d="M-3.3 2.0L-3.2 2.1L-3.2 -4.3L-3.3 -4.4Z"/><path class="frame" d="M4.1 6.5L4.3 6.4L4.3 0.0L4.1 0.1Z"/><path class="frame" d="M4.3 6.4L4.4 6.5L4.4 0.1L4.3 0.0Z"/><path class="roof" d="M0.0 -6.6L8.3 -1.8L4.3 0.5L-4.0 -4.3Z"/><path class="frame" d="M0.0 -6.4L8.3 -1.6L8.3 -1.8L0.0 -6.6Z"/><path class="goldline" d="M0.0 -6.6L8.3 -1.8"/><path class="glass" d="M0.5 -2.2L7.9 2.1L7.9 -0.8L0.5 -5.0Z"/><path class="mullion" d="M0.5 -5.0L7.9 -0.8"/><path class="header" d="M1.9 -5.7L7.0 -2.8L7.0 -3.2L1.9 -6.1Z"/></g>
   <text class="name" x="210.3" y="138.6" text-anchor="middle" dominant-baseline="middle" font-size="16">NAME</text>
 </svg>
   <span class="style-copy">
@@ -932,33 +534,7 @@
 <a class="style-card" href="#enclosure-quote" data-style-id="tent" data-style-name="Tent with sidewalls">
   <svg class="enclosure-svg" viewBox="0 0 320 480" aria-hidden="true">
   <g transform="translate(123.4 230.0) scale(22.3)">
-    <path class="pad" d="M0.7 -1.0L9.8 4.2L3.3 8.0L-5.8 2.8Z"/>
-    <path class="frame" d="M-0.2 0.1L0.0 0.0L0.0 -5.2L-0.2 -5.1Z"/>
-    <path class="frame" d="M0.0 0.0L0.2 0.1L0.2 -5.1L0.0 -5.2Z"/>
-    <path class="frame" d="M7.6 4.6L7.8 4.5L7.8 -0.7L7.6 -0.6Z"/>
-    <path class="frame" d="M7.8 4.5L8.0 4.6L8.0 -0.6L7.8 -0.7Z"/>
-    <path class="frame" d="M-4.7 2.7L-4.5 2.6L-4.5 -2.6L-4.7 -2.5Z"/>
-    <path class="frame" d="M-4.5 2.6L-4.3 2.7L-4.3 -2.5L-4.5 -2.6Z"/>
-    <path class="frame" d="M3.1 7.2L3.3 7.1L3.3 1.9L3.1 2.0Z"/>
-    <path class="frame" d="M3.3 7.1L3.4 7.2L3.4 2.0L3.3 1.9Z"/>
-    <path class="glass" d="M-0.4 -0.1L-4.3 2.2L-4.3 -1.6L-0.4 -3.9Z"/>
-    <path class="side" fill-rule="evenodd" d="M0.0 0.0L-4.7 2.7L-4.7 -2.3L0.0 -5.0Z M-0.4 -0.1L-4.3 2.2L-4.3 -1.6L-0.4 -3.9Z"/>
-    <path class="glass" d="M0.5 0.0L7.5 4.0L7.5 0.2L0.5 -3.8Z"/>
-    <path class="panel" fill-rule="evenodd" d="M0.0 0.0L8.0 4.6L8.0 -0.4L0.0 -5.0Z M0.5 0.0L7.5 4.0L7.5 0.2L0.5 -3.8Z"/>
-    <path class="header" d="M3.8 1.7L4.1 1.9L4.1 1.7L3.8 1.5Z"/>
-    <path class="header" d="M3.8 1.2L4.1 1.4L4.1 1.2L3.8 1.0Z"/>
-    <path class="header" d="M3.8 0.8L4.1 1.0L4.1 0.7L3.8 0.5Z"/>
-    <path class="header" d="M3.8 0.3L4.1 0.5L4.1 0.3L3.8 0.1Z"/>
-    <path class="header" d="M3.8 -0.2L4.1 0.0L4.1 -0.2L3.8 -0.4Z"/>
-    <path class="header" d="M3.8 -0.6L4.1 -0.5L4.1 -0.7L3.8 -0.9Z"/>
-    <path class="header" d="M3.8 -1.1L4.1 -0.9L4.1 -1.2L3.8 -1.3Z"/>
-    <path class="header" d="M3.9 0.0L4.2 0.2L4.2 -0.2L3.9 -0.4Z"/>
-    <path class="roof" d="M0.0 -5.2L4.0 -6.3L-0.7 -3.6L-4.7 -2.5Z"/>
-    <path class="roofside" d="M8.0 -0.6L3.3 2.1L-0.7 -3.6L4.0 -6.3Z"/>
-    <path class="panel" d="M0.0 -5.2L8.0 -0.6L4.0 -6.3Z"/>
-    <path class="goldline" d="M0.0 -5.2L4.0 -6.3L8.0 -0.6"/>
-    <path class="header" d="M2.5 -4.1L5.4 -2.4L4.6 -3.7L3.3 -4.4Z"/>
-  </g>
+    <path class="pad" d="M0.7 -1.0L9.8 4.2L3.3 8.0L-5.8 2.8Z"/><path class="frame" d="M-0.2 0.1L0.0 0.0L0.0 -5.2L-0.2 -5.1Z"/><path class="frame" d="M0.0 0.0L0.2 0.1L0.2 -5.1L0.0 -5.2Z"/><path class="frame" d="M7.6 4.6L7.8 4.5L7.8 -0.7L7.6 -0.6Z"/><path class="frame" d="M7.8 4.5L8.0 4.6L8.0 -0.6L7.8 -0.7Z"/><path class="frame" d="M-4.7 2.7L-4.5 2.6L-4.5 -2.6L-4.7 -2.5Z"/><path class="frame" d="M-4.5 2.6L-4.3 2.7L-4.3 -2.5L-4.5 -2.6Z"/><path class="frame" d="M3.1 7.2L3.3 7.1L3.3 1.9L3.1 2.0Z"/><path class="frame" d="M3.3 7.1L3.4 7.2L3.4 2.0L3.3 1.9Z"/><path class="glass" d="M-0.4 -0.1L-4.3 2.2L-4.3 -1.6L-0.4 -3.9Z"/><path class="side" fill-rule="evenodd" d="M0.0 0.0L-4.7 2.7L-4.7 -2.3L0.0 -5.0Z M-0.4 -0.1L-4.3 2.2L-4.3 -1.6L-0.4 -3.9Z"/><path class="glass" d="M0.5 0.0L7.5 4.0L7.5 0.2L0.5 -3.8Z"/><path class="panel" fill-rule="evenodd" d="M0.0 0.0L8.0 4.6L8.0 -0.4L0.0 -5.0Z M0.5 0.0L7.5 4.0L7.5 0.2L0.5 -3.8Z"/><path class="header" d="M3.8 1.7L4.1 1.9L4.1 1.7L3.8 1.5Z"/><path class="header" d="M3.8 1.2L4.1 1.4L4.1 1.2L3.8 1.0Z"/><path class="header" d="M3.8 0.8L4.1 1.0L4.1 0.7L3.8 0.5Z"/><path class="header" d="M3.8 0.3L4.1 0.5L4.1 0.3L3.8 0.1Z"/><path class="header" d="M3.8 -0.2L4.1 0.0L4.1 -0.2L3.8 -0.4Z"/><path class="header" d="M3.8 -0.6L4.1 -0.5L4.1 -0.7L3.8 -0.9Z"/><path class="header" d="M3.8 -1.1L4.1 -0.9L4.1 -1.2L3.8 -1.3Z"/><path class="header" d="M3.9 0.0L4.2 0.2L4.2 -0.2L3.9 -0.4Z"/><path class="roof" d="M0.0 -5.2L4.0 -6.3L-0.7 -3.6L-4.7 -2.5Z"/><path class="roofside" d="M8.0 -0.6L3.3 2.1L-0.7 -3.6L4.0 -6.3Z"/><path class="panel" d="M0.0 -5.2L8.0 -0.6L4.0 -6.3Z"/><path class="goldline" d="M0.0 -5.2L4.0 -6.3L8.0 -0.6"/><path class="header" d="M2.5 -4.1L5.4 -2.4L4.6 -3.7L3.3 -4.4Z"/></g>
   <text class="name" x="211.7" y="133.8" text-anchor="middle" dominant-baseline="middle" font-size="16">NAME</text>
 </svg>
   <span class="style-copy">
@@ -970,34 +546,7 @@
 <a class="style-card" href="#enclosure-quote" data-style-id="retractable" data-style-name="Retractable-roof enclosure">
   <svg class="enclosure-svg" viewBox="0 0 320 480" aria-hidden="true">
   <g transform="translate(114.8 235.5) scale(20.1)">
-    <path class="pad" d="M0.7 -1.1L11.0 4.9L4.7 8.5L-5.6 2.6Z"/>
-    <path class="facade" d="M-4.9 2.5L4.7 8.0L4.7 -0.2L-4.9 -5.7Z"/>
-    <path class="mullion" d="M-4.7 -1.9L4.5 3.4"/>
-    <path class="glass" d="M-0.4 -0.5L-4.1 1.7L-4.1 -2.9L-0.4 -5.1Z"/>
-    <path class="side" fill-rule="evenodd" d="M0.0 0.0L-4.5 2.6L-4.5 -4.6L0.0 -7.2Z M-0.4 -0.5L-4.1 1.7L-4.1 -2.9L-0.4 -5.1Z"/>
-    <path class="glass" d="M0.5 -0.3L8.5 4.3L8.5 -0.4L0.5 -5.0Z"/>
-    <path class="panel" fill-rule="evenodd" d="M0.0 0.0L9.0 5.2L9.0 -2.0L0.0 -7.2Z M0.5 -0.3L8.5 4.3L8.5 -0.4L0.5 -5.0Z"/>
-    <path class="mullion" d="M3.0 1.2L3.0 -3.6"/>
-    <path class="mullion" d="M6.0 2.9L6.0 -1.9"/>
-    <path class="frame" d="M4.4 7.8L4.5 7.7L4.5 0.5L4.4 0.6Z"/>
-    <path class="frame" d="M4.5 7.7L4.6 7.8L4.6 0.6L4.5 0.5Z"/>
-    <path class="frame" d="M-4.6 2.6L-4.5 2.5L-4.5 -4.7L-4.6 -4.6Z"/>
-    <path class="frame" d="M-4.5 2.5L-4.4 2.6L-4.4 -4.6L-4.5 -4.7Z"/>
-    <path class="frame" d="M8.9 5.2L9.0 5.1L9.0 -2.1L8.9 -2.0Z"/>
-    <path class="frame" d="M9.0 5.1L9.1 5.2L9.1 -2.0L9.0 -2.1Z"/>
-    <path class="frame" d="M-0.1 0.0L0.0 -0.1L0.0 -7.3L-0.1 -7.2Z"/>
-    <path class="frame" d="M0.0 -0.1L0.1 0.0L0.1 -7.2L0.0 -7.3Z"/>
-    <path class="roof" d="M0.0 -7.3L3.4 -5.4L-1.4 -2.7L-4.8 -4.6Z"/>
-    <path class="roof" d="M5.9 -3.9L9.3 -2.0L4.5 0.8L1.1 -1.2Z"/>
-    <path class="goldline" d="M3.4 -5.4L5.9 -4.0"/>
-    <path class="frame" d="M1.0 -4.0L3.5 -2.6"/>
-    <path class="goldline" d="M0.0 -7.3L3.4 -5.4"/>
-    <path class="goldline" d="M5.9 -3.9L9.3 -2.0"/>
-    <path class="header" d="M0.4 -5.6L8.6 -0.8L8.6 -1.8L0.4 -6.6Z"/>
-    <path class="glass" d="M3.8 0.5L5.2 1.3L5.2 -1.5L3.8 -2.3Z"/>
-    <path class="frame" fill-rule="evenodd" d="M3.6 2.1L5.4 3.1L5.4 -1.9L3.6 -3.0Z M3.8 0.5L5.2 1.3L5.2 -1.5L3.8 -2.3Z"/>
-    <path class="header" d="M5.2 0.5L5.1 0.6L5.1 0.6L5.0 0.6L4.9 0.6L4.9 0.6L4.8 0.5L4.9 0.4L4.9 0.3L5.0 0.3L5.1 0.3L5.1 0.4Z"/>
-  </g>
+    <path class="pad" d="M0.7 -1.1L11.0 4.9L4.7 8.5L-5.6 2.6Z"/><path class="facade" d="M-4.9 2.5L4.7 8.0L4.7 -0.2L-4.9 -5.7Z"/><path class="mullion" d="M-4.7 -1.9L4.5 3.4"/><path class="glass" d="M-0.4 -0.5L-4.1 1.7L-4.1 -2.9L-0.4 -5.1Z"/><path class="side" fill-rule="evenodd" d="M0.0 0.0L-4.5 2.6L-4.5 -4.6L0.0 -7.2Z M-0.4 -0.5L-4.1 1.7L-4.1 -2.9L-0.4 -5.1Z"/><path class="glass" d="M0.5 -0.3L8.5 4.3L8.5 -0.4L0.5 -5.0Z"/><path class="panel" fill-rule="evenodd" d="M0.0 0.0L9.0 5.2L9.0 -2.0L0.0 -7.2Z M0.5 -0.3L8.5 4.3L8.5 -0.4L0.5 -5.0Z"/><path class="mullion" d="M3.0 1.2L3.0 -3.6"/><path class="mullion" d="M6.0 2.9L6.0 -1.9"/><path class="frame" d="M4.4 7.8L4.5 7.7L4.5 0.5L4.4 0.6Z"/><path class="frame" d="M4.5 7.7L4.6 7.8L4.6 0.6L4.5 0.5Z"/><path class="frame" d="M-4.6 2.6L-4.5 2.5L-4.5 -4.7L-4.6 -4.6Z"/><path class="frame" d="M-4.5 2.5L-4.4 2.6L-4.4 -4.6L-4.5 -4.7Z"/><path class="frame" d="M8.9 5.2L9.0 5.1L9.0 -2.1L8.9 -2.0Z"/><path class="frame" d="M9.0 5.1L9.1 5.2L9.1 -2.0L9.0 -2.1Z"/><path class="frame" d="M-0.1 0.0L0.0 -0.1L0.0 -7.3L-0.1 -7.2Z"/><path class="frame" d="M0.0 -0.1L0.1 0.0L0.1 -7.2L0.0 -7.3Z"/><path class="roof" d="M0.0 -7.3L3.4 -5.4L-1.4 -2.7L-4.8 -4.6Z"/><path class="roof" d="M5.9 -3.9L9.3 -2.0L4.5 0.8L1.1 -1.2Z"/><path class="goldline" d="M3.4 -5.4L5.9 -4.0"/><path class="frame" d="M1.0 -4.0L3.5 -2.6"/><path class="goldline" d="M0.0 -7.3L3.4 -5.4"/><path class="goldline" d="M5.9 -3.9L9.3 -2.0"/><path class="header" d="M0.4 -5.6L8.6 -0.8L8.6 -1.8L0.4 -6.6Z"/><path class="glass" d="M3.8 0.5L5.2 1.3L5.2 -1.5L3.8 -2.3Z"/><path class="frame" fill-rule="evenodd" d="M3.6 2.1L5.4 3.1L5.4 -1.9L3.6 -3.0Z M3.8 0.5L5.2 1.3L5.2 -1.5L3.8 -2.3Z"/><path class="header" d="M5.2 0.5L5.1 0.6L5.1 0.6L5.0 0.6L4.9 0.6L4.9 0.6L4.8 0.5L4.9 0.4L4.9 0.3L5.0 0.3L5.1 0.3L5.1 0.4Z"/></g>
   <text class="name" x="205.2" y="161.9" text-anchor="middle" dominant-baseline="middle" font-size="16">NAME</text>
 </svg>
   <span class="style-copy">
@@ -1009,60 +558,7 @@
 <a class="style-card" href="#enclosure-quote" data-style-id="dome" data-style-name="Dome and cabana pod">
   <svg class="enclosure-svg" viewBox="0 0 320 480" aria-hidden="true">
   <g transform="translate(137.7 177.3) scale(41.9)">
-    <path class="pad" d="M1.2 -0.9L7.8 2.9L1.0 6.8L-5.5 3.0Z"/>
-    <path class="glass" d="M3.9 3.9L3.4 4.6L3.3 3.1L3.7 2.4Z"/>
-    <path class="glass" d="M3.7 2.4L3.3 3.1L2.9 1.5L3.3 0.9Z"/>
-    <path class="glass" d="M3.3 0.9L2.9 1.5L2.2 0.1L2.5 -0.3Z"/>
-    <path class="glass" d="M2.5 -0.3L2.2 0.1L1.4 -1.0L1.6 -1.2Z"/>
-    <path class="roof" d="M1.6 -1.2L1.4 -1.0L0.5 -1.7L0.5 -1.7Z"/>
-    <path class="mullion" d="M3.9 3.9L0.5 -1.7"/>
-    <path class="glass" d="M3.4 4.6L2.2 5.0L2.1 3.4L3.3 3.1Z"/>
-    <path class="glass" d="M3.3 3.1L2.1 3.4L1.9 1.8L2.9 1.5Z"/>
-    <path class="glass" d="M2.9 1.5L1.9 1.8L1.5 0.3L2.2 0.1Z"/>
-    <path class="glass" d="M2.2 0.1L1.5 0.3L1.0 -0.9L1.4 -1.0Z"/>
-    <path class="roof" d="M1.4 -1.0L1.0 -0.9L0.5 -1.7L0.5 -1.7Z"/>
-    <path class="mullion" d="M3.4 4.6L0.5 -1.7"/>
-    <path class="glass" d="M2.2 5.0L0.6 5.0L0.6 3.4L2.1 3.4Z"/>
-    <path class="glass" d="M2.1 3.4L0.6 3.4L0.6 1.8L1.9 1.8Z"/>
-    <path class="glass" d="M1.9 1.8L0.6 1.8L0.6 0.3L1.5 0.3Z"/>
-    <path class="glass" d="M1.5 0.3L0.6 0.3L0.6 -0.9L1.0 -0.9Z"/>
-    <path class="roof" d="M1.0 -0.9L0.6 -0.9L0.5 -1.7L0.5 -1.7Z"/>
-    <path class="mullion" d="M2.2 5.0L0.5 -1.7"/>
-    <path class="glass" d="M0.6 5.0L-1.0 4.5L-0.9 2.9L0.6 3.4Z"/>
-    <path class="glass" d="M0.6 3.4L-0.9 2.9L-0.7 1.4L0.6 1.8Z"/>
-    <path class="glass" d="M0.6 1.8L-0.7 1.4L-0.4 0.0L0.6 0.3Z"/>
-    <path class="glass" d="M0.6 0.3L-0.4 0.0L0.1 -1.0L0.6 -0.9Z"/>
-    <path class="roof" d="M0.6 -0.9L0.1 -1.0L0.5 -1.7L0.5 -1.7Z"/>
-    <path class="mullion" d="M0.6 5.0L0.5 -1.7"/>
-    <path class="glass" d="M-1.0 4.5L-2.2 3.6L-2.1 2.1L-0.9 2.9Z"/>
-    <path class="glass" d="M-0.9 2.9L-2.1 2.1L-1.7 0.7L-0.7 1.4Z"/>
-    <path class="glass" d="M-0.7 1.4L-1.7 0.7L-1.1 -0.5L-0.4 0.0Z"/>
-    <path class="glass" d="M-0.4 0.0L-1.1 -0.5L-0.3 -1.3L0.1 -1.0Z"/>
-    <path class="roof" d="M0.1 -1.0L-0.3 -1.3L0.5 -1.7L0.5 -1.7Z"/>
-    <path class="mullion" d="M-1.0 4.5L0.5 -1.7"/>
-    <path class="glass" d="M-2.2 3.6L-2.8 2.7L-2.7 1.2L-2.1 2.1Z"/>
-    <path class="glass" d="M-2.1 2.1L-2.7 1.2L-2.2 -0.1L-1.7 0.7Z"/>
-    <path class="glass" d="M-1.7 0.7L-2.2 -0.1L-1.5 -1.0L-1.1 -0.5Z"/>
-    <path class="glass" d="M-1.1 -0.5L-1.5 -1.0L-0.5 -1.6L-0.3 -1.3Z"/>
-    <path class="roof" d="M-0.3 -1.3L-0.5 -1.6L0.5 -1.7L0.5 -1.7Z"/>
-    <path class="mullion" d="M-2.2 3.6L0.5 -1.7"/>
-    <path class="glass" d="M-2.8 2.7L-2.7 1.8L-2.5 0.4L-2.7 1.2Z"/>
-    <path class="glass" d="M-2.7 1.2L-2.5 0.4L-2.0 -0.7L-2.2 -0.1Z"/>
-    <path class="glass" d="M-2.2 -0.1L-2.0 -0.7L-1.3 -1.5L-1.5 -1.0Z"/>
-    <path class="glass" d="M-1.5 -1.0L-1.3 -1.5L-0.5 -1.9L-0.5 -1.6Z"/>
-    <path class="roof" d="M-0.5 -1.6L-0.5 -1.9L0.5 -1.7L0.5 -1.7Z"/>
-    <path class="mullion" d="M-2.8 2.7L0.5 -1.7"/>
-    <path class="glass" d="M-2.7 1.8L-1.7 1.3L-1.6 -0.1L-2.5 0.4Z"/>
-    <path class="glass" d="M-2.5 0.4L-1.6 -0.1L-1.3 -1.2L-2.0 -0.7Z"/>
-    <path class="glass" d="M-2.0 -0.7L-1.3 -1.2L-0.8 -1.9L-1.3 -1.5Z"/>
-    <path class="glass" d="M-1.3 -1.5L-0.8 -1.9L-0.2 -2.0L-0.5 -1.9Z"/>
-    <path class="roof" d="M-0.5 -1.9L-0.2 -2.0L0.5 -1.7L0.5 -1.7Z"/>
-    <path class="mullion" d="M-2.7 1.8L0.5 -1.7"/>
-    <path class="glass" d="M1.1 1.2L2.2 1.9L2.2 0.4L1.1 -0.2Z"/>
-    <path class="frame" fill-rule="evenodd" d="M0.9 2.0L2.4 2.9L2.4 0.3L0.9 -0.6Z M1.1 1.2L2.2 1.9L2.2 0.4L1.1 -0.2Z"/>
-    <path class="header" d="M2.3 1.4L2.2 1.5L2.2 1.6L2.1 1.6L2.0 1.6L2.0 1.5L1.9 1.4L2.0 1.3L2.0 1.3L2.1 1.3L2.2 1.3L2.2 1.3Z"/>
-    <path class="header" d="M0.0 -1.1L2.2 0.1L2.2 -0.5L0.0 -1.8Z"/>
-  </g>
+    <path class="pad" d="M1.2 -0.9L7.8 2.9L1.0 6.8L-5.5 3.0Z"/><path class="glass" d="M3.9 3.9L3.4 4.6L3.3 3.1L3.7 2.4Z"/><path class="glass" d="M3.7 2.4L3.3 3.1L2.9 1.5L3.3 0.9Z"/><path class="glass" d="M3.3 0.9L2.9 1.5L2.2 0.1L2.5 -0.3Z"/><path class="glass" d="M2.5 -0.3L2.2 0.1L1.4 -1.0L1.6 -1.2Z"/><path class="roof" d="M1.6 -1.2L1.4 -1.0L0.5 -1.7L0.5 -1.7Z"/><path class="mullion" d="M3.9 3.9L0.5 -1.7"/><path class="glass" d="M3.4 4.6L2.2 5.0L2.1 3.4L3.3 3.1Z"/><path class="glass" d="M3.3 3.1L2.1 3.4L1.9 1.8L2.9 1.5Z"/><path class="glass" d="M2.9 1.5L1.9 1.8L1.5 0.3L2.2 0.1Z"/><path class="glass" d="M2.2 0.1L1.5 0.3L1.0 -0.9L1.4 -1.0Z"/><path class="roof" d="M1.4 -1.0L1.0 -0.9L0.5 -1.7L0.5 -1.7Z"/><path class="mullion" d="M3.4 4.6L0.5 -1.7"/><path class="glass" d="M2.2 5.0L0.6 5.0L0.6 3.4L2.1 3.4Z"/><path class="glass" d="M2.1 3.4L0.6 3.4L0.6 1.8L1.9 1.8Z"/><path class="glass" d="M1.9 1.8L0.6 1.8L0.6 0.3L1.5 0.3Z"/><path class="glass" d="M1.5 0.3L0.6 0.3L0.6 -0.9L1.0 -0.9Z"/><path class="roof" d="M1.0 -0.9L0.6 -0.9L0.5 -1.7L0.5 -1.7Z"/><path class="mullion" d="M2.2 5.0L0.5 -1.7"/><path class="glass" d="M0.6 5.0L-1.0 4.5L-0.9 2.9L0.6 3.4Z"/><path class="glass" d="M0.6 3.4L-0.9 2.9L-0.7 1.4L0.6 1.8Z"/><path class="glass" d="M0.6 1.8L-0.7 1.4L-0.4 0.0L0.6 0.3Z"/><path class="glass" d="M0.6 0.3L-0.4 0.0L0.1 -1.0L0.6 -0.9Z"/><path class="roof" d="M0.6 -0.9L0.1 -1.0L0.5 -1.7L0.5 -1.7Z"/><path class="mullion" d="M0.6 5.0L0.5 -1.7"/><path class="glass" d="M-1.0 4.5L-2.2 3.6L-2.1 2.1L-0.9 2.9Z"/><path class="glass" d="M-0.9 2.9L-2.1 2.1L-1.7 0.7L-0.7 1.4Z"/><path class="glass" d="M-0.7 1.4L-1.7 0.7L-1.1 -0.5L-0.4 0.0Z"/><path class="glass" d="M-0.4 0.0L-1.1 -0.5L-0.3 -1.3L0.1 -1.0Z"/><path class="roof" d="M0.1 -1.0L-0.3 -1.3L0.5 -1.7L0.5 -1.7Z"/><path class="mullion" d="M-1.0 4.5L0.5 -1.7"/><path class="glass" d="M-2.2 3.6L-2.8 2.7L-2.7 1.2L-2.1 2.1Z"/><path class="glass" d="M-2.1 2.1L-2.7 1.2L-2.2 -0.1L-1.7 0.7Z"/><path class="glass" d="M-1.7 0.7L-2.2 -0.1L-1.5 -1.0L-1.1 -0.5Z"/><path class="glass" d="M-1.1 -0.5L-1.5 -1.0L-0.5 -1.6L-0.3 -1.3Z"/><path class="roof" d="M-0.3 -1.3L-0.5 -1.6L0.5 -1.7L0.5 -1.7Z"/><path class="mullion" d="M-2.2 3.6L0.5 -1.7"/><path class="glass" d="M-2.8 2.7L-2.7 1.8L-2.5 0.4L-2.7 1.2Z"/><path class="glass" d="M-2.7 1.2L-2.5 0.4L-2.0 -0.7L-2.2 -0.1Z"/><path class="glass" d="M-2.2 -0.1L-2.0 -0.7L-1.3 -1.5L-1.5 -1.0Z"/><path class="glass" d="M-1.5 -1.0L-1.3 -1.5L-0.5 -1.9L-0.5 -1.6Z"/><path class="roof" d="M-0.5 -1.6L-0.5 -1.9L0.5 -1.7L0.5 -1.7Z"/><path class="mullion" d="M-2.8 2.7L0.5 -1.7"/><path class="glass" d="M-2.7 1.8L-1.7 1.3L-1.6 -0.1L-2.5 0.4Z"/><path class="glass" d="M-2.5 0.4L-1.6 -0.1L-1.3 -1.2L-2.0 -0.7Z"/><path class="glass" d="M-2.0 -0.7L-1.3 -1.2L-0.8 -1.9L-1.3 -1.5Z"/><path class="glass" d="M-1.3 -1.5L-0.8 -1.9L-0.2 -2.0L-0.5 -1.9Z"/><path class="roof" d="M-0.5 -1.9L-0.2 -2.0L0.5 -1.7L0.5 -1.7Z"/><path class="mullion" d="M-2.7 1.8L0.5 -1.7"/><path class="glass" d="M1.1 1.2L2.2 1.9L2.2 0.4L1.1 -0.2Z"/><path class="frame" fill-rule="evenodd" d="M0.9 2.0L2.4 2.9L2.4 0.3L0.9 -0.6Z M1.1 1.2L2.2 1.9L2.2 0.4L1.1 -0.2Z"/><path class="header" d="M2.3 1.4L2.2 1.5L2.2 1.6L2.1 1.6L2.0 1.6L2.0 1.5L1.9 1.4L2.0 1.3L2.0 1.3L2.1 1.3L2.2 1.3L2.2 1.3Z"/><path class="header" d="M0.0 -1.1L2.2 0.1L2.2 -0.5L0.0 -1.8Z"/></g>
   <text class="name" x="176.9" y="148.4" text-anchor="middle" dominant-baseline="middle" font-size="16">NAME</text>
 </svg>
   <span class="style-copy">
@@ -1118,7 +614,7 @@
         <ol class="process" aria-label="How an enclosure project moves">
           <li class="step"><b>01</b><h3>Photos and measurements</h3><p>Front and side photos, width, depth, height, door count, and the project address.</p></li>
           <li class="step"><b>02</b><h3>Design and rendering</h3><p>Type, frame, panels, door, and the name on the header, drawn for that opening.</p></li>
-          <li class="step"><b>03</b><h3>Permit coordination</h3><p>Drawings for the partners who file. Arc does not file permits.</p></li>
+          <li class="step"><b>03</b><h3>Permit coordination</h3><p>Drawings for the partners who file.</p></li>
           <li class="step"><b>04</b><h3>Fabrication</h3><p>Frame and panels through fabrication partners, from the drawings.</p></li>
           <li class="step"><b>05</b><h3>Install</h3><p>Installation through licensed partners. A seasonal sidewalk vestibule comes down after April 15.</p></li>
         </ol>
@@ -1145,43 +641,37 @@
       </div>
       <div class="photo-gallery example-gallery">
         <figure class="photo-gallery-item">
-          <picture>
-            <source type="image/webp" srcset="/assets/img/enclosure-roof-640.v1.webp 640w, /assets/img/enclosure-roof-960.v1.webp 960w, /assets/img/enclosure-roof-1400.v1.webp 1400w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px">
+          <picture><source type="image/webp" srcset="/assets/img/enclosure-roof-640.v1.webp 640w, /assets/img/enclosure-roof-960.v1.webp 960w, /assets/img/enclosure-roof-1400.v1.webp 1400w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px">
             <img src="/assets/img/enclosure-roof-960.v1.jpg" srcset="/assets/img/enclosure-roof-640.v1.jpg 640w, /assets/img/enclosure-roof-960.v1.jpg 960w, /assets/img/enclosure-roof-1400.v1.jpg 1400w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px" width="960" height="641" loading="lazy" decoding="sync" alt="Patio with a transparent roof beside a building. Style example, not an Arc Signage Co project.">
           </picture>
           <figcaption>Acrylic glass-look. Style example.</figcaption>
         </figure>
         <figure class="photo-gallery-item">
-          <picture>
-            <source type="image/webp" srcset="/assets/img/enclosure-awning-640.v1.webp 640w, /assets/img/enclosure-awning-960.v1.webp 960w, /assets/img/enclosure-awning-1400.v1.webp 1400w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px">
+          <picture><source type="image/webp" srcset="/assets/img/enclosure-awning-640.v1.webp 640w, /assets/img/enclosure-awning-960.v1.webp 960w, /assets/img/enclosure-awning-1400.v1.webp 1400w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px">
             <img src="/assets/img/enclosure-awning-960.v1.jpg" srcset="/assets/img/enclosure-awning-640.v1.jpg 640w, /assets/img/enclosure-awning-960.v1.jpg 960w, /assets/img/enclosure-awning-1400.v1.jpg 1400w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px" width="960" height="1440" loading="lazy" decoding="sync" alt="Street cafe tables under a blue awning. Style example, not an Arc Signage Co project.">
           </picture>
           <figcaption>Sidewalk cafe screen. Style example.</figcaption>
         </figure>
         <figure class="photo-gallery-item">
-          <picture>
-            <source type="image/webp" srcset="/assets/img/enclosure-storefront-640.v1.webp 640w, /assets/img/enclosure-storefront-960.v1.webp 960w, /assets/img/enclosure-storefront-1400.v1.webp 1400w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px">
+          <picture><source type="image/webp" srcset="/assets/img/enclosure-storefront-640.v1.webp 640w, /assets/img/enclosure-storefront-960.v1.webp 960w, /assets/img/enclosure-storefront-1400.v1.webp 1400w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px">
             <img src="/assets/img/enclosure-storefront-960.v1.jpg" srcset="/assets/img/enclosure-storefront-640.v1.jpg 640w, /assets/img/enclosure-storefront-960.v1.jpg 960w, /assets/img/enclosure-storefront-1400.v1.jpg 1400w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px" width="960" height="1440" loading="lazy" decoding="sync" alt="Restaurant with a green street awning. Style example, not an Arc Signage Co project.">
           </picture>
           <figcaption>Awning with roll-down curtains. Style example.</figcaption>
         </figure>
         <figure class="photo-gallery-item">
-          <picture>
-            <source type="image/webp" srcset="/assets/img/enclosure-tent-640.v1.webp 640w, /assets/img/enclosure-tent-960.v1.webp 960w, /assets/img/enclosure-tent-1400.v1.webp 1400w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px">
+          <picture><source type="image/webp" srcset="/assets/img/enclosure-tent-640.v1.webp 640w, /assets/img/enclosure-tent-960.v1.webp 960w, /assets/img/enclosure-tent-1400.v1.webp 1400w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px">
             <img src="/assets/img/enclosure-tent-960.v1.jpg" srcset="/assets/img/enclosure-tent-640.v1.jpg 640w, /assets/img/enclosure-tent-960.v1.jpg 960w, /assets/img/enclosure-tent-1400.v1.jpg 1400w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px" width="960" height="640" loading="lazy" decoding="sync" alt="Restaurant dining under a tented cover. Style example, not an Arc Signage Co project.">
           </picture>
           <figcaption>Tent with sidewalls. Style example.</figcaption>
         </figure>
         <figure class="photo-gallery-item">
-          <picture>
-            <source type="image/webp" srcset="/assets/img/enclosure-glasshouse-640.v1.webp 640w, /assets/img/enclosure-glasshouse-960.v1.webp 960w, /assets/img/enclosure-glasshouse-1400.v1.webp 1400w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px">
+          <picture><source type="image/webp" srcset="/assets/img/enclosure-glasshouse-640.v1.webp 640w, /assets/img/enclosure-glasshouse-960.v1.webp 960w, /assets/img/enclosure-glasshouse-1400.v1.webp 1400w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px">
             <img src="/assets/img/enclosure-glasshouse-960.v1.jpg" srcset="/assets/img/enclosure-glasshouse-640.v1.jpg 640w, /assets/img/enclosure-glasshouse-960.v1.jpg 960w, /assets/img/enclosure-glasshouse-1400.v1.jpg 1400w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px" width="960" height="1440" loading="lazy" decoding="sync" alt="Glass greenhouse exterior. Style example, not an Arc Signage Co project.">
           </picture>
           <figcaption>Glass and aluminum entry. Style example.</figcaption>
         </figure>
         <figure class="photo-gallery-item">
-          <picture>
-            <source type="image/webp" srcset="/assets/img/enclosure-panels-640.v1.webp 640w, /assets/img/enclosure-panels-960.v1.webp 960w, /assets/img/enclosure-panels-1400.v1.webp 1400w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px">
+          <picture><source type="image/webp" srcset="/assets/img/enclosure-panels-640.v1.webp 640w, /assets/img/enclosure-panels-960.v1.webp 960w, /assets/img/enclosure-panels-1400.v1.webp 1400w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px">
             <img src="/assets/img/enclosure-panels-960.v1.jpg" srcset="/assets/img/enclosure-panels-640.v1.jpg 640w, /assets/img/enclosure-panels-960.v1.jpg 960w, /assets/img/enclosure-panels-1400.v1.jpg 1400w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px" width="960" height="1440" loading="lazy" decoding="sync" alt="Steel frame and glass roof of a greenhouse. Style example, not an Arc Signage Co project.">
           </picture>
           <figcaption>Polycarbonate panels. Style example.</figcaption>
@@ -1254,7 +744,7 @@
         <h2>Sidewalk, roadway, and private property are different filings</h2>
         <p class="lead">A seasonal box at the door is not a dining room on the sidewalk. Rules change. Confirm the current text with the agency and the licensed applicant. Sources checked October 21, 2026.</p>
       </div>
-      <p class="permit-note">Arc does not file permits; licensed partners file.</p>
+      <p class="permit-note"></p>
       <details class="code-details permit-details">
         <summary>NYC storm vestibules, Dining Out, heat, and landmarks</summary>
         <div class="code-details-body prose">
@@ -1288,7 +778,7 @@
         </article>
         <article class="faq-item">
           <h3>What if the building is a landmark or in a historic district?</h3>
-          <p>A vestibule, awning, cover, or conduit attached to the building needs a Landmarks Preservation Commission permit, filed through Portico. The storefronts page says any change to the exterior of a storefront requires a permit, and it still says an unenclosed sidewalk cafe needs a permit from LPC and from the Department of Transportation. The May 2024 amendment to 63 RCNY §2-23 says a sidewalk or roadway cafe that meets the Department of Transportation rules, and is not physically attached to the building or the historic paving, does not need an LPC application. Enclosed sidewalk cafes are not covered by that exception. Check the address on the LPC map. Arc does not file permits; licensed partners file.</p>
+          <p>A vestibule, awning, cover, or conduit attached to the building needs a Landmarks Preservation Commission permit, filed through Portico. The storefronts page says any change to the exterior of a storefront requires a permit, and it still says an unenclosed sidewalk cafe needs a permit from LPC and from the Department of Transportation. The May 2024 amendment to 63 RCNY §2-23 says a sidewalk or roadway cafe that meets the Department of Transportation rules, and is not physically attached to the building or the historic paving, does not need an LPC application. Enclosed sidewalk cafes are not covered by that exception. Check the address on the LPC map.</p>
         </article>
         <article class="faq-item">
           <h3>Can the enclosure be heated?</h3>
@@ -1304,7 +794,7 @@
         </article>
         <article class="faq-item">
           <h3>Who files the permits?</h3>
-          <p>Arc does not file permits; licensed partners file. Arc coordinates the survey, the drawings, and the fabrication and install partners. A registered architect or professional engineer files with the Department of Buildings when the work requires it. A Dining Out license and revocable consent are Department of Transportation filings. Landmark applications go through Portico.</p>
+          <p>Arc coordinates the survey, the drawings, and the fabrication and install partners. A registered architect or professional engineer files with the Department of Buildings when the work requires it. A Dining Out license and revocable consent are Department of Transportation filings. Landmark applications go through Portico.</p>
         </article>
       </div>
     </div>
@@ -1373,11 +863,10 @@
 <footer>
   <div class="wrap footer-grid">
     <div>
-      <picture>
-        <source type="image/webp" srcset="/assets/img/logo-lockup-white-280.v2.webp 280w, /assets/img/logo-lockup-white-560.v2.webp 560w" sizes="134px">
+      <picture><source type="image/webp" srcset="/assets/img/logo-lockup-white-280.v2.webp 280w, /assets/img/logo-lockup-white-560.v2.webp 560w" sizes="134px">
         <img src="/assets/img/logo-lockup-white-280.v2.png" srcset="/assets/img/logo-lockup-white-280.v2.png 280w, /assets/img/logo-lockup-white-560.v2.png 560w" sizes="134px" width="847" height="174" loading="lazy" decoding="async" alt="Arc Signage Co">
       </picture>
-      <p>Full-service signage for New York and the tri-state area: design, permit coordination, and ADA signage. Larger fabrication is through Arc's licensed partners. Vinyl, window graphics, and wrap installation are in-house. Electrical and structural installation are through Arc's licensed partners. Arc does not file permits or stamp drawings.</p>
+      <p>Design, shop drawings, ADA packages, and vinyl/window graphics are handled in-house. Large-scale fabrication, permit filing, PE stamping, and licensed electrical or structural installation are executed through licensed trade partners.</p>
       <div class="footer-social">
         <a href="https://www.instagram.com/arcsignco" target="_blank" rel="noopener" aria-label="Arc Signage Co on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://www.facebook.com/1201574029704014" target="_blank" rel="noopener" aria-label="Arc Signage Co on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg></a>
@@ -1399,27 +888,28 @@
   </div>
   <nav class="wrap footer-services" aria-label="Service pages">
     <span>Services</span>
-    <a href="/sign-permits-shop-drawings/">Sign permits &amp; shop drawings</a>
-    <a href="/ada-signs/">ADA &amp; tactile signs</a>
     <a href="/channel-letters/">Channel letters</a>
-    <a href="/construction-signs/">Construction site signs</a>
-    <a href="/wayfinding-signs/">Interior wayfinding</a>
-    <a href="/digital-signage/">Digital signage</a>
-    <a href="/awnings/">Storefront awnings</a>
-    <a href="/winter-enclosures/">Winter enclosures</a>
-    <a href="/window-graphics/">Window graphics</a>
-    <a href="/vehicle-wraps/">Vehicle wraps</a>
-    <a href="/traffic-signs/">Traffic signs</a>
     <a href="/blade-signs/">Blade signs</a>
-    <a href="/sign-repair-maintenance/">Sign repair &amp; maintenance</a>
-    <a href="/restaurant-storefront-signs/">Restaurant storefront signs</a>
+    <a href="/awnings/">Awnings</a>
+    <a href="/window-graphics/">Window graphics</a>
+    <a href="/ada-signs/">ADA signs</a>
+    <a href="/wayfinding-signs/">Lobby signs</a>
+    <a href="/construction-signs/">Construction signs</a>
+    <a href="/sign-permits-shop-drawings/">Code submittals</a>
+    <a href="/traffic-signs/">Traffic signs</a>
+    <a href="/winter-enclosures/">Winter enclosures</a>
+    <a href="/vehicle-wraps/">Vehicle wraps</a>
+    <a href="/#quote">3D-printed parts</a>
     <a href="/design-consulting/">Design consulting</a>
+    <a href="/digital-signage/">Digital signage</a>
+    <a href="/sign-repair-maintenance/">Sign repair</a>
+    <a href="/restaurant-storefront-signs/">Restaurant storefronts</a>
     <a href="/agencies-institutions/">Agencies &amp; institutions</a>
   </nav>
-    <div class="wrap footer-meta">
+          <div class="wrap footer-meta">
     <span>&copy; 2026 Arc Signage Co. LLC &mdash; New York / Tri-State</span>
     <span>1974 Crotona Ave A, Bronx, NY 10457</span>
-    <span><a href="tel:+13474502110">(347) 450-2110</a> &nbsp;|&nbsp; <a href="mailto:arc@arcsignco.com">arc@arcsignco.com</a></span>
+    <span><a href="tel:+13474502110">(347) 450-2110</a> &nbsp;|&nbsp; <a href="sms:+13474502110">Text</a> &nbsp;|&nbsp; <a href="mailto:arc@arcsignco.com">arc@arcsignco.com</a> &nbsp;|&nbsp; <a href="https://www.instagram.com/arcsignco" target="_blank" rel="noopener">@arcsignco</a></span>
     <span><a href="/privacy/">Privacy</a> &nbsp;|&nbsp; <a href="/terms/">Terms</a></span>
   </div>
 </footer>
