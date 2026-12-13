@@ -1,6 +1,6 @@
 @media (min-width: 1041px) {
-  .nav-services-group { position: relative; }
-  .topbar .nav { position: relative; }
+  .nav-services-group { position: static; }
+  .navlinks { position: relative; }
 }
 .nav-services-mega-toggle {
   display: none;
