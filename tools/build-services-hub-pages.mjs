@@ -167,6 +167,11 @@ const OVERRIDES = {
     ],
   },
   "/services/3d-printed-custom-parts": {
+    glance: [
+      "STL, STEP, or sketch-based modeling for small parts",
+      "3D-printed prototypes, standoffs, clips, and replacement caps",
+      "Finish paint and ship from the Bronx shop for fast fit checks",
+    ],
     included: [
       ["Rapid prototypes", "Small 3D-printed samples for fit checks before full fabrication."],
       ["Standoffs and spacers", "Custom standoffs, clips, and brackets for sign mounts."],
@@ -276,7 +281,10 @@ function buildPageData(navItem, category, siblings) {
       "Email photos or drawings with measurements, artwork, landlord criteria if known, your target date, and the street address to arc@arcsignco.com with the project address in the subject line.",
     ]);
   }
-  const glance = over.glance || legacy?.glance || ["Layouts and shop drawings", "Landlord and architect coordination", "Fabrication and install through licensed partners"];
+  const glance =
+    over.glance ||
+    included.slice(0, 3).map(([h, t]) => (t.length > 72 ? `${h} — ${t.slice(0, 69).trim()}…` : `${h}: ${t}`));
+  while (glance.length < 3) glance.push("Layouts and shop drawings for your scope");
   const checklist = over.checklist || legacy?.checklist || [
     "Photos or drawings with measurements",
     "Logo or message artwork",
@@ -667,7 +675,7 @@ const hubMain = `<main id="main">
       <div>
         <span class="eyebrow">New York / Tri-State</span>
         <h1>Signage services</h1>
-        <p class="answer">Sixteen focused service pages for storefronts, interiors, construction jobsites, and specialty graphics. Each page outlines scope, materials, and how to start a quote.</p>
+        <p class="answer">Arc plans and produces commercial signage for New York City and the tri-state area: storefront facades, interior wayfinding and ADA packages, construction jobsite graphics, wraps, and specialty work. Browse by category below, or email arc@arcsignco.com with photos and the street address for a quote.</p>
         <div class="hero-actions" id="heroActions">
           <a class="btn gold lg" href="${QUOTE_HREF}">Request a quote</a>
           <a class="btn ghost lg" href="tel:+13474502110">Call or text (347) 450-2110</a>

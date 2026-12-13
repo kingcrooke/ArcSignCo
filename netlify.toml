@@ -340,15 +340,150 @@
   to = "/#quote"
   status = 301
 
+# Legacy service URLs → /services/* hub (with and without trailing slash)
 [[redirects]]
-  from = "/services/"
-  to = "/#services"
+  from = "/channel-letters"
+  to = "/services/channel-letters-illuminated/"
   status = 301
+  force = true
 
 [[redirects]]
-  from = "/services"
-  to = "/#services"
+  from = "/channel-letters/"
+  to = "/services/channel-letters-illuminated/"
   status = 301
+  force = true
+
+[[redirects]]
+  from = "/blade-signs"
+  to = "/services/blade-projecting-signs/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blade-signs/"
+  to = "/services/blade-projecting-signs/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/awnings"
+  to = "/services/awnings-canopies/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/awnings/"
+  to = "/services/awnings-canopies/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/window-graphics"
+  to = "/services/window-graphics/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/window-graphics/"
+  to = "/services/window-graphics/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ada-signs"
+  to = "/services/ada-braille-signage/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ada-signs/"
+  to = "/services/ada-braille-signage/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/wayfinding-signs"
+  to = "/services/wayfinding-directories/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/wayfinding-signs/"
+  to = "/services/wayfinding-directories/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/construction-signs"
+  to = "/services/construction-site-signs/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/construction-signs/"
+  to = "/services/construction-site-signs/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sign-permits-shop-drawings"
+  to = "/services/code-submittal-packages/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sign-permits-shop-drawings/"
+  to = "/services/code-submittal-packages/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/traffic-signs"
+  to = "/services/traffic-parking-signs/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/traffic-signs/"
+  to = "/services/traffic-parking-signs/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/winter-enclosures"
+  to = "/services/winter-enclosures-temporary/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/winter-enclosures/"
+  to = "/services/winter-enclosures-temporary/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vehicle-wraps"
+  to = "/services/vehicle-wraps/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vehicle-wraps/"
+  to = "/services/vehicle-wraps/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/design-consulting"
+  to = "/services/design-consulting/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/design-consulting/"
+  to = "/services/design-consulting/"
+  status = 301
+  force = true
 
 # portfolio.html is served at /portfolio (200, no redirect). /portfolio/ is the
 # trailing-slash form and must point at /portfolio. The reverse rule loops:

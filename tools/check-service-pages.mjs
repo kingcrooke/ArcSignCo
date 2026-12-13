@@ -14,23 +14,8 @@ const require = createRequire(import.meta.url);
 const { JSDOM } = require("jsdom");
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-export const SERVICE_SLUGS = [
-  "sign-permits-shop-drawings",
-  "ada-signs",
-  "channel-letters",
-  "construction-signs",
-  "wayfinding-signs",
-  "digital-signage",
-  "awnings",
-  "window-graphics",
-  "vehicle-wraps",
-  "traffic-signs",
-  "sign-repair-maintenance",
-  "restaurant-storefront-signs",
-  "blade-signs",
-  "design-consulting",
-  "agencies-institutions",
-];
+/** Legacy service folders that 301 to /services/* are not checked here. */
+export const SERVICE_SLUGS = ["digital-signage", "sign-repair-maintenance", "restaurant-storefront-signs", "agencies-institutions"];
 const NON_SERVICE_PAGES = new Set(["contact", "about"]);
 const SERVICES_HUB_PAGES = [
   { slug: "services", file: "services/index.html", kind: "hub" },
@@ -249,29 +234,26 @@ for (const { slug, file, kind = "legacy-service" } of pages) {
       fail(label, 'page targets the keyword "awning permit NYC"');
     } else pass(label, 'does not target "awning permit NYC"');
     const hrefs = new Set([...document.querySelectorAll("a")].map(a => a.getAttribute("href")));
-    const required = slug === "awnings"
-      ? ["/sign-permits-shop-drawings/", "/channel-letters/", "/ada-signs/", "/wayfinding-signs/", "/digital-signage/", "/construction-signs/", "/?type=awnings#quote", "/tools/sign-mockup/"]
-      : slug === "digital-signage"
-        ? ["/wayfinding-signs/", "/ada-signs/", "/sign-permits-shop-drawings/", "/channel-letters/", "/construction-signs/", "/services/awnings-canopies/", "/?type=digital-signage#quote"]
-        : ["/ada-signs/", "/sign-permits-shop-drawings/", "/channel-letters/", "/services/awnings-canopies/", "/construction-signs/", "/?type=wayfinding-signs#quote"];
+    const required =
+      slug === "digital-signage"
+        ? [
+            "/services/wayfinding-directories/",
+            "/services/ada-braille-signage/",
+            "/services/code-submittal-packages/",
+            "/services/channel-letters-illuminated/",
+            "/services/construction-site-signs/",
+            "/services/awnings-canopies/",
+            "/?type=digital-signage#quote",
+          ]
+        : [];
     const missing = required.filter(href => !hrefs.has(href));
     if (missing.length) fail(label, `missing internal links: ${missing.join(", ")}`);
-    else pass(label, "required internal links are present");
+    else if (required.length) pass(label, "required internal links are present");
     const expected = {
-      "wayfinding-signs": {
-        title: "Interior Wayfinding NYC | Arc Signage Co",
-        description: "Interior wayfinding signs for New York buildouts: lobby directories, floor IDs, room signs, and directional packages. Send plans or a schedule for a quote.",
-        h1: "Interior wayfinding and directory packages for New York buildings",
-      },
       "digital-signage": {
         title: "Digital Signage NYC | Arc Signage Co",
         description: "Digital signage for New York / Tri-State: touch directories, kiosks, wayfinding, room and event boards, donor walls, and video walls. Get a quote.",
         h1: "Digital signage for touch directories, wayfinding, and video walls",
-      },
-      awnings: {
-        title: "Storefront Awnings NYC | Arc Signage Co",
-        description: "Storefront awnings for New York: layout, recover, sign text, shop drawings, and permit coordination. Send photos, dimensions, or drawings for a quote.",
-        h1: "Storefront awnings, recover, and sign layouts for New York",
       },
     }[slug];
     if (title !== expected.title) fail(label, `title is not the approved tag: ${title}`);
@@ -290,7 +272,15 @@ for (const path of ["/privacy/", "/terms/"]) {
   else pass("sitemap", `lists ${path}`);
 }
 const homeNav = fs.readFileSync(path.join(root, "index.html"), "utf8");
-for (const href of ["/wayfinding-signs/", "/digital-signage/", "/awnings/", "/window-graphics/", "/vehicle-wraps/", "/visualize/"]) {
+for (const href of [
+  "/services/",
+  "/services/wayfinding-directories/",
+  "/digital-signage/",
+  "/services/awnings-canopies/",
+  "/services/window-graphics/",
+  "/services/vehicle-wraps/",
+  "/visualize/",
+]) {
   if (!homeNav.includes(`href="${href}"`)) fail("/", `homepage missing link to ${href}`);
 }
 pass("/", "homepage links to service pages and the visualizer");
