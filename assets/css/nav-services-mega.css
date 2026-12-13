@@ -1,4 +1,7 @@
-.nav-services-group { position: static; }
+@media (min-width: 1041px) {
+  .nav-services-group { position: relative; }
+  .topbar .nav { position: relative; }
+}
 .nav-services-mega-toggle {
   display: none;
   width: 100%;
@@ -95,10 +98,6 @@
   color: #b8c5d6;
   line-height: 1.4;
 }
-.topbar .nav { position: relative; }
-.navlinks { position: static; }
-.navmenu { position: static; }
-
 @media (max-width: 1040px) {
   .nav-services-group { position: relative; flex-direction: column; align-items: stretch; width: 100%; }
   .nav-services-mega-toggle {

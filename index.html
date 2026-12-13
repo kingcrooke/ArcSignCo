@@ -282,8 +282,8 @@ button, input, select, textarea { font: inherit; }
   line-height: 1.35;
   padding: 10px 12px;
 }
-.nav-services-group:hover .nav-services-sub,
-.nav-services-group:focus-within .nav-services-sub { display: flex; }
+.nav-services-group:hover .nav-services-sub:not(.nav-services-mega),
+.nav-services-group:focus-within .nav-services-sub:not(.nav-services-mega) { display: flex; }
 .faq { display: grid; gap: 12px; max-width: 860px; }
 .faq-item {
   background: var(--white);
@@ -1076,7 +1076,7 @@ footer p { color: #cfd9e6; font-size: 13px; }
   .navmenu a { min-height: 48px; font-size: 15px; border-bottom: 1px solid rgba(255,255,255,.08); border-radius: 0; }
   .navmenu a:last-child { border-bottom: 0; }
   .nav-services-group { flex-direction: column; align-items: stretch; width: 100%; }
-  .nav-services-sub {
+  .nav-services-sub:not(.nav-services-mega) {
     display: flex;
     position: static;
     min-width: 0;
@@ -1085,13 +1085,13 @@ footer p { color: #cfd9e6; font-size: 13px; }
     border: 0;
     box-shadow: none;
   }
-  .nav-services-sub a {
+  .nav-services-sub:not(.nav-services-mega) a {
     min-height: 44px;
     font-size: 14px;
     border-bottom: 1px solid rgba(255,255,255,.06);
     border-radius: 0;
   }
-  .nav-services-sub::before { content: none; }
+  .nav-services-sub:not(.nav-services-mega)::before { content: none; }
 }
 @media (max-width: 720px) {
   html { scroll-padding-top: 75px; --nav-shell-height: 72px; }
