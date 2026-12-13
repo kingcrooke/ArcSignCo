@@ -77,7 +77,6 @@ const seenHref = new Set();
 for (const cat of nav.categories) {
   for (const item of cat.items) {
     const href = resolveNavHref(item.slug);
-    if (seenHref.has(href)) continue;
     seenHref.add(href);
     footerLines.push(`    <a href="${href}">${esc(FOOTER_LABEL_BY_SLUG[item.slug] || item.name)}</a>`);
   }

@@ -7,25 +7,25 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const template = fs.readFileSync(path.join(root, "ada-signs/index.html"), "utf8");
 
 const NAV_EXTRA = `
-            <a href="/window-graphics/">Window graphics</a>
-            <a href="/vehicle-wraps/">Vehicle wraps</a>
-            <a href="/traffic-signs/">Traffic signs</a>
-            <a href="/blade-signs/">Blade signs</a>
+            <a href="/services/window-graphics/">Window graphics</a>
+            <a href="/services/vehicle-wraps/">Vehicle wraps</a>
+            <a href="/services/traffic-parking-signs/">Traffic signs</a>
+            <a href="/services/blade-projecting-signs/">Blade signs</a>
             <a href="/sign-repair-maintenance/">Sign repair &amp; maintenance</a>
             <a href="/restaurant-storefront-signs/">Restaurant storefront signs</a>
-            <a href="/design-consulting/">Design consulting</a>
+            <a href="/services/design-consulting/">Design consulting</a>
             <a href="/agencies-institutions/">Agencies &amp; institutions</a>`;
 
 function injectNav(html) {
   if (html.includes("/agencies-institutions/")) return html;
   return html
     .replace(
-      `<a href="/winter-enclosures/">Winter enclosures</a>\n          </div>`,
-      `<a href="/winter-enclosures/">Winter enclosures</a>${NAV_EXTRA}\n          </div>`,
+      `<a href="/services/winter-enclosures-temporary/">Winter enclosures</a>\n          </div>`,
+      `<a href="/services/winter-enclosures-temporary/">Winter enclosures</a>${NAV_EXTRA}\n          </div>`,
     )
     .replace(
-      `<a href="/winter-enclosures/">Winter enclosures</a>\n  </nav>`,
-      `<a href="/winter-enclosures/">Winter enclosures</a>${NAV_EXTRA.replace(/^            /gm, "    ")}\n  </nav>`,
+      `<a href="/services/winter-enclosures-temporary/">Winter enclosures</a>\n  </nav>`,
+      `<a href="/services/winter-enclosures-temporary/">Winter enclosures</a>${NAV_EXTRA.replace(/^            /gm, "    ")}\n  </nav>`,
     );
 }
 

@@ -7,21 +7,21 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pages = JSON.parse(fs.readFileSync(path.join(root, "tools/audit-service-pages.json"), "utf8"));
 
 const NAV = `
-            <a href="/sign-permits-shop-drawings/">Sign permits &amp; shop drawings</a>
-            <a href="/ada-signs/">ADA &amp; tactile signs</a>
-            <a href="/channel-letters/">Channel letters</a>
-            <a href="/construction-signs/">Construction site signs</a>
-            <a href="/wayfinding-signs/">Interior wayfinding</a>
+            <a href="/services/code-submittal-packages/">Sign permits &amp; shop drawings</a>
+            <a href="/services/ada-braille-signage/">ADA &amp; tactile signs</a>
+            <a href="/services/channel-letters-illuminated/">Channel letters</a>
+            <a href="/services/construction-site-signs/">Construction site signs</a>
+            <a href="/services/wayfinding-directories/">Interior wayfinding</a>
             <a href="/digital-signage/">Digital signage</a>
-            <a href="/awnings/">Storefront awnings</a>
-            <a href="/winter-enclosures/">Winter enclosures</a>
-            <a href="/window-graphics/">Window graphics</a>
-            <a href="/vehicle-wraps/">Vehicle wraps</a>
-            <a href="/traffic-signs/">Traffic signs</a>
-            <a href="/blade-signs/">Blade signs</a>
+            <a href="/services/awnings-canopies/">Storefront awnings</a>
+            <a href="/services/winter-enclosures-temporary/">Winter enclosures</a>
+            <a href="/services/window-graphics/">Window graphics</a>
+            <a href="/services/vehicle-wraps/">Vehicle wraps</a>
+            <a href="/services/traffic-parking-signs/">Traffic signs</a>
+            <a href="/services/blade-projecting-signs/">Blade signs</a>
             <a href="/sign-repair-maintenance/">Sign repair &amp; maintenance</a>
             <a href="/restaurant-storefront-signs/">Restaurant storefront signs</a>
-            <a href="/design-consulting/">Design consulting</a>
+            <a href="/services/design-consulting/">Design consulting</a>
             <a href="/agencies-institutions/">Agencies &amp; institutions</a>`;
 
 function pageHtml(p) {

@@ -54,6 +54,25 @@ const files = [
     "design-consulting",
     "agencies-institutions",
   ].map((s) => `${s}/index.html`),
+  "services/index.html",
+  ...[
+    "channel-letters-illuminated",
+    "blade-projecting-signs",
+    "awnings-canopies",
+    "window-graphics",
+    "ada-braille-signage",
+    "lobby-reception-signs",
+    "wayfinding-directories",
+    "wall-murals",
+    "construction-site-signs",
+    "code-submittal-packages",
+    "traffic-parking-signs",
+    "winter-enclosures-temporary",
+    "vehicle-wraps",
+    "banners-event-signage",
+    "3d-printed-custom-parts",
+    "design-consulting",
+  ].map((s) => `services/${s}/index.html`),
 ];
 
 function ensureLegalFooterLinks(html) {
@@ -83,7 +102,7 @@ for (const rel of files) {
   html = html.replace(/Arc Signage Co LLC/g, "Arc Signage Co. LLC");
   html = html.replace(
     /<div class="nav-services-group">[\s\S]*?<\/div>\s*(?=<a href="[^"]*#work"|<a href="\/#work"|<a href="#work")/,
-    `<div class="nav-services-group">\n          <a href="${rel === "index.html" ? "#services" : "/#services"}" class="nav-services-label">Services</a>\n          ${MEGA_INNER}\n        </div>\n        `,
+    `<div class="nav-services-group">\n          <a href="/services/" class="nav-services-label">Services</a>\n          ${MEGA_INNER}\n        </div>\n        `,
   );
   html = html.replace(
     /<nav class="wrap footer-services" aria-label="Service pages">\s*<span>Services<\/span>[\s\S]*?<\/nav>/,

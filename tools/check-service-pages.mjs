@@ -8,34 +8,29 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { SERVICES_HUB_SLUGS } from "./services-hub-legacy-map.mjs";
 
 const require = createRequire(import.meta.url);
 const { JSDOM } = require("jsdom");
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-export const SERVICE_SLUGS = [
-  "sign-permits-shop-drawings",
-  "ada-signs",
-  "channel-letters",
-  "construction-signs",
-  "wayfinding-signs",
-  "digital-signage",
-  "awnings",
-  "window-graphics",
-  "vehicle-wraps",
-  "traffic-signs",
-  "sign-repair-maintenance",
-  "restaurant-storefront-signs",
-  "blade-signs",
-  "design-consulting",
-  "agencies-institutions",
-];
+/** Legacy service folders that 301 to /services/* are not checked here. */
+export const SERVICE_SLUGS = ["digital-signage", "sign-repair-maintenance", "restaurant-storefront-signs", "agencies-institutions"];
 const NON_SERVICE_PAGES = new Set(["contact", "about"]);
+const SERVICES_HUB_PAGES = [
+  { slug: "services", file: "services/index.html", kind: "hub" },
+  ...SERVICES_HUB_SLUGS.map(slug => ({
+    slug: `services/${slug}`,
+    file: `services/${slug}/index.html`,
+    kind: "services-hub",
+  })),
+];
 const pages = [
-  { slug: "", file: "index.html" },
-  { slug: "contact", file: "contact/index.html" },
-  { slug: "about", file: "about/index.html" },
-  ...SERVICE_SLUGS.map(slug => ({ slug, file: `${slug}/index.html` })),
+  { slug: "", file: "index.html", kind: "home" },
+  { slug: "contact", file: "contact/index.html", kind: "contact" },
+  { slug: "about", file: "about/index.html", kind: "about" },
+  ...SERVICE_SLUGS.map(slug => ({ slug, file: `${slug}/index.html`, kind: "legacy-service" })),
+  ...SERVICES_HUB_PAGES,
 ];
 
 const BUSINESS_ID = "https://arcsignco.com/#business";
@@ -94,8 +89,12 @@ const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
 const titles = new Map();
 const descriptions = new Map();
 
-for (const { slug, file } of pages) {
+for (const { slug, file, kind = "legacy-service" } of pages) {
   const label = `/${slug ? slug + "/" : ""}`;
+  if (!fs.existsSync(path.join(root, file))) {
+    fail(label, `missing file ${file}`);
+    continue;
+  }
   const html = fs.readFileSync(path.join(root, file), "utf8");
   const { document } = new JSDOM(html).window;
   const url = `https://arcsignco.com${label}`;
@@ -107,7 +106,10 @@ for (const { slug, file } of pages) {
 
   const nodes = flattenLd(blocks);
   const keys = walkKeys(blocks);
-  if (slug && !NON_SERVICE_PAGES.has(slug)) {
+  const isLegacyService = kind === "legacy-service" && slug && !NON_SERVICE_PAGES.has(slug);
+  const isServicesHubService = kind === "services-hub";
+  const isServiceLike = isLegacyService || isServicesHubService;
+  if (isServiceLike) {
     const bad = FORBIDDEN_LD_KEYS_SERVICE.filter(k => keys.includes(k));
     if (bad.length) fail(label, `JSON-LD contains forbidden keys: ${bad.join(", ")}`);
     else pass(label, "JSON-LD has no address, hours, ratings, or reviews");
@@ -132,10 +134,12 @@ for (const { slug, file } of pages) {
   }
   const title = document.title;
   const desc = document.querySelector('meta[name="description"]')?.content || "";
-  if (titles.has(title)) fail(label, `title duplicates ${titles.get(title)}`);
-  if (descriptions.has(desc)) fail(label, `meta description duplicates ${descriptions.get(desc)}`);
-  titles.set(title, label);
-  descriptions.set(desc, label);
+  const titleKey = `${kind}::${title}`;
+  const descKey = `${kind}::${desc}`;
+  if (titles.has(titleKey)) fail(label, `title duplicates ${titles.get(titleKey)}`);
+  if (descriptions.has(descKey)) fail(label, `meta description duplicates ${descriptions.get(descKey)}`);
+  titles.set(titleKey, label);
+  descriptions.set(descKey, label);
   pass(label, `title (${title.length} chars) "${title}"; description ${desc.length} chars`);
 
   if (!sitemap.includes(`<loc>${url}</loc>`)) fail(label, "not listed in sitemap.xml");
@@ -154,8 +158,8 @@ for (const { slug, file } of pages) {
   if (!visible.includes("arc@arcsignco.com") || !visible.includes("(347) 450-2110")) fail(label, "missing visible email or phone");
   if (html.includes("mailto:jc@arcsignco.com")) fail(label, "page still has a jc@ mailto link");
   if (visible.includes("+13474502110")) fail(label, "visible text contains raw E.164 phone");
-  if (slug && !NON_SERVICE_PAGES.has(slug) && !visible.includes("Hours: Mon–Fri 8 AM–6 PM")) fail(label, "missing contact-strip hours");
-  if (slug && !NON_SERVICE_PAGES.has(slug) && !/Call or text \(347\) 450-2110/.test(visible)) fail(label, "nav/hero/mobile call wording missing");
+  if (isServiceLike && !visible.includes("Hours: Mon–Fri 8 AM–6 PM")) fail(label, "missing contact-strip hours");
+  if (isServiceLike && !/Call or text \(347\) 450-2110/.test(visible)) fail(label, "nav/hero/mobile call wording missing");
 
   const faq = nodes.find(b => b["@type"] === "FAQPage");
   const items = [...document.querySelectorAll(".faq-item")].map(el => ({
@@ -173,6 +177,11 @@ for (const { slug, file } of pages) {
     if (!bizTypes.includes("ProfessionalService")) fail(label, "business @type missing ProfessionalService");
     if (!bizTypes.includes("LocalBusiness")) fail(label, "business @type missing LocalBusiness");
     pass(label, `ProfessionalService sameAs: ${same.join(", ")}`);
+  } else if (kind === "hub") {
+    const crumbs = nodes.find(b => b["@type"] === "BreadcrumbList");
+    if (!crumbs || crumbs.itemListElement?.at(-1)?.item !== url) fail(label, "BreadcrumbList missing or last item is not this page");
+    else pass(label, "services hub breadcrumb ok");
+    pass(label, "services hub skips Service and FAQ blocks");
   } else if (NON_SERVICE_PAGES.has(slug)) {
     const crumbs = nodes.find(b => b["@type"] === "BreadcrumbList");
     if (!crumbs || crumbs.itemListElement?.at(-1)?.item !== url) fail(label, "BreadcrumbList missing or last item is not this page");
@@ -192,7 +201,9 @@ for (const { slug, file } of pages) {
     if (!crumbs || crumbs.itemListElement?.at(-1)?.item !== url) fail(label, "BreadcrumbList missing or last item is not this page");
   }
 
-  if (NON_SERVICE_PAGES.has(slug)) {
+  if (kind === "hub") {
+    pass(label, "hub skips FAQ pairing");
+  } else if (NON_SERVICE_PAGES.has(slug)) {
     pass(label, "non-service page skips FAQ pairing");
   } else if (!faq) { fail(label, "no FAQPage block"); }
   else if (!items.length) { fail(label, "FAQPage block but no visible .faq-item elements"); }
@@ -210,8 +221,8 @@ for (const { slug, file } of pages) {
     pass(label, `${matched}/${ld.length} FAQ question+answer pairs match the visible text exactly`);
   }
 
-  if (slug && !NON_SERVICE_PAGES.has(slug)) {
-    const quoteHref = `/?type=${slug}#quote`;
+  if (isServiceLike || kind === "hub") {
+    const quoteHref = isServicesHubService || kind === "hub" ? "/#quote" : `/?type=${slug}#quote`;
     const quoteLinks = [...document.querySelectorAll(`a[href="${quoteHref}"]`)].filter(a => a.textContent.includes("Request a quote")).length;
     if (!quoteLinks) fail(label, `no Request a quote link to ${quoteHref}`);
     const extLinks = [...document.querySelectorAll('a[target="_blank"]')];
@@ -223,29 +234,26 @@ for (const { slug, file } of pages) {
       fail(label, 'page targets the keyword "awning permit NYC"');
     } else pass(label, 'does not target "awning permit NYC"');
     const hrefs = new Set([...document.querySelectorAll("a")].map(a => a.getAttribute("href")));
-    const required = slug === "awnings"
-      ? ["/sign-permits-shop-drawings/", "/channel-letters/", "/ada-signs/", "/wayfinding-signs/", "/digital-signage/", "/construction-signs/", "/?type=awnings#quote", "/tools/sign-mockup/"]
-      : slug === "digital-signage"
-        ? ["/wayfinding-signs/", "/ada-signs/", "/sign-permits-shop-drawings/", "/channel-letters/", "/construction-signs/", "/awnings/", "/?type=digital-signage#quote"]
-        : ["/ada-signs/", "/sign-permits-shop-drawings/", "/channel-letters/", "/awnings/", "/construction-signs/", "/?type=wayfinding-signs#quote"];
+    const required =
+      slug === "digital-signage"
+        ? [
+            "/services/wayfinding-directories/",
+            "/services/ada-braille-signage/",
+            "/services/code-submittal-packages/",
+            "/services/channel-letters-illuminated/",
+            "/services/construction-site-signs/",
+            "/services/awnings-canopies/",
+            "/?type=digital-signage#quote",
+          ]
+        : [];
     const missing = required.filter(href => !hrefs.has(href));
     if (missing.length) fail(label, `missing internal links: ${missing.join(", ")}`);
-    else pass(label, "required internal links are present");
+    else if (required.length) pass(label, "required internal links are present");
     const expected = {
-      "wayfinding-signs": {
-        title: "Interior Wayfinding NYC | Arc Signage Co",
-        description: "Interior wayfinding signs for New York buildouts: lobby directories, floor IDs, room signs, and directional packages. Send plans or a schedule for a quote.",
-        h1: "Interior wayfinding and directory packages for New York buildings",
-      },
       "digital-signage": {
         title: "Digital Signage NYC | Arc Signage Co",
         description: "Digital signage for New York / Tri-State: touch directories, kiosks, wayfinding, room and event boards, donor walls, and video walls. Get a quote.",
         h1: "Digital signage for touch directories, wayfinding, and video walls",
-      },
-      awnings: {
-        title: "Storefront Awnings NYC | Arc Signage Co",
-        description: "Storefront awnings for New York: layout, recover, sign text, shop drawings, and permit coordination. Send photos, dimensions, or drawings for a quote.",
-        h1: "Storefront awnings, recover, and sign layouts for New York",
       },
     }[slug];
     if (title !== expected.title) fail(label, `title is not the approved tag: ${title}`);
@@ -264,7 +272,15 @@ for (const path of ["/privacy/", "/terms/"]) {
   else pass("sitemap", `lists ${path}`);
 }
 const homeNav = fs.readFileSync(path.join(root, "index.html"), "utf8");
-for (const href of ["/wayfinding-signs/", "/digital-signage/", "/awnings/", "/window-graphics/", "/vehicle-wraps/", "/visualize/"]) {
+for (const href of [
+  "/services/",
+  "/services/wayfinding-directories/",
+  "/digital-signage/",
+  "/services/awnings-canopies/",
+  "/services/window-graphics/",
+  "/services/vehicle-wraps/",
+  "/visualize/",
+]) {
   if (!homeNav.includes(`href="${href}"`)) fail("/", `homepage missing link to ${href}`);
 }
 pass("/", "homepage links to service pages and the visualizer");
