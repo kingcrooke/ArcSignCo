@@ -90,6 +90,7 @@ body.nav-open .topbar {
 .brand { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 48px; max-width: min(265px, 34vw); }
 .brand picture { display: block; width: min(265px, 34vw); max-width: 100%; }
 .brand-logo { width: 100%; height: auto; max-width: 265px; }
+.navlinks { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
 .navlinks, .navmenu { display: flex; align-items: center; gap: 4px; }
 .navlinks a {
   display: inline-flex;
@@ -600,6 +601,10 @@ footer p { color: #cfd9e6; font-size: 13px; }
 @media (max-width: 1100px) {
   .nav-call .call-long { display: none; }
   .nav-call .call-short { display: inline; }
+}
+@media (min-width: 1041px) and (max-width: 1320px) {
+  .navlinks a { padding: 10px 7px; font-size: 12px; }
+  .navlinks a.nav-call { display: none; }
 }
 @media (min-width: 721px) and (max-width: 960px) {
   .navlinks a { padding: 10px 8px; }

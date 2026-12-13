@@ -24,11 +24,11 @@
 }
 .nav-services-sub.nav-services-mega {
   display: none;
-  position: absolute;
+  position: fixed;
   left: 50%;
   right: auto;
   transform: translateX(-50%);
-  top: calc(100% + 6px);
+  top: calc(var(--nav-shell-height, 108px) + 6px);
   width: min(960px, calc(100vw - 32px));
   min-width: 0;
   max-width: min(960px, calc(100vw - 32px));
@@ -38,11 +38,6 @@
   align-items: stretch;
   gap: 0;
   z-index: 45;
-}
-@media (min-width: 1041px) {
-  .nav-services-sub.nav-services-mega {
-    top: 100%;
-  }
 }
 .nav-services-group:hover .nav-services-sub.nav-services-mega,
 .nav-services-group:focus-within .nav-services-sub.nav-services-mega,
