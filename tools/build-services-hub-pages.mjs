@@ -602,6 +602,10 @@ function patchShellNavQuote(html) {
     .replace(
       /<li><span aria-current="page">Channel letters<\/span><\/li>/,
       "", // breadcrumb only in main
+    )
+    .replace(
+      /\["heroActions", "what-to-send", "pageCta"\]\.forEach\(id => watch\.observe\(document\.getElementById\(id\)\)\)/,
+      '["heroActions", "what-to-send", "pageCta"].forEach(id => { const el = document.getElementById(id); if (el) watch.observe(el); })',
     );
 }
 

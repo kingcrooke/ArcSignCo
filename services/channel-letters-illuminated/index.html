@@ -426,7 +426,7 @@
     <a href="/restaurant-storefront-signs/">Restaurant storefronts</a>
     <a href="/agencies-institutions/">Agencies &amp; institutions</a>
   </nav>
-            <div class="wrap footer-meta">
+              <div class="wrap footer-meta">
     <span>&copy; 2026 Arc Signage Co. LLC &mdash; New York / Tri-State</span>
     <span>1974 Crotona Ave A, Bronx, NY 10457</span>
     <span><a href="tel:+13474502110">(347) 450-2110</a> &nbsp;|&nbsp; <a href="sms:+13474502110">Text</a> &nbsp;|&nbsp; <a href="mailto:arc@arcsignco.com">arc@arcsignco.com</a> &nbsp;|&nbsp; <a href="https://www.instagram.com/arcsignco" target="_blank" rel="noopener">@arcsignco</a></span>
@@ -452,7 +452,7 @@ if ("IntersectionObserver" in window) {
     entries.forEach(entry => inView.set(entry.target, entry.isIntersecting));
     mobileCta.classList.toggle("show", ![...inView.values()].some(Boolean));
   });
-  ["heroActions", "what-to-send", "pageCta"].forEach(id => watch.observe(document.getElementById(id)));
+  ["heroActions", "what-to-send", "pageCta"].forEach(id => { const el = document.getElementById(id); if (el) watch.observe(el); });
 } else {
   mobileCta.classList.add("show");
 }
