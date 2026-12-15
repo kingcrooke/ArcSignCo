@@ -130,6 +130,70 @@ export function latestAcquisitionBefore(
   return last
 }
 
+/**
+ * Waiver pickup status for scoring a fantasy week whose waiver run ends at
+ * `closeInstant`. Drops in that run (at `closeInstant`) do not erase starts
+ * already credited for the week.
+ */
+export function latestWaiverPickupForWeekScoring(
+  events: AcquisitionEvent[],
+  closeInstant: number,
+): AcquisitionEvent | null {
+  let last: AcquisitionEvent | null = null
+  for (const e of events) {
+    if (e.time > closeInstant) break
+    if (e.source === 'drop') {
+      if (e.time < closeInstant) last = null
+      continue
+    }
+    if (e.source === 'waiver' || e.source === 'free_agent') {
+      last = e
+    }
+  }
+  return last
+}
+
+function legMaxStatusUpdated(
+  transactions: SleeperTransaction[],
+  leg: number,
+  mode: 'movement' | 'waiver',
+): number {
+  let max = -1
+  for (const t of transactions) {
+    if (t.leg !== leg || t.status !== 'complete') continue
+    if (mode === 'waiver') {
+      if (t.type !== 'waiver') continue
+    } else if (!isLegCloseTransaction(t, leg)) {
+      continue
+    }
+    if (typeof t.status_updated === 'number' && t.status_updated > max) {
+      max = t.status_updated
+    }
+  }
+  return max
+}
+
+/** Exclusive upper bound: pickups with time < this count as before the leg closed. */
+function toExclusiveClose(instant: number): number {
+  return instant < 0 ? instant : instant + 1
+}
+
+function instantFromExclusiveClose(exclusive: number): number {
+  return exclusive > 0 ? exclusive - 1 : exclusive
+}
+
+function effectiveCloseExclusiveForWeekScoring(
+  week: number,
+  movementCloses: Map<number, number>,
+  waiverCloses: Map<number, number>,
+): number | undefined {
+  const movement = movementCloses.get(week)
+  if (movement == null) return undefined
+  const waiver = waiverCloses.get(week)
+  if (waiver == null) return movement
+  return Math.min(movement, waiver)
+}
+
 export function isWaiverPickupAcquisition(
   event: AcquisitionEvent | null,
 ): boolean {
@@ -305,16 +369,10 @@ export function weekCloses(
   const closes = new Map<number, number>()
   let lastClose: number | undefined
   for (let leg = 1; leg <= scoringThrough; leg++) {
-    let max = -1
-    for (const t of transactions) {
-      if (!isLegCloseTransaction(t, leg)) continue
-      if (typeof t.status_updated === 'number' && t.status_updated > max) {
-        max = t.status_updated
-      }
-    }
+    const max = legMaxStatusUpdated(transactions, leg, 'movement')
     if (max >= 0) {
-      lastClose = max
-      closes.set(leg, max)
+      lastClose = toExclusiveClose(max)
+      closes.set(leg, lastClose)
       continue
     }
     if (lastClose != null) {
@@ -323,16 +381,29 @@ export function weekCloses(
     }
     const kick = weekFirstGameMs?.get(leg)
     if (kick != null) {
-      lastClose = kick
-      closes.set(leg, kick)
+      lastClose = toExclusiveClose(kick)
+      closes.set(leg, lastClose)
     }
   }
   if (scoringThrough >= 1 && !closes.has(scoringThrough)) {
     if (lastClose != null) closes.set(scoringThrough, lastClose)
     else {
       const kick = weekFirstGameMs?.get(scoringThrough)
-      if (kick != null) closes.set(scoringThrough, kick)
+      if (kick != null) closes.set(scoringThrough, toExclusiveClose(kick))
     }
+  }
+  return closes
+}
+
+/** Waiver-batch close per leg (exclusive bound). Used for pending moves after the run. */
+export function waiverWeekCloses(
+  transactions: SleeperTransaction[],
+  scoringThrough: number,
+): Map<number, number> {
+  const closes = new Map<number, number>()
+  for (let leg = 1; leg <= scoringThrough; leg++) {
+    const max = legMaxStatusUpdated(transactions, leg, 'waiver')
+    if (max >= 0) closes.set(leg, toExclusiveClose(max))
   }
   return closes
 }
@@ -391,7 +462,10 @@ export function computeWaiverBoard(input: {
 
   const acquisitionTimeline = buildRosterPlayerAcquisitionTimeline(transactions)
   const closes = weekCloses(transactions, scoringThrough)
+  const waiverCloses = waiverWeekCloses(transactions, scoringThrough)
   const horizonClose = closes.get(scoringThrough)
+  const waiverHorizonClose =
+    waiverCloses.get(scoringThrough) ?? horizonClose
   const completedPickupTotals = countCompletedPickupsByRoster(
     transactions,
     scoringThrough,
@@ -420,8 +494,8 @@ export function computeWaiverBoard(input: {
     const pending =
       status === 'complete' &&
       addIds.length > 0 &&
-      horizonClose != null &&
-      t.status_updated > horizonClose
+      waiverHorizonClose != null &&
+      t.status_updated >= waiverHorizonClose
 
     if (status === 'failed') {
       failedByRoster.set(rosterId, (failedByRoster.get(rosterId) ?? 0) + 1)
@@ -492,15 +566,24 @@ export function computeWaiverBoard(input: {
     const rosterId = Number(key.split(':')[0])
     const playerId = key.slice(key.indexOf(':') + 1)
     for (const [week, byRoster] of matchups) {
-      const close = closes.get(week)
-      if (close == null) continue
+      const movementExclusive = closes.get(week)
+      const scoringExclusive = effectiveCloseExclusiveForWeekScoring(
+        week,
+        closes,
+        waiverCloses,
+      )
+      if (movementExclusive == null || scoringExclusive == null) continue
+      const closeInstant = instantFromExclusiveClose(movementExclusive)
       const row = byRoster.get(rosterId)
       if (!rostered(row, playerId) || !row) continue
-      const cands = list.filter((a) => a.time <= close)
+      const cands = list.filter((a) => a.time < scoringExclusive)
       if (!cands.length) continue
       const timeline =
         acquisitionTimeline.get(rosterPlayerKey(rosterId, playerId)) ?? []
-      const latestAcq = latestAcquisitionBefore(timeline, close + 1)
+      const latestAcq = latestWaiverPickupForWeekScoring(
+        timeline,
+        closeInstant,
+      )
       if (!isWaiverPickupAcquisition(latestAcq)) continue
       const owner =
         cands.find((a) => a.transactionId === latestAcq!.transactionId) ??
@@ -528,8 +611,10 @@ export function computeWaiverBoard(input: {
   const weekDropCandidates: WeekCallout[] = []
   for (const drop of drops) {
     for (const [week, byRoster] of matchups) {
-      const close = closes.get(week)
-      if (close == null || drop.time > close) continue
+      const closeExclusive = closes.get(week)
+      if (closeExclusive == null) continue
+      const closeInstant = instantFromExclusiveClose(closeExclusive)
+      if (!(drop.time < closeInstant)) continue
       const orig = byRoster.get(drop.rosterId)
       if (rostered(orig, drop.playerId)) continue
       for (const [otherId, row] of byRoster) {
@@ -588,13 +673,13 @@ export function computeWaiverBoard(input: {
     const windowAdds =
       horizonClose == null
         ? []
-        : adds.filter((a) => a.rosterId === rosterId && a.time <= horizonClose)
+        : adds.filter((a) => a.rosterId === rosterId && a.time < horizonClose)
     const rosteredAdds = windowAdds.filter((a) => a.weeks.length > 0)
     const pendingPickups = adds.filter(
       (a) =>
         a.rosterId === rosterId &&
-        horizonClose != null &&
-        a.time > horizonClose,
+        waiverHorizonClose != null &&
+        a.time >= waiverHorizonClose,
     ).length
     const startedPoints = windowAdds.reduce((s, a) => s + a.started, 0)
     const benchPoints = windowAdds.reduce((s, a) => s + a.bench, 0)

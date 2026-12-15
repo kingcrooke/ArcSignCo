@@ -32,10 +32,10 @@ describe('weekCloses', () => {
       tx(4, 'free_agent', 4000, { p3: 2 }),
     ]
     const closes = weekCloses(transactions, 4)
-    expect(closes.get(1)).toBe(1000)
-    expect(closes.get(2)).toBe(2000)
-    expect(closes.get(3)).toBe(2000)
-    expect(closes.get(4)).toBe(4000)
+    expect(closes.get(1)).toBe(1001)
+    expect(closes.get(2)).toBe(2001)
+    expect(closes.get(3)).toBe(2001)
+    expect(closes.get(4)).toBe(4001)
   })
 
   it('scores the last week when it has only free_agent adds', () => {
@@ -85,7 +85,7 @@ describe('weekCloses', () => {
       selectedWeek: 2,
       selectedWeekComplete: true,
     })
-    expect(weekCloses(transactions, 2).get(2)).toBe(500)
+    expect(weekCloses(transactions, 2).get(2)).toBe(501)
     const row = board.managers.find((m) => m.rosterId === 10)
     expect(row?.startedPoints).toBeCloseTo(18, 5)
     expect(row?.rosteredPickups).toBe(1)
