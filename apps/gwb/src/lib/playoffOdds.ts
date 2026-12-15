@@ -130,7 +130,9 @@ export function computePlayoffOdds({
   for (let week = throughWeek + 1; week <= regularSeasonLastWeek; week++) {
     const rows = matchupsByWeek.get(week)
     if (!rows?.length) continue
-    for (const { home, away } of groupMatchupPairs(rows)) {
+    for (const pair of groupMatchupPairs(rows)) {
+      if (!pair.away) continue
+      const { home, away } = pair
       const homeRow = standingByRoster.get(home.roster_id)
       const awayRow = standingByRoster.get(away.roster_id)
       if (!homeRow || !awayRow) continue

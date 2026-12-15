@@ -74,10 +74,10 @@ export interface SleeperTransaction {
 export interface SleeperBracketMatch {
   m: number
   r: number
-  l?: number
-  w?: number
-  t1: number
-  t2: number
+  l?: number | null
+  w?: number | null
+  t1?: number | null
+  t2?: number | null
   p?: number
   t1_from?: { w?: number; l?: number }
   t2_from?: { w?: number; l?: number }

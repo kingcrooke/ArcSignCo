@@ -58,7 +58,9 @@ export function computeWeeklyAwardsForWeek(
     }
   }
 
-  for (const { home, away } of groupMatchupPairs(matchups)) {
+  for (const pair of groupMatchupPairs(matchups)) {
+    if (!pair.away) continue
+    const { home, away } = pair
     const margin = Math.abs(home.points - away.points)
     if (margin <= 0) continue
     const winner = home.points > away.points ? home : away

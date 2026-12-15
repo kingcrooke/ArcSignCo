@@ -296,6 +296,26 @@ describe('getWeekGraphicsSections week 4', () => {
     expect(getWeekGraphicsSlides(13)[0]?.id).toBe('results-w13-m1')
   })
 
+  it('lists Week 15 playoff preview matchups at Muse card size', () => {
+    const sections = getWeekGraphicsSections(15)
+    expect(sections.map((s) => s.kind)).toEqual(['matchups'])
+    expect(sections.map((s) => s.heading)).toEqual(['Matchups'])
+    const matchups = sections.find((s) => s.kind === 'matchups')
+    expect(matchups?.slides.map((s) => [s.id, s.basename, s.title])).toEqual([
+      ['vs-w15-m1', 'vs-w15-m1', 'Manny vs Mauricio'],
+      ['vs-w15-m2', 'vs-w15-m2', 'Matt vs Eric'],
+      ['vs-w15-m3', 'vs-w15-m3', 'Danny vs Narking'],
+      ['vs-w15-m4', 'vs-w15-m4', 'Crooke vs Jamil'],
+    ])
+    expect(matchups?.slides[0]).toMatchObject(MUSE_CARD_SLIDE_SIZE)
+    expect(getWeekGraphicsSlides(15).map((s) => s.id)).toEqual([
+      'vs-w15-m1',
+      'vs-w15-m2',
+      'vs-w15-m3',
+      'vs-w15-m4',
+    ])
+  })
+
   it('lists Results first for finished Week 14 at Muse card size', () => {
     const sections = getWeekGraphicsSections(14)
     expect(sections.map((s) => s.kind)).toEqual(['results'])
