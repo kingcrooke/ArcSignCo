@@ -4,7 +4,11 @@ import {
   getWeekGraphicsSlides,
 } from '../lib/weekGraphics'
 import type { GraphicsSectionKind } from '../lib/weekGraphics'
-import { groupMatchupPairs } from '../lib/matchupBoard'
+import {
+  boardsPairsForWeek,
+  groupMatchupPairs,
+  type PlayoffBoards,
+} from '../lib/matchupBoard'
 import {
   pairProjectionLine,
   weekShouldShowProjectedTotals,
@@ -127,6 +131,7 @@ export function WeekGraphicsPanel({
   players,
   ensurePlayers,
   isActive,
+  playoffBoards = null,
 }: {
   week: number
   initialSlideId?: string | null
@@ -137,6 +142,7 @@ export function WeekGraphicsPanel({
   players: PlayersMap | null
   ensurePlayers: () => void
   isActive: boolean
+  playoffBoards?: PlayoffBoards | null
 }) {
   const sections = useMemo(() => getWeekGraphicsSections(week), [week])
   const weekSlides = useMemo(() => getWeekGraphicsSlides(week), [week])
@@ -146,8 +152,11 @@ export function WeekGraphicsPanel({
   const [nflGames, setNflGames] = useState<NflWeekGame[] | null>(null)
 
   const pairs = useMemo(
-    () => (matchups ? groupMatchupPairs(matchups) : []),
-    [matchups],
+    () =>
+      matchups
+        ? groupMatchupPairs(matchups, boardsPairsForWeek(week, playoffBoards))
+        : [],
+    [matchups, week, playoffBoards],
   )
 
   const showProjections = useMemo(() => {
@@ -162,6 +171,7 @@ export function WeekGraphicsPanel({
       const idx = matchupIndexFromSlideId(slide.id)
       if (idx == null || idx >= pairs.length) continue
       const pair = pairs[idx]
+      if (!pair.away) continue
       const line = pairProjectionLine(pair.home, pair.away, projections)
       if (line) map.set(slide.id, line)
     }

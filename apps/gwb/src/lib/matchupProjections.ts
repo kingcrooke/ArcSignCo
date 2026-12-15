@@ -16,10 +16,12 @@ export function weekShouldShowProjectedTotals(
   nflGames: NflWeekGame[] | null,
 ): boolean {
   if (!players) return false
-  const pairs = groupMatchupPairs(matchups)
+  const pairs = groupMatchupPairs(matchups).filter((pair) => pair.away != null)
   if (!pairs.length) return false
 
-  for (const { home, away } of pairs) {
+  for (const pair of pairs) {
+    if (!pair.away) continue
+    const { home, away } = pair
     if (home.points > 0 || away.points > 0) return false
     const homePlayed = home.starters?.some(
       (_, i) => (home.starters_points?.[i] ?? 0) > 0,

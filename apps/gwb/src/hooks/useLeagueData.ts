@@ -3,6 +3,8 @@ import { loadPlayersMap } from '../lib/playersCache'
 import { buildWeekRecaps, weekHasMatchups } from '../lib/recaps'
 import { regularSeasonLastWeek } from '../lib/frankieZone'
 import { computePlayoffOdds, type PlayoffOddsRow } from '../lib/playoffOdds'
+import { buildPlayoffPicture, type PlayoffPicture } from '../lib/playoffPicture'
+import { alignMatchupsToBracketPairs, bracketPairsForWeek } from '../lib/matchupBoard'
 import {
   computePowerRankings,
   type PowerRankingRow,
@@ -23,8 +25,10 @@ import {
   fetchMatchupsForWeekRange,
   fetchNflState,
   fetchRosters,
+  fetchLosersBracket,
   fetchTransactionsThroughWeek,
   fetchUsers,
+  fetchWinnersBracket,
 } from '../lib/sleeperApi'
 import { loadTradeHistoryChain } from '../lib/tradeHistoryCache'
 import type { LeagueTradeBundle } from '../lib/sleeperApi'
@@ -50,6 +54,7 @@ import type {
   MatchupRecap,
   NflState,
   PlayersMap,
+  SleeperBracketMatch,
   SleeperLeague,
   SleeperMatchup,
   SleeperRoster,
@@ -100,6 +105,11 @@ export interface LeagueData {
   powerRankings: PowerRankingRow[]
   powerRankingsThroughWeek: number
   regularSeasonLastWeek: number
+  winnersBracket: SleeperBracketMatch[] | null
+  losersBracket: SleeperBracketMatch[] | null
+  playoffPicture: PlayoffPicture | null
+  /** Standings through the last regular-season week. Seeds stay put after that. */
+  playoffStandings: StandingRow[]
 }
 
 export function useLeagueData(): {
@@ -125,6 +135,8 @@ export function useLeagueData(): {
     tradeBundles: LeagueTradeBundle[]
     tradePriorSeasonsFailed: boolean
     tradeHistoryLoaded: boolean
+    winnersBracket: SleeperBracketMatch[] | null
+    losersBracket: SleeperBracketMatch[] | null
   } | null>(null)
   const [tradeHistoryLoading, setTradeHistoryLoading] = useState(false)
   const [selectedWeek, setSelectedWeek] = useState(1)
@@ -154,7 +166,10 @@ export function useLeagueData(): {
       const regLast = regularSeasonLastWeek(
         league.settings.playoff_week_start ?? 15,
       )
-      const [matchupsScored, futureMatchups, txResult] = await Promise.all([
+      const scoredThrough = standingsThroughWeek(nflWeek, league, nflState)
+      const bracketsReady = scoredThrough >= regLast
+      const [matchupsScored, futureMatchups, txResult, winnersBracket, losersBracket] =
+        await Promise.all([
           fetchAllMatchupsThroughWeek(through),
           through < regLast
             ? fetchMatchupsForWeekRange(through + 1, regLast)
@@ -170,6 +185,12 @@ export function useLeagueData(): {
                 e instanceof Error ? e.message : 'Waiver moves did not load',
             }),
           ),
+          bracketsReady
+            ? fetchWinnersBracket(league.league_id).catch(() => null)
+            : Promise.resolve(null),
+          bracketsReady
+            ? fetchLosersBracket(league.league_id).catch(() => null)
+            : Promise.resolve(null),
         ])
       const matchupsByWeek = new Map(matchupsScored)
       for (const [w, rows] of futureMatchups) {
@@ -193,6 +214,8 @@ export function useLeagueData(): {
         tradeBundles: [],
         tradePriorSeasonsFailed: false,
         tradeHistoryLoaded: false,
+        winnersBracket,
+        losersBracket,
       })
       setState('ready')
     } catch (e) {
@@ -257,6 +280,8 @@ export function useLeagueData(): {
       waiverLoadError,
       tradeBundles,
       tradePriorSeasonsFailed,
+      winnersBracket,
+      losersBracket,
     } = base
     const completedWeek = lastCompletedWeek(league, nflState)
     const throughForCumulative = standingsThroughWeek(
@@ -277,15 +302,25 @@ export function useLeagueData(): {
       throughForCumulative,
     )
 
+    const playoffWeekStart = league.settings.playoff_week_start ?? 15
+    const weekBracketPairs = bracketPairsForWeek(
+      selectedWeek,
+      playoffWeekStart,
+      winnersBracket,
+      losersBracket,
+    )
     const weekMatchups = matchupsByWeek.get(selectedWeek)
+    const alignedWeekMatchups = weekMatchups
+      ? alignMatchupsToBracketPairs(weekMatchups, weekBracketPairs)
+      : weekMatchups
     const preWeekStandings = computeStandingsThroughWeek(
       matchupsByWeek,
       teams,
       Math.max(0, selectedWeek - 1),
     )
     const recaps =
-      weekMatchups && weekHasMatchups(weekMatchups) && players
-        ? buildWeekRecaps(weekMatchups, teams, players, {
+      alignedWeekMatchups && weekHasMatchups(alignedWeekMatchups) && players
+        ? buildWeekRecaps(alignedWeekMatchups, teams, players, {
             rosterPositions: league.roster_positions,
             preWeekStandings,
             isWeekFinal: isWeekComplete(selectedWeek, league, nflState),
@@ -339,9 +374,23 @@ export function useLeagueData(): {
       league,
       nflState,
     )
-    const regLast = regularSeasonLastWeek(
-      league.settings.playoff_week_start ?? 15,
+    const regLast = regularSeasonLastWeek(playoffWeekStart)
+    const playoffStandings = computeStandingsThroughWeek(
+      matchupsByWeek,
+      teams,
+      regLast,
     )
+    const playoffPicture =
+      winnersBracket && losersBracket && throughForCumulative >= regLast
+        ? buildPlayoffPicture({
+            winnersBracket,
+            losersBracket,
+            standings: playoffStandings,
+            teams,
+            playoffWeekStart,
+            matchupsByWeek,
+          })
+        : null
     const playoffOdds = computePlayoffOdds({
       standings,
       matchupsByWeek,
@@ -392,6 +441,10 @@ export function useLeagueData(): {
       powerRankings,
       powerRankingsThroughWeek,
       regularSeasonLastWeek: regLast,
+      winnersBracket,
+      losersBracket,
+      playoffPicture,
+      playoffStandings,
     }
   }, [
     base,

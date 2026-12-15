@@ -1,7 +1,13 @@
 import { useMemo } from 'react'
 import { useLiveWeekPolling } from '../hooks/useLiveWeekPolling'
 import { allPlayLine } from '../lib/allPlay'
-import { groupMatchupPairs, teamLabel } from '../lib/matchupBoard'
+import {
+  alignMatchupsToBracketPairs,
+  boardsPairsForWeek,
+  groupMatchupPairs,
+  teamLabel,
+  type PlayoffBoards,
+} from '../lib/matchupBoard'
 import {
   buildWeekRecaps,
   displayMargin,
@@ -65,12 +71,14 @@ function LiveScoresFallback({
   week,
   matchups,
   teams,
+  bracketPairs,
 }: {
   week: number
   matchups: SleeperMatchup[]
   teams: Map<number, TeamInfo>
+  bracketPairs?: ReturnType<typeof boardsPairsForWeek>
 }) {
-  const pairs = groupMatchupPairs(matchups)
+  const pairs = groupMatchupPairs(matchups, bracketPairs)
   if (!pairs.length) {
     return (
       <p className="rounded-xl border border-dashed border-[var(--gwb-border)] p-6 text-center text-[var(--gwb-muted)]">
@@ -81,7 +89,28 @@ function LiveScoresFallback({
   }
   return (
     <div className="space-y-4">
-      {pairs.map(({ matchupId, home, away }) => {
+      {pairs.map(({ matchupId, home, away, isBye }) => {
+        if (!away || isBye) {
+          const homeTeam = teams.get(home.roster_id)
+          const homeName = homeTeam?.teamName ?? teamLabel(home.roster_id, teams)
+          return (
+            <article
+              key={matchupId}
+              className="rounded-xl border border-[var(--gwb-border)] bg-[var(--gwb-surface)] p-4"
+            >
+              <span className="mb-2 inline-block rounded bg-amber-500/20 px-2 py-0.5 text-xs font-semibold uppercase text-amber-300">
+                Live
+              </span>
+              <h3 className="text-lg font-semibold">
+                {homeName}{' '}
+                <span className="text-[var(--gwb-accent)]">
+                  {home.points.toFixed(2)}
+                </span>
+                <span className="mx-2 text-[var(--gwb-muted)]">Bye</span>
+              </h3>
+            </article>
+          )
+        }
         const homeTeam = teams.get(home.roster_id)
         const awayTeam = teams.get(away.roster_id)
         const homeName = homeTeam?.teamName ?? teamLabel(home.roster_id, teams)
@@ -133,6 +162,7 @@ export function RecapsPanel({
   matchupsByWeek,
   onMatchupsUpdated,
   recapsTabActive,
+  playoffBoards = null,
 }: {
   recaps: MatchupRecap[]
   week: number
@@ -147,7 +177,12 @@ export function RecapsPanel({
   matchupsByWeek?: Map<number, SleeperMatchup[]>
   onMatchupsUpdated?: (week: number, rows: SleeperMatchup[]) => void
   recapsTabActive?: boolean
+  playoffBoards?: PlayoffBoards | null
 }) {
+  const bracketPairs = useMemo(
+    () => boardsPairsForWeek(week, playoffBoards),
+    [week, playoffBoards],
+  )
   const shouldPoll =
     Boolean(isLive && recapsTabActive && league && nflState) &&
     isWeekLive(week, league!, nflState!)
@@ -171,7 +206,8 @@ export function RecapsPanel({
       teams ?? new Map(),
       Math.max(0, week - 1),
     )
-    return buildWeekRecaps(liveMatchups, teams ?? new Map(), players, {
+    const aligned = alignMatchupsToBracketPairs(liveMatchups, bracketPairs)
+    return buildWeekRecaps(aligned, teams ?? new Map(), players, {
       rosterPositions: league.roster_positions,
       preWeekStandings,
       isWeekFinal: false,
@@ -180,6 +216,7 @@ export function RecapsPanel({
   }, [
     isLive,
     liveMatchups,
+    bracketPairs,
     players,
     league,
     matchupsByWeek,
@@ -220,6 +257,7 @@ export function RecapsPanel({
             week={week}
             matchups={liveMatchups}
             teams={teams ?? new Map()}
+            bracketPairs={bracketPairs}
           />
         </div>
       )
@@ -255,6 +293,7 @@ export function RecapsPanel({
             week={week}
             matchups={liveMatchups}
             teams={teams ?? new Map()}
+            bracketPairs={bracketPairs}
           />
         </div>
       )
