@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import {
   computeAllPlayThroughWeek,
   formatAllPlayRecord,
-  playoffSeedHint,
+  playoffSeedLine,
 } from '../lib/allPlay'
 import { managerNickname } from '../lib/nicknames'
 import { recordLabel, streakLabel } from '../lib/standings'
@@ -46,6 +46,7 @@ export function StandingsPanel({
   playoffTeams,
   matchupsByWeek,
   standingsThroughWeek,
+  regularSeasonComplete = false,
 }: {
   rows: StandingRow[]
   deferralNote?: string | null
@@ -53,6 +54,7 @@ export function StandingsPanel({
   playoffTeams?: number | null
   matchupsByWeek: Map<number, SleeperMatchup[]>
   standingsThroughWeek: number
+  regularSeasonComplete?: boolean
 }) {
   const sacko = rows.length ? rows[rows.length - 1] : null
   const cutoff =
@@ -87,7 +89,7 @@ export function StandingsPanel({
             cutoff !== null && r.rank === cutoff && index < rows.length - 1
           const seedLine =
             playoffTeams && playoffTeams > 0
-              ? playoffSeedHint(r.rank, playoffTeams)
+              ? playoffSeedLine(r.rank, playoffTeams, regularSeasonComplete)
               : null
           const ap = allPlay.get(r.rosterId)
           const allPlayLabel = ap ? formatAllPlayRecord(ap) : '—'
@@ -196,6 +198,9 @@ export function StandingsPanel({
         <p className="text-sm text-[var(--gwb-muted)]">
           Sacko watch: #{sacko.rank} {sacko.teamName} ({recordLabel(sacko)}, PF{' '}
           {sacko.pointsFor.toFixed(2)}).
+          {regularSeasonComplete
+            ? ' The consolation bracket decides it.'
+            : ''}
         </p>
       )}
     </div>

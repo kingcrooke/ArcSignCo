@@ -55,16 +55,39 @@ function ordinal(n: number): string {
   return `${n}th`
 }
 
-/** Playoff seed if the season ended today (rank is current standings rank). */
-export function playoffSeedHint(
+/**
+ * Seed line for a standings row.
+ * While the regular season is open, rank is "if the season ended today".
+ * Once it is complete, seeds 1–6 are locked and 7–12 missed the playoffs.
+ */
+export function playoffSeedLine(
   rank: number,
   playoffTeams: number,
+  regularSeasonComplete = false,
 ): string | null {
   if (playoffTeams <= 0 || rank <= 0) return null
+  if (regularSeasonComplete) {
+    if (rank <= playoffTeams && rank <= 2) {
+      return `Locked in as the ${ordinal(rank)} seed. Top-2 seed: first-round bye.`
+    }
+    if (rank <= playoffTeams) {
+      return `Locked in as the ${ordinal(rank)} seed.`
+    }
+    return `Missed the playoffs (${ordinal(rank)} overall).`
+  }
   if (rank <= playoffTeams) {
     return `Would be the ${ordinal(rank)} seed if the season ended today.`
   }
   return `Would be ${ordinal(rank)} overall — outside the top ${playoffTeams}.`
+}
+
+/** @see playoffSeedLine */
+export function playoffSeedHint(
+  rank: number,
+  playoffTeams: number,
+  regularSeasonComplete = false,
+): string | null {
+  return playoffSeedLine(rank, playoffTeams, regularSeasonComplete)
 }
 
 export function allPlayLine(

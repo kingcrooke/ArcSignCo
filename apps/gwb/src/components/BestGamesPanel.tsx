@@ -5,6 +5,7 @@ import {
   rankBestGamesForWeek,
   type RankedBestGame,
 } from '../lib/bestGames'
+import type { PlayoffBoards } from '../lib/matchupBoard'
 import type { MulliganLedgerEntry } from '../lib/mulligans'
 import {
   playerDisplayName,
@@ -276,6 +277,7 @@ export function BestGamesPanel({
   deferralNote,
   scope,
   onScopeChange,
+  playoffBoards = null,
 }: {
   matchupsByWeek: Map<number, SleeperMatchup[]>
   league: SleeperLeague
@@ -289,6 +291,7 @@ export function BestGamesPanel({
   deferralNote?: string | null
   scope: BestGamesScope
   onScopeChange: (scope: BestGamesScope) => void
+  playoffBoards?: PlayoffBoards | null
 }) {
   const completedThrough = lastCompletedWeek(league, nflState)
   const [expandedKey, setExpandedKey] = useState<string | null>(null)
@@ -304,8 +307,14 @@ export function BestGamesPanel({
 
   const weekGroups = useMemo(() => {
     if (scope !== 'all') return null
-    return rankBestGamesByWeek(matchupsByWeek, league, nflState, ledger)
-  }, [scope, matchupsByWeek, league, nflState, ledger])
+    return rankBestGamesByWeek(
+      matchupsByWeek,
+      league,
+      nflState,
+      ledger,
+      playoffBoards,
+    )
+  }, [scope, matchupsByWeek, league, nflState, ledger, playoffBoards])
 
   const weekGames = useMemo(() => {
     if (scope === 'all') return []
@@ -315,8 +324,9 @@ export function BestGamesPanel({
       league,
       nflState,
       ledger,
+      playoffBoards,
     )
-  }, [scope, matchupsByWeek, league, nflState, ledger])
+  }, [scope, matchupsByWeek, league, nflState, ledger, playoffBoards])
 
   const hasContent =
     scope === 'all'

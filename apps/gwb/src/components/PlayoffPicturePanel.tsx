@@ -1,0 +1,259 @@
+import { managerNickname } from '../lib/nicknames'
+import {
+  winnerPlaysRoster,
+  type PlayoffGame,
+  type PlayoffPicture,
+} from '../lib/playoffPicture'
+import { recordLabel } from '../lib/standings'
+import type { StandingRow, TeamInfo } from '../lib/types'
+import { TeamAvatar } from './TeamAvatar'
+
+function rosterName(
+  rosterId: number,
+  teams: Map<number, TeamInfo>,
+): string {
+  const team = teams.get(rosterId)
+  return managerNickname(rosterId, team?.displayName ?? '', team?.userId)
+}
+
+function sidePhrase(
+  rosterId: number,
+  teams: Map<number, TeamInfo>,
+  standings: StandingRow[],
+  showSeed: boolean,
+): string {
+  const team = teams.get(rosterId)
+  const row = standings.find((s) => s.rosterId === rosterId)
+  const name = rosterName(rosterId, teams)
+  const teamName = team?.teamName ?? `Team ${rosterId}`
+  const record = row ? recordLabel(row) : ''
+  const seed = showSeed && row ? `#${row.rank} ` : ''
+  return `${seed}${name} (${teamName}) ${record}`.replace(/\s+/g, ' ').trim()
+}
+
+function displayOrder(game: PlayoffGame): [number, number] | null {
+  if (game.t1 == null || game.t2 == null) return null
+  if (game.bracket !== 'winners') return [game.t1, game.t2]
+  if (game.seed1 == null || game.seed2 == null || game.seed1 <= game.seed2) {
+    return [game.t1, game.t2]
+  }
+  return [game.t2, game.t1]
+}
+
+function scoreFor(game: PlayoffGame, rosterId: number): number | undefined {
+  if (game.winner == null) return undefined
+  if (rosterId === game.t1) return game.score1
+  if (rosterId === game.t2) return game.score2
+  return undefined
+}
+
+function ByeRow({
+  rosterId,
+  teams,
+  standings,
+  showSeed,
+}: {
+  rosterId: number
+  teams: Map<number, TeamInfo>
+  standings: StandingRow[]
+  showSeed: boolean
+}) {
+  const team = teams.get(rosterId)
+  return (
+    <li className="flex items-center gap-3 rounded-xl border border-[var(--gwb-border)] bg-[var(--gwb-surface)] px-4 py-3">
+      <TeamAvatar team={team} size="sm" />
+      <p className="min-w-0 text-sm font-medium leading-snug">
+        Bye: {sidePhrase(rosterId, teams, standings, showSeed)}
+      </p>
+    </li>
+  )
+}
+
+function GameRow({
+  game,
+  picture,
+  teams,
+  standings,
+  showSeed,
+  showNext,
+}: {
+  game: PlayoffGame
+  picture: PlayoffPicture
+  teams: Map<number, TeamInfo>
+  standings: StandingRow[]
+  showSeed: boolean
+  showNext: boolean
+}) {
+  const sides = displayOrder(game)
+  if (!sides) return null
+  const [left, right] = sides
+  const leftTeam = teams.get(left)
+  const rightTeam = teams.get(right)
+  const next = showNext ? winnerPlaysRoster(game, picture.games) : null
+  const nextName = next ? rosterName(next.rosterId, teams) : ''
+  const nextRow = next
+    ? standings.find((s) => s.rosterId === next.rosterId)
+    : undefined
+  const nextSeed = nextRow ? `#${nextRow.rank} ` : ''
+  const leftScore = scoreFor(game, left)
+  const rightScore = scoreFor(game, right)
+  const winnerName =
+    game.winner != null ? rosterName(game.winner, teams) : null
+
+  return (
+    <li className="rounded-xl border border-[var(--gwb-border)] bg-[var(--gwb-surface)] px-4 py-3">
+      <div className="flex items-center gap-3">
+        <TeamAvatar team={leftTeam} size="sm" />
+        <p className="min-w-0 text-sm font-medium leading-snug">
+          {sidePhrase(left, teams, standings, showSeed)}
+          {leftScore != null ? (
+            <span className="ml-2 tabular-nums text-[var(--gwb-accent)]">
+              {leftScore.toFixed(2)}
+            </span>
+          ) : null}
+        </p>
+      </div>
+      <p className="my-2 text-center text-[10px] font-semibold uppercase tracking-widest text-[var(--gwb-muted)]">
+        vs
+      </p>
+      <div className="flex items-center gap-3">
+        <TeamAvatar team={rightTeam} size="sm" />
+        <p className="min-w-0 text-sm font-medium leading-snug">
+          {sidePhrase(right, teams, standings, showSeed)}
+          {rightScore != null ? (
+            <span className="ml-2 tabular-nums text-[var(--gwb-accent)]">
+              {rightScore.toFixed(2)}
+            </span>
+          ) : null}
+        </p>
+      </div>
+      {winnerName && (
+        <p className="mt-2 text-xs text-[var(--gwb-text)]">
+          Winner: {winnerName}
+        </p>
+      )}
+      {next && (
+        <p className="mt-2 text-xs text-[var(--gwb-muted)]">
+          winner plays {nextSeed}
+          {nextName} in Week {next.week}
+        </p>
+      )}
+    </li>
+  )
+}
+
+function BracketSection({
+  id,
+  heading,
+  games,
+  byes,
+  picture,
+  teams,
+  standings,
+  showSeed,
+  showNext,
+}: {
+  id: string
+  heading: string
+  games: PlayoffGame[]
+  byes: PlayoffPicture['byes']
+  picture: PlayoffPicture
+  teams: Map<number, TeamInfo>
+  standings: StandingRow[]
+  showSeed: boolean
+  showNext: boolean
+}) {
+  return (
+    <section aria-labelledby={id} data-bracket={id}>
+      <h4
+        id={id}
+        className="mb-3 text-sm font-semibold uppercase tracking-wide text-[var(--gwb-accent)]"
+      >
+        {heading}
+      </h4>
+      <ul className="space-y-3">
+        {byes.map((bye) => (
+          <ByeRow
+            key={`${id}-bye-${bye.rosterId}`}
+            rosterId={bye.rosterId}
+            teams={teams}
+            standings={standings}
+            showSeed={showSeed}
+          />
+        ))}
+        {games.map((game) => (
+          <GameRow
+            key={`${id}-m${game.match}`}
+            game={game}
+            picture={picture}
+            teams={teams}
+            standings={standings}
+            showSeed={showSeed}
+            showNext={showNext}
+          />
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+export function PlayoffPicturePanel({
+  picture,
+  teams,
+  standings,
+}: {
+  picture: PlayoffPicture
+  teams: Map<number, TeamInfo>
+  standings: StandingRow[]
+}) {
+  const week = picture.playoffWeekStart
+  const lockedAfter = Math.max(1, week - 1)
+  const winnersGames = picture.games.filter(
+    (g) => g.bracket === 'winners' && g.round === 1,
+  )
+  const consolationGames = picture.games.filter(
+    (g) => g.bracket === 'losers' && g.round === 1,
+  )
+  const winnersByes = picture.byes.filter((b) => b.bracket === 'winners')
+  const consolationByes = picture.byes.filter((b) => b.bracket === 'losers')
+
+  return (
+    <div className="mt-8 space-y-6" id="playoff-picture-panel">
+      <div>
+        <h3 className="text-base font-semibold">Playoff picture</h3>
+        <p className="mt-1 text-xs text-[var(--gwb-muted)]">
+          Seeds locked after Week {lockedAfter}
+        </p>
+      </div>
+
+      <BracketSection
+        id="winners-bracket"
+        heading={`Winners bracket - Week ${week}`}
+        games={winnersGames}
+        byes={winnersByes}
+        picture={picture}
+        teams={teams}
+        standings={standings}
+        showSeed
+        showNext
+      />
+
+      <BracketSection
+        id="consolation-bracket"
+        heading={`Consolation bracket - Week ${week}`}
+        games={consolationGames}
+        byes={consolationByes}
+        picture={picture}
+        teams={teams}
+        standings={standings}
+        showSeed={false}
+        showNext={false}
+      />
+
+      <p className="text-sm text-[var(--gwb-muted)]">
+        Consolation winner picks a 7-12 draft slot; last place in the consolation
+        bracket is Sacko.
+      </p>
+    </div>
+  )
+}
