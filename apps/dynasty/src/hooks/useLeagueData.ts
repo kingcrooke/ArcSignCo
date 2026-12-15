@@ -20,6 +20,7 @@ import {
   fetchDraftPicks,
   fetchDrafts,
   fetchLeague,
+  fetchLosersBracket,
   fetchMatchups,
   fetchMatchupsForWeekRange,
   fetchNflState,
@@ -27,6 +28,7 @@ import {
   fetchTradedPicks,
   fetchTransactionsThroughWeek,
   fetchUsers,
+  fetchWinnersBracket,
 } from '../lib/sleeperApi'
 import { standingsForView } from '../lib/standings'
 import { buildTeamMap } from '../lib/teams'
@@ -48,6 +50,7 @@ import type {
   MatchupRecap,
   NflState,
   PlayersMap,
+  SleeperBracketMatch,
   SleeperLeague,
   SleeperMatchup,
   SleeperRoster,
@@ -93,6 +96,8 @@ export interface LeagueData {
   tradedPicks: SleeperTradedPick[]
   tradedPickHistory: TradedPickHistoryRow[]
   faabByRoster: Map<number, FaabSnapshot>
+  winnersBracket: SleeperBracketMatch[] | null
+  losersBracket: SleeperBracketMatch[] | null
 }
 
 export function useLeagueData(leagueId: string): {
@@ -116,6 +121,8 @@ export function useLeagueData(leagueId: string): {
     waiverLoadError: string | null
     draftBoards: DraftBoard[]
     tradedPicks: SleeperTradedPick[]
+    winnersBracket: SleeperBracketMatch[] | null
+    losersBracket: SleeperBracketMatch[] | null
   } | null>(null)
   const [selectedWeek, setSelectedWeek] = useState(1)
 
@@ -156,6 +163,8 @@ export function useLeagueData(leagueId: string): {
         txResult,
         drafts,
         tradedPicks,
+        winnersBracket,
+        losersBracket,
       ] = await Promise.all([
         fetchAllMatchupsThroughWeek(through, leagueId),
         !historical && through < regLast
@@ -174,6 +183,8 @@ export function useLeagueData(leagueId: string): {
         ),
         fetchDrafts(leagueId).catch(() => [] as Awaited<ReturnType<typeof fetchDrafts>>),
         fetchTradedPicks(leagueId).catch(() => [] as SleeperTradedPick[]),
+        fetchWinnersBracket(leagueId).catch(() => null),
+        fetchLosersBracket(leagueId).catch(() => null),
       ])
 
       const picksByDraftId = new Map<string, Awaited<ReturnType<typeof fetchDraftPicks>>>()
@@ -204,6 +215,8 @@ export function useLeagueData(leagueId: string): {
         waiverLoadError: txResult.waiverLoadError,
         draftBoards,
         tradedPicks,
+        winnersBracket,
+        losersBracket,
       })
       setState('ready')
     } catch (e) {
@@ -266,6 +279,8 @@ export function useLeagueData(leagueId: string): {
       waiverLoadError,
       draftBoards,
       tradedPicks,
+      winnersBracket,
+      losersBracket,
     } = base
     const completedWeek = lastCompletedWeek(league, nflState)
     const throughForCumulative = standingsThroughWeek(
@@ -364,6 +379,8 @@ export function useLeagueData(leagueId: string): {
       tradedPicks,
       tradedPickHistory,
       faabByRoster: faabSnapshot,
+      winnersBracket,
+      losersBracket,
     }
   }, [base, selectedWeek, load, players, playersLoading, ensurePlayers, updateWeekMatchups])
 

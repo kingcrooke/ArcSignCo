@@ -23,6 +23,7 @@ import {
 } from './lib/constants'
 import { playoffResultsForLeague } from './lib/champions'
 import { maxSelectableWeek } from './lib/seasonContext'
+import { isRegularSeasonFullyScored } from './lib/allPlay'
 import { defaultBestGamesWeek, isWeekComplete } from './lib/weeks'
 import {
   latestGraphicsContentWeek,
@@ -335,6 +336,8 @@ export default function App() {
                 onMatchupsUpdated={data.updateWeekMatchups}
                 isActive={tab === 'live' && !data.isHistoricalSeason}
                 leagueId={leagueId}
+                winnersBracket={data.winnersBracket}
+                losersBracket={data.losersBracket}
               />
             </section>
           )}
@@ -358,6 +361,7 @@ export default function App() {
                 seasonComplete={
                   data.isHistoricalSeason || data.league.status === 'complete'
                 }
+                regularSeasonComplete={isRegularSeasonFullyScored(data.league)}
                 playoffResultByRoster={playoffResultsForLeague(
                   chain.leagueSeasonSummaries,
                   data.league.league_id,

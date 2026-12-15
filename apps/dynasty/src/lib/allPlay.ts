@@ -72,12 +72,28 @@ export function finishedSeasonLine(
 export function playoffSeedHint(
   rank: number,
   playoffTeams: number,
+  regularSeasonComplete = false,
 ): string | null {
   if (playoffTeams <= 0 || rank <= 0) return null
+  if (regularSeasonComplete) {
+    if (rank <= playoffTeams) return `${ordinal(rank)} seed`
+    return `${ordinal(rank)} overall — outside the top ${playoffTeams}.`
+  }
   if (rank <= playoffTeams) {
     return `Would be the ${ordinal(rank)} seed if the season ended today.`
   }
   return `Would be ${ordinal(rank)} overall — outside the top ${playoffTeams}.`
+}
+
+/** Regular season is fully scored (playoffs may still be in progress). */
+export function isRegularSeasonFullyScored(
+  league: { settings: { playoff_week_start?: number; last_scored_leg?: number; leg?: number } },
+): boolean {
+  const playoffStart = league.settings.playoff_week_start ?? 15
+  const regLast = Math.max(1, playoffStart - 1)
+  const scored =
+    league.settings.last_scored_leg ?? league.settings.leg ?? 0
+  return scored >= regLast
 }
 
 export function allPlayLine(

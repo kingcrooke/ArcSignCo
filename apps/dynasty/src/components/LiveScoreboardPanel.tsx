@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLiveWeekPolling } from '../hooks/useLiveWeekPolling'
 import {
+  buildPlayoffWeekBoard,
   groupMatchupPairs,
   leaderRosterId,
   teamLabel,
+  type MatchupPair,
+  type PlayoffWeekScoreboard,
 } from '../lib/matchupBoard'
 import {
   pairProjectionLine,
@@ -14,8 +17,15 @@ import { weekHasMatchups } from '../lib/matchupBoard'
 import type { ProjectionsMap } from '../lib/projections'
 import { fetchNflWeekScores } from '../lib/sleeperApi'
 import type { NflWeekGame } from '../lib/types'
-import type { NflState, PlayersMap, SleeperLeague, SleeperMatchup, TeamInfo } from '../lib/types'
-import { liveFlipsForWeek } from '../lib/liveFlip'
+import type {
+  NflState,
+  PlayersMap,
+  SleeperBracketMatch,
+  SleeperLeague,
+  SleeperMatchup,
+  TeamInfo,
+} from '../lib/types'
+import { liveFlipsForPairs, liveFlipsForWeek } from '../lib/liveFlip'
 import { isWeekLive } from '../lib/weeks'
 import { MatchupDetailSheet } from './MatchupDetailSheet'
 import { TeamAvatar } from './TeamAvatar'
@@ -44,6 +54,8 @@ export function LiveScoreboardPanel({
   onMatchupsUpdated,
   isActive,
   leagueId,
+  winnersBracket = null,
+  losersBracket = null,
 }: {
   week: number
   league: SleeperLeague
@@ -56,6 +68,8 @@ export function LiveScoreboardPanel({
   onMatchupsUpdated: (week: number, rows: SleeperMatchup[]) => void
   isActive: boolean
   leagueId: string
+  winnersBracket?: SleeperBracketMatch[] | null
+  losersBracket?: SleeperBracketMatch[] | null
 }) {
   const shouldPoll =
     isActive &&
@@ -118,19 +132,35 @@ export function LiveScoreboardPanel({
     setShowProjections(show)
   }, [matchups, players, projections, nflGames])
 
-  const pairs = useMemo(
-    () => (matchups ? groupMatchupPairs(matchups) : []),
-    [matchups],
-  )
+  const playoffBoard: PlayoffWeekScoreboard | null = useMemo(() => {
+    if (!matchups?.length) return null
+    return buildPlayoffWeekBoard({
+      week,
+      playoffWeekStart: league.settings.playoff_week_start ?? 15,
+      winnersBracket,
+      losersBracket,
+      matchups,
+    })
+  }, [week, league.settings.playoff_week_start, winnersBracket, losersBracket, matchups])
+
+  const pairs = useMemo((): MatchupPair[] => {
+    if (!matchups) return []
+    if (playoffBoard) {
+      return playoffBoard.sections.flatMap((s) => s.pairs)
+    }
+    return groupMatchupPairs(matchups)
+  }, [matchups, playoffBoard])
 
   const liveFlips = useMemo(() => {
     if (!matchups || !players || !nflGames?.length) return new Map<number, string>()
     if (!isWeekLive(week, league, nflState)) return new Map<number, string>()
-    const insights = liveFlipsForWeek(matchups, players, nflGames, projections)
+    const insights = playoffBoard
+      ? liveFlipsForPairs(pairs, players, nflGames, projections)
+      : liveFlipsForWeek(matchups, players, nflGames, projections)
     const map = new Map<number, string>()
     for (const i of insights) map.set(i.matchupId, i.summary)
     return map
-  }, [matchups, players, nflGames, projections, week, league, nflState])
+  }, [matchups, players, nflGames, projections, week, league, nflState, playoffBoard, pairs])
 
   const detailPair = pairs.find((p) => p.matchupId === detailId)
 
@@ -174,87 +204,186 @@ export function LiveScoreboardPanel({
         </button>
       </div>
 
-      <ul className="grid gap-3 sm:grid-cols-2">
-        {pairs.map(({ matchupId, home, away }) => {
-          const leader = leaderRosterId(home, away)
-          const teamH = teams.get(home.roster_id)
-          const teamA = teams.get(away.roster_id)
-          const projLine =
-            showProjections && projections
-              ? pairProjectionLine(home, away, projections)
-              : null
-          return (
-            <li key={matchupId}>
-              <button
-                type="button"
-                className="w-full rounded-xl border border-[var(--dyn-border)] bg-[var(--dyn-surface)] p-4 text-left transition hover:border-[var(--dyn-accent)]/50"
-                onClick={() => setDetailId(matchupId)}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <div
-                    className={`flex min-w-0 flex-1 items-center gap-2 ${
-                      leader === home.roster_id
-                        ? 'rounded-lg ring-1 ring-[var(--dyn-accent)]/60'
-                        : ''
-                    }`}
-                  >
-                    <TeamAvatar team={teamH} size="sm" />
-                    <span className="truncate text-sm font-medium">
-                      {teamLabel(home.roster_id, teams)}
-                    </span>
-                    <span
-                      className={`ml-auto shrink-0 text-lg font-bold tabular-nums ${
-                        leader === home.roster_id
-                          ? 'text-[var(--dyn-accent)]'
-                          : ''
-                      }`}
-                    >
-                      {home.points.toFixed(2)}
-                    </span>
-                  </div>
-                </div>
-                <p className="my-2 text-center text-[10px] font-semibold uppercase tracking-widest text-[var(--dyn-muted)]">
-                  vs
+      {playoffBoard
+        ? playoffBoard.sections.map((section) => (
+            <div key={section.title} className="space-y-3">
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-[var(--dyn-muted)]">
+                {section.title}
+              </h3>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {section.pairs.map(({ matchupId, home, away }) => {
+                  const leader = leaderRosterId(home, away)
+                  const teamH = teams.get(home.roster_id)
+                  const teamA = teams.get(away.roster_id)
+                  const projLine =
+                    showProjections && projections
+                      ? pairProjectionLine(home, away, projections)
+                      : null
+                  return (
+                    <li key={matchupId}>
+                      <button
+                        type="button"
+                        className="w-full rounded-xl border border-[var(--dyn-border)] bg-[var(--dyn-surface)] p-4 text-left transition hover:border-[var(--dyn-accent)]/50"
+                        onClick={() => setDetailId(matchupId)}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <div
+                            className={`flex min-w-0 flex-1 items-center gap-2 ${
+                              leader === home.roster_id
+                                ? 'rounded-lg ring-1 ring-[var(--dyn-accent)]/60'
+                                : ''
+                            }`}
+                          >
+                            <TeamAvatar team={teamH} size="sm" />
+                            <span className="truncate text-sm font-medium">
+                              {teamLabel(home.roster_id, teams)}
+                            </span>
+                            <span
+                              className={`ml-auto shrink-0 text-lg font-bold tabular-nums ${
+                                leader === home.roster_id
+                                  ? 'text-[var(--dyn-accent)]'
+                                  : ''
+                              }`}
+                            >
+                              {home.points.toFixed(2)}
+                            </span>
+                          </div>
+                        </div>
+                        <p className="my-2 text-center text-[10px] font-semibold uppercase tracking-widest text-[var(--dyn-muted)]">
+                          vs
+                        </p>
+                        <div
+                          className={`flex items-center gap-2 ${
+                            leader === away.roster_id
+                              ? 'rounded-lg ring-1 ring-[var(--dyn-accent)]/60'
+                              : ''
+                          }`}
+                        >
+                          <TeamAvatar team={teamA} size="sm" />
+                          <span className="truncate text-sm font-medium">
+                            {teamLabel(away.roster_id, teams)}
+                          </span>
+                          <span
+                            className={`ml-auto shrink-0 text-lg font-bold tabular-nums ${
+                              leader === away.roster_id
+                                ? 'text-[var(--dyn-accent)]'
+                                : ''
+                            }`}
+                          >
+                            {away.points.toFixed(2)}
+                          </span>
+                        </div>
+                        {projLine && (
+                          <p className="dynasty-proj-line mt-2 text-center text-[10px] font-semibold tabular-nums tracking-wide">
+                            {projLine}
+                          </p>
+                        )}
+                        {liveFlips.get(matchupId) && (
+                          <p
+                            className="dynasty-live-flip mt-2 px-2 py-1 text-center text-[10px] font-medium leading-snug"
+                            role="status"
+                          >
+                            {liveFlips.get(matchupId)}
+                          </p>
+                        )}
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+              {section.byes.length > 0 && (
+                <p className="text-sm text-[var(--dyn-muted)]">
+                  Bye:{' '}
+                  {section.byes
+                    .map((rid) => teamLabel(rid, teams))
+                    .join(', ')}
                 </p>
-                <div
-                  className={`flex items-center gap-2 ${
-                    leader === away.roster_id
-                      ? 'rounded-lg ring-1 ring-[var(--dyn-accent)]/60'
-                      : ''
-                  }`}
-                >
-                  <TeamAvatar team={teamA} size="sm" />
-                  <span className="truncate text-sm font-medium">
-                    {teamLabel(away.roster_id, teams)}
-                  </span>
-                  <span
-                    className={`ml-auto shrink-0 text-lg font-bold tabular-nums ${
-                      leader === away.roster_id
-                        ? 'text-[var(--dyn-accent)]'
-                        : ''
-                    }`}
-                  >
-                    {away.points.toFixed(2)}
-                  </span>
-                </div>
-                {projLine && (
-                  <p className="dynasty-proj-line mt-2 text-center text-[10px] font-semibold tabular-nums tracking-wide">
-                    {projLine}
-                  </p>
-                )}
-                {liveFlips.get(matchupId) && (
-                  <p
-                    className="dynasty-live-flip mt-2 px-2 py-1 text-center text-[10px] font-medium leading-snug"
-                    role="status"
-                  >
-                    {liveFlips.get(matchupId)}
-                  </p>
-                )}
-              </button>
-            </li>
-          )
-        })}
-      </ul>
+              )}
+            </div>
+          ))
+        : (
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {pairs.map(({ matchupId, home, away }) => {
+                const leader = leaderRosterId(home, away)
+                const teamH = teams.get(home.roster_id)
+                const teamA = teams.get(away.roster_id)
+                const projLine =
+                  showProjections && projections
+                    ? pairProjectionLine(home, away, projections)
+                    : null
+                return (
+                  <li key={matchupId}>
+                    <button
+                      type="button"
+                      className="w-full rounded-xl border border-[var(--dyn-border)] bg-[var(--dyn-surface)] p-4 text-left transition hover:border-[var(--dyn-accent)]/50"
+                      onClick={() => setDetailId(matchupId)}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div
+                          className={`flex min-w-0 flex-1 items-center gap-2 ${
+                            leader === home.roster_id
+                              ? 'rounded-lg ring-1 ring-[var(--dyn-accent)]/60'
+                              : ''
+                          }`}
+                        >
+                          <TeamAvatar team={teamH} size="sm" />
+                          <span className="truncate text-sm font-medium">
+                            {teamLabel(home.roster_id, teams)}
+                          </span>
+                          <span
+                            className={`ml-auto shrink-0 text-lg font-bold tabular-nums ${
+                              leader === home.roster_id
+                                ? 'text-[var(--dyn-accent)]'
+                                : ''
+                            }`}
+                          >
+                            {home.points.toFixed(2)}
+                          </span>
+                        </div>
+                      </div>
+                      <p className="my-2 text-center text-[10px] font-semibold uppercase tracking-widest text-[var(--dyn-muted)]">
+                        vs
+                      </p>
+                      <div
+                        className={`flex items-center gap-2 ${
+                          leader === away.roster_id
+                            ? 'rounded-lg ring-1 ring-[var(--dyn-accent)]/60'
+                            : ''
+                        }`}
+                      >
+                        <TeamAvatar team={teamA} size="sm" />
+                        <span className="truncate text-sm font-medium">
+                          {teamLabel(away.roster_id, teams)}
+                        </span>
+                        <span
+                          className={`ml-auto shrink-0 text-lg font-bold tabular-nums ${
+                            leader === away.roster_id
+                              ? 'text-[var(--dyn-accent)]'
+                              : ''
+                          }`}
+                        >
+                          {away.points.toFixed(2)}
+                        </span>
+                      </div>
+                      {projLine && (
+                        <p className="dynasty-proj-line mt-2 text-center text-[10px] font-semibold tabular-nums tracking-wide">
+                          {projLine}
+                        </p>
+                      )}
+                      {liveFlips.get(matchupId) && (
+                        <p
+                          className="dynasty-live-flip mt-2 px-2 py-1 text-center text-[10px] font-medium leading-snug"
+                          role="status"
+                        >
+                          {liveFlips.get(matchupId)}
+                        </p>
+                      )}
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
 
       {detailPair && (
         <MatchupDetailSheet
