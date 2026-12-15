@@ -8,17 +8,17 @@ describe('DynastyWeekGraphicsPanel empty week', () => {
     render(
       <DynastyWeekGraphicsPanel
         season="2026"
-        week={14}
+        week={15}
         weekComplete={false}
-        latestContentWeek={13}
+        latestContentWeek={14}
         onSelectWeek={onSelectWeek}
       />,
     )
-    const links = screen.getAllByRole('button', { name: 'View Week 13' })
+    const links = screen.getAllByRole('button', { name: 'View Week 14' })
     expect(links.length).toBeGreaterThan(0)
-    expect(screen.getByText(/Week 14 cards aren't posted yet/)).toBeInTheDocument()
+    expect(screen.getByText(/Week 15 cards aren't posted yet/)).toBeInTheDocument()
     fireEvent.click(links[0])
-    expect(onSelectWeek).toHaveBeenCalledWith(13)
+    expect(onSelectWeek).toHaveBeenCalledWith(14)
   })
 
   it('wraps long matchup titles under Graphics thumbnails', () => {
@@ -118,6 +118,34 @@ describe('DynastyWeekGraphicsPanel empty week', () => {
     expect(screen.getByText(/High score Saints & Sinners 159\.16/)).toBeInTheDocument()
     expect(
       screen.getByText(/Top player: Justin Jefferson 42\.90 \(MahomiesRidley4MooreJeffe, started\)/),
+    ).toBeInTheDocument()
+  })
+
+  it('labels week 14 results and week 15 matchup previews', () => {
+    render(
+      <DynastyWeekGraphicsPanel
+        season="2026"
+        week={14}
+        weekComplete
+        teams={new Map()}
+      />,
+    )
+    expect(screen.getByRole('heading', { name: 'Results' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Week 15 matchup previews' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Week 14 matchup previews' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Matchups' })).toBeNull()
+    expect(
+      screen.getByText('Chase’n Dubs 172.24 - Team Name Hoes 116.44'),
+    ).toBeInTheDocument()
+    expect(screen.getByText('Saints & Sinners vs Wolf Pack')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Report' })).toBeInTheDocument()
+    expect(
+      screen.getByText(/High score MahomiesRidley4MooreJeffe 184\.48/),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(/Top player: Jaxon Smith-Njigba 44\.10 \(Chase’n Dubs, started\)/),
     ).toBeInTheDocument()
   })
 
