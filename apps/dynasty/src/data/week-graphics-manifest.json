@@ -771,6 +771,55 @@
           }
         ]
       }
+    },
+    "14": {
+      "results": [
+        {
+          "id": "results-w14-m1",
+          "title": "Chase’n Dubs 172.24 - Team Name Hoes 116.44"
+        },
+        {
+          "id": "results-w14-m2",
+          "title": "Wolf Pack 94.68 - Rubuilding 84.74"
+        },
+        {
+          "id": "results-w14-m3",
+          "title": "Saints & Sinners 144.18 - A-Lamb-e que tengo hambre 125.68"
+        },
+        {
+          "id": "results-w14-m4",
+          "title": "MahomiesRidley4MooreJeffe 184.48 - BigBlue 56.46"
+        },
+        {
+          "id": "results-w14-m5",
+          "title": "Chalupa Batman 145.94 - Love Thy Nabers 112.46"
+        },
+        {
+          "id": "results-w14-m6",
+          "title": "ramonguaraguao 169.04 - Nix in 5 124.36"
+        }
+      ],
+      "matchups": {
+        "previewWeek": 15,
+        "slides": [
+          {
+            "id": "vs-w15-m1",
+            "title": "Saints & Sinners vs Wolf Pack"
+          },
+          {
+            "id": "vs-w15-m2",
+            "title": "Nix in 5 vs MahomiesRidley4MooreJeffe"
+          },
+          {
+            "id": "vs-w15-m3",
+            "title": "Team Name Hoes vs Rubuilding"
+          },
+          {
+            "id": "vs-w15-m4",
+            "title": "BigBlue vs Love Thy Nabers"
+          }
+        ]
+      }
     }
   }
 }
