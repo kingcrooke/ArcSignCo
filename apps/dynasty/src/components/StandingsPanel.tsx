@@ -54,6 +54,7 @@ export function StandingsPanel({
   standingsThroughWeek,
   faabByRoster,
   seasonComplete = false,
+  regularSeasonComplete = false,
   playoffResultByRoster,
 }: {
   rows: StandingRow[]
@@ -64,6 +65,7 @@ export function StandingsPanel({
   standingsThroughWeek: number
   faabByRoster: Map<number, FaabSnapshot>
   seasonComplete?: boolean
+  regularSeasonComplete?: boolean
   playoffResultByRoster?: Map<number, string>
 }) {
   const sacko = rows.length ? rows[rows.length - 1] : null
@@ -100,7 +102,7 @@ export function StandingsPanel({
           const seedLine = seasonComplete
             ? finishedSeasonLine(r.rank, playoffResultByRoster?.get(r.rosterId))
             : playoffTeams && playoffTeams > 0
-              ? playoffSeedHint(r.rank, playoffTeams)
+              ? playoffSeedHint(r.rank, playoffTeams, regularSeasonComplete)
               : null
           const ap = allPlay.get(r.rosterId)
           const allPlayLabel = ap ? formatAllPlayRecord(ap) : '—'

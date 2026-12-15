@@ -272,20 +272,67 @@ export function pickupChampionStory(row: ManagerWaiverRow): string {
   return `${row.pickupCount} pickups · $${row.faabRemaining} FAAB left · $${row.faabSpent} spent`
 }
 
+function isLegCloseTransaction(t: SleeperTransaction, leg: number): boolean {
+  if (t.leg !== leg || t.status !== 'complete') return false
+  return t.type === 'waiver' || t.type === 'free_agent'
+}
+
+/** Earliest scheduled kickoff for an NFL scoreboard week (ms since epoch). */
+export function firstKickoffMsForNflWeek(
+  games: { metadata?: { date_time?: string } }[] | null | undefined,
+): number | null {
+  if (!games?.length) return null
+  let min: number | null = null
+  for (const g of games) {
+    const raw = g.metadata?.date_time
+    if (!raw) continue
+    const ms = Date.parse(raw)
+    if (Number.isNaN(ms)) continue
+    if (min == null || ms < min) min = ms
+  }
+  return min
+}
+
+/**
+ * Latest completed waiver or free-agent move time per fantasy leg.
+ * Legs with no moves inherit the previous leg's close, then optional NFL kickoff.
+ */
 export function weekCloses(
   transactions: SleeperTransaction[],
   scoringThrough: number,
+  weekFirstGameMs?: Map<number, number>,
 ): Map<number, number> {
   const closes = new Map<number, number>()
+  let lastClose: number | undefined
   for (let leg = 1; leg <= scoringThrough; leg++) {
     let max = -1
     for (const t of transactions) {
-      if (t.type !== 'waiver' || t.leg !== leg) continue
+      if (!isLegCloseTransaction(t, leg)) continue
       if (typeof t.status_updated === 'number' && t.status_updated > max) {
         max = t.status_updated
       }
     }
-    if (max >= 0) closes.set(leg, max)
+    if (max >= 0) {
+      lastClose = max
+      closes.set(leg, max)
+      continue
+    }
+    if (lastClose != null) {
+      closes.set(leg, lastClose)
+      continue
+    }
+    const kick = weekFirstGameMs?.get(leg)
+    if (kick != null) {
+      lastClose = kick
+      closes.set(leg, kick)
+    }
+  }
+  if (scoringThrough >= 1 && !closes.has(scoringThrough)) {
+    if (lastClose != null) closes.set(scoringThrough, lastClose)
+    else {
+      const kick = weekFirstGameMs?.get(scoringThrough)
+      if (kick != null) closes.set(scoringThrough, kick)
+    }
   }
   return closes
 }
@@ -374,7 +421,7 @@ export function computeWaiverBoard(input: {
       status === 'complete' &&
       addIds.length > 0 &&
       horizonClose != null &&
-      t.status_updated >= horizonClose
+      t.status_updated > horizonClose
 
     if (status === 'failed') {
       failedByRoster.set(rosterId, (failedByRoster.get(rosterId) ?? 0) + 1)
@@ -449,11 +496,11 @@ export function computeWaiverBoard(input: {
       if (close == null) continue
       const row = byRoster.get(rosterId)
       if (!rostered(row, playerId) || !row) continue
-      const cands = list.filter((a) => a.time < close)
+      const cands = list.filter((a) => a.time <= close)
       if (!cands.length) continue
       const timeline =
         acquisitionTimeline.get(rosterPlayerKey(rosterId, playerId)) ?? []
-      const latestAcq = latestAcquisitionBefore(timeline, close)
+      const latestAcq = latestAcquisitionBefore(timeline, close + 1)
       if (!isWaiverPickupAcquisition(latestAcq)) continue
       const owner =
         cands.find((a) => a.transactionId === latestAcq!.transactionId) ??
@@ -482,7 +529,7 @@ export function computeWaiverBoard(input: {
   for (const drop of drops) {
     for (const [week, byRoster] of matchups) {
       const close = closes.get(week)
-      if (close == null || !(drop.time < close)) continue
+      if (close == null || drop.time > close) continue
       const orig = byRoster.get(drop.rosterId)
       if (rostered(orig, drop.playerId)) continue
       for (const [otherId, row] of byRoster) {
@@ -541,13 +588,13 @@ export function computeWaiverBoard(input: {
     const windowAdds =
       horizonClose == null
         ? []
-        : adds.filter((a) => a.rosterId === rosterId && a.time < horizonClose)
+        : adds.filter((a) => a.rosterId === rosterId && a.time <= horizonClose)
     const rosteredAdds = windowAdds.filter((a) => a.weeks.length > 0)
     const pendingPickups = adds.filter(
       (a) =>
         a.rosterId === rosterId &&
         horizonClose != null &&
-        a.time >= horizonClose,
+        a.time > horizonClose,
     ).length
     const startedPoints = windowAdds.reduce((s, a) => s + a.started, 0)
     const benchPoints = windowAdds.reduce((s, a) => s + a.bench, 0)

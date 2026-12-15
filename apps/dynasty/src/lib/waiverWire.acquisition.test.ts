@@ -229,14 +229,14 @@ describe('roster acquisition timeline', () => {
     )
   })
 
-  it('pending waiver add after week close does not score that week', () => {
+  it('pending pickup in a future leg does not score the current horizon', () => {
     const txs: SleeperTransaction[] = [
       waiverBatch(2, 100),
       {
         transaction_id: 'late-fa',
         type: 'free_agent',
         status: 'complete',
-        leg: 2,
+        leg: 3,
         status_updated: 150,
         roster_ids: [1],
         adds: { '999': 1 },
