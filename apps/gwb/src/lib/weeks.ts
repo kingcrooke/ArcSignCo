@@ -97,6 +97,9 @@ export function cumulativeDeferralNote(
   subject: string,
 ): string | null {
   if (!isWeekLive(selectedWeek, league, nflState)) return null
-  const through = lastCompletedWeek(league, nflState)
+  const through = regularSeasonRecordThroughWeek(
+    lastCompletedWeek(league, nflState),
+    league.settings.playoff_week_start ?? 15,
+  )
   return `Week ${selectedWeek} in progress, ${subject} through Week ${through}.`
 }

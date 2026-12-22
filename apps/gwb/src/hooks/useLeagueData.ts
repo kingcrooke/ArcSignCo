@@ -41,7 +41,6 @@ import {
   isWeekComplete,
   isWeekLive,
   lastCompletedWeek,
-  cumulativeDeferralNote,
   standingsDeferralNote,
   regularSeasonRecordThroughWeek,
   standingsThroughWeek,
@@ -316,12 +315,9 @@ export function useLeagueData(): {
       selectedWeek,
       selectedWeekComplete: !isSelectedWeekLive,
     })
-    const waiverDeferralNote = cumulativeDeferralNote(
-      selectedWeek,
-      league,
-      nflState,
-      'waiver scores',
-    )
+    const waiverDeferralNote = isWeekLive(selectedWeek, league, nflState)
+      ? `Week ${selectedWeek} in progress, waiver scores through Week ${lastCompletedWeek(league, nflState)}.`
+      : null
 
     const tradeEntries: TradeLogEntry[] = []
     const priorSeasonsIncluded: string[] = []

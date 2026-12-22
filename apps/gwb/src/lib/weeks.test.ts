@@ -4,7 +4,9 @@ import {
   defaultBestGamesWeek,
   isWeekComplete,
   lastCompletedWeek,
+  cumulativeDeferralNote,
   regularSeasonRecordThroughWeek,
+  standingsDeferralNote,
 } from './weeks'
 import type { NflState, SleeperLeague } from './types'
 
@@ -44,5 +46,29 @@ describe('regularSeasonRecordThroughWeek', () => {
     expect(regularSeasonRecordThroughWeek(14, 15)).toBe(14)
     expect(regularSeasonRecordThroughWeek(15, 15)).toBe(14)
     expect(regularSeasonRecordThroughWeek(16, 15)).toBe(14)
+  })
+})
+
+describe('standings deferral notes', () => {
+  it('keeps Weeks 1-14 notes on the last completed week', () => {
+    const lg = league(9)
+    const state = nfl(10)
+    expect(standingsDeferralNote(10, lg, state)).toBe(
+      'Week 10 in progress, standings through Week 9.',
+    )
+  })
+
+  it('caps playoff-week notes at the last regular-season week', () => {
+    const lg = {
+      ...league(15),
+      settings: { last_scored_leg: 15, leg: 16, playoff_week_start: 15 },
+    }
+    const state = nfl(16)
+    expect(standingsDeferralNote(16, lg, state)).toBe(
+      'Week 16 in progress, standings through Week 14.',
+    )
+    expect(cumulativeDeferralNote(16, lg, state, 'standings')).toBe(
+      'Week 16 in progress, standings through Week 14.',
+    )
   })
 })
