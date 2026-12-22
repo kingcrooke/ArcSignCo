@@ -350,15 +350,10 @@ export function useLeagueData(): {
     const regLast = regularSeasonLastWeek(
       league.settings.playoff_week_start ?? 15,
     )
-    const playoffOddsStandings = computeStandingsThroughWeek(
-      matchupsByWeek,
-      teams,
-      throughForCumulative,
-    )
     const playoffOdds = computePlayoffOdds({
-      standings: playoffOddsStandings,
+      standings,
       matchupsByWeek,
-      throughWeek: throughForCumulative,
+      throughWeek: standingsThrough,
       playoffTeams: league.settings.playoff_teams ?? 6,
       regularSeasonLastWeek: regLast,
     })
