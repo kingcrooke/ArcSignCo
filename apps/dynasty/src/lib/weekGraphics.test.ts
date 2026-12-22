@@ -505,6 +505,45 @@ describe('weekGraphics manifest', () => {
     expect(sections[1].previewWeek).toBe(15)
   })
 
+  it('week 15 has results and week 16 matchup previews', () => {
+    const sections = getWeekGraphicsSections(2026, 15)
+    expect(sections.map((s) => s.kind)).toEqual(['results', 'matchups'])
+    expect(sections[0].slides.map((s) => s.id)).toEqual([
+      'results-w15-m1',
+      'results-w15-m2',
+      'results-w15-m3',
+      'results-w15-m4',
+    ])
+    expect(sections[0].slides[0].title).toBe(
+      'Saints & Sinners 143.70 - Wolf Pack 108.48',
+    )
+    expect(sections[0].slides[1].title).toBe(
+      'MahomiesRidley4MooreJeffe 166.78 - Nix in 5 123.18',
+    )
+    expect(sections[0].slides[2].title).toBe(
+      'Rubuilding 143.60 - Team Name Hoes 138.06',
+    )
+    expect(sections[0].slides[3].title).toBe(
+      'Love Thy Nabers 117.20 - BigBlue 92.80',
+    )
+    expect(sections[1].slides.map((s) => s.id)).toEqual([
+      'vs-w16-m1',
+      'vs-w16-m2',
+      'vs-w16-m3',
+      'vs-w16-m4',
+    ])
+    expect(sections[1].slides[0].title).toBe('Saints & Sinners vs ramonguaraguao')
+    expect(sections[1].slides[1].title).toBe(
+      'Chase’n Dubs vs MahomiesRidley4MooreJeffe',
+    )
+    expect(sections[1].slides[2].title).toBe(
+      'A-Lamb-e que tengo hambre vs Rubuilding',
+    )
+    expect(sections[1].slides[3].title).toBe('Love Thy Nabers vs Chalupa Batman')
+    expect(sections[1].heading).toBe('Week 16 matchup previews')
+    expect(sections[1].previewWeek).toBe(16)
+  })
+
   it('flattens slides in section order', () => {
     const week1 = getWeekGraphicsSlides(2026, 1)
     expect(week1[0].id).toMatch(/^results-w1/)
@@ -547,17 +586,20 @@ describe('weekGraphics manifest', () => {
     const week14 = getWeekGraphicsSlides(2026, 14)
     expect(week14[0].id).toMatch(/^results-w14/)
     expect(week14[6].id).toMatch(/^vs-w15/)
+    const week15 = getWeekGraphicsSlides(2026, 15)
+    expect(week15[0].id).toMatch(/^results-w15/)
+    expect(week15[4].id).toMatch(/^vs-w16/)
   })
 
-  it('empty state for 2026 week 15 and 2025 week 5', () => {
-    expect(getWeekGraphicsSections(2026, 15)).toEqual([])
+  it('empty state for 2026 week 16 and 2025 week 5', () => {
+    expect(getWeekGraphicsSections(2026, 16)).toEqual([])
     expect(getWeekGraphicsSections(2025, 5)).toEqual([])
-    expect(weekGraphicsEmptyMessage(15)).toBe("Week 15 cards aren't posted yet.")
+    expect(weekGraphicsEmptyMessage(16)).toBe("Week 16 cards aren't posted yet.")
     expect(weekGraphicsEmptyMessage(5)).toBe("Week 5 cards aren't posted yet.")
   })
 
   it('defaults the graphics week to the latest week with a report or cards', () => {
-    expect(latestGraphicsContentWeek(2026)).toBe(14)
+    expect(latestGraphicsContentWeek(2026)).toBe(15)
     expect(weekHasPublishedGraphics(2026, 8)).toBe(true)
     expect(weekHasPublishedGraphics(2026, 9)).toBe(true)
     expect(weekHasPublishedGraphics(2026, 10)).toBe(true)
@@ -565,6 +607,7 @@ describe('weekGraphics manifest', () => {
     expect(weekHasPublishedGraphics(2026, 12)).toBe(true)
     expect(weekHasPublishedGraphics(2026, 13)).toBe(true)
     expect(weekHasPublishedGraphics(2026, 14)).toBe(true)
+    expect(weekHasPublishedGraphics(2026, 15)).toBe(true)
     expect(latestGraphicsContentWeek(2025)).toBeNull()
     expect(
       resolveGraphicsWeek({
@@ -593,7 +636,14 @@ describe('weekGraphics manifest', () => {
         pinnedWeek: null,
         season: 2026,
       }),
-    ).toBe(14)
+    ).toBe(15)
+    expect(
+      resolveGraphicsWeek({
+        selectedWeek: 16,
+        pinnedWeek: null,
+        season: 2026,
+      }),
+    ).toBe(15)
   })
 
   it('keeps an explicit empty week so the empty state can link back', () => {

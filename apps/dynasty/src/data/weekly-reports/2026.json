@@ -11375,6 +11375,449 @@
           ]
         }
       ]
+    },
+    "15": {
+      "season": "2026",
+      "leagueId": "1312077668782473216",
+      "week": 15,
+      "source": "sleeper",
+      "matchups": [
+        {
+          "matchupId": 1,
+          "margin": 35.22,
+          "upset": false,
+          "tie": false,
+          "recap": "Saints & Sinners 143.70 defeated Wolf Pack 108.48 by 35.22. Saints & Sinners top scorers: Jordan Love 29.30, Kenneth Walker III 24.80. Wolf Pack top scorers: Joe Burrow 19.18, Christian Watson 17.60.",
+          "winner": {
+            "rosterId": 1,
+            "userId": "401754707162333184",
+            "name": "Saints & Sinners",
+            "score": 143.7,
+            "recordAfter": "9-5",
+            "topScorers": [
+              {
+                "playerId": "6804",
+                "name": "Jordan Love",
+                "points": 29.3,
+                "started": true
+              },
+              {
+                "playerId": "8151",
+                "name": "Kenneth Walker III",
+                "points": 24.8,
+                "started": true
+              }
+            ]
+          },
+          "loser": {
+            "rosterId": 3,
+            "userId": "427899269689647104",
+            "name": "Wolf Pack",
+            "score": 108.48,
+            "topScorers": [
+              {
+                "playerId": "6770",
+                "name": "Joe Burrow",
+                "points": 19.18,
+                "started": true
+              },
+              {
+                "playerId": "8167",
+                "name": "Christian Watson",
+                "points": 17.6,
+                "started": true
+              }
+            ]
+          }
+        },
+        {
+          "matchupId": 2,
+          "margin": 43.6,
+          "upset": true,
+          "tie": false,
+          "recap": "MahomiesRidley4MooreJeffe 166.78 defeated Nix in 5 123.18 by 43.60. MahomiesRidley4MooreJeffe top scorers: DJ Moore 31.30, Chuba Hubbard 26.00. Nix in 5 top scorers: Jahmyr Gibbs 32.20, Tee Higgins 23.60.",
+          "winner": {
+            "rosterId": 11,
+            "userId": "429316063394541568",
+            "name": "MahomiesRidley4MooreJeffe",
+            "score": 166.78,
+            "recordAfter": "8-6",
+            "topScorers": [
+              {
+                "playerId": "4983",
+                "name": "DJ Moore",
+                "points": 31.3,
+                "started": true
+              },
+              {
+                "playerId": "7594",
+                "name": "Chuba Hubbard",
+                "points": 26,
+                "started": true
+              }
+            ]
+          },
+          "loser": {
+            "rosterId": 2,
+            "userId": "735615874752483328",
+            "name": "Nix in 5",
+            "score": 123.18,
+            "topScorers": [
+              {
+                "playerId": "9221",
+                "name": "Jahmyr Gibbs",
+                "points": 32.2,
+                "started": true
+              },
+              {
+                "playerId": "6801",
+                "name": "Tee Higgins",
+                "points": 23.6,
+                "started": true
+              }
+            ]
+          }
+        },
+        {
+          "matchupId": 4,
+          "margin": 5.54,
+          "upset": false,
+          "tie": false,
+          "recap": "Rubuilding 143.60 defeated Team Name Hoes 138.06 by 5.54. Rubuilding top scorers: Bryce Young 38.50, Khalil Shakir 27.00. Team Name Hoes top scorers: Fernando Mendoza 28.96, Garrett Wilson 19.70.",
+          "winner": {
+            "rosterId": 12,
+            "userId": "429321092230815744",
+            "name": "Rubuilding",
+            "score": 143.6,
+            "recordAfter": "4-10",
+            "topScorers": [
+              {
+                "playerId": "9228",
+                "name": "Bryce Young",
+                "points": 38.5,
+                "started": true
+              },
+              {
+                "playerId": "8134",
+                "name": "Khalil Shakir",
+                "points": 27,
+                "started": true
+              }
+            ]
+          },
+          "loser": {
+            "rosterId": 9,
+            "userId": "420639669546385408",
+            "name": "Team Name Hoes",
+            "score": 138.06,
+            "topScorers": [
+              {
+                "playerId": "13269",
+                "name": "Fernando Mendoza",
+                "points": 28.96,
+                "started": true
+              },
+              {
+                "playerId": "8146",
+                "name": "Garrett Wilson",
+                "points": 19.7,
+                "started": true
+              }
+            ]
+          }
+        },
+        {
+          "matchupId": 5,
+          "margin": 24.4,
+          "upset": false,
+          "tie": false,
+          "recap": "Love Thy Nabers 117.20 defeated BigBlue 92.80 by 24.40. Love Thy Nabers top scorers: DeVonta Smith 21.90, Malik Nabers 21.40. BigBlue top scorers: Joe Milton 20.80, Kyren Williams 13.90.",
+          "winner": {
+            "rosterId": 7,
+            "userId": "427945970563559424",
+            "name": "Love Thy Nabers",
+            "score": 117.2,
+            "recordAfter": "5-9",
+            "topScorers": [
+              {
+                "playerId": "7525",
+                "name": "DeVonta Smith",
+                "points": 21.9,
+                "started": true
+              },
+              {
+                "playerId": "11632",
+                "name": "Malik Nabers",
+                "points": 21.4,
+                "started": true
+              }
+            ]
+          },
+          "loser": {
+            "rosterId": 4,
+            "userId": "427903132685574144",
+            "name": "BigBlue",
+            "score": 92.8,
+            "topScorers": [
+              {
+                "playerId": "11557",
+                "name": "Joe Milton",
+                "points": 20.8,
+                "started": true
+              },
+              {
+                "playerId": "8150",
+                "name": "Kyren Williams",
+                "points": 13.9,
+                "started": true
+              }
+            ]
+          }
+        }
+      ],
+      "highScore": {
+        "rosterId": 6,
+        "userId": "427930731889565696",
+        "name": "A-Lamb-e que tengo hambre",
+        "points": 170.54
+      },
+      "lowScore": {
+        "rosterId": 4,
+        "userId": "427903132685574144",
+        "name": "BigBlue",
+        "points": 92.8
+      },
+      "closest": {
+        "margin": 5.54,
+        "winnerName": "Rubuilding",
+        "winnerScore": 143.6,
+        "loserName": "Team Name Hoes",
+        "loserScore": 138.06,
+        "matchupId": 4
+      },
+      "blowout": {
+        "margin": 43.6,
+        "winnerName": "MahomiesRidley4MooreJeffe",
+        "winnerScore": 166.78,
+        "loserName": "Nix in 5",
+        "loserScore": 123.18,
+        "matchupId": 2
+      },
+      "topPlayer": {
+        "playerId": "9228",
+        "name": "Bryce Young",
+        "points": 38.5,
+        "started": true,
+        "rosterId": 12,
+        "userId": "429321092230815744",
+        "manager": "Rubuilding"
+      },
+      "mostBench": {
+        "rosterId": 10,
+        "userId": "570012643529134080",
+        "name": "ramonguaraguao",
+        "points": 111.74
+      },
+      "bestGame": {
+        "matchupId": 4,
+        "winnerName": "Rubuilding",
+        "winnerScore": 143.6,
+        "loserName": "Team Name Hoes",
+        "loserScore": 138.06,
+        "margin": 5.54,
+        "upset": false
+      },
+      "standings": [
+        {
+          "rank": 1,
+          "rosterId": 10,
+          "userId": "570012643529134080",
+          "name": "ramonguaraguao",
+          "wins": 11,
+          "losses": 3,
+          "ties": 0,
+          "pointsFor": 1966.56
+        },
+        {
+          "rank": 2,
+          "rosterId": 5,
+          "userId": "427906596501213184",
+          "name": "Chase’n Dubs",
+          "wins": 11,
+          "losses": 3,
+          "ties": 0,
+          "pointsFor": 1924.18
+        },
+        {
+          "rank": 3,
+          "rosterId": 2,
+          "userId": "735615874752483328",
+          "name": "Nix in 5",
+          "wins": 9,
+          "losses": 5,
+          "ties": 0,
+          "pointsFor": 2064.34
+        },
+        {
+          "rank": 4,
+          "rosterId": 1,
+          "userId": "401754707162333184",
+          "name": "Saints & Sinners",
+          "wins": 9,
+          "losses": 5,
+          "ties": 0,
+          "pointsFor": 1855.54
+        },
+        {
+          "rank": 5,
+          "rosterId": 3,
+          "userId": "427899269689647104",
+          "name": "Wolf Pack",
+          "wins": 9,
+          "losses": 5,
+          "ties": 0,
+          "pointsFor": 1851.76
+        },
+        {
+          "rank": 6,
+          "rosterId": 11,
+          "userId": "429316063394541568",
+          "name": "MahomiesRidley4MooreJeffe",
+          "wins": 8,
+          "losses": 6,
+          "ties": 0,
+          "pointsFor": 1776.48
+        },
+        {
+          "rank": 7,
+          "rosterId": 6,
+          "userId": "427930731889565696",
+          "name": "A-Lamb-e que tengo hambre",
+          "wins": 7,
+          "losses": 7,
+          "ties": 0,
+          "pointsFor": 1844.1
+        },
+        {
+          "rank": 8,
+          "rosterId": 8,
+          "userId": "427956169848401920",
+          "name": "Chalupa Batman",
+          "wins": 7,
+          "losses": 7,
+          "ties": 0,
+          "pointsFor": 1765.76
+        },
+        {
+          "rank": 9,
+          "rosterId": 7,
+          "userId": "427945970563559424",
+          "name": "Love Thy Nabers",
+          "wins": 5,
+          "losses": 9,
+          "ties": 0,
+          "pointsFor": 1552.48
+        },
+        {
+          "rank": 10,
+          "rosterId": 12,
+          "userId": "429321092230815744",
+          "name": "Rubuilding",
+          "wins": 4,
+          "losses": 10,
+          "ties": 0,
+          "pointsFor": 1423.3
+        },
+        {
+          "rank": 11,
+          "rosterId": 9,
+          "userId": "420639669546385408",
+          "name": "Team Name Hoes",
+          "wins": 2,
+          "losses": 12,
+          "ties": 0,
+          "pointsFor": 1524.4
+        },
+        {
+          "rank": 12,
+          "rosterId": 4,
+          "userId": "427903132685574144",
+          "name": "BigBlue",
+          "wins": 2,
+          "losses": 12,
+          "ties": 0,
+          "pointsFor": 1408.1
+        }
+      ],
+      "waivers": [
+        {
+          "transactionId": "1439265679898312704",
+          "type": "free_agent",
+          "status": "complete",
+          "rosterId": 3,
+          "userId": "427899269689647104",
+          "manager": "Wolf Pack",
+          "faab": null,
+          "adds": [
+            {
+              "playerId": "10218",
+              "name": "Xavier Hutchinson",
+              "rosterId": 3
+            }
+          ],
+          "drops": [],
+          "statusUpdated": 1797510187652
+        },
+        {
+          "transactionId": "1438880029223190528",
+          "type": "free_agent",
+          "status": "complete",
+          "rosterId": 12,
+          "userId": "429321092230815744",
+          "manager": "Rubuilding",
+          "faab": null,
+          "adds": [
+            {
+              "playerId": "12787",
+              "name": "Josh Williams",
+              "rosterId": 12
+            }
+          ],
+          "drops": [
+            {
+              "playerId": "13297",
+              "name": "Reggie Virgil",
+              "rosterId": 12
+            }
+          ],
+          "statusUpdated": 1797418241366
+        },
+        {
+          "transactionId": "1438844573852893184",
+          "type": "free_agent",
+          "status": "complete",
+          "rosterId": 3,
+          "userId": "427899269689647104",
+          "manager": "Wolf Pack",
+          "faab": null,
+          "adds": [
+            {
+              "playerId": "7694",
+              "name": "Tommy Tremble",
+              "rosterId": 3
+            }
+          ],
+          "drops": [
+            {
+              "playerId": "4993",
+              "name": "Mike Gesicki",
+              "rosterId": 3
+            }
+          ],
+          "statusUpdated": 1797409788147
+        }
+      ],
+      "trades": []
     }
   }
 }
