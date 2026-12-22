@@ -8,17 +8,17 @@ describe('DynastyWeekGraphicsPanel empty week', () => {
     render(
       <DynastyWeekGraphicsPanel
         season="2026"
-        week={15}
+        week={16}
         weekComplete={false}
-        latestContentWeek={14}
+        latestContentWeek={15}
         onSelectWeek={onSelectWeek}
       />,
     )
-    const links = screen.getAllByRole('button', { name: 'View Week 14' })
+    const links = screen.getAllByRole('button', { name: 'View Week 15' })
     expect(links.length).toBeGreaterThan(0)
-    expect(screen.getByText(/Week 15 cards aren't posted yet/)).toBeInTheDocument()
+    expect(screen.getByText(/Week 16 cards aren't posted yet/)).toBeInTheDocument()
     fireEvent.click(links[0])
-    expect(onSelectWeek).toHaveBeenCalledWith(14)
+    expect(onSelectWeek).toHaveBeenCalledWith(15)
   })
 
   it('wraps long matchup titles under Graphics thumbnails', () => {
@@ -146,6 +146,34 @@ describe('DynastyWeekGraphicsPanel empty week', () => {
     ).toBeInTheDocument()
     expect(
       screen.getByText(/Top player: Jaxon Smith-Njigba 44\.10 \(Chase’n Dubs, started\)/),
+    ).toBeInTheDocument()
+  })
+
+  it('labels week 15 results and week 16 matchup previews', () => {
+    render(
+      <DynastyWeekGraphicsPanel
+        season="2026"
+        week={15}
+        weekComplete
+        teams={new Map()}
+      />,
+    )
+    expect(screen.getByRole('heading', { name: 'Results' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Week 16 matchup previews' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Week 15 matchup previews' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Matchups' })).toBeNull()
+    expect(
+      screen.getByText('Saints & Sinners 143.70 - Wolf Pack 108.48'),
+    ).toBeInTheDocument()
+    expect(screen.getByText('Saints & Sinners vs ramonguaraguao')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Report' })).toBeInTheDocument()
+    expect(
+      screen.getByText(/High score A-Lamb-e que tengo hambre 170\.54/),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(/Top player: Bryce Young 38\.50 \(Rubuilding, started\)/),
     ).toBeInTheDocument()
   })
 
