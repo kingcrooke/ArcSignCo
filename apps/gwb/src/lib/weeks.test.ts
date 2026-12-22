@@ -4,6 +4,7 @@ import {
   defaultBestGamesWeek,
   isWeekComplete,
   lastCompletedWeek,
+  regularSeasonRecordThroughWeek,
 } from './weeks'
 import type { NflState, SleeperLeague } from './types'
 
@@ -34,5 +35,14 @@ describe('defaultBestGamesWeek', () => {
     expect(currentNflWeek(state)).toBe(5)
     expect(lastCompletedWeek(lg, state)).toBe(4)
     expect(defaultBestGamesWeek(lg, state)).toBe(4)
+  })
+})
+
+describe('regularSeasonRecordThroughWeek', () => {
+  it('leaves Weeks 1-14 unchanged and caps playoff weeks at Week 14', () => {
+    expect(regularSeasonRecordThroughWeek(10, 15)).toBe(10)
+    expect(regularSeasonRecordThroughWeek(14, 15)).toBe(14)
+    expect(regularSeasonRecordThroughWeek(15, 15)).toBe(14)
+    expect(regularSeasonRecordThroughWeek(16, 15)).toBe(14)
   })
 })

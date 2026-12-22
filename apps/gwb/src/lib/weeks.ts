@@ -73,6 +73,15 @@ export function standingsThroughWeek(
   return selectedWeek
 }
 
+/** Regular-season records stop at playoff_week_start - 1 once playoff weeks are scored. */
+export function regularSeasonRecordThroughWeek(
+  throughWeek: number,
+  playoffWeekStart: number,
+): number {
+  const lastRegular = Math.max(1, playoffWeekStart - 1)
+  return Math.min(throughWeek, lastRegular)
+}
+
 export function standingsDeferralNote(
   selectedWeek: number,
   league: SleeperLeague,

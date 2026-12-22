@@ -30,6 +30,7 @@ import {
   cumulativeDeferralNote,
   defaultBestGamesWeek,
   lastCompletedWeek,
+  regularSeasonRecordThroughWeek,
 } from './lib/weeks'
 import { useLeagueData } from './hooks/useLeagueData'
 import { useSound } from './hooks/useSound'
@@ -97,7 +98,10 @@ export default function App() {
 
   const frankieTabLabel = useMemo(() => {
     if (!data) return zoneTabLabel('Frankie')
-    const through = lastCompletedWeek(data.league, data.nflState)
+    const through = regularSeasonRecordThroughWeek(
+      lastCompletedWeek(data.league, data.nflState),
+      data.league.settings.playoff_week_start ?? 15,
+    )
     const view = computeFrankieZoneView({
       teams: data.teams,
       matchupsByWeek: data.matchupsByWeek,

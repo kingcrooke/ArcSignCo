@@ -43,6 +43,7 @@ import {
   lastCompletedWeek,
   cumulativeDeferralNote,
   standingsDeferralNote,
+  regularSeasonRecordThroughWeek,
   standingsThroughWeek,
   weekStatusLabel,
 } from '../lib/weeks'
@@ -264,10 +265,14 @@ export function useLeagueData(): {
       league,
       nflState,
     )
+    const standingsThrough = regularSeasonRecordThroughWeek(
+      throughForCumulative,
+      league.settings.playoff_week_start ?? 15,
+    )
     const standings = computeStandingsThroughWeek(
       matchupsByWeek,
       teams,
-      throughForCumulative,
+      standingsThrough,
     )
     const deferNote = standingsDeferralNote(selectedWeek, league, nflState)
     const mulliganDeferNote = ledgerMulligansDeferralNote(
@@ -281,7 +286,10 @@ export function useLeagueData(): {
     const preWeekStandings = computeStandingsThroughWeek(
       matchupsByWeek,
       teams,
-      Math.max(0, selectedWeek - 1),
+      regularSeasonRecordThroughWeek(
+        Math.max(0, selectedWeek - 1),
+        league.settings.playoff_week_start ?? 15,
+      ),
     )
     const recaps =
       weekMatchups && weekHasMatchups(weekMatchups) && players
@@ -342,14 +350,22 @@ export function useLeagueData(): {
     const regLast = regularSeasonLastWeek(
       league.settings.playoff_week_start ?? 15,
     )
+    const playoffOddsStandings = computeStandingsThroughWeek(
+      matchupsByWeek,
+      teams,
+      throughForCumulative,
+    )
     const playoffOdds = computePlayoffOdds({
-      standings,
+      standings: playoffOddsStandings,
       matchupsByWeek,
       throughWeek: throughForCumulative,
       playoffTeams: league.settings.playoff_teams ?? 6,
       regularSeasonLastWeek: regLast,
     })
-    const powerRankingsThroughWeek = completedWeek
+    const powerRankingsThroughWeek = regularSeasonRecordThroughWeek(
+      completedWeek,
+      league.settings.playoff_week_start ?? 15,
+    )
     const powerRankings = computePowerRankings({
       matchupsByWeek,
       teams,
@@ -373,7 +389,7 @@ export function useLeagueData(): {
       completedWeek,
       isSelectedWeekLive,
       weekLabel,
-      standingsThroughWeek: throughForCumulative,
+      standingsThroughWeek: standingsThrough,
       mulliganStatusThroughWeek: mulliganThrough,
       standingsDeferralNote: deferNote,
       mulligansDeferralNote: mulliganDeferNote,
