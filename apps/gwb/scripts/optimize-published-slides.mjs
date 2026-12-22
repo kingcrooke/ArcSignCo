@@ -16,9 +16,12 @@ const FULL_WIDTH = 1080
 const THUMB_WIDTH = 540
 const WEBP_QUALITY = 80
 
-const RESULTS_BASENAMES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].flatMap((w) =>
-  [1, 2, 3, 4, 5, 6].map((m) => `results-w${w}-m${m}`),
-)
+const RESULTS_BASENAMES = [
+  ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].flatMap((w) =>
+    [1, 2, 3, 4, 5, 6].map((m) => `results-w${w}-m${m}`),
+  ),
+  ...[1, 2, 4, 5].map((m) => `results-w15-m${m}`),
+]
 
 const VS_PREVIEW_BASENAMES = [
   ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].flatMap((w) =>

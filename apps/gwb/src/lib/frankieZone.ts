@@ -3,7 +3,10 @@ import {
   ZONE_MANAGER_SHORT_NAMES,
 } from './constants'
 import { managerNickname } from './nicknames'
-import { finalizedMatchupKeysForWeek } from './matchupBoard'
+import {
+  finalizedMatchupKeysForWeek,
+  isPairedMatchupId,
+} from './matchupBoard'
 import { recordLabel, sortStandingRows } from './standings'
 import type {
   NflWeekGame,
@@ -229,8 +232,12 @@ export function matchupOutcomeForWeek(
   if (!matchups?.length) return null
   const mine = matchups.find((m) => m.roster_id === rosterId)
   if (!mine) return null
+  if (!isPairedMatchupId(mine.matchup_id)) return null
   const opp = matchups.find(
-    (m) => m.matchup_id === mine.matchup_id && m.roster_id !== rosterId,
+    (m) =>
+      isPairedMatchupId(m.matchup_id) &&
+      m.matchup_id === mine.matchup_id &&
+      m.roster_id !== rosterId,
   )
   if (!opp) return null
   if (
@@ -279,6 +286,8 @@ export function computeZoneStandings(
       const opp = matchups?.find(
         (m) =>
           mine &&
+          isPairedMatchupId(mine.matchup_id) &&
+          isPairedMatchupId(m.matchup_id) &&
           m.matchup_id === mine.matchup_id &&
           m.roster_id !== rosterId,
       )
@@ -436,6 +445,8 @@ export function buildEscapeLog(
         const opp = matchups?.find(
           (m) =>
             mine &&
+            isPairedMatchupId(mine.matchup_id) &&
+            isPairedMatchupId(m.matchup_id) &&
             m.matchup_id === mine.matchup_id &&
             m.roster_id !== team.rosterId,
         )
@@ -470,6 +481,7 @@ export function pairingsForWeek(
   const pairs = new Map<number, number>()
   const byMatch = new Map<number, SleeperMatchup[]>()
   for (const m of matchups) {
+    if (!isPairedMatchupId(m.matchup_id)) continue
     const list = byMatch.get(m.matchup_id) ?? []
     list.push(m)
     byMatch.set(m.matchup_id, list)

@@ -58,6 +58,59 @@ describe('buildWeekRecaps', () => {
       expect(r.teamA.topScorer).toBeTruthy()
     })
   })
+
+  it('does not invent a recap from playoff bye rows with null matchup_id', () => {
+    const users = load<SleeperUser[]>('users.json')
+    const rosters = load<SleeperRoster[]>('rosters.json')
+    const players = load<PlayersMap>('players-slim.json')
+    const teams = buildTeamMap(users, rosters)
+    const standings = computeStandings(rosters, teams)
+    const matchups: SleeperMatchup[] = [
+      {
+        roster_id: 9,
+        matchup_id: 1,
+        points: 153.9,
+        starters: ['1'],
+        starters_points: [42.1],
+        players_points: { '1': 42.1 },
+      },
+      {
+        roster_id: 2,
+        matchup_id: 1,
+        points: 153.38,
+        starters: ['2'],
+        starters_points: [25.48],
+        players_points: { '2': 25.48 },
+      },
+      {
+        roster_id: 4,
+        matchup_id: null,
+        points: 82.64,
+        starters: ['3'],
+        starters_points: [8.14],
+        players_points: { '3': 8.14 },
+      },
+      {
+        roster_id: 6,
+        matchup_id: null,
+        points: 161.81,
+        starters: ['4'],
+        starters_points: [36.01],
+        players_points: { '4': 36.01 },
+      },
+    ]
+    const recaps = buildWeekRecaps(matchups, teams, players, {
+      week: 15,
+      rosterPositions: load<{ roster_positions: string[] }>('league.json')
+        .roster_positions,
+      preWeekStandings: standings,
+      isWeekFinal: true,
+    })
+    expect(recaps).toHaveLength(1)
+    expect(recaps[0]?.teamA.points === 153.9 || recaps[0]?.teamB.points === 153.9).toBe(
+      true,
+    )
+  })
 })
 
 describe('commissioner recaps timeline', () => {

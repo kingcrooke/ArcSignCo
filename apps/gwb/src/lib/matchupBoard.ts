@@ -7,11 +7,19 @@ export interface MatchupPair {
   away: SleeperMatchup
 }
 
+/** Sleeper playoff byes use matchup_id null; those rows are never a pairing. */
+export function isPairedMatchupId(
+  matchupId: number | null | undefined,
+): matchupId is number {
+  return typeof matchupId === 'number' && Number.isFinite(matchupId)
+}
+
 export function groupMatchupPairs(
   matchups: SleeperMatchup[],
 ): MatchupPair[] {
   const byId = new Map<number, SleeperMatchup[]>()
   for (const m of matchups) {
+    if (!isPairedMatchupId(m.matchup_id)) continue
     const list = byId.get(m.matchup_id) ?? []
     list.push(m)
     byId.set(m.matchup_id, list)

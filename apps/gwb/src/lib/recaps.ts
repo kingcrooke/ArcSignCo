@@ -1,4 +1,5 @@
 import { biggestBenchMiss } from './benchMiss'
+import { isPairedMatchupId } from './matchupBoard'
 import { parsePostedAt } from './datetime'
 import { chooseMatchupOfTheWeek } from './matchupOfTheWeek'
 import type {
@@ -113,6 +114,7 @@ export function buildWeekRecaps(
   const { rosterPositions, preWeekStandings, isWeekFinal, week = 0 } = options
   const byMatch = new Map<number, SleeperMatchup[]>()
   for (const m of matchups) {
+    if (!isPairedMatchupId(m.matchup_id)) continue
     const list = byMatch.get(m.matchup_id) ?? []
     list.push(m)
     byMatch.set(m.matchup_id, list)
