@@ -1,0 +1,97 @@
+/* Shared Netlify quote-request form (home + contact). */
+.quote-grid {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 18px;
+}
+.quote-card {
+  border: 1px solid var(--line);
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: var(--soft);
+  padding: 22px;
+}
+.quote-card h3 { color: var(--navy); font-size: 25px; margin-bottom: 10px; }
+.quote-card > p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+.contact-list { display: grid; gap: 12px; margin-top: 18px; }
+.contact-list div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 13px;
+}
+.contact-list strong { display: block; color: var(--navy); font-size: 13px; }
+.contact-list span { color: var(--muted); font-size: 13px; }
+.contact-list a { display: inline-flex; align-items: center; min-height: 44px; }
+.formgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field.full { grid-column: 1 / -1; }
+.field > label, .choice-group legend {
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.field .opt { color: var(--muted); font-weight: 700; text-transform: none; letter-spacing: 0; }
+.field > input, .field > select, .field > textarea {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  background: #fbfcfe;
+  color: var(--ink);
+}
+.field textarea { min-height: 112px; resize: vertical; }
+.choice-group { display: block; border: 0; min-width: 0; }
+.choice-group legend { padding: 0; margin-bottom: 6px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.quote-card .choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfe;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.quote-card .choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--navy); }
+.quote-card .choice:has(input:checked) { border-color: var(--gold); background: #fff8e8; }
+.form-note { margin-top: -8px; font-size: 13px; }
+.more-details {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfe;
+}
+.more-details > summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 800;
+}
+.more-details > summary::-webkit-details-marker { display: none; }
+.more-details > .formgrid { padding: 0 14px 14px; }
+.formgrid .submit { grid-column: 1 / -1; justify-self: start; }
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.quote-upload-field input[type="file"] { padding: 10px; min-height: auto; }
+@media (max-width: 900px) {
+  .quote-grid { grid-template-columns: 1fr; }
+  .formgrid { grid-template-columns: 1fr; }
+  .formgrid .submit { justify-self: stretch; }
+}

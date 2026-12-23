@@ -33,7 +33,7 @@
       {
         "id": "interior-ada-wayfinding",
         "title": "Interior, ADA & Wayfinding",
-        "summary": "Code-compliant interior packages for offices, retail, and multi-family buildings.",
+        "summary": "Code-aware interior packages for offices, retail, and multi-family buildings.",
         "items": [
           {
             "name": "ADA & Tactile Braille Signage",
@@ -64,7 +64,7 @@
         "items": [
           {
             "name": "Construction & Site Safety Signs",
-            "description": "DOB-compliant sidewalk shed signs, fence wraps, and safety boards.",
+            "description": "Sidewalk shed parapet panels, project information panels, and safety boards.",
             "slug": "/services/construction-site-signs"
           },
           {
@@ -87,7 +87,7 @@
       {
         "id": "specialty-consulting",
         "title": "Specialty & Consulting",
-        "summary": "Flexible branding solutions and pre-construction advisory.",
+        "summary": "Fleet graphics, banners, small custom parts, and pre-construction budgeting.",
         "items": [
           {
             "name": "Vehicle Wraps & Fleet Graphics",
@@ -96,7 +96,7 @@
           },
           {
             "name": "Banners & Event Signage",
-            "description": "Heavy-duty vinyl banners, mesh fence banners, and event displays.",
+            "description": "Heavy-duty vinyl banners, mesh banners, and event displays.",
             "slug": "/services/banners-event-signage"
           },
           {
