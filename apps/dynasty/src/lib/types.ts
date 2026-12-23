@@ -106,8 +106,8 @@ export interface SleeperBracketMatch {
   r: number
   l?: number
   w?: number
-  t1: number
-  t2: number
+  t1: number | null
+  t2: number | null
   p?: number
   t1_from?: { w?: number; l?: number }
   t2_from?: { w?: number; l?: number }
@@ -150,6 +150,7 @@ export interface NflWeekGame {
   metadata?: {
     home_team?: string
     away_team?: string
+    date_time?: string
   }
 }
 

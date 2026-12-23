@@ -3,6 +3,7 @@ import {
   isMatchupPairFinal,
   nflTeamsWithOpenGames,
   starterNflTeam,
+  type MatchupPair,
 } from './matchupBoard'
 import type { ProjectionsMap } from './projections'
 import type { NflWeekGame, PlayersMap, SleeperMatchup } from './types'
@@ -100,17 +101,33 @@ export function liveFlipForPair(
   }
 }
 
-export function liveFlipsForWeek(
-  matchups: SleeperMatchup[],
+export function liveFlipsForPairs(
+  pairs: MatchupPair[],
   players: PlayersMap,
   nflGames: NflWeekGame[] | null,
   projections: ProjectionsMap | null,
 ): LiveFlipInsight[] {
   if (!nflGames?.length || !projections) return []
   const out: LiveFlipInsight[] = []
-  for (const { home, away } of groupMatchupPairs(matchups)) {
+  for (const { home, away, matchupId } of pairs) {
     const insight = liveFlipForPair(home, away, players, nflGames, projections)
-    if (insight) out.push(insight)
+    if (insight) {
+      out.push({ ...insight, matchupId })
+    }
   }
   return out
+}
+
+export function liveFlipsForWeek(
+  matchups: SleeperMatchup[],
+  players: PlayersMap,
+  nflGames: NflWeekGame[] | null,
+  projections: ProjectionsMap | null,
+): LiveFlipInsight[] {
+  return liveFlipsForPairs(
+    groupMatchupPairs(matchups),
+    players,
+    nflGames,
+    projections,
+  )
 }

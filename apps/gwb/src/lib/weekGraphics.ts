@@ -16,7 +16,7 @@ function publish(slides: PublishedSlide[]): PublishedSlide[] {
   return slides.filter((s) => !HELD.has(s.id))
 }
 
-/** Finished week: optional preview matchups, then results and report; upcoming weeks may be matchups only. */
+/** Finished week: results (and report) first, preview matchups last; upcoming weeks may be matchups only. */
 export function getWeekGraphicsSlides(week: number): PublishedSlide[] {
   return getWeekGraphicsSections(week).flatMap((s) => s.slides)
 }
@@ -34,12 +34,10 @@ export function getWeekGraphicsSections(week: number): WeekGraphicsSection[] {
     7: publish(WEEK_7_MATCHUPS),
     8: publish(WEEK_8_MATCHUPS),
     9: publish(WEEK_9_MATCHUPS),
+    10: publish(WEEK_10_MATCHUPS),
+    11: publish(WEEK_11_MATCHUPS),
+    13: publish(WEEK_13_MATCHUPS),
   }
-  const matchups = matchupsByWeek[week]
-  if (matchups?.length) {
-    sections.push({ kind: 'matchups', heading: 'Matchups', slides: matchups })
-  }
-
   const resultsByWeek: Record<number, PublishedSlide[]> = {
     1: publish(RESULTS_W1),
     2: publish(RESULTS_W2),
@@ -49,6 +47,13 @@ export function getWeekGraphicsSections(week: number): WeekGraphicsSection[] {
     6: publish(RESULTS_W6),
     7: publish(RESULTS_W7),
     8: publish(RESULTS_W8),
+    9: publish(RESULTS_W9),
+    10: publish(RESULTS_W10),
+    11: publish(RESULTS_W11),
+    12: publish(RESULTS_W12),
+    13: publish(RESULTS_W13),
+    14: publish(RESULTS_W14),
+    15: publish(RESULTS_W15),
   }
   const results = resultsByWeek[week]
   if (results?.length) {
@@ -65,6 +70,11 @@ export function getWeekGraphicsSections(week: number): WeekGraphicsSection[] {
   const report = reportByWeek[week]
   if (report?.length) {
     sections.push({ kind: 'report', heading: 'Report', slides: report })
+  }
+
+  const matchups = matchupsByWeek[week]
+  if (matchups?.length) {
+    sections.push({ kind: 'matchups', heading: 'Matchups', slides: matchups })
   }
 
   return sections
@@ -248,6 +258,33 @@ const WEEK_9_MATCHUPS: PublishedSlide[] = [
   vs('vs-w9-m6', 'Danny vs Narking'),
 ]
 
+const WEEK_10_MATCHUPS: PublishedSlide[] = [
+  vs('vs-w10-m1', 'Crooke vs Matt'),
+  vs('vs-w10-m2', 'Kayser vs Jamil'),
+  vs('vs-w10-m3', 'Mauricio vs Frankie'),
+  vs('vs-w10-m4', 'Eric vs Hady'),
+  vs('vs-w10-m5', 'Narking vs Manny'),
+  vs('vs-w10-m6', 'Danny vs Steven'),
+]
+
+const WEEK_11_MATCHUPS: PublishedSlide[] = [
+  vs('vs-w11-m1', 'Kayser vs Crooke'),
+  vs('vs-w11-m2', 'Mauricio vs Matt'),
+  vs('vs-w11-m3', 'Hady vs Jamil'),
+  vs('vs-w11-m4', 'Narking vs Frankie'),
+  vs('vs-w11-m5', 'Danny vs Eric'),
+  vs('vs-w11-m6', 'Steven vs Manny'),
+]
+
+const WEEK_13_MATCHUPS: PublishedSlide[] = [
+  vs('vs-w13-m1', 'Hady vs Crooke'),
+  vs('vs-w13-m2', 'Mauricio vs Narking'),
+  vs('vs-w13-m3', 'Danny vs Kayser'),
+  vs('vs-w13-m4', 'Steven vs Matt'),
+  vs('vs-w13-m5', 'Manny vs Jamil'),
+  vs('vs-w13-m6', 'Eric vs Frankie'),
+]
+
 const WEEK_4_REPORT: PublishedSlide[] = [
   w4('w4-slide-01', 'The Frankie Zone Has Been Evacuated'),
   w4('w4-slide-02', 'Steven 180.56 def Narking'),
@@ -356,4 +393,65 @@ const RESULTS_W8: PublishedSlide[] = [
   result('results-w8-m4', 'Steven beats Kayser 137.64-94.32'),
   result('results-w8-m5', 'Mauricio beats Danny 121.69-112.27'),
   result('results-w8-m6', 'Hady beats Narking 179.93-97.97'),
+]
+
+const RESULTS_W9: PublishedSlide[] = [
+  result('results-w9-m1', 'Crooke beats Jamil 212.03-168.18'),
+  result('results-w9-m2', 'Matt beats Frankie 151.58-125.26'),
+  result('results-w9-m3', 'Eric beats Kayser 127.45-89.08'),
+  result('results-w9-m4', 'Manny beats Mauricio 136.11-110.89'),
+  result('results-w9-m5', 'Hady beats Steven 132.83-114.13'),
+  result('results-w9-m6', 'Danny beats Narking 156.01-118.34'),
+]
+
+const RESULTS_W10: PublishedSlide[] = [
+  result('results-w10-m1', 'Matt beats Crooke 198.73-166.04'),
+  result('results-w10-m2', 'Kayser beats Jamil 108.58-105.98'),
+  result('results-w10-m3', 'Mauricio beats Frankie 195.10-135.40'),
+  result('results-w10-m4', 'Hady beats Eric 187.16-168.88'),
+  result('results-w10-m5', 'Manny beats Narking 188.22-139.86'),
+  result('results-w10-m6', 'Steven beats Danny 147.78-111.08'),
+]
+
+const RESULTS_W11: PublishedSlide[] = [
+  result('results-w11-m1', 'Crooke beats Kayser 143.00-115.88'),
+  result('results-w11-m2', 'Mauricio beats Matt 153.42-143.87'),
+  result('results-w11-m3', 'Hady beats Jamil 113.49-83.91'),
+  result('results-w11-m4', 'Narking beats Frankie 142.38-84.40'),
+  result('results-w11-m5', 'Eric beats Danny 170.68-106.77'),
+  result('results-w11-m6', 'Manny beats Steven 154.61-114.96'),
+]
+
+const RESULTS_W12: PublishedSlide[] = [
+  result('results-w12-m1', 'Mauricio beats Crooke 142.07-117.48'),
+  result('results-w12-m2', 'Hady beats Kayser 190.66-112.78'),
+  result('results-w12-m3', 'Matt beats Narking 159.53-127.59'),
+  result('results-w12-m4', 'Jamil beats Danny 195.14-156.39'),
+  result('results-w12-m5', 'Steven beats Frankie 184.92-43.55'),
+  result('results-w12-m6', 'Manny beats Eric 166.92-125.60'),
+]
+
+const RESULTS_W13: PublishedSlide[] = [
+  result('results-w13-m1', 'Crooke beats Hady 91.45-87.25'),
+  result('results-w13-m2', 'Narking beats Mauricio 172.74-166.19'),
+  result('results-w13-m3', 'Danny beats Kayser 102.98-72.24'),
+  result('results-w13-m4', 'Matt beats Steven 144.34-54.00'),
+  result('results-w13-m5', 'Manny beats Jamil 174.98-116.98'),
+  result('results-w13-m6', 'Eric beats Frankie 157.75-129.40'),
+]
+
+const RESULTS_W14: PublishedSlide[] = [
+  result('results-w14-m1', 'Narking beats Crooke 182.38-90.32'),
+  result('results-w14-m2', 'Hady beats Danny 173.34-132.43'),
+  result('results-w14-m3', 'Steven beats Mauricio 175.94-154.25'),
+  result('results-w14-m4', 'Manny beats Kayser 180.17-97.45'),
+  result('results-w14-m5', 'Eric beats Matt 177.79-171.55'),
+  result('results-w14-m6', 'Frankie beats Jamil 116.84-116.58'),
+]
+
+const RESULTS_W15: PublishedSlide[] = [
+  result('results-w15-m1', 'Manny beats Mauricio 153.90-153.38'),
+  result('results-w15-m2', 'Matt beats Eric 199.33-126.51'),
+  result('results-w15-m4', 'Narking beats Danny 126.71-112.59'),
+  result('results-w15-m5', 'Jamil beats Crooke 157.71-119.85'),
 ]

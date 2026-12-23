@@ -85,7 +85,7 @@ If it can't be backed up, soften or remove it.
   It posts to `/thank-you`, accepts one photo, and stores the project address in `sessionStorage` the
   same way. Set the notification email to arc@arcsignco.com for `awning-quote` as well. Styles for that
   page are in `assets/css/awnings.v1.css`.
-- Public contact emails on the site: jc@arcsignco.com and arc@arcsignco.com (lowercase). Homepage business JSON-LD uses jc@.
+- Public contact email on the site: arc@arcsignco.com (lowercase). Homepage business JSON-LD uses arc@.
 
 ## Location and address
 
@@ -182,8 +182,9 @@ If it can't be backed up, soften or remove it.
 
 `/visualize/` is a concept preview for a vehicle wrap, a storefront sign, or window graphics.
 It reuses the sign mockup's photo loader and quad math. The uploaded logo is pasted in code.
-Leads are a Netlify Form named `visualizer-lead`. Images stay in Blobs; the form carries public links.
-Set the form notification email to arc@arcsignco.com in the Netlify dashboard.
+A session returns 3 concepts. Leads post to the Netlify Form `visualizer-lead` with public image
+links (files stay in Blobs). Set Forms → notifications → email to arc@arcsignco.com. Optional
+Resend keys email Arc when a 3-concept set finishes (not for the lead form).
 See `docs/arc-visualizer.md` for environment variables. Estimates stay off (`Custom quote`)
 until Jesus enters rates. The homepage and service pages do not link here yet.
 

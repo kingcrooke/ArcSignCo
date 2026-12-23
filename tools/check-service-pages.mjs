@@ -8,36 +8,41 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { SERVICES_HUB_SLUGS } from "./services-hub-legacy-map.mjs";
 
 const require = createRequire(import.meta.url);
 const { JSDOM } = require("jsdom");
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-export const SERVICE_SLUGS = [
-  "sign-permits-shop-drawings",
-  "ada-signs",
-  "channel-letters",
-  "construction-signs",
-  "wayfinding-signs",
-  "digital-signage",
-  "awnings",
-  "window-graphics",
-  "vehicle-wraps",
-  "traffic-signs",
-  "sign-repair-maintenance",
-  "restaurant-storefront-signs",
-  "blade-signs",
-  "design-consulting",
-  "agencies-institutions",
+/** Legacy service folders that 301 to /services/* are not checked here. */
+export const SERVICE_SLUGS = ["digital-signage", "sign-repair-maintenance", "restaurant-storefront-signs", "agencies-institutions"];
+const NON_SERVICE_PAGES = new Set(["contact", "about"]);
+const SERVICES_HUB_PAGES = [
+  { slug: "services", file: "services/index.html", kind: "hub" },
+  ...SERVICES_HUB_SLUGS.map(slug => ({
+    slug: `services/${slug}`,
+    file: `services/${slug}/index.html`,
+    kind: "services-hub",
+  })),
 ];
-const pages = [{ slug: "", file: "index.html" }, ...SERVICE_SLUGS.map(slug => ({ slug, file: `${slug}/index.html` }))];
+const pages = [
+  { slug: "", file: "index.html", kind: "home" },
+  { slug: "contact", file: "contact/index.html", kind: "contact" },
+  { slug: "about", file: "about/index.html", kind: "about" },
+  ...SERVICE_SLUGS.map(slug => ({ slug, file: `${slug}/index.html`, kind: "legacy-service" })),
+  ...SERVICES_HUB_PAGES,
+];
 
 const BUSINESS_ID = "https://arcsignco.com/#business";
 const APPROVED_ADDRESS = {
+  streetAddress: "1974 Crotona Ave A",
+  addressLocality: "Bronx",
   addressRegion: "NY",
+  postalCode: "10457",
   addressCountry: "US",
 };
-const FORBIDDEN_ADDRESS_KEYS = ["streetAddress", "addressLocality", "postalCode"];
+const FORBIDDEN_ADDRESS_KEYS = [];
+const APPROVED_ADDRESS_FULL = "1974 Crotona Ave A, Bronx, NY 10457";
 
 // Claims the site must not make (case-insensitive, visible text only).
 const BANNED = [
@@ -84,8 +89,12 @@ const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
 const titles = new Map();
 const descriptions = new Map();
 
-for (const { slug, file } of pages) {
+for (const { slug, file, kind = "legacy-service" } of pages) {
   const label = `/${slug ? slug + "/" : ""}`;
+  if (!fs.existsSync(path.join(root, file))) {
+    fail(label, `missing file ${file}`);
+    continue;
+  }
   const html = fs.readFileSync(path.join(root, file), "utf8");
   const { document } = new JSDOM(html).window;
   const url = `https://arcsignco.com${label}`;
@@ -97,19 +106,19 @@ for (const { slug, file } of pages) {
 
   const nodes = flattenLd(blocks);
   const keys = walkKeys(blocks);
-  if (slug) {
+  const isLegacyService = kind === "legacy-service" && slug && !NON_SERVICE_PAGES.has(slug);
+  const isServicesHubService = kind === "services-hub";
+  const isServiceLike = isLegacyService || isServicesHubService;
+  if (isServiceLike) {
     const bad = FORBIDDEN_LD_KEYS_SERVICE.filter(k => keys.includes(k));
     if (bad.length) fail(label, `JSON-LD contains forbidden keys: ${bad.join(", ")}`);
     else pass(label, "JSON-LD has no address, hours, ratings, or reviews");
-  } else {
+  } else if (!slug) {
     if (keys.includes("openingHours") || keys.includes("openingHoursSpecification") || keys.includes("aggregateRating") || keys.includes("review")) {
       fail(label, "JSON-LD contains forbidden keys: hours or ratings");
     }
     const ldText = JSON.stringify(blocks);
     if (/83 Post Ave/i.test(ldText)) fail(label, "JSON-LD contains forbidden address 83 Post Ave");
-    if (/1974 Crotona/i.test(ldText)) fail(label, "JSON-LD contains forbidden street address 1974 Crotona Ave");
-    if (keys.includes("streetAddress")) fail(label, "JSON-LD contains forbidden key streetAddress");
-    if (/Apt\s*A/i.test(ldText)) fail(label, "JSON-LD contains forbidden Apt A in address");
     const biz = nodes.find(n => n["@id"] === BUSINESS_ID);
     if (!biz) fail(label, `no JSON-LD node with @id ${BUSINESS_ID}`);
     else if (!addressMatches(biz)) fail(label, "homepage business address does not match approved PostalAddress");
@@ -125,10 +134,12 @@ for (const { slug, file } of pages) {
   }
   const title = document.title;
   const desc = document.querySelector('meta[name="description"]')?.content || "";
-  if (titles.has(title)) fail(label, `title duplicates ${titles.get(title)}`);
-  if (descriptions.has(desc)) fail(label, `meta description duplicates ${descriptions.get(desc)}`);
-  titles.set(title, label);
-  descriptions.set(desc, label);
+  const titleKey = `${kind}::${title}`;
+  const descKey = `${kind}::${desc}`;
+  if (titles.has(titleKey)) fail(label, `title duplicates ${titles.get(titleKey)}`);
+  if (descriptions.has(descKey)) fail(label, `meta description duplicates ${descriptions.get(descKey)}`);
+  titles.set(titleKey, label);
+  descriptions.set(descKey, label);
   pass(label, `title (${title.length} chars) "${title}"; description ${desc.length} chars`);
 
   if (!sitemap.includes(`<loc>${url}</loc>`)) fail(label, "not listed in sitemap.xml");
@@ -139,11 +150,16 @@ for (const { slug, file } of pages) {
   const visible = norm(body.textContent);
   for (const re of BANNED) if (re.test(visible)) fail(label, `visible text matches banned claim ${re}`);
   for (const re of EDITOR_NOTE_SCAN) if (re.test(html)) fail(label, `page HTML contains editor note ${re}`);
-  if (/\d+\s+[A-Z][a-z]+ (Street|St\.|Avenue|Ave\.|Blvd|Road)/.test(visible)) fail(label, "visible text looks like it contains a street address");
-  if (!visible.includes("arc@arcsignco.com") || !visible.includes("jc@arcsignco.com") || !visible.includes("(347) 450-2110")) fail(label, "missing visible email or phone");
+  if (visible.includes("83 Post Ave")) fail(label, "visible text contains forbidden address 83 Post Ave");
+  if ((slug === "" || slug === "contact" || slug === "about") && !visible.includes(APPROVED_ADDRESS_FULL)) {
+    fail(label, `homepage/contact/about should show approved address ${APPROVED_ADDRESS_FULL}`);
+  }
+  if (slug === "" || slug === "contact" || slug === "about") pass(label, "approved street address visible where required");
+  if (!visible.includes("arc@arcsignco.com") || !visible.includes("(347) 450-2110")) fail(label, "missing visible email or phone");
+  if (html.includes("mailto:jc@arcsignco.com")) fail(label, "page still has a jc@ mailto link");
   if (visible.includes("+13474502110")) fail(label, "visible text contains raw E.164 phone");
-  if (slug && !visible.includes("Hours: Mon–Fri 8 AM–6 PM")) fail(label, "missing contact-strip hours");
-  if (slug && !/Call or text \(347\) 450-2110/.test(visible)) fail(label, "nav/hero/mobile call wording missing");
+  if (isServiceLike && !visible.includes("Hours: Mon–Fri 8 AM–6 PM")) fail(label, "missing contact-strip hours");
+  if (isServiceLike && !/Call or text \(347\) 450-2110/.test(visible)) fail(label, "nav/hero/mobile call wording missing");
 
   const faq = nodes.find(b => b["@type"] === "FAQPage");
   const items = [...document.querySelectorAll(".faq-item")].map(el => ({
@@ -157,16 +173,27 @@ for (const { slug, file } of pages) {
     for (const u of ["https://www.instagram.com/arcsignco", "https://www.facebook.com/1201574029704014"]) {
       if (!same.includes(u)) fail(label, `business sameAs missing ${u}`);
     }
-    if (biz?.["@type"] !== "ProfessionalService") fail(label, "business @type is not ProfessionalService");
+    const bizTypes = Array.isArray(biz?.["@type"]) ? biz["@type"] : [biz?.["@type"]];
+    if (!bizTypes.includes("ProfessionalService")) fail(label, "business @type missing ProfessionalService");
+    if (!bizTypes.includes("LocalBusiness")) fail(label, "business @type missing LocalBusiness");
     pass(label, `ProfessionalService sameAs: ${same.join(", ")}`);
+  } else if (kind === "hub") {
+    const crumbs = nodes.find(b => b["@type"] === "BreadcrumbList");
+    if (!crumbs || crumbs.itemListElement?.at(-1)?.item !== url) fail(label, "BreadcrumbList missing or last item is not this page");
+    else pass(label, "services hub breadcrumb ok");
+    pass(label, "services hub skips Service and FAQ blocks");
+  } else if (NON_SERVICE_PAGES.has(slug)) {
+    const crumbs = nodes.find(b => b["@type"] === "BreadcrumbList");
+    if (!crumbs || crumbs.itemListElement?.at(-1)?.item !== url) fail(label, "BreadcrumbList missing or last item is not this page");
+    else pass(label, "contact page breadcrumb ok");
   } else {
     const service = nodes.find(b => b["@type"] === "Service");
     if (!service) fail(label, "no Service block");
     else {
       if (service.url !== url) fail(label, `Service url is ${service.url}`);
       if (service.provider?.["@id"] !== BUSINESS_ID) fail(label, "Service provider @id does not point at the homepage business");
-      if ((slug === "wayfinding-signs" || slug === "digital-signage" || slug === "awnings") && service.provider?.email !== "jc@arcsignco.com") {
-        fail(label, `Service provider email should be jc@arcsignco.com, got ${service.provider?.email}`);
+      if ((slug === "wayfinding-signs" || slug === "digital-signage" || slug === "awnings") && service.provider?.email !== "arc@arcsignco.com") {
+        fail(label, `Service provider email should be arc@arcsignco.com, got ${service.provider?.email}`);
       }
       pass(label, `Service "${service.name}"`);
     }
@@ -174,7 +201,11 @@ for (const { slug, file } of pages) {
     if (!crumbs || crumbs.itemListElement?.at(-1)?.item !== url) fail(label, "BreadcrumbList missing or last item is not this page");
   }
 
-  if (!faq) { fail(label, "no FAQPage block"); }
+  if (kind === "hub") {
+    pass(label, "hub skips FAQ pairing");
+  } else if (NON_SERVICE_PAGES.has(slug)) {
+    pass(label, "non-service page skips FAQ pairing");
+  } else if (!faq) { fail(label, "no FAQPage block"); }
   else if (!items.length) { fail(label, "FAQPage block but no visible .faq-item elements"); }
   else {
     const ld = faq.mainEntity.map(m => ({ q: norm(m.name), a: norm(m.acceptedAnswer.text) }));
@@ -190,9 +221,10 @@ for (const { slug, file } of pages) {
     pass(label, `${matched}/${ld.length} FAQ question+answer pairs match the visible text exactly`);
   }
 
-  if (slug) {
-    const quoteLinks = [...document.querySelectorAll('a[href="/#quote"]')].length;
-    if (!quoteLinks) fail(label, "no link to the quote form");
+  if (isServiceLike || kind === "hub") {
+    const quoteHref = isServicesHubService || kind === "hub" ? "/#quote" : `/?type=${slug}#quote`;
+    const quoteLinks = [...document.querySelectorAll(`a[href="${quoteHref}"]`)].filter(a => a.textContent.includes("Request a quote")).length;
+    if (!quoteLinks) fail(label, `no Request a quote link to ${quoteHref}`);
     const extLinks = [...document.querySelectorAll('a[target="_blank"]')];
     if (extLinks.some(a => !(a.rel || "").includes("noopener"))) fail(label, 'a target="_blank" link lacks rel="noopener"');
   }
@@ -202,29 +234,26 @@ for (const { slug, file } of pages) {
       fail(label, 'page targets the keyword "awning permit NYC"');
     } else pass(label, 'does not target "awning permit NYC"');
     const hrefs = new Set([...document.querySelectorAll("a")].map(a => a.getAttribute("href")));
-    const required = slug === "awnings"
-      ? ["/sign-permits-shop-drawings/", "/channel-letters/", "/ada-signs/", "/wayfinding-signs/", "/digital-signage/", "/construction-signs/", "/#quote", "/tools/sign-mockup/"]
-      : slug === "digital-signage"
-        ? ["/wayfinding-signs/", "/ada-signs/", "/sign-permits-shop-drawings/", "/channel-letters/", "/construction-signs/", "/awnings/", "/#quote"]
-        : ["/ada-signs/", "/sign-permits-shop-drawings/", "/channel-letters/", "/awnings/", "/construction-signs/", "/#quote"];
+    const required =
+      slug === "digital-signage"
+        ? [
+            "/services/wayfinding-directories/",
+            "/services/ada-braille-signage/",
+            "/services/code-submittal-packages/",
+            "/services/channel-letters-illuminated/",
+            "/services/construction-site-signs/",
+            "/services/awnings-canopies/",
+            "/?type=digital-signage#quote",
+          ]
+        : [];
     const missing = required.filter(href => !hrefs.has(href));
     if (missing.length) fail(label, `missing internal links: ${missing.join(", ")}`);
-    else pass(label, "required internal links are present");
+    else if (required.length) pass(label, "required internal links are present");
     const expected = {
-      "wayfinding-signs": {
-        title: "Interior Wayfinding NYC | Arc Signage Co",
-        description: "Interior wayfinding signs for New York buildouts: lobby directories, floor IDs, room signs, and directional packages. Send plans or a schedule for a quote.",
-        h1: "Interior wayfinding and directory packages for New York buildings",
-      },
       "digital-signage": {
         title: "Digital Signage NYC | Arc Signage Co",
         description: "Digital signage for New York / Tri-State: touch directories, kiosks, wayfinding, room and event boards, donor walls, and video walls. Get a quote.",
         h1: "Digital signage for touch directories, wayfinding, and video walls",
-      },
-      awnings: {
-        title: "Storefront Awnings NYC | Arc Signage Co",
-        description: "Storefront awnings for New York: layout, recover, sign text, shop drawings, and permit coordination. Send photos, dimensions, or drawings for a quote.",
-        h1: "Storefront awnings, recover, and sign layouts for New York",
       },
     }[slug];
     if (title !== expected.title) fail(label, `title is not the approved tag: ${title}`);
@@ -237,11 +266,24 @@ for (const { slug, file } of pages) {
 
 if (sitemap.includes("sign-mockup/proof")) fail("sitemap", "proof pages are listed");
 else pass("sitemap", "proof pages are not listed");
+for (const path of ["/privacy/", "/terms/"]) {
+  const loc = `https://arcsignco.com${path}`;
+  if (!sitemap.includes(`<loc>${loc}</loc>`)) fail("sitemap", `missing ${loc}`);
+  else pass("sitemap", `lists ${path}`);
+}
 const homeNav = fs.readFileSync(path.join(root, "index.html"), "utf8");
-for (const href of ["/wayfinding-signs/", "/digital-signage/", "/awnings/", "/window-graphics/", "/vehicle-wraps/"]) {
+for (const href of [
+  "/services/",
+  "/services/wayfinding-directories/",
+  "/digital-signage/",
+  "/services/awnings-canopies/",
+  "/services/window-graphics/",
+  "/services/vehicle-wraps/",
+  "/visualize/",
+]) {
   if (!homeNav.includes(`href="${href}"`)) fail("/", `homepage missing link to ${href}`);
 }
-pass("/", "homepage links to service pages");
+pass("/", "homepage links to service pages and the visualizer");
 
 console.log(failures ? `\n${failures} check(s) failed` : "\nAll checks passed");
 process.exit(failures ? 1 : 0);

@@ -2,10 +2,15 @@
 // with an in-memory database and blob store.
 import { createHash, randomBytes } from "node:crypto";
 import { compositeLogo } from "../../../visualize/js/composite.js";
-import { decodeImage, generateImage, extractWithModel, imageBackend, toPng } from "./images.mjs";
+import { addBrandBar } from "./brand.mjs";
+import { inferBody, normalizeBody } from "./body.mjs";
+import { sendRenderEmail, visualizerEmailFailedLine } from "./email.mjs";
+import { decodeImage, generateImage, extractWithModel, identifyVehicle, imageBackend, toPng } from "./images.mjs";
+import { vehiclePanel } from "./panel.mjs";
 import { isPng } from "./png.mjs";
 import { quoteFor } from "./pricing.mjs";
-import { editPrompt, renderPrompt, scrapePrompt, zoneFor } from "./prompts.mjs";
+import { editPrompt, renderPrompt, scrapePrompt, variantPrompt, vehiclePrompt, zoneFor } from "./prompts.mjs";
+import { loadTemplate, templateKeyFor } from "./templates.mjs";
 import { assertPublicUrl, extractBusiness, fetchPublic, pageText } from "./scrape.mjs";
 import { stampConcept } from "./watermark.mjs";
 
@@ -13,13 +18,20 @@ export const BLOB_STORE = "arc-visualizer";
 export const DISCLAIMER = "AI-generated visual reference. Concept only, not a proof or a quote.";
 export const LIMITS = {
   minSessionMs: 3000,
-  ip: { scan: 30, render: 8, edit: 4, lead: 5, upload: 40 },
-  sessionVariants: 2,
-  sessionEdits: 1,
+  ip: { scan: 30, render: 16, edit: 4, lead: 5, upload: 40 },
+  sessionVariants: 3,
+  sessionBatches: 2,
+  sessionEdits: 3,
+  vehicleShots: 4,
   imageBytes: 4_500_000,
 };
+export const CONCEPT_COUNT = LIMITS.sessionVariants;
 export const ENV_KEYS = [
+  "VISUALIZER_LEAD_TO",
+  "VISUALIZER_RENDER_TO",
+  "VISUALIZER_EMAIL_FROM",
   "VISUALIZER_IP_SALT",
+  "RESEND_API_KEY",
   "TURNSTILE_SECRET_KEY",
   "TURNSTILE_SITE_KEY",
   "ARC_VISUALIZER_ESTIMATES",
@@ -39,10 +51,16 @@ export const ENV_KEYS = [
 
 const CATEGORIES = ["vehicle", "sign", "window"];
 const BODIES = ["car", "suv", "pickup", "cargo-van", "sprinter", "box-truck", "trailer"];
-const COVERAGE = ["lettering", "partial", "full"];
+const COVERAGE = ["lettering", "partial", "half", "full"];
+const STYLES = ["clean", "bold", "tech", "classic"];
+const PLACES = ["side", "hood", "rear", "doors", "fascia", "above-door", "wall", "window"];
 const SIGNS = ["channel-letters", "lightbox", "blade", "flat-panel", "awning"];
 const WINDOWS = ["perforated", "cut-vinyl", "frosted", "full-print"];
 const TIMING = {
+  asap: "ASAP",
+  weeks: "Within the next few weeks",
+  months: "1–3 months",
+  planning: "Just planning",
   "this-month": "Ready to talk this month",
   "few-months": "Next few months",
   exploring: "Just exploring",
@@ -61,6 +79,15 @@ export function newId() {
 
 function clean(value, max) {
   return String(value ?? "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
+}
+
+function words(value, maxWords, maxLen) {
+  return clean(value, maxLen).split(" ").filter(Boolean).slice(0, maxWords).join(" ");
+}
+
+function places(raw) {
+  const list = Array.isArray(raw) ? raw : String(raw || "").split(/[\s,]+/);
+  return [...new Set(list.map(item => clean(item, 20)).filter(item => PLACES.includes(item)))].slice(0, 4);
 }
 
 export function contextSlug(ctx) {
@@ -101,15 +128,15 @@ function assetPath(id) {
 
 function colorsOf(raw) {
   const list = Array.isArray(raw) ? raw : String(raw || "").split(/[\s,]+/);
-  return list.map(c => clean(c, 7).toLowerCase()).filter(c => /^#[0-9a-f]{6}$/.test(c)).slice(0, 6);
+  return list.map(c => clean(c, 7).toLowerCase()).filter(c => /^#[0-9a-f]{6}$/.test(c)).slice(0, 3);
 }
 
 function businessOf(raw = {}) {
   return {
-    name: clean(raw.name, 120),
-    phone: clean(raw.phone, 40),
+    name: words(raw.name, 5, 120),
+    phone: words(raw.phone, 3, 40),
     email: clean(raw.email, 160),
-    web: clean(raw.web, 300),
+    web: words(raw.web, 4, 300),
     tagline: clean(raw.tagline, 180),
     services: clean(raw.services, 400),
     colors: colorsOf(raw.colors),
@@ -133,6 +160,10 @@ function subjectOf(category, raw = {}) {
       widthFt, heightFt,
       illuminated: raw.illuminated === true || raw.illuminated === "yes",
       photo: true,
+      style: STYLES.includes(raw.style) ? raw.style : "",
+      namePlaces: places(raw.namePlaces),
+      phonePlaces: places(raw.phonePlaces),
+      webPlaces: places(raw.webPlaces),
     };
   }
   if (category === "window") {
@@ -140,16 +171,32 @@ function subjectOf(category, raw = {}) {
       windowType: WINDOWS.includes(raw.windowType) ? raw.windowType : "cut-vinyl",
       panes: clean(raw.panes, 80) || "the main storefront windows",
       photo: true,
+      style: STYLES.includes(raw.style) ? raw.style : "",
+      namePlaces: places(raw.namePlaces),
+      phonePlaces: places(raw.phonePlaces),
+      webPlaces: places(raw.webPlaces),
     };
   }
   const year = clean(raw.year, 4);
   if (year && !/^(19|20)\d{2}$/.test(year)) return { error: "Check the vehicle year." };
+  const make = clean(raw.make, 40);
+  const model = clean(raw.model, 40);
+  const inferred = inferBody({ make, model });
+  const picked = raw.bodyPicked === true && BODIES.includes(raw.body) ? raw.body : "";
+  let body = picked || inferred;
+  if (!body && BODIES.includes(raw.body) && raw.body !== "cargo-van") body = raw.body;
+  if (!body && raw.body === "cargo-van" && !inferred) body = "cargo-van";
+  if (!body && !make && !model && !raw.photo) body = "cargo-van";
   return {
-    year, make: clean(raw.make, 40), model: clean(raw.model, 40),
-    body: BODIES.includes(raw.body) ? raw.body : "cargo-van",
+    year, make, model, body,
     coverage: COVERAGE.includes(raw.coverage) ? raw.coverage : "partial",
     color: clean(raw.color, 40),
     photo: !!raw.photo,
+    stock: raw.stock === true,
+    style: STYLES.includes(raw.style) ? raw.style : "",
+    namePlaces: places(raw.namePlaces),
+    phonePlaces: places(raw.phonePlaces),
+    webPlaces: places(raw.webPlaces),
   };
 }
 
@@ -172,9 +219,12 @@ function denorm(quad, w, h) {
   return quad.map(p => ({ x: snap(p.x * w), y: snap(p.y * h) }));
 }
 
+const LIMIT_KEY = { scans: "scan", renders: "render", edits: "edit", leads: "lead", uploads: "upload", logins: "login" };
+
 async function gate(records, ipHash, day, field, by = 1) {
   const cur = await records.getUsage(ipHash, day);
-  if ((cur[field] || 0) + by > LIMITS.ip[field]) return false;
+  const limit = LIMITS.ip[LIMIT_KEY[field] || field];
+  if ((cur[field] || 0) + by > limit) return false;
   await records.bumpUsage(ipHash, day, field, by);
   return true;
 }
@@ -200,26 +250,37 @@ async function saveImage(blobs, ns, id, bytes, metadata) {
   await blobs.set(fileKey(ns, id), bytes, { metadata });
 }
 
-async function paintAndStore(deps, { ns, session, prompt, references, photoBytes, variant, kind, parentId }) {
+export const PREVIEW_MISS = "The preview didn't finish. Try again, or email arc@arcsignco.com.";
+
+async function paintAndStore(deps, { ns, session, prompt, references, photoBytes, variant, kind, parentId, timeoutMs }) {
   const started = Date.now();
   let out;
-  const spec = { prompt, references, category: session.category, variant, photoBytes };
+  const spec = { prompt, references, category: session.category, variant, photoBytes, timeoutMs };
   try {
     out = deps.imageClient ? { ...(await deps.imageClient(spec)), zone: zoneFor(session.category) } : await generateImage(deps.env, spec);
   } catch (err) {
     console.error("visualizer image", err?.message || err);
-    const { placeholderRender } = await import("./images.mjs");
-    out = await placeholderRender({ category: session.category, variant, photoBytes });
+    return { error: "That concept didn't finish. Try again.", stub: false };
   }
   if (!out?.bytes?.length) {
+    return { error: out?.error || "That concept didn't finish. Try again.", stub: false };
+  }
+  let image;
+  try {
+    image = await decodeImage(out.bytes);
+  } catch (err) {
+    console.error("visualizer decode", err?.message || err);
     const { placeholderRender } = await import("./images.mjs");
     out = await placeholderRender({ category: session.category, variant, photoBytes });
+    image = await decodeImage(out.bytes);
   }
-  let image = await decodeImage(out.bytes);
+  const panel = session.category === "vehicle" ? vehiclePanel(image) : null;
+  const zone = panel?.zone || out.zone || zoneFor(session.category);
   image = stampConcept(image);
   const png = Buffer.from(toPng(image));
   const id = deps.makeId();
   await saveImage(deps.blobs, ns, id, png, { contentType: "image/png", sessionId: session.id, kind });
+  const raw = Buffer.from(out.bytes);
   const row = {
     id,
     sessionId: session.id,
@@ -228,27 +289,107 @@ async function paintAndStore(deps, { ns, session, prompt, references, photoBytes
     prompt,
     model: out.model || "stub",
     outputKey: id,
-    zone: out.zone || zoneFor(session.category),
+    zone,
+    vehicleBox: panel?.box || null,
     quad: null,
     ms: Date.now() - started,
     stub: out.stub == null ? (out.model === "stub" || !out.model) : !!out.stub,
     createdAt: deps.now().toISOString(),
   };
   await deps.records.addRender(row);
-  return row;
+  return { row, raw, mime: sniff(raw) || "image/png" };
 }
 
 function publicRender(row) {
-  const { x, y, w, h } = row.zone || zoneFor("vehicle");
+  const zone = row.zone || zoneFor("vehicle");
   return {
     id: row.id,
     url: assetPath(row.id),
     kind: row.kind,
     stub: !!row.stub,
     model: row.model,
-    zone: { x, y, w, h },
+    zone: { x: zone.x, y: zone.y, w: zone.w, h: zone.h },
+    vehicleBox: row.vehicleBox || null,
     ms: row.ms,
   };
+}
+
+export async function runRenderJob(deps, jobId) {
+  const existing = await deps.records.getJob(jobId);
+  if (!existing) return null;
+  if (existing.status === "running" || existing.status === "done" || existing.status === "error") return existing;
+  await deps.records.updateJob(jobId, { status: "running" });
+  const makeId = deps.makeId || newId;
+  deps = { ...deps, makeId, now: deps.now || (() => new Date()), fetchImpl: deps.fetchImpl || fetch };
+  const session = { id: existing.sessionId, category: existing.category };
+  try {
+    let photo = null;
+    if (existing.photoKey) photo = await loadFile(deps.blobs, existing.ns, existing.photoKey, session.id);
+    if (!photo && existing.templateKey) {
+      photo = await loadTemplate(existing.templateKey, { fetchImpl: deps.fetchImpl, siteUrl: deps.siteUrl });
+    }
+    const inspo = existing.inspoKey ? await loadFile(deps.blobs, existing.ns, existing.inspoKey, session.id) : null;
+    const references = [];
+    if (photo) references.push({ bytes: photo.bytes, mime: photo.mime, role: "photo" });
+    if (inspo) references.push({ bytes: inspo.bytes, mime: inspo.mime, role: "inspo" });
+    const subject = { ...existing.subject, photo: !!photo };
+    if (!subject.body && existing.category === "vehicle") subject.body = inferBody(subject);
+    const variants = [];
+    let baseRaw = null;
+    const timeoutMs = 40_000;
+    for (let variant = 0; variant < existing.count; variant++) {
+      const prompt = variant === 0
+        ? renderPrompt({ category: existing.category, business: existing.business, subject, variant: 0 })
+        : variantPrompt({ category: existing.category, business: existing.business, subject, variant });
+      const refs = variant === 0 || !baseRaw
+        ? references
+        : [{ bytes: baseRaw.bytes, mime: baseRaw.mime || "image/png", role: "base" }];
+      const painted = await paintAndStore(deps, {
+        ns: existing.ns, session, prompt, references: refs, photoBytes: photo?.bytes,
+        variant, kind: "variant", timeoutMs,
+      });
+      if (painted.error) {
+        variants.push({ index: variant, error: painted.error });
+      } else {
+        if (variant === 0) baseRaw = { bytes: painted.raw, mime: painted.mime };
+        variants.push(publicRender(painted.row));
+      }
+      await deps.records.updateJob(jobId, { variants, done: variants.filter(item => item.url).length });
+    }
+    const ready = variants.filter(item => item.url);
+    const error = ready.length === variants.length ? "" : ready.length ? "One concept didn't finish. The others are ready." : PREVIEW_MISS;
+    await deps.records.addEvent({
+      id: makeId(), sessionId: session.id, name: "render", createdAt: deps.now().toISOString(),
+      detail: { models: variants.map(item => item.model || "error"), count: ready.length },
+    });
+    const updated = await deps.records.updateJob(jobId, { status: ready.length ? "done" : "error", variants, error });
+    if (ready.length) {
+      const fullSession = await deps.records.getSession(existing.sessionId);
+      const origin = String(deps.siteUrl || "").replace(/\/$/, "") || "https://arcsignco.com";
+      // The background function ends when this returns. Await the send, with a
+      // cap, so Netlify does not freeze the isolate before Resend answers.
+      await awaitRenderNotify(deps, {
+        env: deps.env || {},
+        url: new URL(origin),
+        ns: existing.ns,
+        session: fullSession || { id: existing.sessionId, category: existing.category },
+        eventId: jobId,
+        business: existing.business,
+        subject: existing.subject,
+        variants: ready,
+        batch: fullSession?.rendersUsed || 1,
+        photoKey: existing.photoKey || fullSession?.photoKey || "",
+        logoKey: fullSession?.logoKey || "",
+        inspoKey: existing.inspoKey || fullSession?.inspoKey || "",
+        createdAt: existing.createdAt,
+      });
+      return (await deps.records.getJob(jobId)) || updated;
+    }
+    return updated;
+  } catch (err) {
+    console.error("visualizer job", err?.message || err);
+    return deps.records.updateJob(jobId, { status: "error", error: PREVIEW_MISS, variants: [] });
+  }
 }
 
 function needRecords(records) {
@@ -279,6 +420,24 @@ export async function handleVisualizer(req, deps) {
       quote: quoteFor("vehicle", env),
       disclaimer: DISCLAIMER,
       storage: deps.records ? "blobs" : "unconfigured",
+    });
+  }
+
+  const jobPath = path.match(/^\/api\/visualize\/job\/([0-9a-f]{32})$/);
+  if (jobPath && method === "GET") {
+    const blocked = needRecords(deps.records);
+    if (blocked) return blocked;
+    const job = await deps.records.getJob(jobPath[1]);
+    if (!job) return fail(404, "That preview was not found.");
+    return json(200, {
+      id: job.id,
+      status: job.status,
+      count: job.count,
+      done: (job.variants || []).filter(item => item.url).length,
+      variants: job.variants || [],
+      error: job.error || "",
+      emailStatus: job.emailStatus || "",
+      disclaimer: DISCLAIMER,
     });
   }
 
@@ -317,6 +476,7 @@ export async function handleVisualizer(req, deps) {
       deployContext: contextSlug(deps.deployContext),
       rendersUsed: 0,
       editsUsed: 0,
+      vehicleShots: 0,
       leadId: null,
     };
     await deps.records.createSession(session);
@@ -403,18 +563,94 @@ export async function handleVisualizer(req, deps) {
     return json(200, { business, logoId, logoUrl: logoId ? assetPath(logoId) : "", source });
   }
 
+  if (path === "/api/visualize/vehicle" && method === "POST") {
+    const body = await readJson(req);
+    if (!body) return fail(400, "Send JSON.");
+    const session = await deps.records.getSession(clean(body.sessionId, 32));
+    if (!session) return fail(404, "Start a new preview.");
+    if (session.category !== "vehicle") return fail(400, "This step is for a vehicle.");
+    if ((session.vehicleShots || 0) >= LIMITS.vehicleShots) return fail(409, "This preview has already regenerated the vehicle a few times. Edit the year, make, and model, or send a photo.");
+    if (tooSoon(session, now)) return fail(400, "Please take a moment and try again.");
+    const subject = subjectOf("vehicle", body.subject || {});
+    if (subject.error) return fail(400, subject.error);
+    if (!(subject.year && subject.make && subject.model)) return fail(400, "Enter a year, make, and model.");
+    if (!(await gate(deps.records, ipHash, day, "renders", 1))) return fail(429, "This network has reached today's preview limit. Call Arc and we'll mock it up with you.");
+    if (!subject.body) subject.body = inferBody(subject) || (await classifyBody(env, subject));
+    const template = await loadTemplate(templateKeyFor("vehicle", subject), { fetchImpl: deps.fetchImpl, siteUrl: deps.siteUrl });
+    const prompt = vehiclePrompt(subject, { hasPhoto: !!template });
+    const painted = await paintAndStore(deps, {
+      ns, session, prompt, references: template ? [template] : [], variant: 0, kind: "vehicle",
+    });
+    if (painted.error) return fail(502, painted.error);
+    const row = painted.row;
+    await deps.records.updateSession(session.id, {
+      subject: { ...subject, photo: true },
+      photoKey: row.id,
+      vehicleShots: (session.vehicleShots || 0) + 1,
+    });
+    const label = [subject.year, subject.make, subject.model].filter(Boolean).join(" ");
+    return json(200, { render: publicRender(row), label, body: subject.body || "", stub: !!row.stub, disclaimer: DISCLAIMER });
+  }
+
+  if (path === "/api/visualize/identify" && method === "POST") {
+    const body = await readJson(req);
+    if (!body) return fail(400, "Send JSON.");
+    const session = await deps.records.getSession(clean(body.sessionId, 32));
+    if (!session) return fail(404, "Start a new preview.");
+    const photo = await optionalFile(deps, ns, body.photoId || session.photoKey, session.id);
+    if (!photo) return fail(400, "Upload a photo first.");
+    let parsed = null;
+    try {
+      const raw = await (deps.identify || identifyVehicle)(env, photo.bytes, photo.mime);
+      parsed = parseJson(raw);
+    } catch (err) {
+      console.error("visualizer identify", err?.message || err);
+    }
+    const year = parsed && /^(19|20)\d{2}$/.test(clean(parsed.year, 4)) ? clean(parsed.year, 4) : "";
+    const make = parsed ? clean(parsed.make, 40) : "";
+    const model = parsed ? clean(parsed.model, 40) : "";
+    const bodyKind = normalizeBody(parsed?.body) || inferBody({ make, model });
+    const vehicle = {
+      year,
+      make,
+      model,
+      color: parsed ? clean(parsed.color, 40) : "",
+      body: bodyKind,
+    };
+    const named = [vehicle.year, vehicle.make, vehicle.model].filter(Boolean).join(" ");
+    if (named) {
+      await deps.records.updateSession(session.id, {
+        subject: { ...session.subject, ...vehicle, photo: true, color: vehicle.color || session.subject?.color || "" },
+      });
+    }
+    await deps.records.addEvent({ id: makeId(), sessionId: session.id, name: "identify", createdAt: now.toISOString(), detail: { named: !!named } });
+    return json(200, { vehicle: named ? vehicle : { year: "", make: "", model: "", color: "", body: "" }, label: named || "your vehicle" });
+  }
+
   if (path === "/api/visualize/render" && method === "POST") {
     const body = await readJson(req);
     if (!body) return fail(400, "Send JSON.");
     const session = await deps.records.getSession(clean(body.sessionId, 32));
     if (!session) return fail(404, "Start a new preview.");
-    if (session.rendersUsed > 0) return fail(409, "This preview already has its two versions. You can request one revision, or start a new one.");
+    if (session.rendersUsed >= LIMITS.sessionBatches) return fail(409, "This preview already has its concepts. You can request a revision, or start a new one.");
     if (tooSoon(session, now)) return fail(400, "Please take a moment and try again.");
     if (!(await turnstileOk(env, body.turnstileToken, deps.ip, deps.fetchImpl))) return fail(400, "Confirm you are a person, then try again.");
     const business = businessOf(body.business);
-    const subject = subjectOf(session.category, { ...body.subject, photo: !!(body.photoId || session.photoKey) });
+    const prior = session.subject || {};
+    const incoming = body.subject || {};
+    const subject = subjectOf(session.category, {
+      ...prior,
+      ...incoming,
+      year: incoming.year || prior.year || "",
+      make: incoming.make || prior.make || "",
+      model: incoming.model || prior.model || "",
+      color: incoming.color || prior.color || "",
+      body: incoming.body || prior.body || "",
+      bodyPicked: incoming.bodyPicked === true,
+      photo: !!(body.photoId || session.photoKey),
+    });
     if (subject.error) return fail(400, subject.error);
-    if (session.category === "vehicle" && !subject.photo && !(subject.year && subject.make && subject.model)) {
+    if (session.category === "vehicle" && !subject.photo && !subject.stock && !(subject.year && subject.make && subject.model)) {
       return fail(400, "Enter a year, make, and model, or upload a photo of the vehicle.");
     }
     if ((session.category === "sign" || session.category === "window") && !subject.photo) {
@@ -424,22 +660,53 @@ export async function handleVisualizer(req, deps) {
     const inspo = await optionalFile(deps, ns, body.inspoId || session.inspoKey, session.id);
     const logo = await optionalFile(deps, ns, body.logoId || session.logoKey, session.id);
     if ((session.category === "sign" || session.category === "window") && !photo) return fail(400, "Upload a photo of the storefront.");
-    if (!(await gate(deps.records, ipHash, day, "renders", 2))) return fail(429, "This network has reached today's preview limit. Call Arc and we'll mock it up with you.");
-    const references = [];
-    if (photo) references.push({ bytes: photo.bytes, mime: photo.mime, role: "photo" });
-    if (inspo) references.push({ bytes: inspo.bytes, mime: inspo.mime, role: "inspo" });
+    const count = LIMITS.sessionVariants;
+    if (!(await gate(deps.records, ipHash, day, "renders", count))) return fail(429, "This network has reached today's preview limit. Call Arc and we'll mock it up with you.");
+    const job = {
+      id: makeId(),
+      sessionId: session.id,
+      ns,
+      status: "queued",
+      count,
+      category: session.category,
+      business,
+      subject,
+      photoKey: photo ? (body.photoId || session.photoKey) : "",
+      inspoKey: inspo ? (body.inspoId || session.inspoKey) : "",
+      templateKey: photo ? "" : templateKeyFor(session.category, subject),
+      variants: [],
+      error: "",
+      createdAt: now.toISOString(),
+    };
+    await deps.records.addJob(job);
     await deps.records.updateSession(session.id, {
-      business, subject, rendersUsed: 2,
+      business, subject, rendersUsed: (session.rendersUsed || 0) + 1,
       logoKey: logo ? (body.logoId || session.logoKey) : session.logoKey,
       photoKey: photo ? (body.photoId || session.photoKey) : session.photoKey,
     });
-    const variants = await Promise.all([0, 1].map(async (variant) => {
-      const prompt = renderPrompt({ category: session.category, business, subject: { ...subject, photo: !!photo }, variant });
-      const row = await paintAndStore(deps, { ns, session, prompt, references, photoBytes: photo?.bytes, variant, kind: "variant" });
-      return publicRender(row);
-    }));
-    await deps.records.addEvent({ id: makeId(), sessionId: session.id, name: "render", createdAt: now.toISOString(), detail: { models: variants.map(v => v.model), stub: variants.every(v => v.stub) } });
-    return json(200, { variants, stub: variants.every(v => v.stub), quote: quoteFor(session.category, env), disclaimer: DISCLAIMER });
+    if (deps.enqueue || deps.background) {
+      if (deps.enqueue) {
+        try { await deps.enqueue(job); } catch (err) { console.error("visualizer enqueue", err?.message || err); }
+      }
+      return json(202, {
+        jobId: job.id,
+        status: "queued",
+        count,
+        ns: job.ns,
+        kick: "/.netlify/functions/visualizer-render-background",
+        disclaimer: DISCLAIMER,
+      });
+    }
+    const done = await runRenderJob(deps, job.id);
+    return json(200, {
+      jobId: job.id,
+      variants: done?.variants || [],
+      count,
+      stub: false,
+      error: done?.error || "",
+      quote: quoteFor(session.category, env),
+      disclaimer: DISCLAIMER,
+    });
   }
 
   if (path === "/api/visualize/edit" && method === "POST") {
@@ -447,7 +714,7 @@ export async function handleVisualizer(req, deps) {
     if (!body) return fail(400, "Send JSON.");
     const session = await deps.records.getSession(clean(body.sessionId, 32));
     if (!session) return fail(404, "Start a new preview.");
-    if (session.editsUsed >= LIMITS.sessionEdits) return fail(409, "This preview already used its one revision. Send it to Arc, or start a new one.");
+    if (session.editsUsed >= LIMITS.sessionEdits) return fail(409, "This preview already used its 3 revisions. Send it to Arc, or start a new one.");
     const request = clean(body.request, 400);
     if (request.length < 3) return fail(400, "Say what you want changed.");
     if (!(await gate(deps.records, ipHash, day, "edits"))) return fail(429, "This network has reached today's revision limit.");
@@ -456,20 +723,50 @@ export async function handleVisualizer(req, deps) {
     const previous = await loadFile(deps.blobs, ns, parent.outputKey, session.id);
     if (!previous) return fail(404, "That version was not found.");
     const prompt = editPrompt(request);
-    const row = await paintAndStore(deps, {
+    const painted = await paintAndStore(deps, {
       ns, session, prompt,
       references: [{ bytes: previous.bytes, mime: "image/png", role: "previous" }],
-      photoBytes: previous.bytes, variant: 2, kind: "edit", parentId: parent.id,
+      variant: 2, kind: "edit", parentId: parent.id,
     });
-    await deps.records.updateSession(session.id, { editsUsed: session.editsUsed + 1 });
+    if (painted.error) return fail(502, painted.error);
+    const row = painted.row;
+    const editsUsed = session.editsUsed + 1;
+    await deps.records.updateSession(session.id, { editsUsed });
     await deps.records.addEvent({ id: makeId(), sessionId: session.id, name: "edit", createdAt: now.toISOString(), detail: { model: row.model } });
-    return json(200, { render: publicRender(row), disclaimer: DISCLAIMER });
+    return json(200, { render: publicRender(row), editsUsed, editsLeft: LIMITS.sessionEdits - editsUsed, disclaimer: DISCLAIMER });
+  }
+
+  if (path === "/api/visualize/share" && method === "POST") {
+    const body = await readJson(req);
+    if (!body) return fail(400, "Send JSON.");
+    const session = await deps.records.getSession(clean(body.sessionId, 32));
+    if (!session) return fail(404, "Start a new preview.");
+    if ((session.sharesUsed || 0) >= 12) return fail(429, "Too many share links for this preview.");
+    const render = await deps.records.getRender(clean(body.renderId, 32));
+    if (!render || render.sessionId !== session.id) return fail(404, "That version was not found.");
+    const baseFile = await loadFile(deps.blobs, ns, render.outputKey, session.id);
+    if (!baseFile) return fail(404, "That version was not found.");
+    let image = await decodeImage(baseFile.bytes);
+    const quad = cleanQuad(body.quad);
+    const logo = await optionalFile(deps, ns, session.logoKey, session.id);
+    if (logo && quad) {
+      const mark = await decodeImage(logo.bytes);
+      try { image = compositeLogo(image, mark, denorm(quad, image.width, image.height)); }
+      catch { return fail(400, "Move the logo so it stays on the preview."); }
+    }
+    image = addBrandBar(image);
+    const png = Buffer.from(toPng(image));
+    const id = makeId();
+    await saveImage(deps.blobs, ns, id, png, { contentType: "image/png", sessionId: session.id, kind: "share" });
+    await deps.records.updateSession(session.id, { sharesUsed: (session.sharesUsed || 0) + 1 });
+    await deps.records.addEvent({ id: makeId(), sessionId: session.id, name: "share", createdAt: now.toISOString(), detail: {} });
+    return json(200, { url: assetPath(id) });
   }
 
   if (path === "/api/visualize/lead" && method === "POST") {
     const body = await readJson(req);
     if (!body) return fail(400, "Send JSON.");
-    if (clean(body.fax, 80) || clean(body["bot-field"], 80)) return json(200, { ok: true });
+    if (clean(body.fax, 80)) return json(200, { ok: true });
     const session = await deps.records.getSession(clean(body.sessionId, 32));
     if (!session) return fail(404, "Start a new preview.");
     if (session.leadId) return fail(409, "This preview was already sent.");
@@ -552,6 +849,145 @@ function projectNotes({ timing, category, business, subject, quote }) {
 async function optionalFile(deps, ns, id, sessionId) {
   if (!id) return null;
   return loadFile(deps.blobs, ns, id, sessionId);
+}
+
+const RENDER_NOTIFY_MS = 20_000;
+
+function jobEmailStatus(status) {
+  if (status === "sent" || status === "saved-no-email-key" || status === "saved-no-from-address") return status;
+  if (status) return "failed";
+  return "";
+}
+
+function notifyTimeoutMs(deps) {
+  const n = Number(deps.notifyTimeoutMs);
+  return Number.isFinite(n) && n > 0 ? n : RENDER_NOTIFY_MS;
+}
+
+function timeoutLabel(ms) {
+  return ms % 1000 === 0 ? `${ms / 1000}s` : `${ms}ms`;
+}
+
+async function rememberEmailStatus(deps, jobId, emailStatus) {
+  try {
+    return await deps.records.updateJob(jobId, { emailStatus });
+  } catch (err) {
+    console.error(visualizerEmailFailedLine("error", err?.message || err));
+    return null;
+  }
+}
+
+// Bounds the Resend call so a hung request cannot hold the background function
+// open. deps.waitUntil, when the Netlify context provides it, tracks this same
+// bounded promise. It does not replace the await: a background function stops
+// when the handler returns, which is what dropped the floating send.
+async function awaitRenderNotify(deps, spec) {
+  const run = deps.sendRenderEmail || sendRenderEmail;
+  const ms = notifyTimeoutMs(deps);
+  const ac = new AbortController();
+  const baseFetch = deps.fetchImpl || fetch;
+  const scoped = {
+    ...deps,
+    fetchImpl(url, opts = {}) {
+      return baseFetch(url, { ...opts, signal: opts.signal || ac.signal });
+    },
+  };
+  const work = deliverRenderNotify(scoped, spec, run).then(
+    (value) => ({ value }),
+    (err) => ({ err }),
+  );
+  let settled = false;
+  const pending = new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      ac.abort();
+      resolve({ timedOut: true });
+    }, ms);
+    work.then((result) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve(result);
+    });
+  });
+  if (typeof deps.waitUntil === "function") {
+    try { deps.waitUntil(pending); } catch { /* some runtimes reject waitUntil */ }
+  }
+  const result = await pending;
+  if (result.timedOut) {
+    console.error(visualizerEmailFailedLine("timeout", `render notify timed out after ${timeoutLabel(ms)}`));
+    await rememberEmailStatus(deps, spec.eventId, "failed");
+    return "failed";
+  }
+  if (result.err) {
+    const aborted = ac.signal.aborted || result.err?.name === "AbortError";
+    const status = aborted ? "timeout" : "error";
+    const body = aborted
+      ? `render notify timed out after ${timeoutLabel(ms)}`
+      : String(result.err?.message || result.err);
+    console.error(visualizerEmailFailedLine(status, body));
+    await rememberEmailStatus(deps, spec.eventId, "failed");
+    return "failed";
+  }
+  if (result.value?.skipped) return "";
+  const emailStatus = jobEmailStatus(result.value?.status);
+  if (emailStatus) await rememberEmailStatus(deps, spec.eventId, emailStatus);
+  return emailStatus;
+}
+
+async function deliverRenderNotify(deps, spec, sendFn) {
+  const { env, url, ns, session, eventId, business, subject, variants, batch, photoKey, logoKey, inspoKey, createdAt } = spec;
+  const fresh = await deps.records.getSession(session.id);
+  if ((fresh?.renderNotifyBatch || 0) >= batch) return { skipped: true };
+  await deps.records.updateSession(session.id, { renderNotifyBatch: batch, renderNotifyAt: deps.now().toISOString() });
+  const origin = url.origin;
+  const links = [
+    ...(photoKey ? [{ label: "Uploaded / reference photo", url: `${origin}${assetPath(photoKey)}` }] : []),
+    ...(logoKey ? [{ label: "Logo file", url: `${origin}${assetPath(logoKey)}` }] : []),
+    ...(inspoKey ? [{ label: "Inspiration image", url: `${origin}${assetPath(inspoKey)}` }] : []),
+    ...variants.map((v, i) => ({ label: `Concept ${i + 1}${v.stub ? " (placeholder)" : ""}`, url: `${origin}${v.url}` })),
+  ];
+  const files = [];
+  for (let i = 0; i < variants.length; i += 1) {
+    const v = variants[i];
+    const got = await loadFile(deps.blobs, ns, v.id, session.id);
+    if (got) files.push({ filename: `concept-${i + 1}.png`, bytes: got.bytes });
+  }
+  const payload = {
+    jobId: eventId,
+    sessionId: session.id,
+    createdAt,
+    category: session.category,
+    business,
+    subject,
+    quote: quoteFor(session.category, env),
+    stub: variants.every(v => v.stub),
+    links,
+    files,
+  };
+  const mailed = await sendFn(env, payload, deps.fetchImpl);
+  await deps.records.addEvent({
+    id: deps.makeId(),
+    sessionId: session.id,
+    name: "render-notify",
+    createdAt: deps.now().toISOString(),
+    detail: { emailStatus: mailed.status, jobId: eventId },
+  });
+  return mailed;
+}
+
+async function classifyBody(env, subject) {
+  if (subject.body) return subject.body;
+  if (!(subject.make && subject.model)) return "";
+  try {
+    const raw = await extractWithModel(env, `What is the body type of a ${subject.year} ${subject.make} ${subject.model}? Return JSON only {"body":"car"} where body is one of car, suv, pickup, cargo-van, sprinter, box-truck, trailer.`);
+    const parsed = parseJson(raw);
+    return normalizeBody(parsed?.body);
+  } catch (err) {
+    console.error("visualizer body", err?.message || err);
+    return "";
+  }
 }
 
 function parseJson(text) {

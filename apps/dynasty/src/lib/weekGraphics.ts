@@ -15,7 +15,10 @@ export type WeekGraphicsSection = {
 
 type ManifestSlide = { id: string; title: string }
 type ManifestMatchups = { previewWeek?: number; slides: ManifestSlide[] }
-type ManifestWeek = { results?: ManifestSlide[]; matchups?: ManifestMatchups }
+type ManifestWeek = {
+  results?: ManifestSlide[]
+  matchups?: ManifestMatchups | ManifestMatchups[]
+}
 type Manifest = Record<string, Record<string, ManifestWeek>>
 
 const HELD = new Set(HELD_BACK_SLIDES.map((s) => s.id))
@@ -58,11 +61,18 @@ export function getWeekGraphicsSections(
     sections.push({ kind: 'results', heading: 'Results', slides: results })
   }
 
-  const matchupSlides = publish(
-    (entry.matchups?.slides ?? []).map((r) => slide(r.id, r.title)),
-  )
-  if (matchupSlides.length) {
-    const previewWeek = entry.matchups?.previewWeek
+  const matchupEntries = entry.matchups
+    ? Array.isArray(entry.matchups)
+      ? entry.matchups
+      : [entry.matchups]
+    : []
+
+  for (const matchupEntry of matchupEntries) {
+    const matchupSlides = publish(
+      (matchupEntry.slides ?? []).map((r) => slide(r.id, r.title)),
+    )
+    if (!matchupSlides.length) continue
+    const previewWeek = matchupEntry.previewWeek
     sections.push({
       kind: 'matchups',
       heading: previewWeek ? `Week ${previewWeek} matchup previews` : 'Matchups',

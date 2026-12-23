@@ -287,6 +287,31 @@ export function weekCloses(
     }
     if (max >= 0) closes.set(leg, max)
   }
+
+  let lastClose: number | undefined
+  for (let leg = 1; leg <= scoringThrough; leg++) {
+    if (closes.has(leg)) {
+      lastClose = closes.get(leg)
+      continue
+    }
+    let faMax = -1
+    for (const t of transactions) {
+      if (t.type !== 'free_agent' || t.leg !== leg || t.status !== 'complete') {
+        continue
+      }
+      if (typeof t.status_updated === 'number' && t.status_updated > faMax) {
+        faMax = t.status_updated
+      }
+    }
+    if (faMax >= 0) {
+      // Exclusive upper bound for FA-only legs (waiver legs keep the raw instant).
+      lastClose = faMax + 1
+      closes.set(leg, faMax + 1)
+    } else if (lastClose != null) {
+      closes.set(leg, lastClose)
+    }
+  }
+
   return closes
 }
 

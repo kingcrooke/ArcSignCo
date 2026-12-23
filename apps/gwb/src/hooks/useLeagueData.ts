@@ -41,8 +41,8 @@ import {
   isWeekComplete,
   isWeekLive,
   lastCompletedWeek,
-  cumulativeDeferralNote,
   standingsDeferralNote,
+  regularSeasonRecordThroughWeek,
   standingsThroughWeek,
   weekStatusLabel,
 } from '../lib/weeks'
@@ -264,10 +264,14 @@ export function useLeagueData(): {
       league,
       nflState,
     )
+    const standingsThrough = regularSeasonRecordThroughWeek(
+      throughForCumulative,
+      league.settings.playoff_week_start ?? 15,
+    )
     const standings = computeStandingsThroughWeek(
       matchupsByWeek,
       teams,
-      throughForCumulative,
+      standingsThrough,
     )
     const deferNote = standingsDeferralNote(selectedWeek, league, nflState)
     const mulliganDeferNote = ledgerMulligansDeferralNote(
@@ -281,7 +285,10 @@ export function useLeagueData(): {
     const preWeekStandings = computeStandingsThroughWeek(
       matchupsByWeek,
       teams,
-      Math.max(0, selectedWeek - 1),
+      regularSeasonRecordThroughWeek(
+        Math.max(0, selectedWeek - 1),
+        league.settings.playoff_week_start ?? 15,
+      ),
     )
     const recaps =
       weekMatchups && weekHasMatchups(weekMatchups) && players
@@ -308,12 +315,9 @@ export function useLeagueData(): {
       selectedWeek,
       selectedWeekComplete: !isSelectedWeekLive,
     })
-    const waiverDeferralNote = cumulativeDeferralNote(
-      selectedWeek,
-      league,
-      nflState,
-      'waiver scores',
-    )
+    const waiverDeferralNote = isWeekLive(selectedWeek, league, nflState)
+      ? `Week ${selectedWeek} in progress, waiver scores through Week ${lastCompletedWeek(league, nflState)}.`
+      : null
 
     const tradeEntries: TradeLogEntry[] = []
     const priorSeasonsIncluded: string[] = []
@@ -345,11 +349,14 @@ export function useLeagueData(): {
     const playoffOdds = computePlayoffOdds({
       standings,
       matchupsByWeek,
-      throughWeek: throughForCumulative,
+      throughWeek: standingsThrough,
       playoffTeams: league.settings.playoff_teams ?? 6,
       regularSeasonLastWeek: regLast,
     })
-    const powerRankingsThroughWeek = completedWeek
+    const powerRankingsThroughWeek = regularSeasonRecordThroughWeek(
+      completedWeek,
+      league.settings.playoff_week_start ?? 15,
+    )
     const powerRankings = computePowerRankings({
       matchupsByWeek,
       teams,
@@ -373,7 +380,7 @@ export function useLeagueData(): {
       completedWeek,
       isSelectedWeekLive,
       weekLabel,
-      standingsThroughWeek: throughForCumulative,
+      standingsThroughWeek: standingsThrough,
       mulliganStatusThroughWeek: mulliganThrough,
       standingsDeferralNote: deferNote,
       mulligansDeferralNote: mulliganDeferNote,

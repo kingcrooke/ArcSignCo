@@ -1,3 +1,4 @@
+import { isPairedMatchupId } from './matchupBoard'
 import { rosterPointsAgainst, rosterPointsFor } from './teams'
 import type {
   SleeperMatchup,
@@ -87,6 +88,7 @@ export function computeStandingsThroughWeek(
 
     const byMatch = new Map<number, SleeperMatchup[]>()
     for (const m of matchups) {
+      if (!isPairedMatchupId(m.matchup_id)) continue
       const list = byMatch.get(m.matchup_id) ?? []
       list.push(m)
       byMatch.set(m.matchup_id, list)

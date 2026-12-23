@@ -72,16 +72,23 @@
   }
 
   function statusLabel(listing) {
+    if (listing.badgeLabel) return tr(listing.badgeLabel);
     if (listing.status === "soon") return t("statusSoon");
     return isUnavailable(listing) ? t("statusOccupied") : t("statusAvailable");
   }
 
+  function asset(src) {
+    if (!src) return "";
+    if (/^(https?:|data:|mailto:|\.\.)/.test(src)) return src;
+    return (document.body.getAttribute("data-root") || "") + src;
+  }
+
   function mediaHtml(item, label) {
     if (item && item.kind === "video" && item.src) {
-      return '<video class="tour-video" controls muted playsinline preload="none" poster="' + esc(item.poster || "") + '" src="' + esc(item.src) + '" aria-label="' + esc(label) + '"></video>';
+      return '<video class="tour-video" controls muted playsinline preload="none" poster="' + esc(asset(item.poster || "")) + '" src="' + esc(asset(item.src)) + '" aria-label="' + esc(label) + '"></video>';
     }
     if (item && item.src) {
-      return '<img src="' + esc(item.src) + '" alt="' + esc(label) + '">';
+      return '<img src="' + esc(asset(item.src)) + '" alt="' + esc(label) + '">';
     }
     if (item && item.kind === "pattern") {
       return '<div class="pattern-placeholder" role="img" aria-label="' + esc(label) + '"><span>' + esc(label) + "</span></div>";
@@ -90,7 +97,7 @@
   }
 
   function thumbHtml(item, label) {
-    if (item && item.kind === "video" && item.poster) return '<img src="' + esc(item.poster) + '" alt="' + esc(label) + '">';
+    if (item && item.kind === "video" && item.poster) return '<img src="' + esc(asset(item.poster)) + '" alt="' + esc(label) + '">';
     return mediaHtml(item, label);
   }
 
@@ -101,8 +108,9 @@
       a.street,
       a.building,
       a.area + ", " + a.city,
-      a.district + ", " + tr(a.country)
-    ];
+      a.district + ", " + tr(a.country),
+      a.placeLine
+    ].filter(function (line) { return line && String(line).trim(); });
   }
 
   function mapSrc(query, zoom) {
@@ -162,6 +170,9 @@
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       el.textContent = t(el.getAttribute("data-i18n"));
     });
+    document.querySelectorAll("[data-i18n-opt]").forEach(function (el) {
+      el.textContent = t(el.getAttribute("data-i18n-opt"));
+    });
     document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
       el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
     });
@@ -186,6 +197,7 @@
   }
 
   function renderIndex() {
+    if (!document.getElementById("listing-index")) return;
     var rows = window.RENTALS.listings.map(function (listing, index) {
       var n = String(index + 1).padStart(2, "0");
       return (
@@ -205,6 +217,7 @@
   }
 
   function renderSheets() {
+    if (!document.getElementById("listing-sheets")) return;
     document.getElementById("listing-sheets").innerHTML = window.RENTALS.listings.map(function (listing, index) {
       var at = galleryAt[listing.id] || 0;
       var slide = listing.media[at];
@@ -227,9 +240,8 @@
         return "<!-- TODO: " + String(item.todo).replace(/[^-.\w]/g, "") + " -->";
       }).join("");
       var actions = '<div class="listing-actions">' +
-        (listing.status === "available" ? '<a class="button" href="#hold">' + esc(t("holdButton")) + "</a>" : "") +
-        '<a class="button' + (listing.status === "available" ? " button-ghost" : "") + '" href="' + esc(infoMailto(listing)) + '">' + esc(t("moreInfo")) + "</a>" +
-        '<button type="button" class="button button-ghost" data-select-apt="' + listing.id + '">' + esc(t("useForm")) + "</button></div>";
+        '<a class="button" href="#contact" data-select-apt="' + listing.id + '">' + esc(t("moreInfo")) + "</a>" +
+        '<a class="button button-ghost" href="solicitud/?apt=' + encodeURIComponent(listing.id) + '">' + esc(t("holdButton")) + "</a></div>";
       var facts = "";
       if (listing.address && !listing.hideLocation) {
         facts = "<aside class=\"facts\">" +
@@ -279,10 +291,13 @@
   }
 
   function renderRules() {
-    document.getElementById("rules-from-listings").innerHTML = "<p>" + esc(t("rulesBody")) + "</p>";
+    var host = document.getElementById("rules-from-listings");
+    if (!host) return;
+    host.innerHTML = "<p>" + esc(t("rulesBody")) + "</p>";
   }
 
   function renderArea() {
+    if (!document.getElementById("area-map")) return;
     var query = window.RENTALS.building.query;
     document.getElementById("area-map").innerHTML =
       '<div class="map-frame"><iframe title="' + esc(t("areaMapLabel")) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' +
@@ -290,6 +305,65 @@
       '<p class="map-links"><a href="' + esc(mapsLink(query)) + '" target="_blank" rel="noopener noreferrer">' + esc(t("openMaps")) + "</a>" +
       '<a href="' + esc(streetLink({ geo: window.RENTALS.building, mapQuery: query })) + '" target="_blank" rel="noopener noreferrer">' + esc(t("openStreet")) + "</a></p>" +
       '<p class="meta">' + esc(t("mapFallback")) + "</p>";
+    renderNearby();
+  }
+
+  function nearbyAnchor(query) {
+    return mapsLink(query + ", Gazcue, Santo Domingo");
+  }
+
+  function nearbyItemHtml(item) {
+    var children = (item.children || []).map(function (child) {
+      return "<li><strong>" + esc(child.title) + "</strong>" +
+        (child.note ? ' <span class="meta">' + esc(child.note) + "</span>" : "") +
+        ' <a href="' + esc(nearbyAnchor(child.query)) + '" target="_blank" rel="noopener noreferrer">' + esc(t("nearbyMaps")) + "</a></li>";
+    }).join("");
+    return "<li><strong>" + esc(item.title) + "</strong>" +
+      (item.note ? '<p class="meta">' + esc(item.note) + "</p>" : "") +
+      '<p><a href="' + esc(nearbyAnchor(item.query)) + '" target="_blank" rel="noopener noreferrer">' + esc(t("nearbyMaps")) + "</a></p>" +
+      (children ? '<ul class="nearby-sub">' + children + "</ul>" : "") +
+      "</li>";
+  }
+
+  function renderNearby() {
+    if (!document.getElementById("nearby")) return;
+    var pack = window.I18N[lang] || window.I18N.es;
+    var items = pack.nearbyItems || [];
+    var favorites = window.RENTALS.nearbyFavorites || [];
+    var extra = favorites.map(function (item) {
+      return nearbyItemHtml({ title: tr(item.title), query: item.query, note: tr(item.note) });
+    }).join("");
+    document.getElementById("nearby").innerHTML =
+      "<h3>" + esc(t("nearbyTitle")) + "</h3>" +
+      '<p class="intro">' + esc(t("nearbyIntro")) + "</p>" +
+      '<ul class="nearby-list">' + items.map(nearbyItemHtml).join("") + extra + "</ul>";
+  }
+
+  function renderFaq() {
+    if (!document.getElementById("faq-list")) return;
+    var pack = window.I18N[lang] || window.I18N.es;
+    var items = pack.faq || [];
+    document.getElementById("faq-list").innerHTML = items.map(function (item) {
+      return "<details><summary>" + esc(item.q) + "</summary><p>" + esc(item.a) + "</p></details>";
+    }).join("");
+  }
+
+  function renderReviews() {
+    var section = document.getElementById("reviews");
+    if (!section) return;
+    var reviews = window.RENTALS.reviews || [];
+    if (!reviews.length) {
+      section.hidden = true;
+      document.getElementById("review-list").innerHTML = "";
+      return;
+    }
+    section.hidden = false;
+    document.getElementById("review-list").innerHTML = reviews.map(function (review) {
+      var n = Math.max(0, Math.min(5, Number(review.stars) || 0));
+      var stars = "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(n);
+      return '<article class="review"><p class="stars" aria-label="' + n + ' / 5">' + stars + "</p><p>" +
+        esc(tr(review.text)) + '</p><p class="meta">' + esc(review.name) + " · " + esc(tr(review.stay)) + " · " + esc(review.apartment) + "</p></article>";
+    }).join("");
   }
 
   function weekdayName(dayIndex) {
@@ -301,6 +375,7 @@
   }
 
   function renderViewingSummary() {
+    if (!document.getElementById("viewing-summary")) return;
     var view = window.RENTALS.viewing;
     var days = view.weekdays.map(weekdayName).join(", ");
     document.getElementById("viewing-summary").textContent = t("viewingSummary", {
@@ -339,6 +414,7 @@
   }
 
   function renderSlots() {
+    if (!document.getElementById("slot-list")) return;
     var selected = "";
     var current = document.querySelector('input[name="slot"]:checked');
     if (current) selected = current.value;
@@ -354,8 +430,8 @@
     document.getElementById("slot-list").innerHTML = html;
   }
 
-  function fillApartments() {
-    var select = document.getElementById("in-apt");
+  function fillOneApartmentSelect(select) {
+    if (!select) return;
     var current = select.value;
     var options = '<option value="">' + esc(t("selectApt")) + "</option>" + window.RENTALS.listings.map(function (listing) {
       var suffix = listing.status === "soon" ? " — " + t("futureInterest") : "";
@@ -365,10 +441,18 @@
     if (current) select.value = current;
   }
 
+  function fillApartments() {
+    fillOneApartmentSelect(document.getElementById("in-apt"));
+    fillOneApartmentSelect(document.getElementById("info-apt"));
+  }
+
   function syncVisitMode() {
-    var mode = document.querySelector('input[name="visit-mode"]:checked').value;
-    document.getElementById("slot-list").hidden = mode !== "slot";
-    document.getElementById("own-time").hidden = mode !== "own";
+    var chosen = document.querySelector('input[name="visit-mode"]:checked');
+    var ownTime = document.getElementById("own-time");
+    if (!ownTime) return;
+    ownTime.hidden = !chosen || chosen.value !== "own";
+    var visitField = document.getElementById("visit-choice");
+    if (visitField) visitField.value = visitChoiceEs(chosen ? chosen.value : "");
   }
 
   function listingById(id) {
@@ -376,7 +460,8 @@
   }
 
   function clearErrors() {
-    document.getElementById("form-errors").innerHTML = "";
+    var box = document.getElementById("form-errors");
+    if (box) box.innerHTML = "";
     document.querySelectorAll(".field.is-invalid").forEach(function (field) {
       field.classList.remove("is-invalid");
     });
@@ -392,14 +477,15 @@
 
   function validate(form) {
     var errors = [];
-    var name = form.name.value.trim();
-    var country = form.country.value.trim();
-    var email = form.email.value.trim();
-    var phone = form.phone.value.trim();
-    var apt = form.apartment.value;
-    var arrive = form.arrival.value;
-    var depart = form.departure.value;
-    var mode = form["visit-mode"].value;
+    var name = document.getElementById("in-name").value.trim();
+    var country = document.getElementById("in-country").value.trim();
+    var email = document.getElementById("in-email").value.trim();
+    var phone = document.getElementById("in-phone").value.trim();
+    var apt = document.getElementById("in-apt").value;
+    var arrive = document.getElementById("in-arrive") ? document.getElementById("in-arrive").value : "";
+    var depart = document.getElementById("in-depart") ? document.getElementById("in-depart").value : "";
+    var visitChosen = document.querySelector('input[name="visit-mode"]:checked');
+    var mode = visitChosen ? visitChosen.value : "";
     if (name.length < 2) { errors.push(t("formNeedName")); mark("in-name"); }
     if (country.length < 2) { errors.push(t("formNeedCountry")); mark("in-country"); }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errors.push(t("formNeedEmail")); mark("in-email"); }
@@ -413,11 +499,58 @@
       if (listing && (rangeHitsBlock(listing, arrive, depart) || isBlocked(listing, arrive))) errors.push(t("formNeedOpen"));
       if (stayParts(arrive, depart).tooLong) errors.push(t("formNeedYear"));
     }
+    var pets = form.pets ? form.pets.value : "";
+    if (pets !== "yes" && pets !== "no") errors.push(t("formNeedPets"));
+    if (pets === "yes") {
+      var petTypes = Array.prototype.filter.call(form.querySelectorAll('input[name="pet-type"]:checked'), function () { return true; });
+      if (!petTypes.length) errors.push(t("formNeedPetType"));
+      var otherPet = form.querySelector('input[name="pet-type"][value="otros"]');
+      if (otherPet && otherPet.checked && !form["pet-other"].value.trim()) {
+        errors.push(t("formNeedPetOther"));
+        mark("pet-other");
+      }
+      var petCount = Number(form["pet-count"] && form["pet-count"].value);
+      if (!petCount || petCount < 1) { errors.push(t("formNeedPetCount")); mark("pet-count"); }
+    }
+    var kids = form.kids ? form.kids.value : "";
+    if (kids !== "yes" && kids !== "no") errors.push(t("formNeedKids"));
+    if (kids === "yes") {
+      var count = Number(form["kids-count"].value);
+      if (!count || count < 1) { errors.push(t("formNeedKidsCount")); mark("kids-count"); }
+      if (!form["kids-ages"].value.trim()) { errors.push(t("formNeedKidsAges")); mark("kids-ages"); }
+    }
+    if (!form.term || (form.term.value !== "year" && form.term.value !== "less")) errors.push(t("formNeedTerm"));
+    if (form.term && (form.term.value === "year" || form.term.value === "less")) {
+      var blockStart = document.getElementById("block-start");
+      var blockEnd = document.getElementById("block-end");
+      var start = blockStart ? blockStart.value : arrive;
+      var end = blockEnd ? blockEnd.value : depart;
+      if (!start || !end) errors.push(t("formNeedBlock"));
+      else if (end <= start) errors.push(t("formNeedOrder"));
+      else if (stayParts(start, end).tooLong) errors.push(t("formNeedYear"));
+    }
+    var party = document.getElementById("in-party");
+    if (party && apt && !party.value) { errors.push(t("formNeedParty")); mark("in-party"); }
+    var pay = document.getElementById("pay-fee");
+    if (pay && !pay.checked) errors.push(t("formNeedPay"));
     if (form.access && !form.access.checked) errors.push(t("formNeedAccess"));
-    if (mode === "slot" && !form.slot.value) errors.push(t("formNeedSlot"));
-    if (mode === "own" && (!form["own-date"].value || !form["own-time"].value)) {
-      errors.push(t("formNeedOwn"));
-      mark("own-date");
+    if (!mode) errors.push(t("formNeedVisit"));
+    if (mode === "own") {
+      var proposedDay = form["own-date"].value;
+      var proposedTime = form["own-time"].value;
+      if (!proposedDay || !proposedTime) {
+        errors.push(t("formNeedOwn"));
+        mark("own-date");
+      } else if (proposedDay < isoDate(new Date())) {
+        errors.push(t("formNeedVisitFuture"));
+        mark("own-date");
+      } else {
+        var moveIn = document.getElementById("block-start") ? document.getElementById("block-start").value : "";
+        if (moveIn && Math.round((parseIso(moveIn) - parseIso(proposedDay)) / 86400000) < 15) {
+          errors.push(t("formNeedVisitEarly"));
+          mark("own-date");
+        }
+      }
     }
     return errors;
   }
@@ -445,6 +578,11 @@
       formatStay(form.arrival.value, form.departure.value),
       t("visitLegend") + ": " + visit,
       (hold ? t("holdYes") : t("holdWordNo")),
+      petMailLine(form),
+      kidsMailLine(form),
+      "Fecha de interés: " + form.arrival.value,
+      termMailLine(form),
+      "Aviso de fee de bloqueo: leído",
       "Advertencia confirmada: Sí",
       "acepta_advertencias: sí",
       t("confirmStamp") + ": " + confirmStamp(),
@@ -500,7 +638,89 @@
       days += new Date(b.getFullYear(), b.getMonth(), 0).getDate();
     }
     var nights = Math.round((b.getTime() - a.getTime()) / 86400000);
-    return { months: months, days: days, nights: nights, tooLong: months > 11 };
+    return { months: months, days: days, nights: nights, tooLong: months > 12 || (months === 12 && days > 0) };
+  }
+
+  var PET_MAIL = {
+    perro: "Perro",
+    gato: "Gato",
+    conejo: "Conejo",
+    pajaritos: "Pajaritos",
+    cotorras: "Cotorras"
+  };
+
+  function petMailLine(form) {
+    if (!form.pets || form.pets.value !== "yes") return "Mascotas: No";
+    var names = [];
+    Array.prototype.forEach.call(form.querySelectorAll('input[name="pet-type"]:checked'), function (box) {
+      if (box.value === "otros") names.push("Otros (" + form["pet-other"].value.trim() + ")");
+      else if (PET_MAIL[box.value]) names.push(PET_MAIL[box.value]);
+    });
+    return "Mascotas: Sí — " + names.join(", ");
+  }
+
+  function kidsMailLine(form) {
+    if (!form.kids || form.kids.value !== "yes") return "Niños: No";
+    return "Niños: Sí — " + String(form["kids-count"].value).trim() + " (edades: " + form["kids-ages"].value.trim() + ")";
+  }
+
+  function visitChoiceEs(mode) {
+    if (mode === "none") return "No necesito visita, elijo con las fotos y videos bloquear mis fechas, mi estancia es corta.";
+    if (mode === "send") return "Envíeme la opción de día y hora para una visita en relación a mi fecha de bloqueo.";
+    if (mode === "own") {
+      var day = document.getElementById("own-date");
+      var time = document.getElementById("own-time-input");
+      return "Me gustaría proponer día y hora para la visita." +
+        (day && day.value ? " " + day.value + (time && time.value ? " " + time.value : "") : "");
+    }
+    return "";
+  }
+
+  function feeResumen(form) {
+    var listing = listingById(document.getElementById("in-apt").value);
+    var party = document.getElementById("in-party");
+    var start = document.getElementById("block-start");
+    var end = document.getElementById("block-end");
+    return [
+      listing ? listing.name.es : "",
+      "Personas: " + (party ? party.value : ""),
+      petMailLine(form),
+      "Cuántos animales: " + (form["pet-count"] ? form["pet-count"].value : ""),
+      kidsMailLine(form),
+      termMailLine(form),
+      "Opción de Visita: " + visitChoiceEs(document.querySelector('input[name="visit-mode"]:checked') ? document.querySelector('input[name="visit-mode"]:checked').value : ""),
+      "Fechas exactas: " + (start ? start.value : "") + " a " + (end ? end.value : ""),
+      document.getElementById("block-duration") ? document.getElementById("block-duration").value : "",
+      "Fee de bloqueo: quiere pagar",
+      "Advertencia confirmada: Sí"
+    ].filter(Boolean).join("\n");
+  }
+
+  function termMailLine(form) {
+    var value = form.term ? form.term.value : "";
+    if (value === "year") return "Tiempo de contrato: Un año";
+    if (value === "less") return "Tiempo de contrato: Menos de un año";
+    if (value === "unsure") return "Tiempo de contrato: Todavía no lo sé";
+    return "Tiempo de contrato: " + form.arrival.value + " a " + form.departure.value;
+  }
+
+  function syncExtras() {
+    var pets = document.querySelector('input[name="pets"]:checked');
+    var petYes = !!(pets && pets.value === "yes");
+    var petTypes = document.getElementById("pet-types");
+    if (petTypes) petTypes.hidden = !petYes;
+    var other = document.querySelector('input[name="pet-type"][value="otros"]');
+    var otherWrap = document.getElementById("pet-other-wrap");
+    if (otherWrap) otherWrap.hidden = !(petYes && other && other.checked);
+    var kids = document.querySelector('input[name="kids"]:checked');
+    var kidsDetail = document.getElementById("kids-detail");
+    if (kidsDetail) kidsDetail.hidden = !(kids && kids.value === "yes");
+    var partyWrap = document.getElementById("party-wrap");
+    var aptSelect = document.getElementById("in-apt");
+    if (partyWrap && aptSelect) partyWrap.hidden = !aptSelect.value;
+    var term = document.querySelector('input[name="term"]:checked');
+    var block = document.getElementById("block-dates");
+    if (block) block.hidden = !(term && (term.value === "year" || term.value === "less"));
   }
 
   function formatStay(start, end) {
@@ -572,6 +792,7 @@
       '<section class="cal-block">' +
       "<h3>" + esc(t("calTitle")) + "</h3>" +
       '<p class="meta">' + esc(hint) + "</p>" +
+      (id === "form" ? '<p class="meta">' + esc(t("calMoveNote")) + "</p>" : "") +
       '<div class="cal-tools">' +
       '<button type="button" class="button button-ghost" data-cal-nav="-1" data-cal-id="' + esc(id) + '">' + esc(t("calPrev")) + "</button>" +
       '<button type="button" class="button button-ghost" data-cal-nav="1" data-cal-id="' + esc(id) + '">' + esc(t("calNext")) + "</button>" +
@@ -605,14 +826,41 @@
   }
 
   function activeListing() {
-    var id = document.getElementById("in-apt").value;
-    return listingById(id) || window.RENTALS.listings[0];
+    var select = document.getElementById("in-apt");
+    if (!select) return window.RENTALS.listings[0];
+    return listingById(select.value) || window.RENTALS.listings[0];
   }
 
   function syncStayFields() {
-    document.getElementById("in-arrive").value = formPick.start || "";
-    document.getElementById("in-depart").value = formPick.end || "";
+    var arriveInput = document.getElementById("in-arrive");
+    var departInput = document.getElementById("in-depart");
+    if (arriveInput) arriveInput.value = formPick.start || "";
+    if (departInput) departInput.value = formPick.end || "";
+    var blockStart = document.getElementById("block-start");
+    var blockEnd = document.getElementById("block-end");
+    if (blockStart && formPick.start) blockStart.value = formPick.start;
+    if (blockEnd && formPick.end) blockEnd.value = formPick.end;
+    var duration = formPick.start && formPick.end ? formatStay(formPick.start, formPick.end) : "";
+    var blockLength = document.getElementById("block-length");
+    var blockDuration = document.getElementById("block-duration");
+    if (blockLength) blockLength.textContent = duration;
+    if (blockDuration) blockDuration.value = duration;
+    var ownDate = document.getElementById("own-date");
+    if (ownDate) {
+      ownDate.min = isoDate(new Date());
+      if (formPick.start) {
+        var latest = parseIso(formPick.start);
+        latest.setDate(latest.getDate() - 15);
+        var latestIso = isoDate(latest);
+        if (latestIso >= ownDate.min) ownDate.max = latestIso;
+        else ownDate.removeAttribute("max");
+      }
+    }
+    try {
+      sessionStorage.setItem("rentals-e8b41f2c-stay", JSON.stringify(formPick));
+    } catch (err) { /* ignore */ }
     var node = document.getElementById("stay-length");
+    if (!node) return;
     if (!formPick.start || !formPick.end) {
       node.textContent = "";
       return;
@@ -622,7 +870,16 @@
     node.dataset.tooLong = parts.tooLong ? "1" : "";
   }
 
+  function syncWarnTarget() {
+    var link = document.getElementById("warn-check-link");
+    if (!link) return;
+    var apt = document.getElementById("in-apt");
+    var id = apt && apt.value ? apt.value : "d12";
+    link.href = "../" + encodeURIComponent(id) + "/#warnings";
+  }
+
   function renderFormCalendar() {
+    if (!document.getElementById("stay-calendar")) return;
     var listing = activeListing();
     document.getElementById("stay-calendar").innerHTML = calendarHtml(listing, "form", formPick);
     syncStayFields();
@@ -641,7 +898,8 @@
     } else {
       formPick = { start: pick.start, end: iso, listingId: listing.id };
     }
-    if (id !== "form") document.getElementById("in-apt").value = listing.id;
+    var aptSelect = document.getElementById("in-apt");
+    if (id !== "form" && aptSelect) aptSelect.value = listing.id;
     renderSheets();
     renderFormCalendar();
     if (formPick.error) {
@@ -650,13 +908,15 @@
   }
 
   function renderNeighborhood() {
+    if (!document.getElementById("neighborhood")) return;
     var items = window.RENTALS.neighborhood || [];
     document.getElementById("neighborhood").innerHTML = items.map(function (item, i) {
-      return '<figure><button type="button" data-area-open="' + i + '" aria-label="' + esc(t("galleryOpen")) + " " + esc(tr(item.caption)) + '"><img src="' + esc(item.src) + '" alt="' + esc(tr(item.caption)) + '"></button><figcaption>' + esc(tr(item.caption)) + "</figcaption></figure>";
+      return '<figure><button type="button" data-area-open="' + i + '" aria-label="' + esc(t("galleryOpen")) + " " + esc(tr(item.caption)) + '"><img src="' + esc(asset(item.src)) + '" alt="' + esc(tr(item.caption)) + '"></button><figcaption>' + esc(tr(item.caption)) + "</figcaption></figure>";
     }).join("");
   }
 
   function renderSamples() {
+    if (!document.getElementById("sample-notes")) return;
     var notes = window.RENTALS.samples || [];
     document.getElementById("sample-notes").innerHTML = notes.map(function (note) {
       return '<blockquote><p>' + esc(tr(note.text)) + "</p><footer>" + esc(note.name) + "</footer></blockquote>";
@@ -664,6 +924,7 @@
   }
 
   function renderCredits() {
+    if (!document.getElementById("credits")) return;
     var rows = window.RENTALS.credits || [];
     document.getElementById("credits").innerHTML = rows.map(function (row) {
       return "<li><a href=\"" + esc(row.url) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" +
@@ -675,9 +936,12 @@
     applyStatic();
     renderHero();
     renderIndex();
-    renderSheets();
+    if (document.getElementById("cards-gazcue")) renderHomeCards();
+    else renderSheets();
     renderRules();
     renderArea();
+    renderFaq();
+    renderReviews();
     renderViewingSummary();
     fillApartments();
     renderSlots();
@@ -688,19 +952,178 @@
     renderFormCalendar();
     ["contact-email", "footer-email"].forEach(function (id) {
       var link = document.getElementById(id);
+      if (!link) return;
       link.href = "mailto:" + window.RENTALS.email;
       link.textContent = window.RENTALS.email;
     });
     var warnLink = document.getElementById("warn-check-link");
-    if (warnLink) warnLink.textContent = t("warnCheck");
+    if (warnLink) {
+      warnLink.textContent = t("warnCheck");
+      syncWarnTarget();
+    }
     syncSubmit();
+    syncExtras();
+    var pageApt = document.body.getAttribute("data-apt");
+    if (pageApt) renderApartment(pageApt);
     watchReveal();
+  }
+
+  function refreshListingView() {
+    var pageApt = document.body.getAttribute("data-apt");
+    if (pageApt) renderApartment(pageApt);
+    else renderSheets();
+  }
+
+  function renderHomeCards() {
+    ["gazcue", "honduras", "bellavista"].forEach(function (sector) {
+      var host = document.getElementById("cards-" + sector);
+      if (!host) return;
+      host.innerHTML = window.RENTALS.listings.filter(function (listing) {
+        return listing.sector === sector;
+      }).map(function (listing) {
+        var summary = tr(listing.summary);
+        var onlyAddress = !summary && listing.cardAddress;
+        return '<article class="apt-card" id="card-' + listing.id + '">' +
+          "<h3>" + esc(tr(listing.name)) + "</h3>" +
+          (summary ? "<p>" + esc(summary) + "</p>" : "") +
+          (onlyAddress ? '<p class="address">' + esc(tr(listing.cardAddress)) + "</p>" : "") +
+          '<p><span class="badge ' + statusClass(listing) + '">' + esc(statusLabel(listing)) + "</span></p>" +
+          '<a class="button" href="' + esc(listing.page) + '">' + esc(t("viewApt")) + "</a></article>";
+      }).join("");
+    });
+  }
+
+  function pageButtons(listing) {
+    var root = document.body.getAttribute("data-root") || "";
+    return '<div class="listing-actions">' +
+      '<a class="button" href="' + root + "?apt=" + encodeURIComponent(listing.id) + '#contact">' + esc(t("moreInfo")) + "</a>" +
+      '<a class="button button-ghost" href="' + root + "solicitud/?apt=" + encodeURIComponent(listing.id) + '">' + esc(t("feeAvail")) + "</a></div>";
+  }
+
+  function renderApartment(id) {
+    var host = document.getElementById("apt-page");
+    var listing = listingById(id);
+    if (!host || !listing) return;
+    document.title = tr(listing.name) + " — EC Boutique Apartments";
+    host.innerHTML = oneApartment(listing) + sectorBlock(listing) + houseNotes();
+    if (listing.sector === "gazcue") {
+      renderNeighborhood();
+      renderNearby();
+      renderFaq();
+    }
+    renderRules();
+  }
+
+  function houseNotes() {
+    return '<section class="section" id="rules"><div class="wrap">' +
+      "<h2>" + esc(t("rulesTitle")) + "</h2>" +
+      '<p class="intro">' + esc(t("rulesIntro")) + "</p>" +
+      '<div id="rules-from-listings"></div></div></section>' +
+      '<section class="section warn-section" id="warnings"><div class="wrap"><div class="warn-card">' +
+      "<h2>" + esc(t("warnTitle")) + "</h2>" +
+      "<p>" + esc(t("warnLead")) + "</p><ul>" +
+      "<li>" + esc(t("warn1")) + "</li>" +
+      "<li>" + esc(t("warn2")) + "</li>" +
+      "<li>" + esc(t("warn3")) + "</li>" +
+      "<li>" + esc(t("warn4")) + "</li>" +
+      "</ul></div></div></section>";
+  }
+
+  function sectorParagraphs(key) {
+    var pack = window.I18N[lang] || window.I18N.es;
+    var paras = pack[key] || [];
+    return paras.map(function (text) {
+      return '<p class="intro">' + esc(text) + "</p>";
+    }).join("");
+  }
+
+  function hondurasPhotos() {
+    var items = window.RENTALS.hondurasArea || [];
+    return '<div class="neighborhood">' + items.map(function (item) {
+      var label = tr(item.caption);
+      return '<figure><img src="' + esc(asset(item.src)) + '" alt="' + esc(label) + '"><figcaption>' + esc(label) + "</figcaption></figure>";
+    }).join("") + "</div>";
+  }
+
+  function sectorBlock(listing) {
+    if (listing.sector === "gazcue") {
+      return '<section class="section sector-gazcue"><div class="wrap"><h2>' + esc(t("areaTitle")) + '</h2><p class="intro">' +
+        esc(t("areaBody")) + '</p><div id="neighborhood" class="neighborhood"></div><div id="nearby" class="nearby"></div></div></section>' +
+        '<section class="section" id="faq"><div class="wrap"><div class="section-title"><span class="sec-no">·</span><h2>' +
+        esc(t("faqTitle")) + '</h2></div><div id="faq-list" class="faq"></div></div></section>';
+    }
+    if (listing.sector === "honduras") {
+      return '<section class="section sector-honduras"><div class="wrap"><h2>' + esc(t("hondurasTitle")) + "</h2>" +
+        sectorParagraphs("hondurasParas") + hondurasPhotos() + "</div></section>";
+    }
+    if (listing.sector === "bellavista") {
+      return '<section class="section sector-bellavista"><div class="wrap"><h2>' + esc(t("bellaTitle")) + "</h2>" +
+        sectorParagraphs("bellaParas") + "</div></section>";
+    }
+    return '<section class="section"><div class="wrap"><p class="marked-placeholder">' + esc(t("sectorMissing")) + "</p></div></section>";
+  }
+
+  function oneApartment(listing) {
+    var at = galleryAt[listing.id] || 0;
+    var slide = listing.media[at] || { kind: "pattern", caption: listing.summary };
+    var label = tr(slide.caption);
+    var stageInner = mediaHtml(slide, label);
+    if (slide.src && slide.kind !== "video" && slide.kind !== "pattern") {
+      stageInner = '<button type="button" class="stage-open" data-open="1" aria-label="' + esc(t("galleryOpen")) + " " + esc(label) + '">' + stageInner + "</button>";
+    }
+    var thumbs = (listing.media || []).map(function (item, i) {
+      return '<li><button type="button" data-go="' + i + '" aria-current="' + (i === at ? "true" : "false") + '" aria-label="' + esc(tr(item.caption)) + '">' +
+        thumbHtml(item, tr(item.caption)) + "</button></li>";
+    }).join("");
+    var todo = (listing.media || []).filter(function (item) { return item.todo; }).map(function (item) {
+      return "<!-- TODO: " + String(item.todo).replace(/[^-.\w]/g, "") + " -->";
+    }).join("");
+    var amenities = listing.amenities && listing.amenities.length
+      ? "<h3>" + esc(t("amenTitle")) + "</h3><ul class=\"amenities\">" + listing.amenities.map(function (item) {
+        return "<li>" + esc(tr(item)) + "</li>";
+      }).join("") + "</ul>"
+      : (listing.missingDetail ? '<p class="marked-placeholder">' + esc(tr(listing.missingDetail)) + "</p>" : "");
+    var facts = "";
+    if (listing.address && !listing.hideLocation) {
+      facts = "<aside class=\"facts\">" +
+        "<h3>" + esc(t("addressTitle")) + "</h3>" +
+        "<p class=\"address\">" + addressLines(listing).map(esc).join("<br>") + "</p>" +
+        "<p><strong>" + esc(t("aptLabel")) + " " + esc(listing.aptNumber) + "</strong></p>" +
+        '<div class="map-frame"><iframe title="' + esc(tr(listing.name)) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + esc(mapSrc(listing.mapQuery, listing.mapZoom || 16)) + '"></iframe></div>' +
+        "<p class=\"meta\">" + esc(tr(listing.mapNote)) + "</p>" +
+        '<p class="map-links"><a href="' + esc(mapsLink(listing.mapQuery)) + '" target="_blank" rel="noopener noreferrer">' + esc(t("openMaps")) + "</a>" +
+        '<a href="' + esc(streetLink(listing)) + '" target="_blank" rel="noopener noreferrer">' + esc(t("openStreet")) + "</a></p>" +
+        '<p class="meta">' + esc(t("mapFallback")) + "</p></aside>";
+    }
+    return '<article class="listing" id="listing-' + listing.id + '"><div class="wrap">' +
+      '<header class="listing-head"><h2>' + esc(tr(listing.name)) + "</h2>" +
+      '<p class="badge ' + statusClass(listing) + '">' + esc(statusLabel(listing)) + "</p></header>" +
+      (tr(listing.floorChip) ? '<p class="floor-chip">' + esc(tr(listing.floorChip)) + "</p>" : "") +
+      (tr(listing.blockNote) ? '<p class="block-note">' + esc(tr(listing.blockNote)) + "</p>" : "") +
+      (tr(listing.summary) ? "<p class=\"summary\">" + esc(tr(listing.summary)) + "</p>" : "") +
+      '<div class="gallery" data-gallery="' + listing.id + '" tabindex="0">' +
+      todo +
+      '<div class="stage' + (slide.kind === "pattern" ? " is-pattern" : "") + '">' + stageInner +
+      '<button type="button" class="g-nav prev" data-dir="-1" aria-label="' + esc(t("galleryPrev")) + '">‹</button>' +
+      '<button type="button" class="g-nav next" data-dir="1" aria-label="' + esc(t("galleryNext")) + '">›</button>' +
+      '<p class="g-count">' + esc(t("count", { n: at + 1, m: listing.media.length })) + "</p></div>" +
+      '<ul class="thumbs">' + thumbs + "</ul>" +
+      '<p class="caption">' + esc(label) + "</p>" +
+      (tr(listing.photoNote) ? '<p class="meta photo-note">' + esc(tr(listing.photoNote)) + "</p>" : "") +
+      "</div>" +
+      '<div class="listing-grid"><div class="prose">' +
+      (tr(listing.description) ? "<p>" + esc(tr(listing.description)) + "</p>" : "") +
+      (tr(listing.kitchen) ? "<p class=\"kitchen-line\">" + esc(tr(listing.kitchen)) + "</p>" : "") +
+      (tr(listing.layout) ? "<h3>" + esc(t("layoutTitle")) + "</h3><p>" + esc(tr(listing.layout)) + "</p>" : "") +
+      diagram(listing) + amenities + "</div>" + facts + "</div>" +
+      pageButtons(listing) + "</div></article>";
   }
 
   function syncSubmit() {
     var button = document.querySelector("#inquiry-form button[type='submit']");
     var box = document.getElementById("access-ok");
-    if (button && box) button.disabled = !box.checked;
+    var pay = document.getElementById("pay-fee");
+    if (button && box) button.disabled = !box.checked || (pay ? !pay.checked : false);
   }
 
   function watchReveal() {
@@ -759,9 +1182,12 @@
     }
     var selectApt = event.target.closest("[data-select-apt]");
     if (selectApt) {
-      document.getElementById("in-apt").value = selectApt.getAttribute("data-select-apt");
-      document.getElementById("contact").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-      document.getElementById("in-name").focus();
+      var infoApt = document.getElementById("info-apt");
+      if (infoApt) infoApt.value = selectApt.getAttribute("data-select-apt");
+      var contact = document.getElementById("contact");
+      if (contact) contact.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+      var infoName = document.getElementById("info-name");
+      if (infoName) infoName.focus();
       return;
     }
     var areaOpen = event.target.closest("[data-area-open]");
@@ -784,12 +1210,12 @@
       galleryAt[id] = (galleryAt[id] || 0) + step;
       if (galleryAt[id] < 0) galleryAt[id] = listing.media.length - 1;
       if (galleryAt[id] >= listing.media.length) galleryAt[id] = 0;
-      renderSheets();
+      refreshListingView();
       var next = document.querySelector('[data-gallery="' + id + '"] [data-dir="' + step + '"]');
       if (next) next.focus();
     } else if (go) {
       galleryAt[id] = Number(go.getAttribute("data-go"));
-      renderSheets();
+      refreshListingView();
     } else if (open) {
       var photos = photoItems(listing.media);
       var current = listing.media[galleryAt[id] || 0];
@@ -801,7 +1227,8 @@
     }
   });
 
-  document.getElementById("listing-sheets").addEventListener("keydown", function (event) {
+  var listingSheets = document.getElementById("listing-sheets");
+  if (listingSheets) listingSheets.addEventListener("keydown", function (event) {
     if (!document.getElementById("lightbox").hidden) return;
     var gallery = event.target.closest("[data-gallery]");
     if (!gallery) return;
@@ -812,15 +1239,18 @@
     galleryAt[id] = (galleryAt[id] || 0) + (event.key === "ArrowRight" ? 1 : -1);
     if (galleryAt[id] < 0) galleryAt[id] = listing.media.length - 1;
     if (galleryAt[id] >= listing.media.length) galleryAt[id] = 0;
-    renderSheets();
+    refreshListingView();
     var fresh = document.querySelector('[data-gallery="' + id + '"]');
     if (fresh) fresh.focus();
   });
 
-  document.getElementById("in-apt").addEventListener("change", function () {
+  var aptInput = document.getElementById("in-apt");
+  if (aptInput) aptInput.addEventListener("change", function () {
     formPick = { start: "", end: "", listingId: document.getElementById("in-apt").value };
     renderFormCalendar();
     renderSheets();
+    syncExtras();
+    syncWarnTarget();
   });
 
   function photoItems(list) {
@@ -867,7 +1297,7 @@
     box.hidden = true;
     document.getElementById("lightbox-img").removeAttribute("src");
     unlockPage();
-    if (lb.galleryId) renderSheets();
+    if (lb.galleryId) refreshListingView();
   }
 
   function stepLightbox(step) {
@@ -884,33 +1314,38 @@
     showLightbox();
   }
 
-  document.getElementById("lightbox-prev").addEventListener("click", function (event) {
+  var lightboxPrev = document.getElementById("lightbox-prev");
+  if (lightboxPrev) lightboxPrev.addEventListener("click", function (event) {
     event.stopPropagation();
     stepLightbox(-1);
   });
-  document.getElementById("lightbox-next").addEventListener("click", function (event) {
+  var lightboxNext = document.getElementById("lightbox-next");
+  if (lightboxNext) lightboxNext.addEventListener("click", function (event) {
     event.stopPropagation();
     stepLightbox(1);
   });
-  document.getElementById("lightbox-close").addEventListener("click", function (event) {
+  var lightboxClose = document.getElementById("lightbox-close");
+  if (lightboxClose) lightboxClose.addEventListener("click", function (event) {
     event.stopPropagation();
     closeLightbox();
   });
-  document.getElementById("lightbox-backdrop").addEventListener("click", function () {
+  var lightboxBackdrop = document.getElementById("lightbox-backdrop");
+  if (lightboxBackdrop) lightboxBackdrop.addEventListener("click", function () {
     closeLightbox();
   });
-  document.getElementById("lightbox").addEventListener("click", function (event) {
+  var lightboxBox = document.getElementById("lightbox");
+  if (lightboxBox) lightboxBox.addEventListener("click", function (event) {
     if (event.target === event.currentTarget) closeLightbox();
   });
 
   var touchX = 0;
   var touchY = 0;
-  document.getElementById("lightbox").addEventListener("touchstart", function (event) {
+  if (lightboxBox) lightboxBox.addEventListener("touchstart", function (event) {
     if (!event.changedTouches || !event.changedTouches.length) return;
     touchX = event.changedTouches[0].clientX;
     touchY = event.changedTouches[0].clientY;
   }, { passive: true });
-  document.getElementById("lightbox").addEventListener("touchend", function (event) {
+  if (lightboxBox) lightboxBox.addEventListener("touchend", function (event) {
     if (!event.changedTouches || !event.changedTouches.length) return;
     var dx = event.changedTouches[0].clientX - touchX;
     var dy = event.changedTouches[0].clientY - touchY;
@@ -918,15 +1353,26 @@
     stepLightbox(dx < 0 ? 1 : -1);
   }, { passive: true });
 
-  document.getElementById("inquiry-form").addEventListener("change", function () {
+  var inquiryForm = document.getElementById("inquiry-form");
+  if (inquiryForm) inquiryForm.addEventListener("change", function () {
     syncVisitMode();
+    syncExtras();
     syncSubmit();
   });
-  document.getElementById("warn-check-link").addEventListener("click", function (event) {
+  var warnLinkEl = document.getElementById("warn-check-link");
+  if (warnLinkEl) warnLinkEl.addEventListener("click", function (event) {
     event.stopPropagation();
   });
 
-  document.getElementById("inquiry-form").addEventListener("submit", function (event) {
+  function postNetlify(form) {
+    return fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(form)).toString()
+    });
+  }
+
+  if (inquiryForm) inquiryForm.addEventListener("submit", function (event) {
     event.preventDefault();
     clearErrors();
     var errors = validate(event.currentTarget);
@@ -938,30 +1384,59 @@
       if (first) first.focus();
       return;
     }
-    var mail = composeMail(event.currentTarget);
+    var resumen = document.getElementById("fee-resumen");
+    if (resumen) resumen.value = feeResumen(event.currentTarget);
     var success = document.getElementById("form-success");
-    document.getElementById("success-text").value = mail.subject + "\n\n" + mail.body;
-    success.hidden = false;
-    window.location.href = "mailto:" + window.RENTALS.email + "?subject=" + encodeURIComponent(mail.subject) + "&body=" + encodeURIComponent(mail.body);
+    postNetlify(event.currentTarget).then(function (response) {
+      if (!response.ok) throw new Error("form");
+      event.currentTarget.hidden = true;
+      success.hidden = false;
+    }).catch(function () {
+      document.getElementById("form-errors").innerHTML = "<p>" + esc(t("formNeedSend")) + "</p>";
+    });
   });
 
-  document.getElementById("copy-mail").addEventListener("click", function () {
-    var text = document.getElementById("success-text").value;
-    var button = document.getElementById("copy-mail");
-    function done() { button.textContent = t("copied"); }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(function () {
-        document.getElementById("success-text").select();
-      });
-    } else {
-      document.getElementById("success-text").select();
+  ["block-start", "block-end"].forEach(function (id) {
+    var field = document.getElementById(id);
+    if (!field) return;
+    field.addEventListener("change", function () {
+      formPick.start = document.getElementById("block-start").value;
+      formPick.end = document.getElementById("block-end").value;
+      var apt = document.getElementById("in-apt");
+      formPick.listingId = apt ? apt.value : "";
+      syncStayFields();
+      renderFormCalendar();
+    });
+  });
+
+  var infoForm = document.getElementById("info-form");
+  if (infoForm) infoForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var errors = [];
+    var name = document.getElementById("info-name").value.trim();
+    var email = document.getElementById("info-email").value.trim();
+    var apt = document.getElementById("info-apt").value;
+    if (name.length < 2) errors.push(t("formNeedName"));
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push(t("formNeedEmail"));
+    if (!apt) errors.push(t("formNeedApt"));
+    var box = document.getElementById("info-errors");
+    if (errors.length) {
+      box.innerHTML = "<ul>" + errors.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("") + "</ul>";
+      return;
     }
+    box.innerHTML = "";
+    postNetlify(event.currentTarget).then(function (response) {
+      if (!response.ok) throw new Error("form");
+      event.currentTarget.hidden = true;
+      document.getElementById("info-success").hidden = false;
+    }).catch(function () {
+      box.innerHTML = "<p>" + esc(t("formNeedSend")) + "</p>";
+    });
   });
 
-  document.getElementById("hold-jump").addEventListener("click", function () {
-    document.getElementById("want-hold").checked = true;
-    document.getElementById("contact").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-    document.getElementById("in-name").focus();
+  var holdJump = document.getElementById("hold-jump");
+  if (holdJump) holdJump.addEventListener("click", function () {
+    window.location.href = "solicitud/";
   });
 
   document.addEventListener("keydown", function (event) {
@@ -974,7 +1449,7 @@
     }
     if (event.key !== "Escape") return;
     var toggle = document.querySelector(".nav-toggle");
-    if (toggle.getAttribute("aria-expanded") === "true") {
+    if (toggle && toggle.getAttribute("aria-expanded") === "true") {
       toggle.setAttribute("aria-expanded", "false");
       document.getElementById("site-nav").classList.remove("is-open");
       toggle.textContent = t("menu");
@@ -988,7 +1463,21 @@
   if (window.I18N[fromQuery]) lang = fromQuery;
   else if (window.I18N[stored]) lang = stored;
 
-  document.getElementById("own-date").min = isoDate(new Date());
+  var ownDate = document.getElementById("own-date");
+  if (ownDate) ownDate.min = isoDate(new Date());
+  try {
+    var savedStay = JSON.parse(sessionStorage.getItem("rentals-e8b41f2c-stay") || "");
+    if (savedStay && savedStay.start) formPick = savedStay;
+  } catch (err) { /* ignore */ }
 
   render();
+  var aptParam = params.get("apt");
+  var aptField = document.getElementById("in-apt");
+  var infoApt = document.getElementById("info-apt");
+  if (aptParam && infoApt) infoApt.value = aptParam;
+  if (aptParam && aptField) {
+    aptField.value = aptParam;
+    syncExtras();
+    syncWarnTarget();
+  }
 })();
