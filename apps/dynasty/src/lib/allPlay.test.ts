@@ -3,6 +3,7 @@ import {
   computeAllPlayThroughWeek,
   finishedSeasonLine,
   formatAllPlayRecord,
+  isRegularSeasonFullyScored,
   playoffSeedHint,
 } from './allPlay'
 import type { SleeperMatchup } from './types'
@@ -24,6 +25,21 @@ describe('allPlay', () => {
   it('formats playoff seed hints', () => {
     expect(playoffSeedHint(3, 6)).toContain('3rd seed')
     expect(playoffSeedHint(8, 6)).toContain('outside')
+  })
+
+  it('uses short seed copy once the regular season is fully scored', () => {
+    expect(playoffSeedHint(3, 6, true)).toBe('3rd seed')
+    expect(playoffSeedHint(3, 6, false)).toContain('if the season ended today')
+    expect(
+      isRegularSeasonFullyScored({
+        settings: { playoff_week_start: 15, last_scored_leg: 14 },
+      }),
+    ).toBe(true)
+    expect(
+      isRegularSeasonFullyScored({
+        settings: { playoff_week_start: 15, last_scored_leg: 13 },
+      }),
+    ).toBe(false)
   })
 
   it('uses final wording for a completed season', () => {

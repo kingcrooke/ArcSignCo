@@ -21,12 +21,13 @@
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/before-after.v1.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ProfessionalService",
+      "@type": ["ProfessionalService", "LocalBusiness"],
       "@id": "https://arcsignco.com/#business",
       "name": "Arc Signage Co",
       "legalName": "Arc Signage Co. LLC",
@@ -38,7 +39,10 @@
       "logo": "https://arcsignco.com/icon-192.png",
       "address": {
         "@type": "PostalAddress",
+        "streetAddress": "1974 Crotona Ave A",
+        "addressLocality": "Bronx",
         "addressRegion": "NY",
+        "postalCode": "10457",
         "addressCountry": "US"
       },
       "areaServed": [
@@ -48,21 +52,21 @@
         { "@type": "State", "name": "Connecticut" }
       ],
       "makesOffer": [
-        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/sign-permits-shop-drawings/#service" } },
-        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/ada-signs/#service" } },
-        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/channel-letters/#service" } },
-        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/construction-signs/#service" } },
-        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/wayfinding-signs/#service" } },
+        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/services/code-submittal-packages/#service" } },
+        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/services/ada-braille-signage/#service" } },
+        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/services/channel-letters-illuminated/#service" } },
+        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/services/construction-site-signs/#service" } },
+        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/services/wayfinding-directories/#service" } },
         { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/digital-signage/#service" } },
-        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/awnings/#service" } },
-        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/winter-enclosures/#service" } },
-        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/window-graphics/#service" } },
-        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/vehicle-wraps/#service" } },
-        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/traffic-signs/#service" } },
+        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/services/awnings-canopies/#service" } },
+        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/services/winter-enclosures-temporary/#service" } },
+        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/services/window-graphics/#service" } },
+        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/services/vehicle-wraps/#service" } },
+        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/services/traffic-parking-signs/#service" } },
         { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/sign-repair-maintenance/#service" } },
         { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/restaurant-storefront-signs/#service" } },
-        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/blade-signs/#service" } },
-        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/design-consulting/#service" } },
+        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/services/blade-projecting-signs/#service" } },
+        { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/services/design-consulting/#service" } },
         { "@type": "Offer", "itemOffered": { "@id": "https://arcsignco.com/agencies-institutions/#service" } }
       ],
       "founder": { "@type": "Person", "name": "Jesus Crooke" },
@@ -100,7 +104,7 @@
     {
       "@type": "Question",
       "name": "Does Arc file sign permits?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. Arc prepares shop drawings, sign schedules, and permit information, and coordinates with the licensed parties who file and install: Licensed Sign Hangers, licensed electricians, engineers or architects, and expediters where the job requires them. The agencies decide on approvals." }
+      "acceptedAnswer": { "@type": "Answer", "text": "We manage the permit package and coordination. Arc prepares code-aware shop drawings, sign schedules, and submittal documentation tailored for NYC DOB, FDNY, and landlord review. Actual permit filing, PE/RA stamping, electrical hookups, and structural installs are performed by the project's licensed sign hangers, engineers, expediters, and electricians—and we coordinate directly with them so nothing stalls between design and installation." }
     },
     {
       "@type": "Question",
@@ -115,7 +119,7 @@
     {
       "@type": "Question",
       "name": "What should I send for a quote?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Email arc@arcsignco.com with the project street address in the subject line. For a storefront sign, lit letters included, photos with measurements are enough to quote; larger or permit jobs need drawings or a sign schedule. Include deadlines, or use the quote form if you have no files yet. Put URGENT in the subject for active jobsites. The 24-hour quote target starts once Arc has photos with measurements (or drawings, if you have them) and the project street address." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Email arc@arcsignco.com with the project street address in the subject line. For a storefront sign, lit letters included, photos with measurements are enough to quote; larger or permit jobs need drawings or a sign schedule. Include deadlines, or use the quote form if you have no files yet. Put URGENT in the subject for active jobsites. For small storefront jobs, the 24-hour quote target starts once Arc has the job details: photos with measurements, or drawings if you have them. Bids follow their own due dates." }
     }
   ]
 }
@@ -209,6 +213,10 @@ button, input, select, textarea { font: inherit; }
   border-bottom: 3px solid var(--gold);
   backdrop-filter: blur(10px);
 }
+body.nav-open .topbar {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
 .nav {
   height: 108px;
   display: flex;
@@ -216,8 +224,10 @@ button, input, select, textarea { font: inherit; }
   justify-content: space-between;
   gap: 22px;
 }
-.brand { display: inline-flex; align-items: center; min-height: 48px; }
-.brand-logo { width: min(265px, 32.5vw); height: auto; }
+.brand { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 48px; max-width: min(265px, 34vw); }
+.brand picture { display: block; width: min(265px, 34vw); max-width: 100%; }
+.brand-logo { width: 100%; height: auto; max-width: 265px; }
+.navlinks { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
 .navlinks, .navmenu { display: flex; align-items: center; gap: 4px; }
 .navlinks a {
   display: inline-flex;
@@ -279,8 +289,8 @@ button, input, select, textarea { font: inherit; }
   line-height: 1.35;
   padding: 10px 12px;
 }
-.nav-services-group:hover .nav-services-sub,
-.nav-services-group:focus-within .nav-services-sub { display: flex; }
+.nav-services-group:hover .nav-services-sub:not(.nav-services-mega),
+.nav-services-group:focus-within .nav-services-sub:not(.nav-services-mega) { display: flex; }
 .faq { display: grid; gap: 12px; max-width: 860px; }
 .faq-item {
   background: var(--white);
@@ -363,6 +373,11 @@ h1 {
   line-height: .96;
   letter-spacing: -0.04em;
 }
+.hero h1 {
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
 .hero-copy {
   max-width: 680px;
   margin: 20px 0 28px;
@@ -370,6 +385,8 @@ h1 {
   font-size: clamp(17px, 2vw, 20px);
 }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-call-text { display: flex; gap: 8px; flex-wrap: wrap; flex: 1 1 auto; }
+.hero-call-text .btn { flex: 1 1 auto; }
 .hero-more { margin-top: 8px; }
 .hero-more a {
   display: inline-flex;
@@ -778,8 +795,9 @@ h1 {
   color: var(--muted);
   font-size: 14px;
 }
+.arc-features-stack { display: grid; gap: 18px; margin-bottom: 18px; }
 .arc-feature {
-  margin-bottom: 18px;
+  margin-bottom: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   border: 1px solid var(--line);
@@ -814,6 +832,32 @@ h1 {
 .arc-feature h3 a:hover { color: var(--navy-3); }
 .arc-feature p { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
 .arc-feature-link { font-weight: 900; color: var(--navy); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.case-label--concept {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  background: rgba(11, 29, 51, 0.08);
+  color: var(--muted);
+}
+.arc-feature-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 280px;
+  padding: 24px;
+  text-align: center;
+  text-decoration: none;
+  background: repeating-linear-gradient(-45deg, #e7eef5, #e7eef5 12px, #dfe8f1 12px, #dfe8f1 24px);
+  border: 2px dashed rgba(11, 29, 51, 0.2);
+}
+.arc-feature-placeholder p { margin: 0; color: var(--muted); font-size: 14px; font-weight: 700; }
 .specs { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
 .specs div { display: flex; justify-content: space-between; gap: 14px; font-size: 12px; }
 .specs span:first-child { color: var(--muted); font-weight: 800; }
@@ -1005,6 +1049,10 @@ footer p { color: #cfd9e6; font-size: 13px; }
   .nav-call .call-long { display: none; }
   .nav-call .call-short { display: inline; }
 }
+@media (min-width: 1041px) and (max-width: 1320px) {
+  .navlinks a { padding: 10px 7px; font-size: 12px; }
+  .navlinks a.nav-call { display: none; }
+}
 @media (min-width: 721px) and (max-width: 960px) {
   .navlinks a { padding: 10px 8px; }
   .navlinks a.nav-call { display: none; }
@@ -1044,7 +1092,7 @@ footer p { color: #cfd9e6; font-size: 13px; }
   .navmenu a { min-height: 48px; font-size: 15px; border-bottom: 1px solid rgba(255,255,255,.08); border-radius: 0; }
   .navmenu a:last-child { border-bottom: 0; }
   .nav-services-group { flex-direction: column; align-items: stretch; width: 100%; }
-  .nav-services-sub {
+  .nav-services-sub:not(.nav-services-mega) {
     display: flex;
     position: static;
     min-width: 0;
@@ -1053,13 +1101,13 @@ footer p { color: #cfd9e6; font-size: 13px; }
     border: 0;
     box-shadow: none;
   }
-  .nav-services-sub a {
+  .nav-services-sub:not(.nav-services-mega) a {
     min-height: 44px;
     font-size: 14px;
     border-bottom: 1px solid rgba(255,255,255,.06);
     border-radius: 0;
   }
-  .nav-services-sub::before { content: none; }
+  .nav-services-sub:not(.nav-services-mega)::before { content: none; }
 }
 @media (max-width: 720px) {
   html { scroll-padding-top: 75px; --nav-shell-height: 72px; }
@@ -1105,6 +1153,8 @@ footer p { color: #cfd9e6; font-size: 13px; }
 }
 </style>
 <script src="/assets/js/arc-site-config.js"></script>
+<link rel="stylesheet" href="/assets/css/nav-services-mega.css">
+<script src="/assets/js/nav-services.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to main content</a>
@@ -1118,26 +1168,63 @@ footer p { color: #cfd9e6; font-size: 13px; }
     </a>
     <nav class="navlinks" aria-label="Primary navigation">
       <div class="navmenu" id="nav-menu">
-        <a href="#about">About</a>
+        <a href="/about/">About</a>
         <div class="nav-services-group">
-          <a href="#services" class="nav-services-label">Services</a>
-          <div class="nav-services-sub" aria-label="Service pages">
-            <a href="/sign-permits-shop-drawings/">Sign permits &amp; shop drawings</a>
-            <a href="/ada-signs/">ADA &amp; tactile signs</a>
-            <a href="/channel-letters/">Channel letters</a>
-            <a href="/construction-signs/">Construction site signs</a>
-            <a href="/wayfinding-signs/">Interior wayfinding</a>
-            <a href="/digital-signage/">Digital signage</a>
-            <a href="/awnings/">Storefront awnings</a>
-            <a href="/winter-enclosures/">Winter enclosures</a>
-            <a href="/window-graphics/">Window graphics</a>
-            <a href="/vehicle-wraps/">Vehicle wraps</a>
-            <a href="/traffic-signs/">Traffic signs</a>
-            <a href="/blade-signs/">Blade signs</a>
-            <a href="/sign-repair-maintenance/">Sign repair &amp; maintenance</a>
-            <a href="/restaurant-storefront-signs/">Restaurant storefront signs</a>
-            <a href="/design-consulting/">Design consulting</a>
-            <a href="/agencies-institutions/">Agencies &amp; institutions</a>
+          <a href="/services/" class="nav-services-label">Services</a>
+          <button type="button" class="nav-services-mega-toggle" aria-expanded="false" aria-controls="nav-services-mega" id="navServicesMegaToggle">
+            <span class="nav-services-mega-toggle-text">Browse categories</span>
+          </button>
+          <div class="nav-services-sub nav-services-mega" id="nav-services-mega" aria-label="Services by category" role="region">
+            <div class="nav-mega-grid">
+              <section class="nav-mega-col">
+                <button type="button" class="nav-mega-cat-toggle" aria-expanded="true" aria-controls="nav-mega-storefronts-exterior" id="nav-mega-storefronts-exterior-btn">Storefronts &amp; Exterior</button>
+                <div class="nav-mega-cat-panel" id="nav-mega-storefronts-exterior" role="region" aria-labelledby="nav-mega-storefronts-exterior-btn">
+                  <p class="nav-mega-cat-lead">High-visibility exterior signage for NYC streetscapes and landlord approvals.</p>
+                  <ul class="nav-mega-list">
+                    <li><a href="/services/channel-letters-illuminated/"><span class="nav-mega-item-title">Channel Letters &amp; Illuminated Signs</span><span class="nav-mega-item-desc">Front-lit, halo-lit, and non-illuminated dimensional lettering for facades.</span></a></li>
+                    <li><a href="/services/blade-projecting-signs/"><span class="nav-mega-item-title">Blade &amp; Projecting Signs</span><span class="nav-mega-item-desc">Double-sided pedestrian signs built for high foot-traffic corridors.</span></a></li>
+                    <li><a href="/services/awnings-canopies/"><span class="nav-mega-item-title">Awnings &amp; Canopies</span><span class="nav-mega-item-desc">Custom storefront awnings, recovers, and branded entrance canopies.</span></a></li>
+                    <li><a href="/services/window-graphics/"><span class="nav-mega-item-title">Window Graphics &amp; Storefront Vinyl</span><span class="nav-mega-item-desc">Cut vinyl lettering, frosted privacy film, and full-window graphics.</span></a></li>
+                  </ul>
+                </div>
+              </section>
+              <section class="nav-mega-col">
+                <button type="button" class="nav-mega-cat-toggle" aria-expanded="true" aria-controls="nav-mega-interior-ada-wayfinding" id="nav-mega-interior-ada-wayfinding-btn">Interior, ADA &amp; Wayfinding</button>
+                <div class="nav-mega-cat-panel" id="nav-mega-interior-ada-wayfinding" role="region" aria-labelledby="nav-mega-interior-ada-wayfinding-btn">
+                  <p class="nav-mega-cat-lead">Code-compliant interior packages for offices, retail, and multi-family buildings.</p>
+                  <ul class="nav-mega-list">
+                    <li><a href="/services/ada-braille-signage/"><span class="nav-mega-item-title">ADA &amp; Tactile Braille Signage</span><span class="nav-mega-item-desc">Grade 2 Braille room IDs, restroom signs, and egress signage.</span></a></li>
+                    <li><a href="/services/lobby-reception-signs/"><span class="nav-mega-item-title">Lobby &amp; Reception Signs</span><span class="nav-mega-item-desc">Dimensional logos, metal/acrylic plaques, and branded feature walls.</span></a></li>
+                    <li><a href="/services/wayfinding-directories/"><span class="nav-mega-item-title">Wayfinding &amp; Directories</span><span class="nav-mega-item-desc">Multi-floor directional systems, tenant directories, and suite numbers.</span></a></li>
+                    <li><a href="/services/wall-murals/"><span class="nav-mega-item-title">Wall Murals &amp; Environmental Graphics</span><span class="nav-mega-item-desc">Large-format printed wall wraps and custom interior brand graphics.</span></a></li>
+                  </ul>
+                </div>
+              </section>
+              <section class="nav-mega-col">
+                <button type="button" class="nav-mega-cat-toggle" aria-expanded="true" aria-controls="nav-mega-construction-code-permits" id="nav-mega-construction-code-permits-btn">Construction, Code &amp; Permits</button>
+                <div class="nav-mega-cat-panel" id="nav-mega-construction-code-permits" role="region" aria-labelledby="nav-mega-construction-code-permits-btn">
+                  <p class="nav-mega-cat-lead">Jobsite-ready signage and documentation for GCs, architects, and developers.</p>
+                  <ul class="nav-mega-list">
+                    <li><a href="/services/construction-site-signs/"><span class="nav-mega-item-title">Construction &amp; Site Safety Signs</span><span class="nav-mega-item-desc">DOB-compliant sidewalk shed signs, fence wraps, and safety boards.</span></a></li>
+                    <li><a href="/services/code-submittal-packages/"><span class="nav-mega-item-title">Code &amp; Submittal Packages</span><span class="nav-mega-item-desc">Code-aware shop drawings, sign schedules, and submittal coordination.</span></a></li>
+                    <li><a href="/services/traffic-parking-signs/"><span class="nav-mega-item-title">Traffic &amp; Parking Signs</span><span class="nav-mega-item-desc">Reflective aluminum regulatory, loading zone, and parking signage.</span></a></li>
+                    <li><a href="/services/winter-enclosures-temporary/"><span class="nav-mega-item-title">Winter Enclosures &amp; Temporary Signage</span><span class="nav-mega-item-desc">Seasonal enclosures, barricade graphics, and coming-soon banners.</span></a></li>
+                  </ul>
+                </div>
+              </section>
+              <section class="nav-mega-col">
+                <button type="button" class="nav-mega-cat-toggle" aria-expanded="true" aria-controls="nav-mega-specialty-consulting" id="nav-mega-specialty-consulting-btn">Specialty &amp; Consulting</button>
+                <div class="nav-mega-cat-panel" id="nav-mega-specialty-consulting" role="region" aria-labelledby="nav-mega-specialty-consulting-btn">
+                  <p class="nav-mega-cat-lead">Flexible branding solutions and pre-construction advisory.</p>
+                  <ul class="nav-mega-list">
+                    <li><a href="/services/vehicle-wraps/"><span class="nav-mega-item-title">Vehicle Wraps &amp; Fleet Graphics</span><span class="nav-mega-item-desc">Commercial van lettering, DOT numbers, and partial or full wraps.</span></a></li>
+                    <li><a href="/services/banners-event-signage/"><span class="nav-mega-item-title">Banners &amp; Event Signage</span><span class="nav-mega-item-desc">Heavy-duty vinyl banners, mesh fence banners, and event displays.</span></a></li>
+                    <li><a href="/services/3d-printed-custom-parts/"><span class="nav-mega-item-title">3D-Printed &amp; Custom Small Parts</span><span class="nav-mega-item-desc">In-house rapid prototyping, custom standoffs, and small parts.</span></a></li>
+                    <li><a href="/services/design-consulting/"><span class="nav-mega-item-title">Design &amp; Signage Consulting</span><span class="nav-mega-item-desc">Pre-construction budgeting, site surveys, and value engineering.</span></a></li>
+                  </ul>
+                </div>
+              </section>
+            </div>
           </div>
         </div>
         <a href="#work">Scopes</a>
@@ -1158,20 +1245,23 @@ footer p { color: #cfd9e6; font-size: 13px; }
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="eyebrow">New York / Tri-State | Five Boroughs, NJ &amp; CT</span>
-        <h1>Sign company for NYC and the Tri-State: design, shop drawings and install coordination</h1>
-        <p class="hero-copy">For restaurant, bar, and storefront owners, then general contractors, architects, and ADA packages. Arc Signage Co is a full-service sign company for New York / Tri-State, with one point of contact from intake through install.</p>
+        <span class="eyebrow">NYC Five Boroughs, New Jersey &amp; Connecticut</span>
+        <h1>Commercial signage for NYC &amp; the Tri-State&nbsp;&mdash; from shop drawings to install.</h1>
+        <p class="hero-copy">Whether you're launching a single storefront or managing a multi-floor ADA and wayfinding package, Arc Signage Co. gives you one point of contact across design, code-aware drawings, and field coordination.</p>
         <div class="hero-actions" id="heroActions">
-          <a class="btn gold lg" href="#quote">Request a quote</a>
+          <a class="btn gold lg" href="#quote">Request a Quote</a>
           <a class="btn outline lg" href="/tools/sign-mockup/">Free Sign Preview</a>
-          <a class="btn ghost lg" href="tel:+13474502110">Call or text (347) 450-2110</a>
+          <div class="hero-call-text">
+            <a class="btn ghost lg" href="tel:+13474502110">Call (347) 450-2110</a>
+            <a class="btn ghost lg" href="sms:+13474502110">Text (347) 450-2110</a>
+          </div>
         </div>
-        <p class="hero-more"><a href="/restaurant-storefront-signs/">Restaurant storefront signs</a> · <a href="/visualize/">Arc Visualizer</a> · <a href="#selector">Not sure what you need? Try the Scope Finder</a></p>
+        <p class="hero-more">Not sure what you need? Try the <a href="#selector">Scope Finder</a> or <a href="/visualize/">Arc Visualizer</a></p>
         <div class="hero-proof" aria-label="Arc Signage proof points">
           <div class="proof"><strong>New York / Tri-State</strong><span>Service area</span></div>
           <div class="proof"><strong>ADA</strong><span>Code-aware drawings for architect review</span></div>
           <div class="proof"><strong>DOB</strong><span>Permit coordination</span></div>
-          <div class="proof"><strong>24h</strong><span>Quote target once photos with measurements (or drawings) and the street address are in</span></div>
+          <div class="proof"><strong>24h</strong><span>Quote target for small storefront jobs once the job details are in. Bids follow their own due dates.</span></div>
         </div>
       </div>
       <div class="hero-visual" aria-label="Arc Signage package lifecycle infographic">
@@ -1215,10 +1305,10 @@ footer p { color: #cfd9e6; font-size: 13px; }
           <span class="eyebrow">Why Arc</span>
           <h2>Signage for NYC jobs, drawn for review.</h2>
         </div>
-        <p class="lead">Arc Signage Co handles signage for restaurant, bar, and storefront owners, then GCs, architects, and property managers, across the five boroughs and all of New Jersey and Connecticut.</p>
+        <p class="lead">Arc Signage Co handles signage for restaurant, bar, and storefront owners, then GCs, architects, and property managers, across the five boroughs and all of New Jersey and Connecticut. <a href="/about/">About Arc</a></p>
       </div>
       <div class="revision-list">
-        <article class="revision"><b>1</b><h3>One point of contact</h3><p>One point of contact from first review to closeout. Arc does design, shop drawings, vinyl and small 3D-printed parts in-house, with third-party PE stamping when required. Larger fabrication and installation are through Arc's licensed partners, and the project's licensed electrician handles electrical. Arc does not file permits or stamp drawings; it coordinates with the licensed applicant.</p></article>
+        <article class="revision"><b>1</b><h3>One point of contact. Licensed execution.</h3><p>Arc handles signage design, shop drawings, ADA schedules, vinyl, window graphics, and small 3D-printed parts in-house. When your scope requires large-scale fabrication, PE-stamped engineering, DOB permit filing, licensed sign-hanger installation, or electrical work, we coordinate directly with licensed trade partners—keeping your drawings, approvals, and install schedule moving under one roof.</p></article>
         <article class="revision"><b>2</b><h3>Code-aware from day one</h3><p>ADA, DOB, FDNY, landlord, and architect requirements are reviewed early, before drawings go out for approval.</p></article>
         <article class="revision"><b>3</b><h3>Field-ready execution</h3><p>Shop drawings, message schedules, materials, mounting details, access planning, and install coordination are planned around the actual jobsite.</p></article>
       </div>
@@ -1237,38 +1327,38 @@ footer p { color: #cfd9e6; font-size: 13px; }
       <div class="services">
         <article class="service">
           <div class="service-art photo"><picture><source type="image/avif" srcset="/assets/img/service-exterior-300.v1.avif 300w, /assets/img/service-exterior-428.v1.avif 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px"><source type="image/webp" srcset="/assets/img/service-exterior-300.v1.webp 300w, /assets/img/service-exterior-428.v1.webp 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px"><img src="/assets/img/service-exterior-428.v1.jpg" srcset="/assets/img/service-exterior-300.v1.jpg 300w, /assets/img/service-exterior-428.v1.jpg 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px" width="428" height="425" loading="lazy" decoding="async" alt="Storefront with dimensional letter sign"></picture></div>
-          <div class="service-body"><h3>Exterior Signs</h3><p>Storefronts, channel letters, blade signs, projecting signs, awnings, cabinets, and dimensional letters.</p><a class="service-link" href="/channel-letters/">More on channel letters &amp; storefront signs</a></div>
+          <div class="service-body"><h3>Exterior Signs</h3><p>Storefronts, channel letters, blade signs, projecting signs, awnings, cabinets, and dimensional letters.</p><a class="service-link" href="/services/channel-letters-illuminated/">More on channel letters &amp; storefront signs</a></div>
         </article>
         <article class="service">
           <div class="service-art photo"><picture><source type="image/avif" srcset="/assets/img/service-wayfinding-300.v1.avif 300w, /assets/img/service-wayfinding-428.v1.avif 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px"><source type="image/webp" srcset="/assets/img/service-wayfinding-300.v1.webp 300w, /assets/img/service-wayfinding-428.v1.webp 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px"><img src="/assets/img/service-wayfinding-428.v1.jpg" srcset="/assets/img/service-wayfinding-300.v1.jpg 300w, /assets/img/service-wayfinding-428.v1.jpg 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px" width="428" height="425" loading="lazy" decoding="async" alt="Interior wayfinding sign in a corridor"></picture></div>
-          <div class="service-body"><h3>Interior Wayfinding</h3><p>Lobby signs, directory boards, directional signs, floor IDs, elevator signage, and room identification.</p><a class="service-link" href="/wayfinding-signs/">More on interior wayfinding</a></div>
+          <div class="service-body"><h3>Interior Wayfinding</h3><p>Lobby signs, directory boards, directional signs, floor IDs, elevator signage, and room identification.</p><a class="service-link" href="/services/wayfinding-directories/">More on interior wayfinding</a></div>
         </article>
         <article class="service">
           <div class="service-art photo"><picture><source type="image/avif" srcset="/assets/img/service-ada-300.v1.avif 300w, /assets/img/service-ada-428.v1.avif 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px"><source type="image/webp" srcset="/assets/img/service-ada-300.v1.webp 300w, /assets/img/service-ada-428.v1.webp 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px"><img src="/assets/img/service-ada-428.v1.jpg" srcset="/assets/img/service-ada-300.v1.jpg 300w, /assets/img/service-ada-428.v1.jpg 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px" width="428" height="425" loading="lazy" decoding="async" alt="ADA tactile room sign with wheelchair symbol and Braille"></picture></div>
-          <div class="service-body"><h3>ADA & Code Signs</h3><p>ADA room IDs, restroom signs, tactile text, Grade 2 Braille, stairwell IDs, exits, and egress signage.</p><a class="service-link" href="/ada-signs/">More on ADA &amp; tactile signs</a></div>
+          <div class="service-body"><h3>ADA & Code Signs</h3><p>ADA room IDs, restroom signs, tactile text, Grade 2 Braille, stairwell IDs, exits, and egress signage.</p><a class="service-link" href="/services/ada-braille-signage/">More on ADA &amp; tactile signs</a></div>
         </article>
         <article class="service">
           <div class="service-art photo"><picture><source type="image/avif" srcset="/assets/img/service-led-300.v1.avif 300w, /assets/img/service-led-428.v1.avif 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px"><source type="image/webp" srcset="/assets/img/service-led-300.v1.webp 300w, /assets/img/service-led-428.v1.webp 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px"><img src="/assets/img/service-led-428.v1.jpg" srcset="/assets/img/service-led-300.v1.jpg 300w, /assets/img/service-led-428.v1.jpg 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px" width="428" height="425" loading="lazy" decoding="async" alt="Installer mounting an illuminated channel letter"></picture></div>
-          <div class="service-body"><h3>LED & Illuminated</h3><p>Front-lit, back-lit, halo-lit, lightbox, cabinet, LED display, and electrical coordination.</p><a class="service-link" href="/channel-letters/">More on channel letters</a></div>
+          <div class="service-body"><h3>LED & Illuminated</h3><p>Front-lit, back-lit, halo-lit, lightbox, cabinet, LED display, and electrical coordination.</p><a class="service-link" href="/services/channel-letters-illuminated/">More on channel letters</a></div>
         </article>
         <article class="service">
           <div class="service-art photo"><picture><source type="image/avif" srcset="/assets/img/service-permits-300.v1.avif 300w, /assets/img/service-permits-428.v1.avif 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px"><source type="image/webp" srcset="/assets/img/service-permits-300.v1.webp 300w, /assets/img/service-permits-428.v1.webp 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px"><img src="/assets/img/service-permits-428.v1.jpg" srcset="/assets/img/service-permits-300.v1.jpg 300w, /assets/img/service-permits-428.v1.jpg 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px" width="428" height="425" loading="lazy" decoding="async" alt="Sign shop drawings prepared for permit review"></picture></div>
-          <div class="service-body"><h3>Permits & Submittals</h3><p>DOB permit coordination, shop drawings, and submittal packages, working with licensed sign hangers, engineers, architects, and expediters where the job requires them.</p><a class="service-link" href="/sign-permits-shop-drawings/">More on permits &amp; shop drawings</a></div>
+          <div class="service-body"><h3>Permits & Submittals</h3><p>DOB permit coordination, shop drawings, and submittal packages, working with licensed sign hangers, engineers, architects, and expediters where the job requires them.</p><a class="service-link" href="/services/code-submittal-packages/">More on permits &amp; shop drawings</a></div>
         </article>
         <article class="service">
           <div class="service-art photo"><picture><source type="image/avif" srcset="/assets/img/service-awnings-300.v1.avif 300w, /assets/img/service-awnings-428.v1.avif 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px"><source type="image/webp" srcset="/assets/img/service-awnings-300.v1.webp 300w, /assets/img/service-awnings-428.v1.webp 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px"><img src="/assets/img/service-awnings-428.v1.jpg" srcset="/assets/img/service-awnings-300.v1.jpg 300w, /assets/img/service-awnings-428.v1.jpg 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px" width="428" height="425" loading="lazy" decoding="async" alt="Navy storefront awning with gooseneck lights"></picture></div>
-          <div class="service-body"><h3>Awnings</h3><p>Storefront awnings, branded valances, recover layouts, frame coordination, graphics, and install planning.</p><a class="service-link" href="/awnings/">More on storefront awnings</a></div>
+          <div class="service-body"><h3>Awnings</h3><p>Storefront awnings, branded valances, recover layouts, frame coordination, graphics, and install planning.</p><a class="service-link" href="/services/awnings-canopies/">More on storefront awnings</a></div>
         </article>
         <article class="service">
           <div class="service-art photo"><picture><source type="image/avif" srcset="/assets/img/service-construction-300.v1.avif 300w, /assets/img/service-construction-428.v1.avif 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px"><source type="image/webp" srcset="/assets/img/service-construction-300.v1.webp 300w, /assets/img/service-construction-428.v1.webp 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px"><img src="/assets/img/service-construction-428.v1.jpg" srcset="/assets/img/service-construction-300.v1.jpg 300w, /assets/img/service-construction-428.v1.jpg 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px" width="428" height="425" loading="lazy" decoding="async" alt="Construction fence with safety and directional signs"></picture></div>
-          <div class="service-body"><h3>Construction Signs</h3><p>Site boards, project information panels, sidewalk shed parapet panels, safety notices, directional signs, and temporary install scopes.</p><a class="service-link" href="/construction-signs/">More on construction site signs</a></div>
+          <div class="service-body"><h3>Construction Signs</h3><p>Site boards, project information panels, sidewalk shed parapet panels, safety notices, directional signs, and temporary install scopes.</p><a class="service-link" href="/services/construction-site-signs/">More on construction site signs</a></div>
         </article>
         <article class="service">
           <div class="service-art photo"><picture><source type="image/avif" srcset="/assets/img/service-stickers-300.v1.avif 300w, /assets/img/service-stickers-428.v1.avif 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px"><source type="image/webp" srcset="/assets/img/service-stickers-300.v1.webp 300w, /assets/img/service-stickers-428.v1.webp 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px"><img src="/assets/img/service-stickers-428.v1.jpg" srcset="/assets/img/service-stickers-300.v1.jpg 300w, /assets/img/service-stickers-428.v1.jpg 428w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 24px), 281px" width="428" height="425" loading="lazy" decoding="async" alt="Directional arrow decal being applied to glass"></picture></div>
           <div class="service-body"><h3>Orientation Stickers</h3><p>Door, glass, floor, wall, room, and directional stickers for openings, tenant moves, and punch-list fixes.</p></div>
         </article>
       </div>
-      <p class="lead services-more">Also see dedicated pages for <a href="/window-graphics/">window graphics</a>, <a href="/vehicle-wraps/">vehicle wraps</a>, <a href="/traffic-signs/">traffic &amp; regulatory signs</a>, <a href="/blade-signs/">blade signs</a>, <a href="/sign-repair-maintenance/">sign repair &amp; maintenance</a>, <a href="/design-consulting/">design consulting</a>, and <a href="/agencies-institutions/">agencies &amp; institutions</a>.</p>
+      <p class="lead services-more">Also see dedicated pages for <a href="/services/window-graphics/">window graphics</a>, <a href="/services/vehicle-wraps/">vehicle wraps</a>, <a href="/services/traffic-parking-signs/">traffic &amp; regulatory signs</a>, <a href="/services/blade-projecting-signs/">blade signs</a>, <a href="/sign-repair-maintenance/">sign repair &amp; maintenance</a>, <a href="/services/design-consulting/">design consulting</a>, and <a href="/agencies-institutions/">agencies &amp; institutions</a>.</p>
     </div>
   </section>
 
@@ -1279,21 +1369,60 @@ footer p { color: #cfd9e6; font-size: 13px; }
           <span class="eyebrow">Scope examples</span>
           <h2>Typical project scopes</h2>
         </div>
-        <p class="lead">Signage scopes Arc takes on across New York / Tri-State. The Cyclone Bagels window graphic below is a completed Arc job; the collage under it uses illustrative stock imagery for typical scopes.</p>
+        <p class="lead">Signage scopes Arc takes on across New York / Tri-State. TURSIAN and Cyclone Bagels below are completed Arc window-graphics jobs; the collage under them uses illustrative stock imagery for typical scopes.</p>
       </div>
-      <article class="arc-feature" aria-labelledby="arc-feature-title">
-        <div class="arc-feature-media">
-          <a href="/window-graphics/"><img src="/assets/portfolio/cyclone-bagels-dimensional-sign-shop-800.v2.jpg" srcset="/assets/portfolio/cyclone-bagels-dimensional-sign-shop-480.v2.jpg 480w, /assets/portfolio/cyclone-bagels-dimensional-sign-shop-800.v2.jpg 800w, /assets/portfolio/cyclone-bagels-dimensional-sign-shop-1200.v2.jpg 1200w, /assets/portfolio/cyclone-bagels-dimensional-sign-shop-1600.v2.jpg 1600w" sizes="(max-width: 720px) 100vw, min(55vw, 640px)" width="810" height="1800" loading="lazy" decoding="async" alt="Cyclone Bagels window graphic in Coney Island."></a>
-        </div>
-        <div class="arc-feature-body">
-          <span class="arc-feature-tag">Completed Arc job</span>
-          <h3 id="arc-feature-title"><a href="/window-graphics/">Cyclone Bagels — Coney Island window graphic</a></h3>
-          <p>A completed Arc Signage Co job: a Coney Island window graphic for Cyclone Bagels.</p>
-          <a class="arc-feature-link" href="/window-graphics/">View project</a>
-        </div>
-      </article>
+      <div class="arc-features-stack">
+        <article class="arc-feature" aria-labelledby="arc-feature-tursian-title">
+          <div class="arc-feature-media">
+            <figure class="ba ba-compact" data-before-after aria-label="TURSIAN 9 Bleecker before and after both window panes">
+              <div class="ba-sidebyside">
+                <div>
+                  <span class="ba-tag">Before</span>
+                  <img src="/assets/portfolio/tursian-9-bleecker-before-panes-pair-800.v2.jpg" srcset="/assets/portfolio/tursian-9-bleecker-before-panes-pair-480.v2.jpg 480w, /assets/portfolio/tursian-9-bleecker-before-panes-pair-800.v2.jpg 800w, /assets/portfolio/tursian-9-bleecker-before-panes-pair-1200.v2.jpg 1200w" sizes="(max-width: 720px) 100vw, min(55vw, 640px)" width="1200" height="1000" loading="lazy" decoding="async" alt="Both storefront window panes before install at 9 Bleecker Street, with plywood behind the glass and yellow BR and UK graffiti on the panes.">
+                </div>
+                <div>
+                  <span class="ba-tag">After</span>
+                  <img src="/assets/portfolio/tursian-9-bleecker-after-panes-pair-800.v2.jpg" srcset="/assets/portfolio/tursian-9-bleecker-after-panes-pair-480.v2.jpg 480w, /assets/portfolio/tursian-9-bleecker-after-panes-pair-800.v2.jpg 800w, /assets/portfolio/tursian-9-bleecker-after-panes-pair-1200.v2.jpg 1200w" sizes="(max-width: 720px) 100vw, min(55vw, 640px)" width="1200" height="1000" loading="lazy" decoding="async" alt="Both window panes after install with second-surface TURSIAN graphics—the left pane with QR code, TURSIAN branding, and Temporary Construction; the right pane with COMING SOON.">
+                </div>
+              </div>
+              <div class="ba-interactive">
+                <div class="ba-layer ba-before">
+                  <img src="/assets/portfolio/tursian-9-bleecker-before-panes-pair-800.v2.jpg" srcset="/assets/portfolio/tursian-9-bleecker-before-panes-pair-480.v2.jpg 480w, /assets/portfolio/tursian-9-bleecker-before-panes-pair-800.v2.jpg 800w, /assets/portfolio/tursian-9-bleecker-before-panes-pair-1200.v2.jpg 1200w" sizes="100vw" width="1200" height="1000" alt="Both storefront window panes before install at 9 Bleecker Street, with plywood behind the glass and yellow BR and UK graffiti on the panes.">
+                </div>
+                <div class="ba-after-wrap">
+                  <div class="ba-layer ba-after">
+                    <img src="/assets/portfolio/tursian-9-bleecker-after-panes-pair-800.v2.jpg" srcset="/assets/portfolio/tursian-9-bleecker-after-panes-pair-480.v2.jpg 480w, /assets/portfolio/tursian-9-bleecker-after-panes-pair-800.v2.jpg 800w, /assets/portfolio/tursian-9-bleecker-after-panes-pair-1200.v2.jpg 1200w" sizes="100vw" width="1200" height="1000" alt="Both window panes after install with second-surface TURSIAN graphics—the left pane with QR code, TURSIAN branding, and Temporary Construction; the right pane with COMING SOON.">
+                  </div>
+                </div>
+                <span class="ba-label ba-label--before">Before</span>
+                <span class="ba-label ba-label--after">After</span>
+                <div class="ba-divider" aria-hidden="true"></div>
+                <input type="range" class="ba-range" min="0" max="100" value="50" aria-label="Compare TURSIAN window panes before and after">
+              </div>
+            </figure>
+          </div>
+          <div class="arc-feature-body">
+            <span class="arc-feature-tag">Featured Arc job</span>
+            <h3 id="arc-feature-tursian-title"><a href="/portfolio/tursian/">TURSIAN — 9 Bleecker Street window graphics</a></h3>
+            <p>Second-surface window graphics on both panes, poster and graffiti clean-up on the glass, evening install Thursday, October 8, 2026.</p>
+            <a class="arc-feature-link" href="/portfolio/tursian/">Read case study</a>
+          </div>
+        </article>
+        <article class="arc-feature" aria-labelledby="arc-feature-cyclone-title">
+          <div class="arc-feature-media">
+            <a href="/portfolio/cyclone-bagels/"><img src="/assets/portfolio/cyclone-bagels-dimensional-sign-shop-800.v2.jpg" srcset="/assets/portfolio/cyclone-bagels-dimensional-sign-shop-480.v2.jpg 480w, /assets/portfolio/cyclone-bagels-dimensional-sign-shop-800.v2.jpg 800w, /assets/portfolio/cyclone-bagels-dimensional-sign-shop-1200.v2.jpg 1200w, /assets/portfolio/cyclone-bagels-dimensional-sign-shop-1600.v2.jpg 1600w" sizes="(max-width: 720px) 100vw, min(55vw, 640px)" width="810" height="1800" loading="lazy" decoding="async" alt="Cyclone Bagels window graphic production in the shop."></a>
+          </div>
+          <div class="arc-feature-body">
+            <span class="arc-feature-tag">Completed Arc job</span>
+            <h3 id="arc-feature-cyclone-title"><a href="/portfolio/cyclone-bagels/">Cyclone Bagels — Coney Island window graphic</a></h3>
+            <p>A completed Arc Signage Co job: a Coney Island window graphic for Cyclone Bagels.</p>
+            <a class="arc-feature-link" href="/portfolio/cyclone-bagels/">Read case study</a>
+          </div>
+        </article>
+      </div>
       <div class="experience-showcase">
         <figure class="project-collage">
+          <span class="case-label case-label--concept">Concept</span>
           <picture>
             <source type="image/avif" srcset="/assets/img/scope-collage-800.v1.avif 800w, /assets/img/scope-collage-1200.v1.avif 1200w, /assets/img/scope-collage-1774.v1.avif 1774w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 26px), 771px">
             <source type="image/webp" srcset="/assets/img/scope-collage-800.v1.webp 800w, /assets/img/scope-collage-1200.v1.webp 1200w, /assets/img/scope-collage-1774.v1.webp 1774w" sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1040px) calc(50vw - 26px), 771px">
@@ -1304,15 +1433,15 @@ footer p { color: #cfd9e6; font-size: 13px; }
         <div class="experience-notes" aria-label="Project experience categories">
           <article class="experience-note">
             <h3>Exterior & illuminated signs</h3>
-            <p>Storefront signs, <a href="/channel-letters/">channel letters</a>, blade signs, cabinets, dimensional letters, <a href="/awnings/">awnings</a>, and LED coordination.</p>
+            <p>Storefront signs, <a href="/services/channel-letters-illuminated/">channel letters</a>, blade signs, cabinets, dimensional letters, <a href="/services/awnings-canopies/">awnings</a>, and LED coordination.</p>
           </article>
           <article class="experience-note">
             <h3>Interior, ADA & wayfinding</h3>
-            <p><a href="/ada-signs/">Room IDs, tactile signs, Braille</a>, <a href="/wayfinding-signs/">directories, floor IDs, directional signs</a>, glass decals, and code-required packages.</p>
+            <p><a href="/services/ada-braille-signage/">Room IDs, tactile signs, Braille</a>, <a href="/services/wayfinding-directories/">directories, floor IDs, directional signs</a>, glass decals, and code-required packages.</p>
           </article>
           <article class="experience-note">
             <h3>Permits, jobsite & rollout support</h3>
-            <p><a href="/sign-permits-shop-drawings/">Shop drawings, permit coordination</a>, <a href="/construction-signs/">temporary construction signage</a>, project information panels, orientation stickers, and install planning.</p>
+            <p><a href="/services/code-submittal-packages/">Shop drawings, permit coordination</a>, <a href="/services/construction-site-signs/">temporary construction signage</a>, project information panels, orientation stickers, and install planning.</p>
           </article>
         </div>
       </div>
@@ -1391,7 +1520,7 @@ footer p { color: #cfd9e6; font-size: 13px; }
         </article>
         <article class="faq-item">
           <h3>Does Arc file sign permits?</h3>
-          <p>No. Arc prepares shop drawings, sign schedules, and permit information, and coordinates with the licensed parties who file and install: Licensed Sign Hangers, licensed electricians, engineers or architects, and expediters where the job requires them. The agencies decide on approvals.</p>
+          <p><strong>We manage the permit package and coordination.</strong> Arc prepares code-aware shop drawings, sign schedules, and submittal documentation tailored for NYC DOB, FDNY, and landlord review. Actual permit filing, PE/RA stamping, electrical hookups, and structural installs are performed by the project's licensed sign hangers, engineers, expediters, and electricians—and we coordinate directly with them so nothing stalls between design and installation.</p>
         </article>
         <article class="faq-item">
           <h3>Does Arc make ADA and Braille signs?</h3>
@@ -1403,7 +1532,7 @@ footer p { color: #cfd9e6; font-size: 13px; }
         </article>
         <article class="faq-item">
           <h3>What should I send for a quote?</h3>
-          <p>Email arc@arcsignco.com with the project street address in the subject line. For a storefront sign, lit letters included, photos with measurements are enough to quote; larger or permit jobs need drawings or a sign schedule. Include deadlines, or use the quote form if you have no files yet. Put URGENT in the subject for active jobsites. The 24-hour quote target starts once Arc has photos with measurements (or drawings, if you have them) and the project street address.</p>
+          <p>Email arc@arcsignco.com with the project street address in the subject line. For a storefront sign, lit letters included, photos with measurements are enough to quote; larger or permit jobs need drawings or a sign schedule. Include deadlines, or use the quote form if you have no files yet. Put URGENT in the subject for active jobsites. For small storefront jobs, the 24-hour quote target starts once Arc has the job details: photos with measurements, or drawings if you have them. Bids follow their own due dates.</p>
         </article>
       </div>
     </div>
@@ -1430,8 +1559,13 @@ footer p { color: #cfd9e6; font-size: 13px; }
           <input type="hidden" name="scope-finder" id="scopeField" value="">
           <p class="hp-field" aria-hidden="true"><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <h3>Request a quote</h3>
-          <p>No drawings yet? Start here. If you have files, email them to arc@arcsignco.com after you submit, with the project address in the subject. The 24-hour quote target starts once Arc has photos with measurements (or drawings, if you have them) and the project street address.</p>
+          <p>No drawings yet? Start here and describe the job. If you already have photos or PDFs, attach them in one step below—no need to email separately. For small storefront jobs, the 24-hour quote target starts once Arc has the job details: photos with measurements, or drawings if you have them. Bids follow their own due dates.</p>
           <input type="hidden" name="source-page" id="source-page" value="">
+          <div class="field full quote-upload-field">
+            <label for="quote-photos">Photos or drawings (optional)</label>
+            <input id="quote-photos" name="quote-photos" type="file" accept="image/*,.pdf,application/pdf" multiple>
+            <p class="form-note">Attach storefront photos, plans, or sign schedules here. PDF and common image formats are fine.</p>
+          </div>
           <p class="form-note"><a href="/tools/sign-mockup/">Not sure yet? Try it on your photo first</a></p>
           <p class="form-note" id="contactEither">Email or phone is required.</p>
           <div class="formgrid">
@@ -1467,10 +1601,10 @@ footer p { color: #cfd9e6; font-size: 13px; }
                     <label class="choice"><input type="checkbox" name="permit[]" value="Not sure"> Not sure</label>
                   </div>
                 </fieldset>
-                <div class="field full"><label for="quote-photos">Photos or drawings</label><input id="quote-photos" name="quote-photos" type="file" accept="image/*,.pdf,application/pdf" multiple></div>
               </div>
             </details>
             <button class="btn gold lg submit" type="submit">Send quote request</button>
+            <p class="form-note">By submitting, you agree to our <a href="/privacy/">Privacy Policy</a>.</p>
             <p class="form-note">Arc replies from arc@arcsignco.com. Texts are fine at (347) 450-2110.</p>
           </div>
         </form>
@@ -1486,14 +1620,14 @@ footer p { color: #cfd9e6; font-size: 13px; }
         <source type="image/webp" srcset="/assets/img/logo-lockup-white-280.v2.webp 280w, /assets/img/logo-lockup-white-560.v2.webp 560w" sizes="134px">
         <img src="/assets/img/logo-lockup-white-280.v2.png" srcset="/assets/img/logo-lockup-white-280.v2.png 280w, /assets/img/logo-lockup-white-560.v2.png 560w" sizes="134px" width="847" height="174" loading="lazy" decoding="async" alt="Arc Signage Co">
       </picture>
-      <p>Full-service signage for New York / Tri-State: design, permit coordination, and ADA signage. Larger fabrication is through Arc's licensed partners. Vinyl, window graphics, and wrap installation are in-house. Electrical and structural installation are through Arc's licensed partners. Arc does not file permits or stamp drawings.</p>
+      <p>Design, shop drawings, ADA packages, and vinyl/window graphics are handled in-house. Large-scale fabrication, permit filing, PE stamping, and licensed electrical or structural installation are executed through licensed trade partners.</p>
       <div class="footer-social">
         <a href="https://www.instagram.com/arcsignco" target="_blank" rel="noopener" aria-label="Arc Signage Co on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://www.facebook.com/1201574029704014" target="_blank" rel="noopener" aria-label="Arc Signage Co on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg></a>
       </div>
     </div>
     <div class="footer-links">
-      <a href="#about">About</a>
+      <a href="/about/">About</a>
       <a href="#services">Services</a>
       <a href="#work">Scopes</a>
       <a href="/portfolio">Prior signage work</a>
@@ -1502,32 +1636,40 @@ footer p { color: #cfd9e6; font-size: 13px; }
       <a href="/tools/sign-mockup/">Free Sign Preview</a>
       <a href="/visualize/">Arc Visualizer</a>
       <a href="/contact/">Contact</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
       <!-- TODO(GBP): put the confirmed Google Business Profile URL in href (and in JSON-LD "sameAs"). Hidden until href is an https URL. -->
       <a id="gbpLink" href="" rel="noopener" target="_blank" hidden>Google Business Profile</a>
     </div>
   </div>
   <nav class="wrap footer-services" aria-label="Service pages">
     <span>Services</span>
-    <a href="/sign-permits-shop-drawings/">Sign permits &amp; shop drawings</a>
-    <a href="/ada-signs/">ADA &amp; tactile signs</a>
-    <a href="/channel-letters/">Channel letters</a>
-    <a href="/construction-signs/">Construction site signs</a>
-    <a href="/wayfinding-signs/">Interior wayfinding</a>
+    <a href="/services/channel-letters-illuminated/">Channel letters</a>
+    <a href="/services/blade-projecting-signs/">Blade signs</a>
+    <a href="/services/awnings-canopies/">Awnings</a>
+    <a href="/services/window-graphics/">Window graphics</a>
+    <a href="/services/ada-braille-signage/">ADA signs</a>
+    <a href="/services/lobby-reception-signs/">Lobby signs</a>
+    <a href="/services/wayfinding-directories/">Wayfinding</a>
+    <a href="/services/wall-murals/">Wall graphics</a>
+    <a href="/services/construction-site-signs/">Construction signs</a>
+    <a href="/services/code-submittal-packages/">Code submittals</a>
+    <a href="/services/traffic-parking-signs/">Traffic signs</a>
+    <a href="/services/winter-enclosures-temporary/">Winter enclosures</a>
+    <a href="/services/vehicle-wraps/">Vehicle wraps</a>
+    <a href="/services/banners-event-signage/">Banners</a>
+    <a href="/services/3d-printed-custom-parts/">3D-printed parts</a>
+    <a href="/services/design-consulting/">Design consulting</a>
     <a href="/digital-signage/">Digital signage</a>
-    <a href="/awnings/">Storefront awnings</a>
-    <a href="/winter-enclosures/">Winter enclosures</a>
-    <a href="/window-graphics/">Window graphics</a>
-    <a href="/vehicle-wraps/">Vehicle wraps</a>
-    <a href="/traffic-signs/">Traffic signs</a>
-    <a href="/blade-signs/">Blade signs</a>
-    <a href="/sign-repair-maintenance/">Sign repair &amp; maintenance</a>
-    <a href="/restaurant-storefront-signs/">Restaurant storefront signs</a>
-    <a href="/design-consulting/">Design consulting</a>
+    <a href="/sign-repair-maintenance/">Sign repair</a>
+    <a href="/restaurant-storefront-signs/">Restaurant storefronts</a>
     <a href="/agencies-institutions/">Agencies &amp; institutions</a>
   </nav>
-  <div class="wrap footer-meta">
+                  <div class="wrap footer-meta">
     <span>&copy; 2026 Arc Signage Co. LLC &mdash; New York / Tri-State</span>
-    <span><a href="tel:+13474502110">(347) 450-2110</a> &nbsp;|&nbsp; <a href="mailto:arc@arcsignco.com">arc@arcsignco.com</a></span>
+    <span>1974 Crotona Ave A, Bronx, NY 10457</span>
+    <span><a href="tel:+13474502110">(347) 450-2110</a> &nbsp;|&nbsp; <a href="sms:+13474502110">Text</a> &nbsp;|&nbsp; <a href="mailto:arc@arcsignco.com">arc@arcsignco.com</a> &nbsp;|&nbsp; <a href="https://www.instagram.com/arcsignco" target="_blank" rel="noopener">@arcsignco</a></span>
+    <span><a href="/privacy/">Privacy</a> &nbsp;|&nbsp; <a href="/terms/">Terms</a></span>
   </div>
 </footer>
 
@@ -1805,6 +1947,7 @@ backBtn.addEventListener("click", () => {
 renderQuestion();
 updateResult();
 </script>
+<script src="/assets/js/before-after.js"></script>
 <script data-goatcounter="https://arcsignco.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>

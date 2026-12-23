@@ -4,9 +4,9 @@
 import { vehiclePhrase } from "./body.mjs";
 
 const ZONES = {
-  vehicle: { x: 0.4, y: 0.42, w: 0.2, h: 0.22, name: "driver-side door" },
-  sign: { x: 0.28, y: 0.12, w: 0.44, h: 0.22, name: "left side of the sign face" },
-  window: { x: 0.18, y: 0.32, w: 0.3, h: 0.36, name: "upper-left pane" },
+  vehicle: { x: 0.7, y: 0.54, w: 0.12, h: 0.16, name: "lower rear of the side panel" },
+  sign: { x: 0.78, y: 0.16, w: 0.14, h: 0.16, name: "right end of the sign face" },
+  window: { x: 0.7, y: 0.58, w: 0.14, h: 0.16, name: "lower-right window pane" },
 };
 
 const COVERAGE = {
@@ -14,6 +14,13 @@ const COVERAGE = {
   partial: "partial",
   half: "half",
   full: "full",
+};
+
+const COVERAGE_DETAIL = {
+  lettering: "words only on the factory paint, with no extra color panels",
+  partial: "color and lettering on the doors and the panel beside them, with the rest of the body left in the vehicle color",
+  half: "the front half of the side, from the nose through the front doors, with the rear half left in the vehicle color",
+  full: "the whole side, including the doors, the rear quarter, and any hood or rear in frame",
 };
 
 const STYLES = {
@@ -38,6 +45,7 @@ const WINDOWS = {
   "full-print": "full print",
 };
 
+const PHOTO = "Photorealistic photograph from a real camera. Real paint, glass, metal, and rubber, with natural shadows. Not an illustration, not a cartoon, not a vector drawing, not a diagram, and not a 3D render.";
 const CLEAN = "Do not draw a logo, icon, or emblem. Do not draw blank rectangles, white boxes, empty frames, or placeholder panels. Do not invent services, slogans, phone numbers, websites, or any other text.";
 
 export function zoneFor(category) {
@@ -63,6 +71,11 @@ function layoutLine(variant, services) {
   if (variant === 1) return "Layout B: the company name as the headline, with the phone and website underneath. There is no services column.";
   if (variant === 2) return "Layout C: the company name as a large side wordmark, with the phone and website in a lower band.";
   return "Layout A: company name as the largest line, phone and website smaller beneath it.";
+}
+
+export function coverageClause(coverage) {
+  const key = COVERAGE[coverage] ? coverage : "partial";
+  return `Wrap coverage is ${COVERAGE[key]}: ${COVERAGE_DETAIL[key]}. Keep this exact coverage in this layout. Do not reduce a full or half wrap to lettering, and do not expand a smaller wrap.`;
 }
 
 function lettering(business) {
@@ -98,16 +111,20 @@ function exactLine(subject) {
   return `The vehicle must be a ${phrase}. Match that model's real body, proportions, glass, lights, and wheels. Do not replace it with a different kind of vehicle.`;
 }
 
-export function vehiclePrompt(subject = {}) {
+export function vehiclePrompt(subject = {}, { hasPhoto = false } = {}) {
   const phrase = vehiclePhrase(subject);
   const color = clean(subject.color, 40) || "white";
-  return `Studio product photo of a ${phrase}, ${color} paint, exact side profile facing right, plain light-gray seamless background, even soft lighting. ${exactLine(subject)} No wrap, no lettering, no logo, no people. Photoreal, the full vehicle in frame.`;
+  const ask = `${phrase}, ${color} paint, exact side profile facing right, the full vehicle in frame. ${PHOTO} No wrap, no lettering, no logo, no people.`;
+  if (!hasPhoto) return `Photorealistic side-view photograph of a ${ask}`;
+  return `Edit the supplied photograph so the vehicle reads as a ${ask} Keep the photograph real. Do not redraw the vehicle as a cartoon.`;
 }
 
 export function renderPrompt({ category, business = {}, subject = {}, variant = 0 }) {
   const name = clean(business.name, 120) || "the business";
-  const colors = colorsOf(business.colors);
+  const phone = clean(business.phone, 40);
+  const web = clean(business.web, 180);
   const services = clean(business.services, 400);
+  const colors = colorsOf(business.colors);
   const tagline = clean(business.tagline, 180);
   const brief = [tagline, layoutLine(variant, services)].filter(Boolean).join(" ");
   const words = lettering(business);
@@ -116,23 +133,23 @@ export function renderPrompt({ category, business = {}, subject = {}, variant = 
     const kind = SIGNS[subject.signType] || "storefront";
     const size = subject.widthFt && subject.heightFt ? `about ${subject.widthFt} by ${subject.heightFt} ft, ` : "";
     const light = subject.illuminated ? "internally illuminated, evening glow" : "non-illuminated";
-    body = `Edit this storefront photo: add a ${kind} sign, ${size}above the entrance on the fascia, ${light}. Sign reads '${name}'. Colors: ${colors}. ${words} Keep the building, perspective, and surroundings unchanged. Realistic mounting, shadows, and scale.`;
+    const lines = [name, phone, web].filter(Boolean).join(" / ");
+    body = `Edit this storefront photograph. ${PHOTO} Add a ${kind} sign, ${size}above the entrance on the fascia, ${light}. The sign shows only these exact lines: ${lines}. Copy every character, including the phone digits and the website. Do not invent a different number or domain. Colors: ${colors}. Keep the building, perspective, and surroundings unchanged. Realistic mounting, shadows, and scale. Keep this same sign type. ${words}`;
   } else if (category === "window") {
     const kind = WINDOWS[subject.windowType] || "window vinyl";
     const panes = clean(subject.panes, 80) || "the main storefront windows";
-    body = `Edit this storefront photo: apply ${kind} vinyl to the ${panes} windows. ${words} Colors: ${colors}. Keep glass reflections and the interior visible where appropriate (perforated = 50/50 see-through look). Realistic scale; nothing outside the glass changes.`;
-  } else if (subject.photo) {
-    const coverage = COVERAGE[subject.coverage] || "partial";
-    const phrase = vehiclePhrase(subject);
-    const named = [clean(subject.year, 4), clean(subject.make, 40), clean(subject.model, 40)].filter(Boolean).join(" ");
-    body = `Apply a professional commercial ${coverage} vinyl wrap to this exact vehicle. Keep its shape, wheels, glass, angle, people, and background unchanged. ${named ? `This vehicle is a ${phrase}. Do not replace it with a different vehicle.` : "Do not replace the vehicle."} Colors: ${colors}. ${words} Put the lettering on the vehicle body only. Style: ${brief}. Photoreal, print-ready look.`;
+    const content = [name, phone, web, services].filter(Boolean).join(", ");
+    body = `Edit this storefront photograph. ${PHOTO} Apply ${kind} vinyl to the ${panes} windows: ${content}. Keep glass reflections and the interior visible where appropriate. Realistic scale. Nothing outside the glass changes. Keep this same window graphic. ${words}`;
   } else {
-    const phrase = vehiclePhrase(subject);
-    const color = clean(subject.color, 40) || "white";
-    const coverage = COVERAGE[subject.coverage] || "partial";
-    body = `Studio product photo of a ${phrase}, ${color} paint, exact side profile facing right, plain light-gray seamless background, even lighting. ${exactLine(subject)} Apply a professional commercial ${coverage} vinyl wrap. Colors: ${colors}. ${words} Put the lettering on the vehicle body only. Style: ${brief}. Photoreal, print-ready look.`;
+    const coverage = coverageClause(subject.coverage);
+    if (subject.photo) {
+      body = `Edit this photograph. Keep the same vehicle, wheels, glass, camera angle, and background. ${PHOTO} Apply a commercial vinyl wrap onto the photograph. Do not redraw the vehicle. ${exactLine(subject)} ${coverage} ${words} Style: ${brief}.`;
+    } else {
+      const color = clean(subject.color, 40) || "white";
+      body = `Photorealistic side-view photograph of a ${vehiclePhrase(subject)}, ${color} paint, plain light-gray background, the full vehicle in frame. ${PHOTO} Apply a commercial vinyl wrap. ${exactLine(subject)} ${coverage} ${words} Style: ${brief}.`;
+    }
   }
-  const extra = [styleLine(subject.style), placementLine(subject), layoutLine(variant, services), CLEAN].filter(Boolean).join(" ");
+  const extra = [styleLine(subject.style), placementLine(subject), CLEAN].filter(Boolean).join(" ");
   return `${body} ${extra} No watermark text, no mockup frame.`.replace(/[ \t]{2,}/g, " ").trim();
 }
 
@@ -140,15 +157,16 @@ export function variantPrompt({ category, business = {}, subject = {}, variant =
   const services = clean(business.services, 400);
   const colors = colorsOf(business.colors);
   const keep = category === "vehicle"
-    ? "Keep the identical vehicle, body shape, wheels, glass, lights, camera angle, and background. Do not change the make or model."
+    ? `Keep the identical vehicle, body shape, wheels, glass, lights, camera angle, and background. ${exactLine(subject)}`
     : "Keep the identical building, perspective, and surroundings.";
-  const extra = [styleLine(subject.style), placementLine(subject), lettering(business), layoutLine(variant, services), CLEAN].filter(Boolean).join(" ");
-  return `Edit this image. ${keep} Change only the graphic layout. Colors stay ${colors}. ${extra}`.replace(/[ \t]{2,}/g, " ").trim();
+  const coverage = category === "vehicle" ? coverageClause(subject.coverage) : "";
+  const extra = [coverage, styleLine(subject.style), placementLine(subject), lettering(business), layoutLine(variant, services), CLEAN].filter(Boolean).join(" ");
+  return `Edit this image. ${PHOTO} ${keep} Change only the graphic layout. Colors stay ${colors}. ${extra}`.replace(/[ \t]{2,}/g, " ").trim();
 }
 
 export function editPrompt(request) {
   const ask = clean(request, 400);
-  return `Modify the previous image only as follows: ${ask}. Keep the same vehicle or building, the same angle, and the same background. Do not draw a logo. Do not add blank rectangles, white boxes, or text that was not requested.`;
+  return `Modify the previous photograph only as follows: ${ask}. Keep everything else identical, including the wrap coverage. Keep it a photograph. Do not turn it into an illustration. Do not draw a logo. Do not add blank rectangles, white boxes, or text that was not requested.`;
 }
 
 export function scrapePrompt(text) {

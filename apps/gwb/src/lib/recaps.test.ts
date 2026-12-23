@@ -58,6 +58,59 @@ describe('buildWeekRecaps', () => {
       expect(r.teamA.topScorer).toBeTruthy()
     })
   })
+
+  it('does not invent a recap from playoff bye rows with null matchup_id', () => {
+    const users = load<SleeperUser[]>('users.json')
+    const rosters = load<SleeperRoster[]>('rosters.json')
+    const players = load<PlayersMap>('players-slim.json')
+    const teams = buildTeamMap(users, rosters)
+    const standings = computeStandings(rosters, teams)
+    const matchups: SleeperMatchup[] = [
+      {
+        roster_id: 9,
+        matchup_id: 1,
+        points: 153.9,
+        starters: ['1'],
+        starters_points: [42.1],
+        players_points: { '1': 42.1 },
+      },
+      {
+        roster_id: 2,
+        matchup_id: 1,
+        points: 153.38,
+        starters: ['2'],
+        starters_points: [25.48],
+        players_points: { '2': 25.48 },
+      },
+      {
+        roster_id: 4,
+        matchup_id: null,
+        points: 82.64,
+        starters: ['3'],
+        starters_points: [8.14],
+        players_points: { '3': 8.14 },
+      },
+      {
+        roster_id: 6,
+        matchup_id: null,
+        points: 161.81,
+        starters: ['4'],
+        starters_points: [36.01],
+        players_points: { '4': 36.01 },
+      },
+    ]
+    const recaps = buildWeekRecaps(matchups, teams, players, {
+      week: 15,
+      rosterPositions: load<{ roster_positions: string[] }>('league.json')
+        .roster_positions,
+      preWeekStandings: standings,
+      isWeekFinal: true,
+    })
+    expect(recaps).toHaveLength(1)
+    expect(recaps[0]?.teamA.points === 153.9 || recaps[0]?.teamB.points === 153.9).toBe(
+      true,
+    )
+  })
 })
 
 describe('commissioner recaps timeline', () => {
@@ -168,6 +221,23 @@ describe('commissioner recaps timeline', () => {
     expect(final?.bodyMarkdown).toBe(week7Source)
   })
 
+  it('lists the week 8 final report', () => {
+    const week8Source = readFileSync(
+      join(fixtures, 'week8-commissioner-recap.md'),
+      'utf-8',
+    )
+    const week8 = filterCommissionerRecapsByWeek(recaps, 8)
+    const ids = week8.map((r) => r.id)
+    expect(ids).toEqual(['recap-20'])
+    const final = week8[0]
+    expect(final?.label).toBe('Final')
+    expect(final?.week).toBe(8)
+    expect(final?.postedAt).toBe('2026-11-17')
+    expect(final?.title).toContain('FRANKIE GOES NUCLEAR')
+    expect(final?.bodyMarkdown).toBe(week8Source)
+    expect(final?.bodyMarkdown).not.toMatch(/Hadi|HADI|Kaiser/)
+  })
+
   it('lists the week 9 final report', () => {
     const week9Source = readFileSync(
       join(fixtures, 'week9-commissioner-recap.md'),
@@ -180,5 +250,100 @@ describe('commissioner recaps timeline', () => {
     expect(final?.label).toBe('Final')
     expect(final?.week).toBe(9)
     expect(final?.bodyMarkdown).toBe(week9Source)
+  })
+
+  it('lists the week 10 final report', () => {
+    const week10Source = readFileSync(
+      join(fixtures, 'week10-commissioner-recap.md'),
+      'utf-8',
+    )
+    const week10 = filterCommissionerRecapsByWeek(recaps, 10)
+    const ids = week10.map((r) => r.id)
+    expect(ids).toEqual(['recap-21'])
+    const final = week10[0]
+    expect(final?.label).toBe('Final')
+    expect(final?.week).toBe(10)
+    expect(final?.postedAt).toBe('2026-11-17')
+    expect(final?.title).toContain('NINE STRAIGHT')
+    expect(final?.bodyMarkdown).toBe(week10Source)
+    expect(final?.bodyMarkdown).not.toMatch(/Hadi|HADI|Kaiser/)
+  })
+
+  it('lists the week 11 final report', () => {
+    const week11Source = readFileSync(
+      join(fixtures, 'week11-commissioner-recap.md'),
+      'utf-8',
+    )
+    const week11 = filterCommissionerRecapsByWeek(recaps, 11)
+    const ids = week11.map((r) => r.id)
+    expect(ids).toEqual(['recap-22'])
+    const final = week11[0]
+    expect(final?.label).toBe('Final')
+    expect(final?.week).toBe(11)
+    expect(final?.reconstructed).toBe(false)
+    expect(final?.index).toBe(22)
+    expect(final?.postedAt).toBe('2026-12-01')
+    expect(final?.title).toContain('TEN STRAIGHT')
+    expect(final?.bodyMarkdown).toBe(week11Source)
+    expect(final?.bodyMarkdown).not.toMatch(/Hadi|HADI|Kaiser/)
+  })
+
+  it('lists the week 12 final report', () => {
+    const week12Source = readFileSync(
+      join(fixtures, 'week12-commissioner-recap.md'),
+      'utf-8',
+    )
+    const week12 = filterCommissionerRecapsByWeek(recaps, 12)
+    const ids = week12.map((r) => r.id)
+    expect(ids).toEqual(['recap-23'])
+    const final = week12[0]
+    expect(final?.label).toBe('Final')
+    expect(final?.week).toBe(12)
+    expect(final?.reconstructed).toBe(false)
+    expect(final?.index).toBe(23)
+    expect(final?.postedAt).toBe('2026-12-01')
+    expect(final?.title).toContain('ELEVEN STRAIGHT')
+    expect(final?.bodyMarkdown).toBe(week12Source)
+    expect(final?.bodyMarkdown).not.toMatch(/Hadi|HADI|Kaiser/)
+  })
+
+  it('lists the week 13 final report and predictions bubble report', () => {
+    const week13FinalSource = readFileSync(
+      join(fixtures, 'week13-final-commissioner-recap.md'),
+      'utf-8',
+    )
+    const week13BubbleSource = readFileSync(
+      join(fixtures, 'week13-commissioner-recap.md'),
+      'utf-8',
+    )
+    const week13 = filterCommissionerRecapsByWeek(recaps, 13)
+    const ids = week13.map((r) => r.id)
+    expect(ids).toEqual(['recap-25', 'recap-24'])
+    const final = week13[0]
+    expect(final?.label).toBe('Final')
+    expect(final?.week).toBe(13)
+    expect(final?.reconstructed).toBe(false)
+    expect(final?.index).toBe(25)
+    expect(final?.postedAt).toBe('2026-12-09')
+    expect(final?.title).toContain('THE STREAK DIES AT ELEVEN')
+    expect(final?.title.startsWith('😭')).toBe(false)
+    expect(final?.bodyMarkdown).toBe(week13FinalSource)
+    expect(final?.bodyMarkdown.startsWith('Week 13 is final.')).toBe(true)
+    expect(final?.bodyMarkdown).not.toMatch(/Hadi|HADI|Kaiser/)
+    const bubble = week13[1]
+    expect(bubble?.label).toBe('Predictions')
+    expect(bubble?.week).toBe(13)
+    expect(bubble?.reconstructed).toBe(false)
+    expect(bubble?.index).toBe(24)
+    expect(bubble?.postedAt).toBe('2026-12-01')
+    expect(bubble?.title.startsWith('GWB WEEK 13 PLAYOFF BUBBLE REPORT')).toBe(
+      true,
+    )
+    expect(bubble?.title.startsWith('😭')).toBe(false)
+    expect(bubble?.bodyMarkdown).toBe(week13BubbleSource)
+    expect(bubble?.bodyMarkdown.startsWith('Week 12 is final.')).toBe(true)
+    expect(bubble?.bodyMarkdown).not.toContain('Week 13 is final.')
+    expect(bubble?.bodyMarkdown).not.toMatch(/Hadi|HADI/)
+    expect(bubble?.bodyMarkdown).toContain('Kayser')
   })
 })

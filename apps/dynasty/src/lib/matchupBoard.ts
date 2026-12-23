@@ -1,5 +1,11 @@
 import { managerLabel } from './teams'
-import type { NflWeekGame, PlayersMap, SleeperMatchup, TeamInfo } from './types'
+import type {
+  NflWeekGame,
+  PlayersMap,
+  SleeperBracketMatch,
+  SleeperMatchup,
+  TeamInfo,
+} from './types'
 
 export function weekHasMatchups(matchups: SleeperMatchup[] | undefined): boolean {
   if (!matchups?.length) return false
@@ -189,4 +195,179 @@ export function finalizedMatchupKeysForWeek(
     }
   }
   return keys
+}
+
+export interface PlayoffScoreboardSection {
+  title: string
+  pairs: MatchupPair[]
+  byes: number[]
+}
+
+export interface PlayoffWeekScoreboard {
+  sections: PlayoffScoreboardSection[]
+  round: number
+}
+
+function bracketMatchById(
+  bracket: SleeperBracketMatch[],
+): Map<number, SleeperBracketMatch> {
+  return new Map(bracket.map((m) => [m.m, m]))
+}
+
+function resolveBracketSlot(
+  direct: number | null | undefined,
+  from: SleeperBracketMatch['t1_from'] | SleeperBracketMatch['t2_from'],
+  byMatch: Map<number, SleeperBracketMatch>,
+): number | null {
+  if (typeof direct === 'number' && direct > 0) return direct
+  if (!from) return null
+  const ref = from.w ?? from.l
+  if (ref == null) return null
+  const src = byMatch.get(ref)
+  if (!src?.w) return null
+  if (from.w != null) return src.w
+  const winner = src.w
+  const loser =
+    src.t1 === winner
+      ? typeof src.t2 === 'number' && src.t2 > 0
+        ? src.t2
+        : null
+      : typeof src.t1 === 'number' && src.t1 > 0
+        ? src.t1
+        : null
+  return loser
+}
+
+export function playoffRoundForWeek(
+  week: number,
+  playoffWeekStart: number,
+): number {
+  return week - playoffWeekStart + 1
+}
+
+export function isPlayoffFantasyWeek(
+  week: number,
+  playoffWeekStart: number,
+): boolean {
+  return week >= playoffWeekStart
+}
+
+/** First-round byes: roster ids waiting on winners from the current round. */
+export function playoffByesForRound(
+  bracket: SleeperBracketMatch[],
+  round: number,
+): number[] {
+  const byes: number[] = []
+  for (const m of bracket) {
+    if (m.r !== round + 1) continue
+    if (
+      typeof m.t1 === 'number' &&
+      m.t1 > 0 &&
+      (!m.t2 || m.t2 <= 0) &&
+      m.t2_from
+    ) {
+      byes.push(m.t1)
+    }
+    if (
+      typeof m.t2 === 'number' &&
+      m.t2 > 0 &&
+      (!m.t1 || m.t1 <= 0) &&
+      m.t1_from
+    ) {
+      byes.push(m.t2)
+    }
+  }
+  return byes.sort((a, b) => a - b)
+}
+
+function matchupRowWithId(
+  row: SleeperMatchup,
+  matchupId: number,
+): SleeperMatchup {
+  if (row.matchup_id === matchupId) return row
+  return { ...row, matchup_id: matchupId }
+}
+
+function pairFromRosterIds(
+  matchupId: number,
+  rosterA: number,
+  rosterB: number,
+  byRoster: Map<number, SleeperMatchup>,
+): MatchupPair | null {
+  const rowA = byRoster.get(rosterA)
+  const rowB = byRoster.get(rosterB)
+  if (!rowA || !rowB) return null
+  const [lo, hi] =
+    rosterA < rosterB ? [rosterA, rosterB] : [rosterB, rosterA]
+  const home = matchupRowWithId(byRoster.get(lo)!, matchupId)
+  const away = matchupRowWithId(byRoster.get(hi)!, matchupId)
+  return { matchupId, home, away }
+}
+
+export function buildPlayoffWeekScoreboard(
+  bracket: SleeperBracketMatch[],
+  round: number,
+  matchups: SleeperMatchup[],
+  title: string,
+): PlayoffScoreboardSection {
+  const byMatch = bracketMatchById(bracket)
+  const byRoster = new Map(matchups.map((m) => [m.roster_id, m]))
+  const pairs: MatchupPair[] = []
+
+  for (const m of bracket) {
+    if (m.r !== round) continue
+    const t1 = resolveBracketSlot(m.t1, m.t1_from, byMatch)
+    const t2 = resolveBracketSlot(m.t2, m.t2_from, byMatch)
+    if (t1 == null || t2 == null) continue
+    const pair = pairFromRosterIds(m.m, t1, t2, byRoster)
+    if (pair) pairs.push(pair)
+  }
+
+  pairs.sort((a, b) => a.matchupId - b.matchupId)
+  return {
+    title,
+    pairs,
+    byes: playoffByesForRound(bracket, round),
+  }
+}
+
+export function buildPlayoffWeekBoard(input: {
+  week: number
+  playoffWeekStart: number
+  winnersBracket: SleeperBracketMatch[] | null
+  losersBracket: SleeperBracketMatch[] | null
+  matchups: SleeperMatchup[]
+}): PlayoffWeekScoreboard | null {
+  const { week, playoffWeekStart, winnersBracket, losersBracket, matchups } =
+    input
+  if (!isPlayoffFantasyWeek(week, playoffWeekStart)) return null
+  if (!winnersBracket?.length && !losersBracket?.length) return null
+
+  const round = playoffRoundForWeek(week, playoffWeekStart)
+  const sections: PlayoffScoreboardSection[] = []
+
+  if (winnersBracket?.length) {
+    sections.push(
+      buildPlayoffWeekScoreboard(
+        winnersBracket,
+        round,
+        matchups,
+        'Playoffs',
+      ),
+    )
+  }
+  if (losersBracket?.length) {
+    sections.push(
+      buildPlayoffWeekScoreboard(
+        losersBracket,
+        round,
+        matchups,
+        'Consolation',
+      ),
+    )
+  }
+
+  const hasContent = sections.some((s) => s.pairs.length > 0 || s.byes.length > 0)
+  if (!hasContent) return null
+  return { sections, round }
 }

@@ -12,6 +12,8 @@ import {
   computeFrankieZoneView,
   findZoneCollisions,
   firstWeekAtLossCount,
+  matchupOutcomeForWeek,
+  pairingsForWeek,
   limitZoneCollisions,
   regularSeasonLastWeek,
   resolveZoneName,
@@ -238,5 +240,39 @@ describe('frankieZone', () => {
       completedThroughWeek: 3,
     })
     expect(w).toBe(3)
+  })
+
+  it('does not treat playoff bye rows with null matchup_id as a game', () => {
+    const week15: SleeperMatchup[] = [
+      {
+        roster_id: 11,
+        matchup_id: null,
+        points: 138.12,
+        starters: ['a'],
+        starters_points: [29.12],
+        players_points: {},
+      },
+      {
+        roster_id: 4,
+        matchup_id: null,
+        points: 82.64,
+        starters: ['b'],
+        starters_points: [8.14],
+        players_points: {},
+      },
+      {
+        roster_id: 6,
+        matchup_id: null,
+        points: 161.81,
+        starters: ['c'],
+        starters_points: [36.01],
+        players_points: {},
+      },
+    ]
+    const byWeek = new Map<number, SleeperMatchup[]>([[15, week15]])
+    expect(
+      matchupOutcomeForWeek(11, 15, byWeek, { completedThroughWeek: 15 }),
+    ).toBeNull()
+    expect(pairingsForWeek(week15).size).toBe(0)
   })
 })

@@ -9,33 +9,33 @@ const templatePath = path.join(root, "construction-signs/index.html");
 const template = fs.readFileSync(templatePath, "utf8");
 
 const NAV_EXTRA = `
-            <a href="/window-graphics/">Window graphics</a>
-            <a href="/vehicle-wraps/">Vehicle wraps</a>
-            <a href="/traffic-signs/">Traffic signs</a>
-            <a href="/blade-signs/">Blade signs</a>
+            <a href="/services/window-graphics/">Window graphics</a>
+            <a href="/services/vehicle-wraps/">Vehicle wraps</a>
+            <a href="/services/traffic-parking-signs/">Traffic signs</a>
+            <a href="/services/blade-projecting-signs/">Blade signs</a>
             <a href="/sign-repair-maintenance/">Sign repair &amp; maintenance</a>
             <a href="/restaurant-storefront-signs/">Restaurant storefront signs</a>
-            <a href="/design-consulting/">Design consulting</a>
+            <a href="/services/design-consulting/">Design consulting</a>
             <a href="/agencies-institutions/">Agencies &amp; institutions</a>`;
 
 const FOOTER_EXTRA = `
-    <a href="/window-graphics/">Window graphics</a>
-    <a href="/vehicle-wraps/">Vehicle wraps</a>
-    <a href="/traffic-signs/">Traffic signs</a>
-    <a href="/blade-signs/">Blade signs</a>
+    <a href="/services/window-graphics/">Window graphics</a>
+    <a href="/services/vehicle-wraps/">Vehicle wraps</a>
+    <a href="/services/traffic-parking-signs/">Traffic signs</a>
+    <a href="/services/blade-projecting-signs/">Blade signs</a>
     <a href="/sign-repair-maintenance/">Sign repair &amp; maintenance</a>
     <a href="/restaurant-storefront-signs/">Restaurant storefront signs</a>
-    <a href="/design-consulting/">Design consulting</a>
+    <a href="/services/design-consulting/">Design consulting</a>
     <a href="/agencies-institutions/">Agencies &amp; institutions</a>`;
 
 function injectNav(html) {
   if (html.includes("/vehicle-wraps/")) return html;
   return html.replace(
-    `<a href="/winter-enclosures/">Winter enclosures</a>\n          </div>`,
-    `<a href="/winter-enclosures/">Winter enclosures</a>${NAV_EXTRA}\n          </div>`,
+    `<a href="/services/winter-enclosures-temporary/">Winter enclosures</a>\n          </div>`,
+    `<a href="/services/winter-enclosures-temporary/">Winter enclosures</a>${NAV_EXTRA}\n          </div>`,
   ).replace(
-    `<a href="/winter-enclosures/">Winter enclosures</a>\n  </nav>`,
-    `<a href="/winter-enclosures/">Winter enclosures</a>${FOOTER_EXTRA}\n  </nav>`,
+    `<a href="/services/winter-enclosures-temporary/">Winter enclosures</a>\n  </nav>`,
+    `<a href="/services/winter-enclosures-temporary/">Winter enclosures</a>${FOOTER_EXTRA}\n  </nav>`,
   );
 }
 
@@ -114,7 +114,7 @@ const pages = [
     faqs: [
       {
         q: "Can Arc fix a sign the same week?",
-        a: "Timing depends on parts, access, and permits. Put URGENT in the email subject for active storefronts. Arc's 24-hour quote target starts once Arc has photos and the project street address.",
+        a: "Timing depends on parts, access, and permits. Put URGENT in the email subject for active storefronts. For small storefront jobs, the 24-hour quote target starts once Arc has the job details: photos with measurements, or drawings if you have them. Bids follow their own due dates.",
       },
       {
         q: "Does Arc service signs Arc did not fabricate?",

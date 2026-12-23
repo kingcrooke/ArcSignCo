@@ -7,21 +7,21 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pages = JSON.parse(fs.readFileSync(path.join(root, "tools/audit-service-pages.json"), "utf8"));
 
 const NAV = `
-            <a href="/sign-permits-shop-drawings/">Sign permits &amp; shop drawings</a>
-            <a href="/ada-signs/">ADA &amp; tactile signs</a>
-            <a href="/channel-letters/">Channel letters</a>
-            <a href="/construction-signs/">Construction site signs</a>
-            <a href="/wayfinding-signs/">Interior wayfinding</a>
+            <a href="/services/code-submittal-packages/">Sign permits &amp; shop drawings</a>
+            <a href="/services/ada-braille-signage/">ADA &amp; tactile signs</a>
+            <a href="/services/channel-letters-illuminated/">Channel letters</a>
+            <a href="/services/construction-site-signs/">Construction site signs</a>
+            <a href="/services/wayfinding-directories/">Interior wayfinding</a>
             <a href="/digital-signage/">Digital signage</a>
-            <a href="/awnings/">Storefront awnings</a>
-            <a href="/winter-enclosures/">Winter enclosures</a>
-            <a href="/window-graphics/">Window graphics</a>
-            <a href="/vehicle-wraps/">Vehicle wraps</a>
-            <a href="/traffic-signs/">Traffic signs</a>
-            <a href="/blade-signs/">Blade signs</a>
+            <a href="/services/awnings-canopies/">Storefront awnings</a>
+            <a href="/services/winter-enclosures-temporary/">Winter enclosures</a>
+            <a href="/services/window-graphics/">Window graphics</a>
+            <a href="/services/vehicle-wraps/">Vehicle wraps</a>
+            <a href="/services/traffic-parking-signs/">Traffic signs</a>
+            <a href="/services/blade-projecting-signs/">Blade signs</a>
             <a href="/sign-repair-maintenance/">Sign repair &amp; maintenance</a>
             <a href="/restaurant-storefront-signs/">Restaurant storefront signs</a>
-            <a href="/design-consulting/">Design consulting</a>
+            <a href="/services/design-consulting/">Design consulting</a>
             <a href="/agencies-institutions/">Agencies &amp; institutions</a>`;
 
 function pageHtml(p) {
@@ -54,8 +54,7 @@ function pageHtml(p) {
   </section>`
     : "";
 
-  // Cyclone Bagels shop photo stays off window-graphics until a good exterior photo exists.
-  const cycloneBlock = "";
+  const featuredCaseStudyBlock = "";
 
   const checklist = (
     p.quoteChecklist || [
@@ -152,7 +151,7 @@ ${faqJson}
     </a>
     <nav class="navlinks" aria-label="Primary navigation">
       <div class="navmenu" id="nav-menu">
-        <a href="/#about">About</a>
+        <a href="/about/">About</a>
         <div class="nav-services-group">
           <a href="/#services" class="nav-services-label">Services</a>
           <div class="nav-services-sub" aria-label="Service pages">${NAV}
@@ -199,7 +198,7 @@ ${faqJson}
     </div>
   </section>
 ${scopeBlock}
-${cycloneBlock}
+${featuredCaseStudyBlock}
   <section class="section${p.slug === "window-graphics" ? "" : " alt"}" id="what-to-send">
     <div class="wrap">
       <div class="section-head">
@@ -258,7 +257,7 @@ ${cycloneBlock}
       <p>Full-service signage for New York / Tri-State: design, permit coordination, and ADA signage. Larger fabrication is through Arc's licensed partners. Vinyl, window graphics, and wrap installation are in-house. Electrical and structural installation are through Arc's licensed partners. Arc does not file permits or stamp drawings.</p>
     </div>
     <div class="footer-links">
-      <a href="/#about">About</a>
+      <a href="/about/">About</a>
       <a href="/#services">Services</a>
       <a href="/portfolio">Prior signage work</a>
       <a href="/?type=${p.slug}#quote">Contact</a>

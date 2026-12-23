@@ -104,7 +104,7 @@ export function liveFlipForPair(
   }
 
   return {
-    matchupId: home.matchup_id,
+    matchupId: home.matchup_id ?? 0,
     canFlip,
     trailingRosterId: trailerId,
     trailingStillOut: trailerStill,

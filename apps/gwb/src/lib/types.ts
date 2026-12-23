@@ -34,7 +34,7 @@ export interface SleeperRoster {
 
 export interface SleeperMatchup {
   roster_id: number
-  matchup_id: number
+  matchup_id: number | null
   points: number
   starters: string[]
   starters_points: number[]

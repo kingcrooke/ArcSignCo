@@ -3,8 +3,14 @@ import { compositeLogo } from "./composite.js";
 import { buildProofPdf } from "./proof.js";
 
 const $ = (id) => document.getElementById(id);
-const STOCK = "/visualize/img/work-van.svg";
-const SAMPLE = "/tools/sign-mockup/img/sample-storefront.jpg";
+const TEMPLATES = {
+  "cargo-van": { src: "/visualize/img/templates/cargo-van.jpg", label: "Work van", alt: "Cargo van, side view" },
+  pickup: { src: "/visualize/img/templates/pickup.jpg", label: "Pickup", alt: "Pickup truck, side view" },
+  "box-truck": { src: "/visualize/img/templates/box-truck.jpg", label: "Box truck", alt: "Box truck, side view" },
+  car: { src: "/visualize/img/templates/sedan.jpg", label: "Sedan", alt: "Sedan, side view" },
+};
+const STOCK = TEMPLATES["cargo-van"].src;
+const SAMPLE = "/visualize/img/templates/storefront.jpg";
 const CONCEPTS = 3;
 const EDITS = 3;
 const SWATCHES = [
@@ -43,6 +49,11 @@ const PLACES = {
 };
 
 let sessionReadyAt = 0;
+let turnstileSiteKey = "";
+let turnstileRenderToken = "";
+let turnstileLeadToken = "";
+let turnstileRenderWidget = null;
+let turnstileLeadWidget = null;
 
 const state = {
   sessionId: "",
@@ -95,6 +106,11 @@ function toast(text) {
 async function api(path, options = {}) {
   const res = await fetch(path, options);
   const data = await res.json().catch(() => ({}));
+  if (res.status === 504) {
+    const error = new Error("The preview took too long. Try again.");
+    error.status = 504;
+    throw error;
+  }
   if (!res.ok) {
     const error = new Error(data.error || "Something went wrong. Try again.");
     error.status = res.status;
@@ -115,6 +131,46 @@ async function apiRetry(path, options) {
 
 function jsonBody(extra) {
   return { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(extra) };
+}
+
+function canGenerate() {
+  return requiredReady() && (!turnstileSiteKey || !!turnstileRenderToken);
+}
+
+async function loadTurnstileScript() {
+  if (!turnstileSiteKey || window.turnstile) return;
+  await new Promise((resolve) => {
+    const s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    s.async = true;
+    s.onload = () => resolve();
+    s.onerror = () => resolve();
+    document.head.appendChild(s);
+  });
+}
+
+function mountTurnstile(container, priorId, onToken) {
+  if (!turnstileSiteKey || !window.turnstile) return null;
+  if (priorId != null) {
+    try { window.turnstile.remove(priorId); } catch { /* noop */ }
+  }
+  container.replaceChildren();
+  container.hidden = false;
+  return window.turnstile.render(container, {
+    sitekey: turnstileSiteKey,
+    callback: (token) => onToken(token || ""),
+    "expired-callback": () => onToken(""),
+  });
+}
+
+async function initVisualizerConfig() {
+  try {
+    const cfg = await api("/api/visualize/config");
+    turnstileSiteKey = (cfg.turnstileSiteKey || "").trim();
+    await loadTurnstileScript();
+  } catch {
+    turnstileSiteKey = "";
+  }
 }
 
 async function typeLine(text, kind = "bot") {
@@ -188,7 +244,7 @@ async function afterGate() {
 
 function vehicleLabel() {
   if (state.category !== "vehicle") return state.category === "sign" ? "Storefront" : "Windows";
-  if (state.vehicle.stock) return "Work van";
+  if (state.vehicle.stock) return state.vehicle.label || "Work van";
   return [state.vehicle.year, state.vehicle.make, state.vehicle.model].filter(Boolean).join(" ") || "Your vehicle";
 }
 
@@ -196,7 +252,7 @@ async function choice() {
   clearPanel();
   showArrows(false);
   await ensureSession("vehicle");
-  setStage(STOCK, "Work van", "White work van");
+  setStage(STOCK, "Work van", TEMPLATES["cargo-van"].alt);
   state.beforeUrl = STOCK;
   state.vehicle = { year: "", make: "", model: "", color: "white", body: "cargo-van", bodyPicked: false, stock: true, label: "Work van" };
   await typeLine("I've started you on a work van. Use it, or pick a different vehicle?");
@@ -207,6 +263,9 @@ async function choice() {
       el("b", {}, "Use this work van"),
       el("small", {}, "Full wrap on the van shown."),
     ]),
+    el("button", { class: "line-btn", type: "button", onclick: () => useTemplate("pickup") }, "Pickup"),
+    el("button", { class: "line-btn", type: "button", onclick: () => useTemplate("box-truck") }, "Box truck"),
+    el("button", { class: "line-btn", type: "button", onclick: () => useTemplate("car") }, "Sedan"),
     el("button", { class: "choice", type: "button", onclick: vehicleForm }, [
       el("b", {}, "Use a different vehicle"),
       el("small", {}, "Enter year, make, model & color"),
@@ -224,9 +283,20 @@ async function choice() {
 
 async function useStock() {
   await user("Use this work van");
-  state.vehicle.stock = true;
+  state.vehicle = { year: "", make: "", model: "", color: "white", body: "cargo-van", stock: true, label: "Work van" };
   state.photoId = "";
   state.beforeUrl = STOCK;
+  setStage(STOCK, "Work van", TEMPLATES["cargo-van"].alt);
+  await builder();
+}
+
+async function useTemplate(body) {
+  const item = TEMPLATES[body];
+  await user(item.label);
+  state.vehicle = { year: "", make: "", model: "", color: "white", body, stock: true, label: item.label };
+  state.photoId = "";
+  state.beforeUrl = item.src;
+  setStage(item.src, item.label, item.alt);
   await builder();
 }
 
@@ -460,11 +530,19 @@ async function builder() {
   await typeLine(intro);
   const root = el("div");
   root.append(scanBlock(), section("coverage"), section("style"), section("colors"), section("logo"), section("name"), section("phone"), section("web"));
+  const turnstileBox = el("div", { class: "turnstile-mount", id: "turnstileRenderMount", hidden: !turnstileSiteKey ? true : false });
   const generate = el("button", { class: "gold-btn", id: "generateBtn", type: "button", onclick: generateConcepts }, "Generate");
-  generate.disabled = !requiredReady();
-  root.append(generate);
+  generate.disabled = !canGenerate();
+  root.append(turnstileBox, generate);
   $("panel").append(root);
   state._gen = generate;
+  if (turnstileSiteKey) {
+    turnstileRenderToken = "";
+    turnstileRenderWidget = mountTurnstile(turnstileBox, turnstileRenderWidget, (token) => {
+      turnstileRenderToken = token;
+      if (state._gen) state._gen.disabled = !canGenerate();
+    });
+  }
 }
 
 function scanBlock() {
@@ -527,7 +605,7 @@ function section(kind) {
     );
   };
   paintHead();
-  const body = buildSection(kind, () => { paintHead(); if (state._gen) state._gen.disabled = !requiredReady(); });
+  const body = buildSection(kind, () => { paintHead(); if (state._gen) state._gen.disabled = !canGenerate(); });
   open.append(body);
   open.hidden = true;
   head.addEventListener("click", () => { open.hidden = !open.hidden; });
@@ -675,6 +753,10 @@ function subjectBody() {
 
 async function generateConcepts() {
   if (!requiredReady()) return;
+  if (turnstileSiteKey && !turnstileRenderToken) {
+    toast("Complete the security check, then tap Generate.");
+    return;
+  }
   await user("Generate");
   clearPanel();
   const controller = new AbortController();
@@ -683,32 +765,39 @@ async function generateConcepts() {
   $("cancelBtn").onclick = () => controller.abort();
   try {
     await afterGate();
-    const payload = {
-      sessionId: state.sessionId,
-      business: { name: state.business.name, phone: state.business.phone, web: state.business.web, colors: state.business.colors },
-      subject: subjectBody(),
-      logoId: state.logoId,
-      photoId: state.photoId,
-    };
-    const first = await apiRetry("/api/visualize/render", {
+    let data = await apiRetry("/api/visualize/render", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       signal: controller.signal,
-      body: JSON.stringify({ ...payload, phase: "first" }),
+      body: JSON.stringify({
+        sessionId: state.sessionId,
+        business: { name: state.business.name, phone: state.business.phone, web: state.business.web, colors: state.business.colors },
+        subject: subjectBody(),
+        logoId: state.logoId,
+        photoId: state.photoId,
+        turnstileToken: turnstileRenderToken,
+      }),
     });
-    const rest = first.partial ? await apiRetry("/api/visualize/render", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: controller.signal,
-      body: JSON.stringify({ ...payload, phase: "rest" }),
-    }) : { variants: [] };
-    const variants = [...(first.variants || []), ...(rest.variants || [])];
-    if (variants.length !== CONCEPTS) throw new Error("The preview did not return 3 concepts. Try again.");
-    state.concepts = variants;
-    const data = { stub: variants.every(item => item.stub) };
+    if (data.jobId && data.kick) {
+      fetch(data.kick, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jobId: data.jobId, ns: data.ns }),
+        signal: controller.signal,
+      }).catch(() => {});
+    }
+    if (data.jobId && !data.variants?.length) data = await pollJob(data.jobId, controller.signal);
+    const ready = (data.variants || []).filter(item => item.url);
+    if (!ready.length) {
+      $("stubBanner").hidden = false;
+      $("stubBanner").textContent = data.error || "The preview didn't finish. Try again, or email arc@arcsignco.com.";
+      throw new Error(data.error || "The preview didn't finish. Try again.");
+    }
+    state.concepts = ready;
     state.placements = {};
     state.index = 0;
-    $("stubBanner").hidden = !data.stub;
+    $("stubBanner").hidden = true;
+    if (data.error && ready.length < (data.variants || []).length) toast(data.error);
     stop();
     await showConcepts();
   } catch (err) {
@@ -723,12 +812,36 @@ async function generateConcepts() {
   }
 }
 
+async function pollJob(jobId, signal) {
+  const started = Date.now();
+  while (Date.now() - started < 170000) {
+    if (signal?.aborted) throw new DOMException("Cancelled.", "AbortError");
+    const job = await api(`/api/visualize/job/${jobId}`, { signal });
+    const ready = (job.variants || []).filter(item => item.url).length;
+    const total = job.count || CONCEPTS;
+    if (ready) {
+      $("busyTitle").textContent = `Concept ${ready} of ${total} is ready…`;
+      $("busyPill").textContent = ready < total ? "Working on the next one." : "Finishing.";
+    }
+    if (job.status === "done" || job.status === "error") return job;
+    await new Promise(resolve => {
+      const timer = setTimeout(resolve, 1500);
+      signal?.addEventListener("abort", () => { clearTimeout(timer); resolve(); }, { once: true });
+    });
+    if (signal?.aborted) throw new DOMException("Cancelled.", "AbortError");
+  }
+  throw new Error("The preview is taking too long. Try again.");
+}
+
 async function showConcepts() {
   clearPanel();
   showArrows(true);
   paintDots();
   await presentConcept();
-  await typeLine(`Here are your ${CONCEPTS} concepts — swipe through and pick the direction you like best.`);
+  const line = state.concepts.length === CONCEPTS
+    ? `Here are your ${CONCEPTS} concepts — swipe through and pick the direction you like best.`
+    : "Here are the concepts that finished. One didn't, so you can try again.";
+  await typeLine(line);
   const box = el("div");
   const left = EDITS - state.editsUsed;
   box.append(
@@ -824,7 +937,7 @@ function syncLogoEditor() {
 
 async function presentConcept() {
   const concept = state.concepts[state.index];
-  if (!concept) return;
+  if (!concept?.url) return;
   $("stageLabel").textContent = `Concept ${state.index + 1} of ${state.concepts.length}`;
   const img = $("stageImg");
   img.alt = `Concept ${state.index + 1} of ${state.concepts.length}`;
@@ -911,6 +1024,11 @@ async function lead() {
   form.hidden = false;
   $("panel").append(form);
   $("leadTiming").value = state.timing;
+  const leadMount = $("turnstileLeadMount");
+  if (turnstileSiteKey && leadMount) {
+    turnstileLeadToken = "";
+    turnstileLeadWidget = mountTurnstile(leadMount, turnstileLeadWidget, (token) => { turnstileLeadToken = token; });
+  } else if (leadMount) leadMount.hidden = true;
   const picks = $("designPicks");
   picks.replaceChildren(el("p", { class: "hint" }, "Which designs do you want a quote on? Tap to select."));
   const row = el("div", { class: "thumbs" });
@@ -954,6 +1072,10 @@ async function sendLead(ev) {
     return;
   }
   if (!state.selected.size) { toast("Tap at least one design."); return; }
+  if (turnstileSiteKey && !turnstileLeadToken) {
+    toast("Complete the security check, then submit.");
+    return;
+  }
   const ids = [...state.selected];
   const urls = state.concepts.filter(item => state.selected.has(item.id)).map(item => new URL(item.url, location.origin).href);
   $("leadCompany").value = state.business.name;
@@ -981,6 +1103,7 @@ async function sendLead(ev) {
       smsTransactional: $("smsUpdates").checked === true,
       smsPromo: $("smsPromos").checked === true,
       quad: currentQuad(),
+      turnstileToken: turnstileLeadToken,
     }));
     const [formRes, apiRes] = await Promise.allSettled([posted, saved]);
     if (apiRes.status === "rejected" && formRes.status === "rejected") throw apiRes.reason;
@@ -1243,4 +1366,4 @@ $("stageImg").addEventListener("touchend", (ev) => {
   presentConcept();
 });
 
-choice().catch(err => toast(err.message));
+initVisualizerConfig().then(() => choice()).catch(err => toast(err.message));

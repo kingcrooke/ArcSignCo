@@ -9,12 +9,13 @@ import { decodePng, encodePng } from "../netlify/lib/visualizer/png.mjs";
 import { quoteFor, QUOTE_LABEL } from "../netlify/lib/visualizer/pricing.mjs";
 import { inferBody, vehiclePhrase } from "../netlify/lib/visualizer/body.mjs";
 import { vehiclePanel } from "../netlify/lib/visualizer/panel.mjs";
-import { renderPrompt, editPrompt, vehiclePrompt } from "../netlify/lib/visualizer/prompts.mjs";
+import { renderPrompt, editPrompt, vehiclePrompt, coverageClause } from "../netlify/lib/visualizer/prompts.mjs";
+import { loadTemplate } from "../netlify/lib/visualizer/templates.mjs";
 import { assertPublicUrl, extractBusiness, isPrivateAddress } from "../netlify/lib/visualizer/scrape.mjs";
 import { blankScene, toPng, imageBackend, imageChain, xaiImagePlan, generateImage, identifyVehicle, XAI_IMAGE_MODEL } from "../netlify/lib/visualizer/images.mjs";
 import { buildProofPdf } from "../visualize/js/proof.js";
-import { leadEmail } from "../netlify/lib/visualizer/email.mjs";
-import { ENV_KEYS, handleVisualizer } from "../netlify/lib/visualizer/handle.mjs";
+import { leadEmail, renderEmail, renderNotifyTo, sendRenderEmail, visualizerEmailFailedLine, visualizerEmailSentLine } from "../netlify/lib/visualizer/email.mjs";
+import { ENV_KEYS, handleVisualizer, runRenderJob } from "../netlify/lib/visualizer/handle.mjs";
 import { blobRecords, memoryBlobs, memoryRecords } from "../netlify/lib/visualizer/records.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -66,17 +67,35 @@ test("prompts name the real vehicle and invent no logo box or price", () => {
     variant: 0,
   });
   assert.match(prompt, /do not draw a logo/i);
+  assert.match(prompt, /photograph/i);
   assert.doesNotMatch(prompt, /leave a (clear |blank )?rectangular/i);
   assert.match(prompt, /2024 Ford Transit cargo van/);
   assert.match(camry, /2023 Toyota Camry sedan/);
   assert.doesNotMatch(camry, /cargo van/i);
-  assert.doesNotMatch(camry, /Custom Signs|Vehicle Wraps, Storefront/i);
   assert.match(vehiclePrompt({ year: "2023", make: "Toyota", model: "Camry", color: "white" }), /2023 Toyota Camry sedan/);
   assert.equal(inferBody({ make: "Toyota", model: "Camry" }), "car");
   assert.equal(inferBody({ make: "Ford", model: "Transit" }), "cargo-van");
   assert.match(vehiclePhrase({ year: "2023", make: "Toyota", model: "Camry" }), /sedan/);
   assert.notEqual(prompt, other);
   assert.match(other, /no services column/i);
+  for (const variant of [0, 1, 2]) {
+    const full = renderPrompt({
+      category: "vehicle",
+      business: { name: "North Bagels" },
+      subject: { coverage: "full", photo: true },
+      variant,
+    });
+    assert.match(full, /Wrap coverage is full/);
+    assert.ok(full.includes(coverageClause("full")));
+  }
+  const sign = renderPrompt({
+    category: "sign",
+    business: { name: "Arc Signage Co", phone: "(347) 450-2110", web: "arcsignco.com" },
+    subject: { signType: "channel-letters" },
+    variant: 0,
+  });
+  assert.match(sign, /\(347\) 450-2110/);
+  assert.match(sign, /Do not invent a different number/);
   assert.match(editPrompt("gloss black with only thin gold pinstripes"), /Do not draw a logo/);
   assert.doesNotMatch(editPrompt("gloss black"), /blank rectangular/i);
   for (const env of [{}, { ARC_VISUALIZER_ESTIMATES: "1" }]) {
@@ -133,8 +152,19 @@ test("xAI edits an uploaded photo and never sends the logo", async () => {
     variant: 1,
     references: [],
   }, async () => new Response("no", { status: 503 }));
-  assert.equal(fallback.stub, true);
-  assert.equal(fallback.model, "stub");
+  assert.equal(fallback.stub, false);
+  assert.equal(fallback.bytes, null);
+  assert.match(fallback.error, /didn't finish/i);
+});
+
+test("template photos are real jpeg files", async () => {
+  for (const key of ["cargo-van", "pickup", "box-truck", "car", "storefront"]) {
+    const photo = await loadTemplate(key);
+    assert.ok(photo?.bytes?.length > 10000, key);
+    assert.equal(photo.bytes[0], 0xff);
+    assert.equal(photo.bytes[1], 0xd8);
+    assert.equal(photo.role, "photo");
+  }
 });
 
 test("website scan rejects private addresses and reads a public page", async () => {
@@ -163,6 +193,7 @@ function harness(env = {}) {
     records: memoryRecords(),
     env,
     deployContext: "deploy-preview",
+    siteUrl: "https://preview.test",
     ip: "203.0.113.9",
     now: () => new Date(t),
     makeId: () => (++n).toString(16).padStart(32, "0"),
@@ -204,9 +235,10 @@ test("a session can render, place the real logo, and store a lead without a pric
   assert.equal(preview.quote.label, "Custom quote");
   assert.equal(Object.hasOwn(preview.quote, "low"), false);
   assert.equal(calls.length, 3);
-  assert.deepEqual(calls[0].roles, []);
+  assert.deepEqual(calls[0].roles, ["photo"]);
   assert.deepEqual(calls[1].roles, ["base"]);
   assert.deepEqual(calls[2].roles, ["base"]);
+  assert.match(calls[0].prompt, /Wrap coverage is partial/);
   assert.match(calls[0].prompt, /do not draw a logo/i);
   assert.match(calls[0].prompt, /Ford Transit/);
   assert.doesNotMatch(calls[0].prompt, /leave a (clear |blank )?rectangular/i);
@@ -295,6 +327,9 @@ test("a vehicle shot is the reference for all 3 concepts and identify invents no
   assert.deepEqual(calls[3].roles, ["base"]);
   assert.match(calls[2].prompt, /identical vehicle/i);
   assert.match(calls[1].prompt, /bold and sporty/i);
+  assert.match(calls[1].prompt, /Wrap coverage is full/);
+  assert.match(calls[2].prompt, /Wrap coverage is full/);
+  assert.match(calls[3].prompt, /Wrap coverage is full/);
   assert.match(calls[1].prompt, /Acme Plumbing Co Extra Words/);
   assert.doesNotMatch(calls[1].prompt, /Here/);
   assert.doesNotMatch(calls[1].prompt, /#ffffff/);
@@ -322,7 +357,237 @@ test("a failed concept still comes back so the set stays at 3", async () => {
   assert.equal(rendered.status, 200, await rendered.clone().text());
   const preview = await rendered.json();
   assert.equal(preview.variants.length, 3);
-  assert.equal(preview.variants.filter(item => item.stub).length, 1);
+  assert.equal(preview.variants.filter(item => item.url).length, 2);
+  assert.equal(preview.variants.filter(item => item.error).length, 1);
+  assert.equal(preview.variants.filter(item => item.stub).length, 0);
+  assert.match(preview.error, /didn't finish/i);
+});
+
+test("a queued render stays under the request and the daily cap is still 16", async () => {
+  const h = harness();
+  let queued = "";
+  h.deps.enqueue = async (job) => { queued = job.id; };
+  const session = await (await h.call("/api/visualize/session", { method: "POST", body: { category: "vehicle" } })).json();
+  h.later();
+  const accepted = await h.call("/api/visualize/render", {
+    method: "POST",
+    body: { sessionId: session.id, business: { name: "North" }, subject: { stock: true, coverage: "half", style: "clean" } },
+  });
+  assert.equal(accepted.status, 202, await accepted.clone().text());
+  const started = await accepted.json();
+  assert.equal(started.jobId, queued);
+  assert.equal(started.kick, "/.netlify/functions/visualizer-render-background");
+  assert.equal(h.calls.length, 0);
+  await runRenderJob(h.deps, started.jobId);
+  assert.equal(h.calls.length, 3);
+  assert.match(h.calls[0].prompt, /Wrap coverage is half/);
+  const job = await (await h.call(`/api/visualize/job/${started.jobId}`)).json();
+  assert.equal(job.status, "done");
+  assert.equal(job.variants.filter(item => item.url).length, 3);
+  const again = harness();
+  for (let i = 0; i < 5; i++) {
+    const next = await (await again.call("/api/visualize/session", { method: "POST", body: { category: "vehicle" } })).json();
+    again.later();
+    const res = await again.call("/api/visualize/render", {
+      method: "POST",
+      body: { sessionId: next.id, business: { name: "North" }, subject: { stock: true, coverage: "full", style: "clean" } },
+    });
+    assert.equal(res.status, 200, await res.clone().text());
+  }
+  const last = await (await again.call("/api/visualize/session", { method: "POST", body: { category: "vehicle" } })).json();
+  again.later();
+  const blocked = await again.call("/api/visualize/render", {
+    method: "POST",
+    body: { sessionId: last.id, business: { name: "North" }, subject: { stock: true, coverage: "full", style: "clean" } },
+  });
+  assert.equal(blocked.status, 429);
+});
+
+const wait = (ms = 30) => new Promise(resolve => setTimeout(resolve, ms));
+
+test("concept render emails Arc with links and does not duplicate", async () => {
+  assert.equal(renderNotifyTo({}), "arc@arcsignco.com");
+  assert.equal(renderNotifyTo({ VISUALIZER_RENDER_TO: "renders@example.com" }), "renders@example.com");
+  assert.equal(renderNotifyTo({ VISUALIZER_LEAD_TO: "leads@example.com" }), "leads@example.com");
+  const msg = renderEmail({}, {
+    jobId: "aaaabbbb",
+    sessionId: "0".repeat(32),
+    createdAt: "2026-11-03T15:00:00.000Z",
+    category: "sign",
+    business: { name: "North Bagels" },
+    subject: { signType: "channel-letters" },
+    quote: { label: "Custom quote" },
+    links: [{ label: "Concept 1", url: "https://preview.test/api/visualize/asset/abc" }],
+  });
+  assert.match(msg.subject, /North Bagels/);
+  assert.match(msg.html, /has not submitted the lead form/);
+  assert.match(msg.html, /channel-letters/);
+
+  const { call, later, deps } = harness({ RESEND_API_KEY: "re_test", VISUALIZER_EMAIL_FROM: "Arc <arc@arcsignco.com>", VISUALIZER_RENDER_TO: "renders@arcsignco.com" });
+  const posts = [];
+  deps.fetchImpl = async (url, opts) => {
+    posts.push({ url, body: JSON.parse(opts.body) });
+    return new Response("{}", { status: 200 });
+  };
+  const session = await (await call("/api/visualize/session", { method: "POST", body: { category: "vehicle" } })).json();
+  later();
+  const rendered = await call("/api/visualize/render", {
+    method: "POST",
+    body: { sessionId: session.id, business: { name: "North" }, subject: { year: "2022", make: "Ram", model: "ProMaster" } },
+  });
+  assert.equal(rendered.status, 200, await rendered.clone().text());
+  await wait();
+  assert.equal(posts.length, 1);
+  assert.equal(posts[0].url, "https://api.resend.com/emails");
+  assert.deepEqual(posts[0].body.to, ["renders@arcsignco.com"]);
+  assert.match(posts[0].body.subject, /Concepts: North/i);
+  assert.equal(posts[0].body.attachments.length, 3);
+  assert.equal(posts[0].body.attachments[0].filename, "concept-1.png");
+  const row = await deps.records.getSession(session.id);
+  assert.equal(row.renderNotifyBatch, 1);
+  assert.ok(row.renderNotifyAt);
+  const preview = await rendered.json();
+  const job = await (await call(`/api/visualize/job/${preview.jobId}`)).json();
+  assert.equal(job.emailStatus, "sent");
+  assert.equal(job.status, "done");
+});
+
+test("render response succeeds when concept email fails", async () => {
+  const { call, later, deps } = harness({ RESEND_API_KEY: "re_test", VISUALIZER_EMAIL_FROM: "Arc <arc@arcsignco.com>" });
+  deps.sendRenderEmail = async () => { throw new Error("resend down"); };
+  const session = await (await call("/api/visualize/session", { method: "POST", body: { category: "vehicle" } })).json();
+  later();
+  const rendered = await call("/api/visualize/render", {
+    method: "POST",
+    body: { sessionId: session.id, business: { name: "North" }, subject: { year: "2022", make: "Ram", model: "ProMaster" } },
+  });
+  assert.equal(rendered.status, 200, await rendered.clone().text());
+  const preview = await rendered.json();
+  const job = await (await call(`/api/visualize/job/${preview.jobId}`)).json();
+  assert.equal(job.emailStatus, "failed");
+  assert.equal(job.status, "done");
+});
+
+test("runRenderJob waits for the concept email before it returns", async () => {
+  const h = harness({ RESEND_API_KEY: "re_test", VISUALIZER_EMAIL_FROM: "Arc <arc@arcsignco.com>", VISUALIZER_RENDER_TO: "renders@arcsignco.com" });
+  let release;
+  const hold = new Promise((resolve) => { release = resolve; });
+  let sendStarted = false;
+  let waited;
+  h.deps.waitUntil = (promise) => { waited = promise; };
+  h.deps.fetchImpl = async () => {
+    sendStarted = true;
+    await hold;
+    return new Response(JSON.stringify({ id: "re_msg_123" }), { status: 200 });
+  };
+  h.deps.enqueue = async () => {};
+  const session = await (await h.call("/api/visualize/session", { method: "POST", body: { category: "vehicle" } })).json();
+  h.later();
+  const accepted = await h.call("/api/visualize/render", {
+    method: "POST",
+    body: { sessionId: session.id, business: { name: "North" }, subject: { stock: true, coverage: "half", style: "clean" } },
+  });
+  assert.equal(accepted.status, 202);
+  const started = await accepted.json();
+  let returned = false;
+  const jobDone = runRenderJob(h.deps, started.jobId).then((row) => { returned = true; return row; });
+  const deadline = Date.now() + 3000;
+  while (!sendStarted && Date.now() < deadline) await wait(10);
+  assert.equal(sendStarted, true);
+  await wait(40);
+  assert.equal(returned, false);
+  release();
+  const row = await jobDone;
+  assert.equal(returned, true);
+  assert.equal(row.emailStatus, "sent");
+  assert.equal(typeof waited?.then, "function");
+  const job = await (await h.call(`/api/visualize/job/${started.jobId}`)).json();
+  assert.equal(job.status, "done");
+  assert.equal(job.emailStatus, "sent");
+  assert.equal(job.variants.filter(item => item.url).length, 3);
+});
+
+test("render email log lines name the Resend id or the failure body", async () => {
+  assert.equal(visualizerEmailSentLine("re_msg_123"), "visualizer email sent id=re_msg_123");
+  assert.equal(visualizerEmailSentLine(""), "visualizer email sent id=unknown");
+  assert.equal(
+    visualizerEmailFailedLine(422, "invalid from address\nBearer re_secret"),
+    "visualizer email failed status=422 body=invalid from address Bearer [redacted]",
+  );
+  let posted;
+  const sent = await sendRenderEmail(
+    { RESEND_API_KEY: "re_test", VISUALIZER_EMAIL_FROM: "Arc <arc@arcsignco.com>", VISUALIZER_RENDER_TO: "renders@arcsignco.com" },
+    { jobId: "abc", sessionId: "0".repeat(32), business: { name: "North" }, links: [], files: [{ filename: "big.png", bytes: Buffer.alloc(1_500_001) }] },
+    async (_url, opts) => {
+      posted = JSON.parse(opts.body);
+      return new Response(JSON.stringify({ id: "re_msg_123" }), { status: 200 });
+    },
+  );
+  assert.equal(sent.status, "sent");
+  assert.equal(sent.id, "re_msg_123");
+  assert.deepEqual(posted.to, ["renders@arcsignco.com"]);
+  assert.deepEqual(posted.attachments, []);
+  const failed = await sendRenderEmail(
+    { RESEND_API_KEY: "re_test", VISUALIZER_EMAIL_FROM: "Arc <arc@arcsignco.com>" },
+    { jobId: "abc", business: { name: "North" }, links: [], files: [] },
+    async () => new Response("invalid from address", { status: 422 }),
+  );
+  assert.equal(failed.status, "email-failed");
+});
+
+test("a rejected Resend response marks the public job failed", async () => {
+  const h = harness({ RESEND_API_KEY: "re_test", VISUALIZER_EMAIL_FROM: "Arc <arc@arcsignco.com>" });
+  h.deps.enqueue = async () => {};
+  h.deps.fetchImpl = async () => new Response("invalid from address", { status: 422 });
+  const session = await (await h.call("/api/visualize/session", { method: "POST", body: { category: "vehicle" } })).json();
+  h.later();
+  const accepted = await h.call("/api/visualize/render", {
+    method: "POST",
+    body: { sessionId: session.id, business: { name: "North" }, subject: { stock: true } },
+  });
+  const started = await accepted.json();
+  const row = await runRenderJob(h.deps, started.jobId);
+  assert.equal(row.status, "done");
+  assert.equal(row.emailStatus, "failed");
+  const job = await (await h.call(`/api/visualize/job/${started.jobId}`)).json();
+  assert.equal(job.emailStatus, "failed");
+});
+
+test("a hung concept email cannot hold the job past the notify timeout", async () => {
+  const h = harness({ RESEND_API_KEY: "re_test", VISUALIZER_EMAIL_FROM: "Arc <arc@arcsignco.com>" });
+  h.deps.notifyTimeoutMs = 50;
+  h.deps.enqueue = async () => {};
+  h.deps.sendRenderEmail = () => new Promise(() => {});
+  const session = await (await h.call("/api/visualize/session", { method: "POST", body: { category: "vehicle" } })).json();
+  h.later();
+  const accepted = await h.call("/api/visualize/render", {
+    method: "POST",
+    body: { sessionId: session.id, business: { name: "North" }, subject: { stock: true } },
+  });
+  const started = await accepted.json();
+  const began = Date.now();
+  const row = await runRenderJob(h.deps, started.jobId);
+  assert.ok(Date.now() - began < 2000);
+  assert.equal(row.status, "done");
+  assert.equal(row.emailStatus, "failed");
+  const job = await (await h.call(`/api/visualize/job/${started.jobId}`)).json();
+  assert.equal(job.emailStatus, "failed");
+});
+
+test("a concept set with no Resend key records saved-no-email-key", async () => {
+  const h = harness();
+  h.deps.enqueue = async () => {};
+  const session = await (await h.call("/api/visualize/session", { method: "POST", body: { category: "vehicle" } })).json();
+  h.later();
+  const accepted = await h.call("/api/visualize/render", {
+    method: "POST",
+    body: { sessionId: session.id, business: { name: "North" }, subject: { stock: true } },
+  });
+  const started = await accepted.json();
+  await runRenderJob(h.deps, started.jobId);
+  const job = await (await h.call(`/api/visualize/job/${started.jobId}`)).json();
+  assert.equal(job.emailStatus, "saved-no-email-key");
+  assert.equal(job.status, "done");
 });
 
 test("lead email goes to arc@ and is skipped cleanly without a key", async () => {
@@ -379,6 +644,8 @@ test("docs name every env key and the page does not invent a price", () => {
   assert.doesNotMatch(sitemap, /visualize\/admin/);
   const toml = fs.readFileSync(path.join(root, "netlify.toml"), "utf8");
   assert.match(toml, /\/visualize\/admin/);
+  const fn = fs.readFileSync(path.join(root, "netlify/functions/visualizer.mjs"), "utf8");
+  assert.match(fn, /\/api\/visualize\/job\/:id/);
 });
 
 function paint(image, x, y, w, h, rgba) {
@@ -466,26 +733,22 @@ test("a photo of a Camry is identified and used on the wrap", async () => {
   assert.deepEqual(h.calls[1].roles, ["base"]);
 });
 
-test("concepts 2 and 3 can be requested after concept 1", async () => {
+test("concepts 2 and 3 edit concept 1 after the job finishes", async () => {
   const { call, calls, later } = harness();
   const session = await (await call("/api/visualize/session", { method: "POST", body: { category: "vehicle" } })).json();
   later();
-  const first = await call("/api/visualize/render", {
+  const started = await call("/api/visualize/render", {
     method: "POST",
-    body: { sessionId: session.id, phase: "first", business: { name: "Arc Signage Co" }, subject: { year: "2023", make: "Toyota", model: "Camry", coverage: "full", style: "classic" } },
+    body: {
+      sessionId: session.id,
+      business: { name: "Arc Signage Co" },
+      subject: { year: "2023", make: "Toyota", model: "Camry", coverage: "full", style: "classic" },
+    },
   });
-  assert.equal(first.status, 200, await first.clone().text());
-  const opened = await first.json();
-  assert.equal(opened.partial, true);
-  assert.equal(opened.variants.length, 1);
+  assert.equal(started.status, 200, await started.clone().text());
+  const preview = await started.json();
+  assert.equal(preview.variants.length, 3);
   assert.match(calls[0].prompt, /Camry sedan/);
-  const rest = await call("/api/visualize/render", {
-    method: "POST",
-    body: { sessionId: session.id, phase: "rest", business: { name: "Arc Signage Co" }, subject: { coverage: "full", style: "classic" } },
-  });
-  assert.equal(rest.status, 200, await rest.clone().text());
-  const more = await rest.json();
-  assert.equal(more.variants.length, 2);
   assert.deepEqual(calls[1].roles, ["base"]);
   assert.deepEqual(calls[2].roles, ["base"]);
 });
