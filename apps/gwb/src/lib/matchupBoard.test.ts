@@ -289,4 +289,26 @@ describe('playoff bracket pairing', () => {
       grouped.filter((row) => row.isBye).map((row) => row.home.roster_id).sort((a, b) => a - b),
     ).toEqual([4, 6, 7, 11])
   })
+
+  it('keeps null matchup_id byes as Bye cards when the bracket is available', () => {
+    const week15: SleeperMatchup[] = [
+      box(9, 1, 153.9),
+      box(2, 1, 153.38),
+      box(12, 2, 199.33),
+      box(5, 2, 126.51),
+      { ...box(4, 0, 82.64), matchup_id: null },
+      { ...box(6, 0, 161.81), matchup_id: null },
+      { ...box(7, 0, 161.24), matchup_id: null },
+      { ...box(11, 0, 138.12), matchup_id: null },
+      box(3, 4, 126.71),
+      box(1, 4, 112.59),
+      box(10, 5, 157.71),
+      box(8, 5, 119.85),
+    ]
+    const grouped = groupMatchupPairs(week15, pairs)
+    expect(pairKeys(grouped).sort()).toEqual(['1-3', '2-9', '5-12', '8-10'])
+    expect(
+      grouped.filter((row) => row.isBye).map((row) => row.home.roster_id).sort((a, b) => a - b),
+    ).toEqual([4, 6, 7, 11])
+  })
 })
