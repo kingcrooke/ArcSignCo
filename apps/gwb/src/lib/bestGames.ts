@@ -3,7 +3,11 @@ import {
   resolveMulliganNetImpact,
   type MulliganLedgerEntry,
 } from './mulligans'
-import { groupMatchupPairs } from './matchupBoard'
+import {
+  boardsPairsForWeek,
+  groupMatchupPairs,
+  type PlayoffBoards,
+} from './matchupBoard'
 import type { NflState, SleeperLeague, SleeperMatchup } from './types'
 import { isWeekLive, lastCompletedWeek } from './weeks'
 
@@ -95,12 +99,18 @@ interface WinLoss {
 function recordsBeforeWeek(
   matchupsByWeek: Map<number, SleeperMatchup[]>,
   throughWeekExclusive: number,
+  boards?: PlayoffBoards | null,
 ): Map<number, WinLoss> {
   const records = new Map<number, WinLoss>()
   for (let week = 1; week < throughWeekExclusive; week++) {
     const matchups = matchupsByWeek.get(week)
     if (!matchups?.length) continue
-    for (const { home, away } of groupMatchupPairs(matchups)) {
+    for (const pair of groupMatchupPairs(
+      matchups,
+      boardsPairsForWeek(week, boards),
+    )) {
+      if (!pair.away) continue
+      const { home, away } = pair
       const ha = records.get(home.roster_id) ?? { wins: 0, losses: 0 }
       const aa = records.get(away.roster_id) ?? { wins: 0, losses: 0 }
       if (home.points > away.points) {
@@ -233,12 +243,18 @@ function candidatesForWeek(
   week: number,
   matchupsByWeek: Map<number, SleeperMatchup[]>,
   ledger: MulliganLedgerEntry[],
+  boards?: PlayoffBoards | null,
 ): Omit<RankedBestGame, 'rank'>[] {
   const matchups = matchupsByWeek.get(week)
   if (!matchups?.length) return []
-  const recordsBefore = recordsBeforeWeek(matchupsByWeek, week)
+  const recordsBefore = recordsBeforeWeek(matchupsByWeek, week, boards)
   const out: Omit<RankedBestGame, 'rank'>[] = []
-  for (const { matchupId, home, away } of groupMatchupPairs(matchups)) {
+  for (const pair of groupMatchupPairs(
+    matchups,
+    boardsPairsForWeek(week, boards),
+  )) {
+    if (!pair.away) continue
+    const { matchupId, home, away } = pair
     const breakdown = computeGameBreakdown(
       home,
       away,
@@ -272,10 +288,11 @@ export function rankBestGamesForWeek(
   league: SleeperLeague,
   nflState: NflState,
   ledger: MulliganLedgerEntry[],
+  boards: PlayoffBoards | null = null,
   limit = BEST_GAMES_PER_WEEK,
 ): RankedBestGame[] {
   if (isWeekLive(week, league, nflState)) return []
-  const candidates = candidatesForWeek(week, matchupsByWeek, ledger)
+  const candidates = candidatesForWeek(week, matchupsByWeek, ledger, boards)
   return rankCandidates(candidates, limit)
 }
 
@@ -285,6 +302,7 @@ export function rankBestGamesByWeek(
   league: SleeperLeague,
   nflState: NflState,
   ledger: MulliganLedgerEntry[],
+  boards: PlayoffBoards | null = null,
 ): BestGamesWeekGroup[] {
   const completedThrough = lastCompletedWeek(league, nflState)
   const groups: BestGamesWeekGroup[] = []
@@ -297,6 +315,7 @@ export function rankBestGamesByWeek(
       league,
       nflState,
       ledger,
+      boards,
     )
     if (games.length) groups.push({ week, games })
   }

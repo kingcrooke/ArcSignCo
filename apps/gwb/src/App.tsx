@@ -14,6 +14,7 @@ import { LiveScoreboardPanel } from './components/LiveScoreboardPanel'
 import { TradeLogPanel } from './components/TradeLogPanel'
 import { WeeklyAwardsPanel } from './components/WeeklyAwardsPanel'
 import { PlayoffOddsPanel } from './components/PlayoffOddsPanel'
+import { PlayoffPicturePanel } from './components/PlayoffPicturePanel'
 import { PowerRankingsPanel } from './components/PowerRankingsPanel'
 import { ManagerPanel } from './components/ManagerPanel'
 import { WeekPicker } from './components/WeekPicker'
@@ -37,6 +38,7 @@ import { useSound } from './hooks/useSound'
 import { GoatCounterVisitor } from './components/GoatCounterVisitor'
 import { trackGwbTab } from './lib/goatcounter'
 import { type AppTab } from './hooks/useUrlState'
+import type { PlayoffBoards } from './lib/matchupBoard'
 import { workflowForTab } from './lib/workflowTheme'
 
 const BASE_TABS: { id: AppTab; label: string }[] = [
@@ -80,6 +82,15 @@ export default function App() {
     null,
   )
   const [managerRosterId, setManagerRosterId] = useState(1)
+  const playoffBoards = useMemo<PlayoffBoards | null>(() => {
+    if (!data) return null
+    return {
+      playoffWeekStart: data.league.settings.playoff_week_start ?? 15,
+      winnersBracket: data.winnersBracket,
+      losersBracket: data.losersBracket,
+    }
+  }, [data])
+
   const navRef = useRef<HTMLElement>(null)
   const didInitialTabScroll = useRef(false)
   const skipGoatcounterTab = useRef(true)
@@ -391,6 +402,7 @@ export default function App() {
                 initialMatchups={data.matchupsByWeek.get(data.selectedWeek)}
                 onMatchupsUpdated={data.updateWeekMatchups}
                 isActive={tab === 'live'}
+                playoffBoards={playoffBoards}
               />
             </section>
           )}
@@ -415,11 +427,34 @@ export default function App() {
                 playoffTeams={data.league.settings.playoff_teams ?? null}
                 matchupsByWeek={data.matchupsByWeek}
                 standingsThroughWeek={data.standingsThroughWeek}
+                regularSeasonComplete={
+                  data.standingsThroughWeek >= data.regularSeasonLastWeek
+                }
               />
-              <div className="mt-8">
-                <h3 className="mb-3 text-base font-semibold">Playoff odds</h3>
-                <PlayoffOddsPanel rows={data.playoffOdds} />
-              </div>
+              {data.standingsThroughWeek >= data.regularSeasonLastWeek ? (
+                data.playoffPicture ? (
+                  <PlayoffPicturePanel
+                    picture={data.playoffPicture}
+                    teams={data.teams}
+                    standings={data.playoffStandings}
+                  />
+                ) : (
+                  <div className="mt-8">
+                    <h3 className="mb-3 text-base font-semibold">
+                      Playoff picture
+                    </h3>
+                    <p className="text-sm text-[var(--gwb-muted)]">
+                      Seeds locked after Week {data.regularSeasonLastWeek}. The
+                      bracket has not loaded.
+                    </p>
+                  </div>
+                )
+              ) : (
+                <div className="mt-8">
+                  <h3 className="mb-3 text-base font-semibold">Playoff odds</h3>
+                  <PlayoffOddsPanel rows={data.playoffOdds} />
+                </div>
+              )}
             </section>
           )}
           {tab === 'powerrankings' && (
@@ -464,6 +499,7 @@ export default function App() {
                   sound.playClick()
                   setBestGamesScope(next)
                 }}
+                playoffBoards={playoffBoards}
               />
             </section>
           )}
@@ -485,6 +521,7 @@ export default function App() {
                 players={data.players}
                 ensurePlayers={data.ensurePlayers}
                 isActive={tab === 'gallery'}
+                playoffBoards={playoffBoards}
               />
             </section>
           )}
@@ -524,6 +561,7 @@ export default function App() {
                   matchupsByWeek={data.matchupsByWeek}
                   onMatchupsUpdated={data.updateWeekMatchups}
                   recapsTabActive={tab === 'recaps'}
+                  playoffBoards={playoffBoards}
                 />
               </div>
             </section>
