@@ -14,7 +14,7 @@ import { loadTemplate } from "../netlify/lib/visualizer/templates.mjs";
 import { assertPublicUrl, extractBusiness, isPrivateAddress } from "../netlify/lib/visualizer/scrape.mjs";
 import { blankScene, toPng, imageBackend, imageChain, xaiImagePlan, generateImage, identifyVehicle, XAI_IMAGE_MODEL } from "../netlify/lib/visualizer/images.mjs";
 import { buildProofPdf } from "../visualize/js/proof.js";
-import { leadEmail, renderEmail, renderNotifyTo, sendRenderEmail, visualizerEmailFailedLine, visualizerEmailSentLine } from "../netlify/lib/visualizer/email.mjs";
+import { renderEmail, renderNotifyTo, sendRenderEmail, visualizerEmailFailedLine, visualizerEmailSentLine } from "../netlify/lib/visualizer/email.mjs";
 import { ENV_KEYS, handleVisualizer, runRenderJob } from "../netlify/lib/visualizer/handle.mjs";
 import { blobRecords, memoryBlobs, memoryRecords } from "../netlify/lib/visualizer/records.mjs";
 
@@ -280,7 +280,9 @@ test("a session can render, place the real logo, and store a lead without a pric
   assert.equal(leadRes.status, 201, await leadRes.clone().text());
   const lead = await leadRes.json();
   assert.equal(lead.quote.label, "Custom quote");
-  const image = await call(lead.url);
+  assert.ok(lead.links.every(link => link.startsWith("https://preview.test/api/visualize/asset/")));
+  assert.match(lead.notes, /Custom quote/);
+  const image = await call(new URL(lead.url).pathname);
   const png = decodePng(Buffer.from(await image.arrayBuffer()));
   const at = (x, y) => { const i = (y * png.width + x) * 4; return [png.data[i], png.data[i + 1], png.data[i + 2], png.data[i + 3]]; };
   assert.deepEqual(at(8, 8), [200, 10, 20, 255]);
@@ -292,11 +294,9 @@ test("a session can render, place the real logo, and store a lead without a pric
   assert.equal(rushed.status, 400);
   const honey = await call("/api/visualize/lead", { method: "POST", body: { fax: "filled", sessionId: session.id, name: "Bot" } });
   assert.equal(honey.status, 200);
-  assert.equal((await deps.records.listLeads()).length, 1);
-  const denied = await call("/api/visualize/admin/leads");
-  assert.equal(denied.status, 401);
-  const bad = await call("/api/visualize/admin/login", { method: "POST", body: { password: "nope" } });
-  assert.equal(bad.status, 503);
+  assert.equal((await deps.records.listLeads()).length, 0);
+  const gone = await call("/api/visualize/admin/leads");
+  assert.equal(gone.status, 404);
 });
 
 test("a vehicle shot is the reference for all 3 concepts and identify invents nothing", async () => {
@@ -590,34 +590,18 @@ test("a concept set with no Resend key records saved-no-email-key", async () => 
   assert.equal(job.status, "done");
 });
 
-test("lead email goes to arc@ and is skipped cleanly without a key", async () => {
-  const message = leadEmail({}, { name: "Ada", phone: "1", email: "a@b.co", category: "vehicle", quote: { label: "Custom quote", message: "Custom quote" }, links: [{ label: "Preview", url: "https://preview.test/api/visualize/asset/abc" }] });
-  assert.equal(message.to, "arc@arcsignco.com");
-  assert.match(message.html, /Custom quote/);
-  assert.doesNotMatch(message.html, /\$\d/);
-  const { call, later, deps } = harness({ RESEND_API_KEY: "re_test", VISUALIZER_EMAIL_FROM: "Arc <arc@arcsignco.com>", VISUALIZER_ADMIN_PASSWORD: "correct horse" });
-  let posted;
-  deps.fetchImpl = async (url, opts) => {
-    posted = { url, body: JSON.parse(opts.body) };
-    return new Response("{}", { status: 200 });
-  };
+test("lead API returns links and leaves Netlify Forms as the inbox", async () => {
+  const { call, later, deps } = harness();
   deps.imageClient = async (spec) => ({ bytes: Buffer.from(toPng(blankScene(spec.category, 0))), model: "test-model", stub: false });
   const session = await (await call("/api/visualize/session", { method: "POST", body: { category: "vehicle" } })).json();
   later();
   const preview = await (await call("/api/visualize/render", { method: "POST", body: { sessionId: session.id, business: { name: "North" }, subject: { year: "2022", make: "Ram", model: "ProMaster" } } })).json();
   const lead = await call("/api/visualize/lead", { method: "POST", body: { sessionId: session.id, name: "Ada Baker", phone: "7185551212", email: "ada@north.example", timing: "few-months", renderId: preview.variants[0].id } });
   assert.equal(lead.status, 201, await lead.clone().text());
-  assert.equal(posted.url, "https://api.resend.com/emails");
-  assert.deepEqual(posted.body.to, ["arc@arcsignco.com"]);
-  assert.equal(posted.body.attachments[0].filename, "preview.png");
-  const login = await call("/api/visualize/admin/login", { method: "POST", body: { password: "correct horse" } });
-  assert.equal(login.status, 200);
-  const cookie = login.headers.get("set-cookie");
-  const list = await call("/api/visualize/admin/leads", { headers: { cookie: cookie.split(";")[0] } });
-  const rows = await list.json();
-  assert.equal(rows.leads.length, 1);
-  assert.equal(rows.leads[0].emailStatus, "sent");
-  assert.equal(rows.leads[0].quoteLabel, "Custom quote");
+  const body = await lead.json();
+  assert.ok(body.links.length >= 1);
+  assert.match(body.notes, /Custom quote/);
+  assert.equal((await deps.records.listLeads()).length, 0);
 });
 
 test("blob records keep a lead without a database", async () => {
@@ -639,11 +623,19 @@ test("docs name every env key and the page does not invent a price", () => {
   assert.match(page, /AI-generated visual reference/);
   assert.doesNotMatch(page, /\$\d/);
   assert.doesNotMatch(page + fs.readFileSync(path.join(root, "visualize/js/app.js"), "utf8"), /wraplab/i);
+  assert.match(page, /name="visualizer-lead"/);
+  assert.match(page, /data-netlify="true"/);
+  assert.match(page, /netlify-honeypot="bot-field"/);
+  for (const field of ["name", "email", "phone", "notes", "image-links", "form-name"]) {
+    assert.match(page, new RegExp(`name="${field}"`));
+  }
+  const handler = fs.readFileSync(path.join(root, "netlify/lib/visualizer/handle.mjs"), "utf8");
+  assert.doesNotMatch(handler, /VISUALIZER_ADMIN_PASSWORD|sendLeadEmail/);
   const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
   assert.match(sitemap, /https:\/\/arcsignco\.com\/visualize\/</);
   assert.doesNotMatch(sitemap, /visualize\/admin/);
   const toml = fs.readFileSync(path.join(root, "netlify.toml"), "utf8");
-  assert.match(toml, /\/visualize\/admin/);
+  assert.doesNotMatch(toml, /\/visualize\/admin/);
   const fn = fs.readFileSync(path.join(root, "netlify/functions/visualizer.mjs"), "utf8");
   assert.match(fn, /\/api\/visualize\/job\/:id/);
 });

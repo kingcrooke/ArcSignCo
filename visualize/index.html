@@ -122,9 +122,9 @@
   <p>Your name, phone, email, and when you want to talk. Arc follows up from <a href="mailto:arc@arcsignco.com">arc@arcsignco.com</a>. For a measured storefront drawing without AI, use the <a href="/tools/sign-mockup/">Free Sign Preview</a>, or email <a href="mailto:arc@arcsignco.com">arc@arcsignco.com</a>, or call or text <a href="tel:+13474502110">(347) 450-2110</a>.</p>
 </section>
 
-<form id="leadForm" name="visualizer-quote" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input type="hidden" name="form-name" value="visualizer-quote">
-  <input type="hidden" name="subject" value="Arc Visualizer quote">
+<form id="leadForm" name="visualizer-lead" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="visualizer-lead">
+  <input type="hidden" name="subject" id="leadSubject" value="Arc Visualizer lead">
   <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
   <input type="hidden" name="fax" id="fax" value="">
   <label class="field">Your name<input name="name" id="leadName" autocomplete="name" required></label>
@@ -139,6 +139,8 @@
   <input type="hidden" name="colors" id="leadColors">
   <input type="hidden" name="designs" id="leadDesigns">
   <input type="hidden" name="message" id="leadMessage">
+  <textarea name="notes" id="leadNotes" hidden></textarea>
+  <textarea name="image-links" id="imageLinks" hidden></textarea>
   <div id="designPicks"></div>
   <div class="summary" id="summaryCard"></div>
   <label class="check"><input type="checkbox" name="sms-transactional" id="smsUpdates" value="yes"> Text me about my quote, appointments, and job updates.</label>

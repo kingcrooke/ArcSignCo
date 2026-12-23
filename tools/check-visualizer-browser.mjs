@@ -13,7 +13,7 @@ fs.mkdirSync(outDir, { recursive: true });
 
 const server = spawn(process.execPath, ["tools/visualizer-server.mjs"], {
   cwd: root,
-  env: { ...process.env, PORT: String(port), ARC_IMAGE_PROVIDER: "stub", VISUALIZER_ADMIN_PASSWORD: "local-preview" },
+  env: { ...process.env, PORT: String(port), ARC_IMAGE_PROVIDER: "stub" },
   stdio: ["ignore", "pipe", "inherit"],
 });
 await new Promise((resolve, reject) => {
@@ -128,17 +128,6 @@ await page.getByRole("button", { name: "Use this work van" }).waitFor();
 const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
 if (overflow) throw new Error("page scrolls sideways at 390px");
 await page.screenshot({ path: path.join(outDir, "14-mobile.png"), fullPage: true });
-
-const admin = await browser.newPage({ viewport: { width: 1100, height: 800 } });
-await admin.goto(`${base}/visualize/admin/`);
-await admin.getByLabel("Password").fill("wrong");
-await admin.getByRole("button", { name: "Open leads" }).click();
-await admin.getByText("That password is not right.").waitFor();
-await admin.getByLabel("Password").fill("local-preview");
-await admin.getByRole("button", { name: "Open leads" }).click();
-await admin.getByText("Ada Baker").waitFor();
-await admin.getByText("Custom quote").waitFor();
-await admin.screenshot({ path: path.join(outDir, "15-admin.png"), fullPage: true });
 
 if (errors.length) throw new Error(errors.join("\n"));
 await browser.close();

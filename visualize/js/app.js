@@ -1086,16 +1086,11 @@ async function sendLead(ev) {
   $("leadColors").value = state.business.colors.join(", ");
   $("leadDesigns").value = urls.join(" ");
   $("leadMessage").value = `${vehicleLabel()} · ${coverageLabel()} · ${state.business.name || "No business name"}`;
+  $("leadSubject").value = `Arc Visualizer lead: ${name}`;
   const stop = startRing("Sending this to Arc…", "One moment.");
   try {
     await afterGate();
-    const formData = new FormData($("leadForm"));
-    const posted = fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(formData).toString(),
-    });
-    const saved = apiRetry("/api/visualize/lead", jsonBody({
+    const data = await apiRetry("/api/visualize/lead", jsonBody({
       sessionId: state.sessionId,
       name, phone, email,
       timing: state.timing,
@@ -1105,11 +1100,16 @@ async function sendLead(ev) {
       quad: currentQuad(),
       turnstileToken: turnstileLeadToken,
     }));
-    const [formRes, apiRes] = await Promise.allSettled([posted, saved]);
-    if (apiRes.status === "rejected" && formRes.status === "rejected") throw apiRes.reason;
-    if (apiRes.status === "rejected" && !/already sent/i.test(apiRes.reason.message || "")) {
-      if (formRes.status !== "fulfilled" || !formRes.value.ok) throw apiRes.reason;
-    }
+    const notes = [$("leadMessage").value.trim(), data.notes].filter(Boolean).join("\n\n");
+    $("leadNotes").value = notes;
+    $("imageLinks").value = (data.links || []).join("\n");
+    const formData = new FormData($("leadForm"));
+    const posted = await fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(formData).toString(),
+    });
+    if (!posted.ok) throw new Error("The form could not be sent. Try again.");
     stop();
     $("leadForm").hidden = true;
     clearPanel();

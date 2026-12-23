@@ -1,6 +1,6 @@
 # Arc Visualizer
 
-Concept previews for vehicle wraps, storefront signs, and window graphics. The page is `/visualize/`. Leads are listed at `/visualize/admin/` (noindex, not in the sitemap).
+Concept previews for vehicle wraps, storefront signs, and window graphics. The page is `/visualize/`. Leads are the Netlify Form `visualizer-lead`, read in the Netlify Forms dashboard.
 
 The logo file is pasted by `visualize/js/composite.js` (the same module on the page and in the function), using the sign mockup's quad math in `tools/sign-mockup/js/geometry.js`. The page fits that logo to the vehicle panel `netlify/lib/visualizer/panel.mjs` finds, then the visitor can drag and resize it. The image model is not given the logo to redraw, and it is not asked to leave a blank box. A year, make, and model are named in the prompt with the body style from `netlify/lib/visualizer/body.mjs` (a Camry is a sedan, not a cargo van). Concept 1 is generated first; concepts 2 and 3 edit that image so the vehicle stays the same. Share stores a copy with the logo and an Arc footer. Proof PDF is built in the browser by `visualize/js/proof.js`. Photos are opened with `tools/sign-mockup/js/images.js`, including iPhone HEIC. Prices stay on the sign mockup rule: the label is **Custom quote** until `ARC_VISUALIZER_ESTIMATES=1` and a rate exists in `netlify/lib/visualizer/pricing.mjs`. That rate table is empty. Do not type a dollar amount into it without Jesus's rates.
 
@@ -19,11 +19,10 @@ Set these in Netlify (Site configuration → Environment variables). Do not comm
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `VISUALIZER_ADMIN_PASSWORD` | Yes, for the leads list | Password for `/visualize/admin/`. If unset, sign-in returns 503. |
-| `RESEND_API_KEY` | Yes, to email leads | [Resend](https://resend.com) API key. Without it the lead is still stored and the admin row says `saved-no-email-key`. |
-| `VISUALIZER_EMAIL_FROM` | Yes, to email leads | From address Resend will accept, for example `Arc Signage Co <arc@arcsignco.com>` after the domain is verified. |
-| `VISUALIZER_LEAD_TO` | No | Lead-form inbox. Defaults to `arc@arcsignco.com`. |
-| `VISUALIZER_RENDER_TO` | No | Inbox when a visitor finishes a 3-concept preview (no lead form yet). Defaults to `VISUALIZER_LEAD_TO`, then `arc@arcsignco.com`. Uses the same Resend key and from address as leads. |
+| `RESEND_API_KEY` | No | [Resend](https://resend.com) API key. When set, Arc gets an email after a visitor finishes a 3-concept preview. Lead follow-ups use Netlify Forms, not Resend. |
+| `VISUALIZER_EMAIL_FROM` | No | From address Resend accepts, for example `Arc Signage Co <arc@arcsignco.com>`. Required with `RESEND_API_KEY` for concept notifications. |
+| `VISUALIZER_LEAD_TO` | No | Concept-notification inbox. Defaults to `arc@arcsignco.com`. |
+| `VISUALIZER_RENDER_TO` | No | Same as `VISUALIZER_LEAD_TO` when unset. |
 | `VISUALIZER_IP_SALT` | No | Salt for the daily IP hash. Defaults to a fixed string. |
 | `XAI_API_KEY` | No, for Grok images | xAI API key. When set, image generation uses Grok Imagine first. |
 | `XAI_BASE_URL` | No | Defaults to `https://api.x.ai/v1`. |
@@ -45,6 +44,14 @@ Set these in Netlify (Site configuration → Environment variables). Do not comm
 
 Missing image keys do not draw a placeholder. The page says the preview didn't finish and the visitor can email arc@arcsignco.com. A concept that does finish still pastes the uploaded logo.
 
+## Leads
+
+The send button posts the Netlify Form `visualizer-lead`. The static form is in `visualize/index.html` (`data-netlify="true"`, honeypot `bot-field`) so the build can detect it. Fields include name, email, phone, notes, and image-links (plus hidden summary fields). Image files stay in the Blobs store. The form only carries their public `/api/visualize/asset/…` URLs.
+
+There is no password-protected leads page. Open submissions under Forms in the Netlify dashboard.
+
+One dashboard step: Forms → notifications → email to arc@arcsignco.com. The form includes a hidden `subject` field, `Arc Visualizer lead: <name>`.
+
 ## Grok Imagine
 
 Image calls go to `https://api.x.ai/v1` with model `grok-imagine-image-2.0` ([xAI image generation](https://docs.x.ai/developers/model-capabilities/images/generation), [image editing](https://docs.x.ai/developers/model-capabilities/images/editing)).
@@ -58,11 +65,11 @@ Image calls go to `https://api.x.ai/v1` with model `grok-imagine-image-2.0` ([xA
 
 ## Limits
 
-Per session: 3 concepts each time (a second set is allowed once; concepts 2 and 3 edit concept 1), 4 bare-vehicle shots, and 3 written revisions that change only the concept they were asked to change. The three concepts run in a background function (or inline in tests), one after another, and the page polls `GET /api/visualize/job/:id` until each one is stored. That function waits for the concept email (up to 20 seconds) before it returns. `emailStatus` on the job may be `sent`, `failed`, `saved-no-email-key`, or `saved-no-from-address`. A failed image call is reported on the page; corrupt decode may fall back to a layout placeholder. Per IP per UTC day: 30 scans, 16 preview images (vehicle shots and concepts share this), 4 revisions, 5 leads, 40 uploads, 10 admin sign-in failures. A lead, a vehicle shot, or a concept set sooner than 3 seconds after the session starts is rejected. A hidden fax field is dropped. The function also has a Netlify rate limit of 40 requests a minute per IP. Share links are capped at 12 per session and return a branded image with an Arc footer. The Proof PDF button downloads a one-page concept with the render, vehicle, coverage, style, colors, arc@arcsignco.com, and (347) 450-2110.
+Per session: 3 concepts each time (a second set is allowed once; concepts 2 and 3 edit concept 1), 4 bare-vehicle shots, and 3 written revisions that change only the concept they were asked to change. The three concepts run in a background function (or inline in tests), one after another, and the page polls `GET /api/visualize/job/:id` until each one is stored. That function waits for the concept email (up to 20 seconds) before it returns. `emailStatus` on the job may be `sent`, `failed`, `saved-no-email-key`, or `saved-no-from-address`. A failed image call is reported on the page; corrupt decode may fall back to a layout placeholder. Per IP per UTC day: 30 scans, 16 preview images (vehicle shots and concepts share this), 4 revisions, 5 leads, 40 uploads. A lead, a vehicle shot, or a concept set sooner than 3 seconds after the session starts is rejected. A hidden fax field is dropped. The function also has a Netlify rate limit of 40 requests a minute per IP. Share links are capped at 12 per session and return a branded image with an Arc footer. The Proof PDF button downloads a one-page concept with the render, vehicle, coverage, style, colors, arc@arcsignco.com, and (347) 450-2110.
 
 With no uploaded photo, the model edits a licensed template photograph in `visualize/img/templates/` (cargo van, box truck, pickup, sedan, or storefront). Sources are in `visualize/img/templates/CREDITS.md`. The real logo is dragged and resized in the browser, then pasted with `composite.js` onto the panel detected in the picture (vehicle body, not background). Every concept prompt repeats the wrap coverage the visitor chose and names the correct year, make, model, and body (for example Camry as a sedan, not a van).
 
-The page also posts the quote to the Netlify Form `visualizer-quote` (and problem notes to `visualizer-report`). Add an email notification for `visualizer-quote` to arc@arcsignco.com in Site configuration → Forms, the same place as `quote-request`. The existing Resend lead email still goes to arc@arcsignco.com when `RESEND_API_KEY` is set. SMS consent checkboxes are optional and start unchecked.
+The page also posts problem notes to the Netlify Form `visualizer-report`. SMS consent checkboxes on `visualizer-lead` are optional and start unchecked.
 
 ## Later
 
