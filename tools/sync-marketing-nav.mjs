@@ -13,7 +13,7 @@ const buildPartial = spawnSync(process.execPath, ["tools/build-services-nav-part
 });
 if (buildPartial.status !== 0) process.exit(buildPartial.status ?? 1);
 const ADDRESS_LINE = "1974 Crotona Ave A, Bronx, NY 10457";
-const FORM_PRIVACY = '<p class="form-note">By submitting, you agree to our <a href="/privacy/">Privacy Policy</a>.</p>';
+const FORM_PRIVACY = '<p class="form-note">By submitting, you agree to <a href="/privacy/">Arc\'s Privacy Policy</a>.</p>';
 
 const FOOTER_DISCLAIMER =
   "Design, shop drawings, ADA packages, and vinyl/window graphics are handled in-house. Large-scale fabrication, permit filing, PE stamping, and licensed electrical or structural installation are executed through licensed trade partners.";

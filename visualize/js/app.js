@@ -251,7 +251,6 @@ function vehicleLabel() {
 async function choice() {
   clearPanel();
   showArrows(false);
-  await ensureSession("vehicle");
   setStage(STOCK, "Work van", TEMPLATES["cargo-van"].alt);
   state.beforeUrl = STOCK;
   state.vehicle = { year: "", make: "", model: "", color: "white", body: "cargo-van", bodyPicked: false, stock: true, label: "Work van" };
@@ -283,6 +282,7 @@ async function choice() {
 
 async function useStock() {
   await user("Use this work van");
+  await ensureSession("vehicle");
   state.vehicle = { year: "", make: "", model: "", color: "white", body: "cargo-van", stock: true, label: "Work van" };
   state.photoId = "";
   state.beforeUrl = STOCK;
@@ -293,6 +293,7 @@ async function useStock() {
 async function useTemplate(body) {
   const item = TEMPLATES[body];
   await user(item.label);
+  await ensureSession("vehicle");
   state.vehicle = { year: "", make: "", model: "", color: "white", body, stock: true, label: item.label };
   state.photoId = "";
   state.beforeUrl = item.src;
@@ -338,6 +339,7 @@ async function generateVehicle() {
     toast("Enter a year, make, and model.");
     return;
   }
+  await ensureSession("vehicle");
   state.vehicle = {
     year, make, model, color, body, bodyPicked: !!body, stock: false,
     label: [year, make, model].filter(Boolean).join(" "),
@@ -413,6 +415,7 @@ async function photoPath() {
 async function onPhoto(input) {
   const file = input.files?.[0];
   if (!file) return;
+  await ensureSession("vehicle");
   const stop = startRing("Analyzing your photo…", "This usually takes a few seconds.");
   try {
     const { canvas } = await loadImageFile(file, { maxSide: 1600 });
@@ -520,6 +523,7 @@ function requiredReady() {
 }
 
 async function builder() {
+  await ensureSession(state.category || "vehicle");
   clearPanel();
   showArrows(false);
   const intro = state.category === "vehicle"
