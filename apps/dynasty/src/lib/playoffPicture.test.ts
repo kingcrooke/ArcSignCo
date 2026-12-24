@@ -2,7 +2,11 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { buildPlayoffPicture, winnerPlaysRoster } from './playoffPicture'
+import {
+  buildPlayoffPicture,
+  playoffPlaceLabel,
+  winnerPlaysRoster,
+} from './playoffPicture'
 import { computeStandingsThroughWeek } from './standings'
 import { buildTeamMap } from './teams'
 import type {
@@ -102,5 +106,15 @@ describe('buildPlayoffPicture', () => {
     expect(m1.loser).toBe(2)
     expect(m1.score1).toBe(140.2)
     expect(m1.score2).toBe(121.5)
+  })
+})
+
+describe('playoffPlaceLabel', () => {
+  it('uses championship labels for winners and consolation labels for losers', () => {
+    expect(playoffPlaceLabel(1, 'winners')).toBe('Championship')
+    expect(playoffPlaceLabel(3, 'winners')).toBe('3rd place')
+    expect(playoffPlaceLabel(1, 'losers')).toBe('Consolation final')
+    expect(playoffPlaceLabel(3, 'losers')).toBe('Consolation 3rd')
+    expect(playoffPlaceLabel(5, 'losers')).toBe('Consolation 5th')
   })
 })

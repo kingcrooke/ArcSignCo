@@ -110,6 +110,18 @@ export function standingsDeferralNote(
   return cumulativeDeferralNote(selectedWeek, league, nflState, 'standings')
 }
 
+/** Waiver and other tabs that include playoff-week activity use the last scored leg. */
+export function scoringDeferralNote(
+  selectedWeek: number,
+  league: SleeperLeague,
+  nflState: NflState,
+  subject: string,
+): string | null {
+  if (!isWeekLive(selectedWeek, league, nflState)) return null
+  const through = lastCompletedWeek(league, nflState)
+  return `Week ${selectedWeek} in progress, ${subject} through Week ${through}.`
+}
+
 export function cumulativeDeferralNote(
   selectedWeek: number,
   league: SleeperLeague,

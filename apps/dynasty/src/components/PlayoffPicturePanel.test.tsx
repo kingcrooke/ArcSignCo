@@ -53,4 +53,16 @@ describe('PlayoffPicturePanel', () => {
     const winners = document.querySelector('[data-bracket="winners-bracket"]')
     expect(winners).toBeTruthy()
   })
+
+  it('does not repeat identical display and team names in parentheses', () => {
+    const { container } = render(
+      <PlayoffPicturePanel
+        picture={picture}
+        teams={teams}
+        standings={standings}
+      />,
+    )
+    const text = container.textContent ?? ''
+    expect(text).not.toMatch(/ramonguaraguao\s*\(ramonguaraguao\)/i)
+  })
 })

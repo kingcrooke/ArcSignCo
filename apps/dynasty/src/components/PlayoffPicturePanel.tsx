@@ -10,19 +10,35 @@ import { recordLabel } from '../lib/standings'
 import type { StandingRow, TeamInfo } from '../lib/types'
 import { TeamAvatar } from './TeamAvatar'
 
-function sidePhrase(
-  rosterId: number,
-  teams: Map<number, TeamInfo>,
-  standings: StandingRow[],
-  showSeed: boolean,
-): string {
+function SidePhrase({
+  rosterId,
+  teams,
+  standings,
+  showSeed,
+}: {
+  rosterId: number
+  teams: Map<number, TeamInfo>
+  standings: StandingRow[]
+  showSeed: boolean
+}) {
   const team = teams.get(rosterId)
   const row = standings.find((s) => s.rosterId === rosterId)
   const name = teamLabel(rosterId, teams)
   const teamName = team?.teamName ?? `Team ${rosterId}`
   const record = row ? recordLabel(row) : ''
   const seed = showSeed && row ? `#${row.rank} ` : ''
-  return `${seed}${name} (${teamName}) ${record}`.replace(/\s+/g, ' ').trim()
+  const sameName =
+    name.trim().toLowerCase() === teamName.trim().toLowerCase()
+  return (
+  <>
+    {seed}
+    {name}
+    {!sameName ? ` (${teamName})` : null}
+    {record ? (
+      <span className="whitespace-nowrap tabular-nums"> {record}</span>
+    ) : null}
+  </>
+  )
 }
 
 function displayOrder(game: PlayoffGame): [number | null, number | null] {
@@ -68,7 +84,12 @@ function SideLine({
     <div className="flex items-center gap-3">
       <TeamAvatar team={team} size="sm" />
       <p className="min-w-0 text-sm font-medium leading-snug">
-        {sidePhrase(rosterId, teams, standings, showSeed)}
+        <SidePhrase
+          rosterId={rosterId}
+          teams={teams}
+          standings={standings}
+          showSeed={showSeed}
+        />
         {score != null ? (
           <span className="ml-2 tabular-nums text-[var(--dyn-accent)]">
             {score.toFixed(2)}
@@ -94,7 +115,13 @@ function ByeRow({
     <li className="flex items-center gap-3 rounded-xl border border-[var(--dyn-border)] bg-[var(--dyn-surface)] px-4 py-3">
       <TeamAvatar team={teams.get(rosterId)} size="sm" />
       <p className="min-w-0 text-sm font-medium leading-snug">
-        Bye: {sidePhrase(rosterId, teams, standings, showSeed)}
+        Bye:{' '}
+        <SidePhrase
+          rosterId={rosterId}
+          teams={teams}
+          standings={standings}
+          showSeed={showSeed}
+        />
       </p>
     </li>
   )
@@ -142,7 +169,7 @@ function GameRow({
   const nextSeed = nextRow ? `#${nextRow.rank} ` : ''
   const winnerName =
     game.winner != null ? teamLabel(game.winner, teams) : null
-  const placeLabel = playoffPlaceLabel(game.place)
+  const placeLabel = playoffPlaceLabel(game.place, game.bracket)
 
   if (leftId == null && rightId == null && !game.t1From && !game.t2From) {
     return null

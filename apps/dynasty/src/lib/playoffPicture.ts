@@ -216,8 +216,17 @@ export function playoffSlotLabel(
   return 'TBD'
 }
 
-export function playoffPlaceLabel(place: number | undefined): string | null {
+export function playoffPlaceLabel(
+  place: number | undefined,
+  bracket: PlayoffBracketName = 'winners',
+): string | null {
   if (place == null) return null
+  if (bracket === 'losers') {
+    if (place === 1) return 'Consolation final'
+    if (place === 3) return 'Consolation 3rd'
+    if (place === 5) return 'Consolation 5th'
+    return `Consolation ${place}th`
+  }
   if (place === 1) return 'Championship'
   if (place === 3) return '3rd place'
   if (place === 5) return '5th place'

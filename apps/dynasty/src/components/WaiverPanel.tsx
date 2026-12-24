@@ -539,25 +539,25 @@ function SeasonBoard({
           <SeasonCard key={r.rosterId} row={r} teams={teams} />
         ))}
       </div>
-      <div className="hidden overflow-x-auto rounded-xl border border-[var(--dyn-border)] sm:block">
-        <table className="w-full text-left text-sm">
-          <thead className="bg-[var(--dyn-surface)] text-xs uppercase tracking-wider text-[var(--dyn-muted)]">
+      <div className="hidden rounded-xl border border-[var(--dyn-border)] sm:block">
+        <table className="w-full table-fixed text-left text-sm">
+          <thead className="bg-[var(--dyn-surface)] text-[10px] uppercase tracking-wide text-[var(--dyn-muted)]">
             <tr>
-              <th className="px-3 py-2">#</th>
-              <th className="px-3 py-2">Manager</th>
-              <th className="px-3 py-2 text-right">WES</th>
-              <th className="px-3 py-2 text-right">Started</th>
-              <th className="px-3 py-2 text-right">Bench</th>
-              <th className="px-3 py-2 text-right">Pickups</th>
-              <th className="px-3 py-2 text-right">Rostered</th>
-              <th className="px-3 py-2 text-right">Pts/pickup</th>
-              <th className="px-3 py-2 text-right">Hit</th>
-              <th className="px-3 py-2 text-right">Net</th>
-              <th className="px-3 py-2 text-right">Regret</th>
-              <th className="px-3 py-2 text-right">Failed</th>
-              <th className="px-3 py-2 text-right">FAAB left</th>
-              <th className="px-3 py-2 text-right">FAAB spent</th>
-              <th className="px-3 py-2 text-right">Priority</th>
+              <th className="w-[2.25rem] px-1.5 py-2">#</th>
+              <th className="w-[min(12rem,20%)] px-2 py-2">Manager</th>
+              <th className="w-[2.5rem] px-1 py-2 text-right">WES</th>
+              <th className="w-[3.25rem] px-1 py-2 text-right">Started</th>
+              <th className="w-[3rem] px-1 py-2 text-right">Bench</th>
+              <th className="w-[3rem] px-1 py-2 text-right">Pickups</th>
+              <th className="w-[3rem] px-1 py-2 text-right">Rostered</th>
+              <th className="w-[3.5rem] px-1 py-2 text-right">Pts/pick</th>
+              <th className="w-[2.25rem] px-1 py-2 text-right">Hit</th>
+              <th className="w-[3rem] px-1 py-2 text-right">Net</th>
+              <th className="w-[3rem] px-1 py-2 text-right">Regret</th>
+              <th className="w-[2.75rem] px-1 py-2 text-right">Failed</th>
+              <th className="w-[4.25rem] px-1 py-2 text-right">FAAB left</th>
+              <th className="w-[4.25rem] px-1 py-2 text-right">FAAB spent</th>
+              <th className="w-[3.5rem] px-1 py-2 text-right">Priority</th>
             </tr>
           </thead>
           <tbody>
@@ -572,40 +572,40 @@ function SeasonBoard({
                       : ''
                 }`}
               >
-                <td className="px-3 py-2.5 font-semibold text-[var(--dyn-accent)]">
+                <td className="px-1.5 py-2 text-xs font-semibold text-[var(--dyn-accent)]">
                   {r.poolRank ?? '—'}
                 </td>
-                <td className="px-3 py-2.5">
-                  <div className="flex items-center gap-2">
+                <td className="px-2 py-2">
+                  <div className="flex min-w-0 items-center gap-1.5">
                     {teams.get(r.rosterId) && (
                       <TeamAvatar team={teams.get(r.rosterId)!} size="sm" />
                     )}
-                    <div>
-                      <div className="font-medium">
+                    <div className="min-w-0">
+                      <div className="truncate text-sm font-medium">
                         {r.displayName}{' '}
                         {!r.eligible && (
-                          <span className="ml-1 rounded bg-[var(--dyn-border)] px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-[var(--dyn-muted)]">
-                            Small sample
+                          <span className="ml-1 rounded bg-[var(--dyn-border)] px-1 py-0.5 text-[9px] uppercase tracking-wide text-[var(--dyn-muted)]">
+                            Small
                           </span>
                         )}
                       </div>
-                      <div className="text-xs text-[var(--dyn-muted)]">{r.teamName}</div>
+                      <div className="truncate text-[11px] text-[var(--dyn-muted)]">{r.teamName}</div>
                     </div>
                   </div>
                 </td>
-                <td className="px-3 py-2.5 text-right tabular-nums font-semibold">{pts(r.wes)}</td>
-                <td className="px-3 py-2.5 text-right tabular-nums">{pts(r.startedPoints)}</td>
-                <td className="px-3 py-2.5 text-right tabular-nums">{pts(r.benchPoints)}</td>
-                <td className="px-3 py-2.5 text-right tabular-nums">{r.pickupCount}</td>
-                <td className="px-3 py-2.5 text-right tabular-nums">{r.rosteredPickups}</td>
-                <td className="px-3 py-2.5 text-right tabular-nums">{pts(r.pointsPerPickup)}</td>
-                <td className="px-3 py-2.5 text-right tabular-nums">{hitLabel(r)}</td>
-                <td className="px-3 py-2.5 text-right tabular-nums">{pts(r.netWaiverPoints)}</td>
-                <td className="px-3 py-2.5 text-right tabular-nums">{pts(r.dropRegret)}</td>
-                <td className="px-3 py-2.5 text-right tabular-nums">{r.failedClaims}</td>
-                <td className="px-3 py-2.5 text-right tabular-nums">${r.faabRemaining}</td>
-                <td className="px-3 py-2.5 text-right tabular-nums">${r.faabSpent}</td>
-                <td className="px-3 py-2.5 text-right tabular-nums">{r.waiverPriority ?? '—'}</td>
+                <td className="px-1 py-2 text-right text-xs tabular-nums font-semibold">{pts(r.wes)}</td>
+                <td className="px-1 py-2 text-right text-xs tabular-nums">{pts(r.startedPoints)}</td>
+                <td className="px-1 py-2 text-right text-xs tabular-nums">{pts(r.benchPoints)}</td>
+                <td className="px-1 py-2 text-right text-xs tabular-nums">{r.pickupCount}</td>
+                <td className="px-1 py-2 text-right text-xs tabular-nums">{r.rosteredPickups}</td>
+                <td className="px-1 py-2 text-right text-xs tabular-nums">{pts(r.pointsPerPickup)}</td>
+                <td className="px-1 py-2 text-right text-xs tabular-nums">{hitLabel(r)}</td>
+                <td className="px-1 py-2 text-right text-xs tabular-nums">{pts(r.netWaiverPoints)}</td>
+                <td className="px-1 py-2 text-right text-xs tabular-nums">{pts(r.dropRegret)}</td>
+                <td className="px-1 py-2 text-right text-xs tabular-nums">{r.failedClaims}</td>
+                <td className="px-1 py-2 text-right text-xs tabular-nums">${r.faabRemaining}</td>
+                <td className="px-1 py-2 text-right text-xs tabular-nums">${r.faabSpent}</td>
+                <td className="px-1 py-2 text-right text-xs tabular-nums">{r.waiverPriority ?? '—'}</td>
               </tr>
             ))}
           </tbody>

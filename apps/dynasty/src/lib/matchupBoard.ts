@@ -29,7 +29,8 @@ export function groupMatchupPairs(
   }
   const pairs: MatchupPair[] = []
   for (const [matchupId, list] of byId) {
-    if (list.length < 2) continue
+    // Sleeper groups playoff byes with null matchup_id; only real H2H has two rows.
+    if (list.length !== 2) continue
     const sorted = [...list].sort((a, b) => a.roster_id - b.roster_id)
     pairs.push({
       matchupId,

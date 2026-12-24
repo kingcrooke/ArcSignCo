@@ -14,7 +14,7 @@ function AwardCell({
   return (
     <span className="inline-flex max-w-full flex-wrap items-start gap-2">
       {team && <TeamAvatar team={team} size="sm" />}
-      <span className="min-w-0 break-words">
+      <span className="min-w-0 [overflow-wrap:normal] [word-break:normal]">
         {winner.managerName} ({winner.detail})
       </span>
     </span>
@@ -91,16 +91,16 @@ export function WeeklyAwardsPanel({
             {weeks.map((w) => (
               <tr key={w.week} className="border-t border-[var(--dyn-border)]">
                 <td className="px-3 py-2 align-top font-semibold tabular-nums">{w.week}</td>
-                <td className="min-w-0 px-3 py-2 align-top whitespace-normal break-words">
+                <td className="min-w-0 px-3 py-2 align-top whitespace-normal [overflow-wrap:normal] [word-break:normal]">
                   <AwardCell winner={w.highScore} teams={teams} />
                 </td>
-                <td className="min-w-0 px-3 py-2 align-top whitespace-normal break-words">
+                <td className="min-w-0 px-3 py-2 align-top whitespace-normal [overflow-wrap:normal] [word-break:normal]">
                   <AwardCell winner={w.lowScore} teams={teams} />
                 </td>
-                <td className="min-w-0 px-3 py-2 align-top whitespace-normal break-words">
+                <td className="min-w-0 px-3 py-2 align-top whitespace-normal [overflow-wrap:normal] [word-break:normal]">
                   <AwardCell winner={w.closestWin} teams={teams} />
                 </td>
-                <td className="min-w-0 px-3 py-2 align-top whitespace-normal break-words">
+                <td className="min-w-0 px-3 py-2 align-top whitespace-normal [overflow-wrap:normal] [word-break:normal]">
                   <AwardCell winner={w.mostBench} teams={teams} />
                 </td>
               </tr>
