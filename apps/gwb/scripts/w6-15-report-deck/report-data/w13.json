@@ -1,0 +1,377 @@
+{
+  "week": 13,
+  "ordered": [
+    {
+      "id": "w13-slide-01",
+      "layout": "cover",
+      "title": "THE STREAK DIES",
+      "titleGold": "AT ELEVEN WINS",
+      "body": [
+        "Week 13 is OFFICIALLY over.",
+        "Sleeper scores reviewed. Monday night reviewed.",
+        "Manny posted 174.98 — top score of the week.",
+        "",
+        "THE STREAK DIES AT ELEVEN WINS"
+      ],
+      "hero": "results-w13-m5",
+      "heroManager": "Manny"
+    },
+    {
+      "id": "w13-slide-02",
+      "layout": "matchup",
+      "kicker": "MATCHUP 1",
+      "title": "CROOKE 91.45",
+      "titleGold": "DEF. HADY 87.25",
+      "body": [
+        "Margin: 4.20 points.",
+        "Ja'Marr Chase #1 — 31.20.",
+        "Crooke over Hady."
+      ],
+      "hero": "results-w13-m1",
+      "heroManager": "Crooke"
+    },
+    {
+      "id": "w13-slide-03",
+      "layout": "matchup",
+      "kicker": "MATCHUP 2",
+      "title": "NARKING 172.74",
+      "titleGold": "DEF. MAURICIO 166.19",
+      "body": [
+        "Margin: 6.55 points.",
+        "Brock Purdy #13 — 44.64.",
+        "Narking over Mauricio."
+      ],
+      "hero": "results-w13-m2",
+      "heroManager": "Narking"
+    },
+    {
+      "id": "w13-slide-04",
+      "layout": "matchup",
+      "kicker": "MATCHUP 3",
+      "title": "DANNY 102.98",
+      "titleGold": "DEF. KAYSER 72.24",
+      "body": [
+        "Margin: 30.74 points.",
+        "Christian Watson #9 — 25.30.",
+        "Danny over Kayser."
+      ],
+      "hero": "results-w13-m3",
+      "heroManager": "Danny"
+    },
+    {
+      "id": "w13-slide-05",
+      "layout": "matchup",
+      "kicker": "MATCHUP 4",
+      "title": "MATT 144.34",
+      "titleGold": "DEF. STEVEN 54.00",
+      "body": [
+        "Margin: 90.34 points.",
+        "Josh Allen #17 — 34.54.",
+        "Matt over Steven."
+      ],
+      "hero": "results-w13-m4",
+      "heroManager": "Matt"
+    },
+    {
+      "id": "w13-slide-06",
+      "layout": "matchup",
+      "kicker": "WEEK 13 HIGH SCORE",
+      "title": "MANNY 174.98",
+      "titleGold": "DEF. JAMIL 116.98",
+      "body": [
+        "Margin: 58.00 points.",
+        "Caleb Williams #18 — 38.48.",
+        "Manny over Jamil."
+      ],
+      "hero": "results-w13-m5",
+      "heroManager": "Manny"
+    },
+    {
+      "id": "w13-slide-07",
+      "layout": "matchup",
+      "kicker": "MATCHUP 6",
+      "title": "ERIC 157.75",
+      "titleGold": "DEF. FRANKIE 129.40",
+      "body": [
+        "Margin: 28.35 points.",
+        "Jordan Love #10 — 42.05.",
+        "Eric over Frankie."
+      ],
+      "hero": "results-w13-m6",
+      "heroManager": "Eric"
+    },
+    {
+      "id": "w13-slide-08",
+      "layout": "stat",
+      "kicker": "BENCH WATCH",
+      "title": "LEFT ON THE",
+      "titleGold": "PINE",
+      "statBoxes": [
+        {
+          "label": "TOP BENCH",
+          "value": "Cam Ward #1",
+          "sub": "39.80 (Mauricio)"
+        },
+        {
+          "label": "RUNNER UP",
+          "value": "Kirk Cousins #8",
+          "sub": "38.99 (Manny)"
+        }
+      ],
+      "body": [
+        "#3 Bo Nix #10 — 34.39 (Steven)"
+      ],
+      "footnote": "BENCH POINTS FROM SLEEPER WEEK 13"
+    },
+    {
+      "id": "w13-slide-09",
+      "layout": "stat",
+      "kicker": "FRANKIE ZONE",
+      "title": "STILL",
+      "titleGold": "OPEN",
+      "body": [
+        "Frankie scored 129.40 this week.",
+        "The zone signage remains operational."
+      ],
+      "hero": "results-w13-m6",
+      "heroSide": "winner",
+      "heroManager": "Frankie"
+    },
+    {
+      "id": "w13-slide-10",
+      "layout": "stat",
+      "kicker": "TOP SCORERS",
+      "title": "WEEK 13",
+      "titleGold": "LEADERS",
+      "statBoxes": [
+        {
+          "label": "#1",
+          "value": "Justin Jefferson #18",
+          "sub": "48.90 (Mauricio)"
+        },
+        {
+          "label": "#2",
+          "value": "Brock Purdy #13",
+          "sub": "44.64 (Narking)"
+        }
+      ],
+      "body": [
+        "#3 Jordan Love #10 — 42.05 (Eric)",
+        "#4 Caleb Williams #18 — 38.48 (Manny)"
+      ],
+      "footnote": "STARTERS ONLY · SLEEPER WEEK 13"
+    },
+    {
+      "id": "w13-slide-11",
+      "layout": "table",
+      "title": "FINAL WEEK 13",
+      "titleGold": "SCORING",
+      "table": [
+        {
+          "rank": 1,
+          "name": "Manny",
+          "pts": "174.98"
+        },
+        {
+          "rank": 2,
+          "name": "Narking",
+          "pts": "172.74"
+        },
+        {
+          "rank": 3,
+          "name": "Mauricio",
+          "pts": "166.19"
+        },
+        {
+          "rank": 4,
+          "name": "Eric",
+          "pts": "157.75"
+        },
+        {
+          "rank": 5,
+          "name": "Matt",
+          "pts": "144.34"
+        },
+        {
+          "rank": 6,
+          "name": "Frankie",
+          "pts": "129.40"
+        },
+        {
+          "rank": 7,
+          "name": "Jamil",
+          "pts": "116.98"
+        },
+        {
+          "rank": 8,
+          "name": "Danny",
+          "pts": "102.98"
+        },
+        {
+          "rank": 9,
+          "name": "Crooke",
+          "pts": "91.45"
+        },
+        {
+          "rank": 10,
+          "name": "Hady",
+          "pts": "87.25"
+        },
+        {
+          "rank": 11,
+          "name": "Kayser",
+          "pts": "72.24"
+        },
+        {
+          "rank": 12,
+          "name": "Steven",
+          "pts": "54.00"
+        }
+      ],
+      "footnote": "High: Manny 174.98 · Low: Steven 54.00"
+    },
+    {
+      "id": "w13-slide-12",
+      "layout": "stat",
+      "kicker": "STAT OF THE WEEK",
+      "title": "CLOSEST: 4.20",
+      "titleGold": "BLOWOUT: 90.34",
+      "body": [
+        "Crooke over Hady",
+        "Matt over Steven",
+        "Low score: Steven 54.00."
+      ],
+      "footnote": "ALL MARGINS FROM SLEEPER FINALS"
+    },
+    {
+      "id": "w13-slide-13",
+      "layout": "table",
+      "title": "STANDINGS AFTER",
+      "titleGold": "WEEK 13",
+      "table": [
+        {
+          "rank": 1,
+          "name": "Hady",
+          "pf": "11-2 · 1934.10 PF"
+        },
+        {
+          "rank": 2,
+          "name": "Steven",
+          "pf": "9-4 · 1896.02 PF"
+        },
+        {
+          "rank": 3,
+          "name": "Matt",
+          "pf": "8-5 · 1969.77 PF"
+        },
+        {
+          "rank": 4,
+          "name": "Mauricio",
+          "pf": "8-5 · 1857.03 PF"
+        },
+        {
+          "rank": 5,
+          "name": "Manny",
+          "pf": "7-6 · 1871.60 PF"
+        },
+        {
+          "rank": 6,
+          "name": "Crooke",
+          "pf": "7-6 · 1808.46 PF"
+        },
+        {
+          "rank": 7,
+          "name": "Eric",
+          "pf": "7-6 · 1794.34 PF"
+        },
+        {
+          "rank": 8,
+          "name": "Narking",
+          "pf": "5-8 · 1730.04 PF"
+        },
+        {
+          "rank": 9,
+          "name": "Danny",
+          "pf": "5-8 · 1729.95 PF"
+        },
+        {
+          "rank": 10,
+          "name": "Jamil",
+          "pf": "4-9 · 1840.70 PF"
+        },
+        {
+          "rank": 11,
+          "name": "Kayser",
+          "pf": "4-9 · 1514.35 PF"
+        },
+        {
+          "rank": 12,
+          "name": "Frankie",
+          "pf": "3-10 · 1608.02 PF"
+        }
+      ],
+      "footnote": "Sorted wins, then points for · Week 13"
+    },
+    {
+      "id": "w13-slide-14",
+      "layout": "stat",
+      "kicker": "BIGGEST BLOWOUT",
+      "title": "MATT 144.34",
+      "titleGold": "STEVEN 54.00",
+      "statBoxes": [
+        {
+          "label": "ALLEN",
+          "value": "34.54",
+          "sub": "Matt starter"
+        },
+        {
+          "label": "ROBINSON",
+          "value": "15.20",
+          "sub": "Steven starter"
+        }
+      ],
+      "body": [
+        "Margin: 90.34 points."
+      ],
+      "footnote": "SLEEPER WEEK 13 MATCHUP 4"
+    },
+    {
+      "id": "w13-slide-15",
+      "layout": "stat",
+      "kicker": "WEEK 13 AWARDS",
+      "title": "HIGH / LOW",
+      "titleGold": "MARKS",
+      "statBoxes": [
+        {
+          "label": "HIGH",
+          "value": "174.98",
+          "sub": "Manny"
+        },
+        {
+          "label": "LOW",
+          "value": "54.00",
+          "sub": "Steven"
+        }
+      ],
+      "body": [
+        "Closest: Crooke by 4.20.",
+        "Runner-up score: Narking 172.74."
+      ]
+    },
+    {
+      "id": "w13-slide-16",
+      "layout": "cover",
+      "title": "WEEK 14",
+      "titleGold": "WE RUN IT BACK",
+      "body": [
+        "Narking (5-8) vs Crooke (7-6)",
+        "Danny (5-8) vs Hady (11-2)",
+        "Mauricio (8-5) vs Steven (9-4)",
+        "Kayser (4-9) vs Manny (7-6)",
+        "Eric (7-6) vs Matt (8-5)",
+        "Jamil (4-9) vs Frankie (3-10)"
+      ],
+      "footnote": "ENTERING RECORDS FROM SLEEPER"
+    }
+  ]
+}

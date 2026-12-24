@@ -1,0 +1,377 @@
+{
+  "week": 6,
+  "ordered": [
+    {
+      "id": "w6-slide-01",
+      "layout": "cover",
+      "title": "NO MORE UNDEFEATEDS",
+      "titleGold": "AFTER WEEK 6",
+      "body": [
+        "Week 6 is OFFICIALLY over.",
+        "Sleeper scores reviewed. Monday night reviewed.",
+        "Hady posted 144.85 — top score of the week.",
+        "",
+        "NO MORE UNDEFEATEDS AFTER WEEK 6"
+      ],
+      "hero": "results-w6-m5",
+      "heroManager": "Hady"
+    },
+    {
+      "id": "w6-slide-02",
+      "layout": "matchup",
+      "kicker": "MATCHUP 1",
+      "title": "CROOKE 128.80",
+      "titleGold": "DEF. MANNY 124.52",
+      "body": [
+        "Margin: 4.28 points.",
+        "C.J. Stroud #7 — 39.40.",
+        "Crooke over Manny."
+      ],
+      "hero": "results-w6-m1",
+      "heroManager": "Crooke"
+    },
+    {
+      "id": "w6-slide-03",
+      "layout": "matchup",
+      "kicker": "MATCHUP 2",
+      "title": "STEVEN 119.93",
+      "titleGold": "DEF. ERIC 99.59",
+      "body": [
+        "Margin: 20.34 points.",
+        "D'Andre Swift #4 — 23.00.",
+        "Steven over Eric."
+      ],
+      "hero": "results-w6-m2",
+      "heroManager": "Steven"
+    },
+    {
+      "id": "w6-slide-04",
+      "layout": "matchup",
+      "kicker": "MATCHUP 3",
+      "title": "DANNY 131.40",
+      "titleGold": "DEF. FRANKIE 111.23",
+      "body": [
+        "Margin: 20.17 points.",
+        "Trevor Lawrence #16 — 45.60.",
+        "Danny over Frankie."
+      ],
+      "hero": "results-w6-m3",
+      "heroManager": "Danny"
+    },
+    {
+      "id": "w6-slide-05",
+      "layout": "matchup",
+      "kicker": "MATCHUP 4",
+      "title": "NARKING 137.59",
+      "titleGold": "DEF. JAMIL 134.98",
+      "body": [
+        "Margin: 2.61 points.",
+        "Brock Purdy #13 — 24.49.",
+        "Narking over Jamil."
+      ],
+      "hero": "results-w6-m4",
+      "heroManager": "Narking"
+    },
+    {
+      "id": "w6-slide-06",
+      "layout": "matchup",
+      "kicker": "WEEK 6 HIGH SCORE",
+      "title": "HADY 144.85",
+      "titleGold": "DEF. MATT 125.69",
+      "body": [
+        "Margin: 19.16 points.",
+        "Drake Maye #10 — 39.15.",
+        "Hady over Matt."
+      ],
+      "hero": "results-w6-m5",
+      "heroManager": "Hady"
+    },
+    {
+      "id": "w6-slide-07",
+      "layout": "matchup",
+      "kicker": "MATCHUP 6",
+      "title": "MAURICIO 143.21",
+      "titleGold": "DEF. KAYSER 93.27",
+      "body": [
+        "Margin: 49.94 points.",
+        "Christian McCaffrey #23 — 30.70.",
+        "Mauricio over Kayser."
+      ],
+      "hero": "results-w6-m6",
+      "heroManager": "Mauricio"
+    },
+    {
+      "id": "w6-slide-08",
+      "layout": "stat",
+      "kicker": "BENCH WATCH",
+      "title": "LEFT ON THE",
+      "titleGold": "PINE",
+      "statBoxes": [
+        {
+          "label": "TOP BENCH",
+          "value": "Tyler Shough #6",
+          "sub": "36.85 (Danny)"
+        },
+        {
+          "label": "RUNNER UP",
+          "value": "Kirk Cousins #8",
+          "sub": "35.97 (Manny)"
+        }
+      ],
+      "body": [
+        "#3 Jayden Daniels #5 — 31.10 (Steven)"
+      ],
+      "footnote": "BENCH POINTS FROM SLEEPER WEEK 6"
+    },
+    {
+      "id": "w6-slide-09",
+      "layout": "stat",
+      "kicker": "FRANKIE ZONE",
+      "title": "STILL",
+      "titleGold": "OPEN",
+      "body": [
+        "Frankie scored 111.23 this week.",
+        "The zone signage remains operational."
+      ],
+      "hero": "results-w6-m3",
+      "heroSide": "winner",
+      "heroManager": "Frankie"
+    },
+    {
+      "id": "w6-slide-10",
+      "layout": "stat",
+      "kicker": "TOP SCORERS",
+      "title": "WEEK 6",
+      "titleGold": "LEADERS",
+      "statBoxes": [
+        {
+          "label": "#1",
+          "value": "Trevor Lawrence #16",
+          "sub": "45.60 (Danny)"
+        },
+        {
+          "label": "#2",
+          "value": "C.J. Stroud #7",
+          "sub": "39.40 (Crooke)"
+        }
+      ],
+      "body": [
+        "#3 Drake Maye #10 — 39.15 (Hady)",
+        "#4 Christian McCaffrey #23 — 30.70 (Mauricio)"
+      ],
+      "footnote": "STARTERS ONLY · SLEEPER WEEK 6"
+    },
+    {
+      "id": "w6-slide-11",
+      "layout": "table",
+      "title": "FINAL WEEK 6",
+      "titleGold": "SCORING",
+      "table": [
+        {
+          "rank": 1,
+          "name": "Hady",
+          "pts": "144.85"
+        },
+        {
+          "rank": 2,
+          "name": "Mauricio",
+          "pts": "143.21"
+        },
+        {
+          "rank": 3,
+          "name": "Narking",
+          "pts": "137.59"
+        },
+        {
+          "rank": 4,
+          "name": "Jamil",
+          "pts": "134.98"
+        },
+        {
+          "rank": 5,
+          "name": "Danny",
+          "pts": "131.40"
+        },
+        {
+          "rank": 6,
+          "name": "Crooke",
+          "pts": "128.80"
+        },
+        {
+          "rank": 7,
+          "name": "Matt",
+          "pts": "125.69"
+        },
+        {
+          "rank": 8,
+          "name": "Manny",
+          "pts": "124.52"
+        },
+        {
+          "rank": 9,
+          "name": "Steven",
+          "pts": "119.93"
+        },
+        {
+          "rank": 10,
+          "name": "Frankie",
+          "pts": "111.23"
+        },
+        {
+          "rank": 11,
+          "name": "Eric",
+          "pts": "99.59"
+        },
+        {
+          "rank": 12,
+          "name": "Kayser",
+          "pts": "93.27"
+        }
+      ],
+      "footnote": "High: Hady 144.85 · Low: Kayser 93.27"
+    },
+    {
+      "id": "w6-slide-12",
+      "layout": "stat",
+      "kicker": "STAT OF THE WEEK",
+      "title": "CLOSEST: 2.61",
+      "titleGold": "BLOWOUT: 49.94",
+      "body": [
+        "Narking over Jamil",
+        "Mauricio over Kayser",
+        "Low score: Kayser 93.27."
+      ],
+      "footnote": "ALL MARGINS FROM SLEEPER FINALS"
+    },
+    {
+      "id": "w6-slide-13",
+      "layout": "table",
+      "title": "STANDINGS AFTER",
+      "titleGold": "WEEK 6",
+      "table": [
+        {
+          "rank": 1,
+          "name": "Steven",
+          "pf": "5-1 · 954.77 PF"
+        },
+        {
+          "rank": 2,
+          "name": "Hady",
+          "pf": "5-1 · 901.27 PF"
+        },
+        {
+          "rank": 3,
+          "name": "Mauricio",
+          "pf": "4-2 · 849.37 PF"
+        },
+        {
+          "rank": 4,
+          "name": "Jamil",
+          "pf": "3-3 · 865.49 PF"
+        },
+        {
+          "rank": 5,
+          "name": "Danny",
+          "pf": "3-3 · 848.62 PF"
+        },
+        {
+          "rank": 6,
+          "name": "Kayser",
+          "pf": "3-3 · 833.50 PF"
+        },
+        {
+          "rank": 7,
+          "name": "Crooke",
+          "pf": "3-3 · 825.18 PF"
+        },
+        {
+          "rank": 8,
+          "name": "Eric",
+          "pf": "3-3 · 771.12 PF"
+        },
+        {
+          "rank": 9,
+          "name": "Matt",
+          "pf": "2-4 · 880.28 PF"
+        },
+        {
+          "rank": 10,
+          "name": "Manny",
+          "pf": "2-4 · 828.47 PF"
+        },
+        {
+          "rank": 11,
+          "name": "Narking",
+          "pf": "2-4 · 801.46 PF"
+        },
+        {
+          "rank": 12,
+          "name": "Frankie",
+          "pf": "1-5 · 693.50 PF"
+        }
+      ],
+      "footnote": "Sorted wins, then points for · Week 6"
+    },
+    {
+      "id": "w6-slide-14",
+      "layout": "stat",
+      "kicker": "BIGGEST BLOWOUT",
+      "title": "MAURICIO 143.21",
+      "titleGold": "KAYSER 93.27",
+      "statBoxes": [
+        {
+          "label": "MCCAFFREY",
+          "value": "30.70",
+          "sub": "Mauricio starter"
+        },
+        {
+          "label": "STAFFORD",
+          "value": "23.87",
+          "sub": "Kayser starter"
+        }
+      ],
+      "body": [
+        "Margin: 49.94 points."
+      ],
+      "footnote": "SLEEPER WEEK 6 MATCHUP 6"
+    },
+    {
+      "id": "w6-slide-15",
+      "layout": "stat",
+      "kicker": "WEEK 6 AWARDS",
+      "title": "HIGH / LOW",
+      "titleGold": "MARKS",
+      "statBoxes": [
+        {
+          "label": "HIGH",
+          "value": "144.85",
+          "sub": "Hady"
+        },
+        {
+          "label": "LOW",
+          "value": "93.27",
+          "sub": "Kayser"
+        }
+      ],
+      "body": [
+        "Closest: Narking by 2.61.",
+        "Runner-up score: Mauricio 143.21."
+      ]
+    },
+    {
+      "id": "w6-slide-16",
+      "layout": "cover",
+      "title": "WEEK 7",
+      "titleGold": "WE RUN IT BACK",
+      "body": [
+        "Eric (3-3) vs Crooke (3-3)",
+        "Manny (2-4) vs Frankie (1-5)",
+        "Steven (5-1) vs Jamil (3-3)",
+        "Danny (3-3) vs Matt (2-4)",
+        "Narking (2-4) vs Kayser (3-3)",
+        "Mauricio (4-2) vs Hady (5-1)"
+      ],
+      "footnote": "ENTERING RECORDS FROM SLEEPER"
+    }
+  ]
+}

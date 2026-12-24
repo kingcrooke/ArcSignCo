@@ -1,0 +1,377 @@
+{
+  "week": 7,
+  "ordered": [
+    {
+      "id": "w7-slide-01",
+      "layout": "cover",
+      "title": "STEVEN HITS 187",
+      "titleGold": "WEEK 7 FINAL",
+      "body": [
+        "Week 7 is OFFICIALLY over.",
+        "Sleeper scores reviewed. Monday night reviewed.",
+        "Steven posted 187.82 — top score of the week.",
+        "",
+        "STEVEN HITS 187 WEEK 7 FINAL"
+      ],
+      "hero": "results-w7-m3",
+      "heroManager": "Steven"
+    },
+    {
+      "id": "w7-slide-02",
+      "layout": "matchup",
+      "kicker": "MATCHUP 1",
+      "title": "CROOKE 136.45",
+      "titleGold": "DEF. ERIC 110.86",
+      "body": [
+        "Margin: 25.59 points.",
+        "C.J. Stroud #7 — 23.65.",
+        "Crooke over Eric."
+      ],
+      "hero": "results-w7-m1",
+      "heroManager": "Crooke"
+    },
+    {
+      "id": "w7-slide-03",
+      "layout": "matchup",
+      "kicker": "MATCHUP 2",
+      "title": "FRANKIE 161.66",
+      "titleGold": "DEF. MANNY 124.44",
+      "body": [
+        "Margin: 37.22 points.",
+        "Joe Burrow #9 — 43.76.",
+        "Frankie over Manny."
+      ],
+      "hero": "results-w7-m2",
+      "heroManager": "Frankie"
+    },
+    {
+      "id": "w7-slide-04",
+      "layout": "matchup",
+      "kicker": "WEEK 7 HIGH SCORE",
+      "title": "STEVEN 187.82",
+      "titleGold": "DEF. JAMIL 163.40",
+      "body": [
+        "Margin: 24.42 points.",
+        "Tony Pollard #20 — 38.50.",
+        "Steven over Jamil."
+      ],
+      "hero": "results-w7-m3",
+      "heroManager": "Steven"
+    },
+    {
+      "id": "w7-slide-05",
+      "layout": "matchup",
+      "kicker": "MATCHUP 4",
+      "title": "MATT 139.98",
+      "titleGold": "DEF. DANNY 135.83",
+      "body": [
+        "Margin: 4.15 points.",
+        "Rhamondre Stevenson #38 — 25.50.",
+        "Matt over Danny."
+      ],
+      "hero": "results-w7-m4",
+      "heroManager": "Matt"
+    },
+    {
+      "id": "w7-slide-06",
+      "layout": "matchup",
+      "kicker": "MATCHUP 5",
+      "title": "NARKING 129.70",
+      "titleGold": "DEF. KAYSER 87.97",
+      "body": [
+        "Margin: 41.73 points.",
+        "Jameson Williams #1 — 26.10.",
+        "Narking over Kayser."
+      ],
+      "hero": "results-w7-m5",
+      "heroManager": "Narking"
+    },
+    {
+      "id": "w7-slide-07",
+      "layout": "matchup",
+      "kicker": "MATCHUP 6",
+      "title": "HADY 141.51",
+      "titleGold": "DEF. MAURICIO 118.30",
+      "body": [
+        "Margin: 23.21 points.",
+        "Drake Maye #10 — 43.11.",
+        "Hady over Mauricio."
+      ],
+      "hero": "results-w7-m6",
+      "heroManager": "Hady"
+    },
+    {
+      "id": "w7-slide-08",
+      "layout": "stat",
+      "kicker": "BENCH WATCH",
+      "title": "LEFT ON THE",
+      "titleGold": "PINE",
+      "statBoxes": [
+        {
+          "label": "TOP BENCH",
+          "value": "Bo Nix #10",
+          "sub": "39.17 (Narking)"
+        },
+        {
+          "label": "RUNNER UP",
+          "value": "Dak Prescott #4",
+          "sub": "35.00 (Eric)"
+        }
+      ],
+      "body": [
+        "#3 Kirk Cousins #8 — 30.37 (Manny)"
+      ],
+      "footnote": "BENCH POINTS FROM SLEEPER WEEK 7"
+    },
+    {
+      "id": "w7-slide-09",
+      "layout": "stat",
+      "kicker": "FRANKIE ZONE",
+      "title": "STILL",
+      "titleGold": "OPEN",
+      "body": [
+        "Frankie scored 161.66 this week.",
+        "The zone signage remains operational."
+      ],
+      "hero": "results-w7-m2",
+      "heroSide": "winner",
+      "heroManager": "Frankie"
+    },
+    {
+      "id": "w7-slide-10",
+      "layout": "stat",
+      "kicker": "TOP SCORERS",
+      "title": "WEEK 7",
+      "titleGold": "LEADERS",
+      "statBoxes": [
+        {
+          "label": "#1",
+          "value": "Joe Burrow #9",
+          "sub": "43.76 (Frankie)"
+        },
+        {
+          "label": "#2",
+          "value": "Drake Maye #10",
+          "sub": "43.11 (Hady)"
+        }
+      ],
+      "body": [
+        "#3 Tony Pollard #20 — 38.50 (Steven)",
+        "#4 Caleb Williams #18 — 33.44 (Manny)"
+      ],
+      "footnote": "STARTERS ONLY · SLEEPER WEEK 7"
+    },
+    {
+      "id": "w7-slide-11",
+      "layout": "table",
+      "title": "FINAL WEEK 7",
+      "titleGold": "SCORING",
+      "table": [
+        {
+          "rank": 1,
+          "name": "Steven",
+          "pts": "187.82"
+        },
+        {
+          "rank": 2,
+          "name": "Jamil",
+          "pts": "163.40"
+        },
+        {
+          "rank": 3,
+          "name": "Frankie",
+          "pts": "161.66"
+        },
+        {
+          "rank": 4,
+          "name": "Hady",
+          "pts": "141.51"
+        },
+        {
+          "rank": 5,
+          "name": "Matt",
+          "pts": "139.98"
+        },
+        {
+          "rank": 6,
+          "name": "Crooke",
+          "pts": "136.45"
+        },
+        {
+          "rank": 7,
+          "name": "Danny",
+          "pts": "135.83"
+        },
+        {
+          "rank": 8,
+          "name": "Narking",
+          "pts": "129.70"
+        },
+        {
+          "rank": 9,
+          "name": "Manny",
+          "pts": "124.44"
+        },
+        {
+          "rank": 10,
+          "name": "Mauricio",
+          "pts": "118.30"
+        },
+        {
+          "rank": 11,
+          "name": "Eric",
+          "pts": "110.86"
+        },
+        {
+          "rank": 12,
+          "name": "Kayser",
+          "pts": "87.97"
+        }
+      ],
+      "footnote": "High: Steven 187.82 · Low: Kayser 87.97"
+    },
+    {
+      "id": "w7-slide-12",
+      "layout": "stat",
+      "kicker": "STAT OF THE WEEK",
+      "title": "CLOSEST: 4.15",
+      "titleGold": "BLOWOUT: 41.73",
+      "body": [
+        "Matt over Danny",
+        "Narking over Kayser",
+        "Low score: Kayser 87.97."
+      ],
+      "footnote": "ALL MARGINS FROM SLEEPER FINALS"
+    },
+    {
+      "id": "w7-slide-13",
+      "layout": "table",
+      "title": "STANDINGS AFTER",
+      "titleGold": "WEEK 7",
+      "table": [
+        {
+          "rank": 1,
+          "name": "Steven",
+          "pf": "6-1 · 1142.59 PF"
+        },
+        {
+          "rank": 2,
+          "name": "Hady",
+          "pf": "6-1 · 1042.78 PF"
+        },
+        {
+          "rank": 3,
+          "name": "Mauricio",
+          "pf": "4-3 · 967.67 PF"
+        },
+        {
+          "rank": 4,
+          "name": "Crooke",
+          "pf": "4-3 · 961.63 PF"
+        },
+        {
+          "rank": 5,
+          "name": "Jamil",
+          "pf": "3-4 · 1028.89 PF"
+        },
+        {
+          "rank": 6,
+          "name": "Matt",
+          "pf": "3-4 · 1020.26 PF"
+        },
+        {
+          "rank": 7,
+          "name": "Danny",
+          "pf": "3-4 · 984.45 PF"
+        },
+        {
+          "rank": 8,
+          "name": "Narking",
+          "pf": "3-4 · 931.16 PF"
+        },
+        {
+          "rank": 9,
+          "name": "Kayser",
+          "pf": "3-4 · 921.47 PF"
+        },
+        {
+          "rank": 10,
+          "name": "Eric",
+          "pf": "3-4 · 881.98 PF"
+        },
+        {
+          "rank": 11,
+          "name": "Manny",
+          "pf": "2-5 · 952.91 PF"
+        },
+        {
+          "rank": 12,
+          "name": "Frankie",
+          "pf": "2-5 · 855.16 PF"
+        }
+      ],
+      "footnote": "Sorted wins, then points for · Week 7"
+    },
+    {
+      "id": "w7-slide-14",
+      "layout": "stat",
+      "kicker": "BIGGEST BLOWOUT",
+      "title": "NARKING 129.70",
+      "titleGold": "KAYSER 87.97",
+      "statBoxes": [
+        {
+          "label": "WILLIAMS",
+          "value": "26.10",
+          "sub": "Narking starter"
+        },
+        {
+          "label": "STAFFORD",
+          "value": "27.77",
+          "sub": "Kayser starter"
+        }
+      ],
+      "body": [
+        "Margin: 41.73 points."
+      ],
+      "footnote": "SLEEPER WEEK 7 MATCHUP 5"
+    },
+    {
+      "id": "w7-slide-15",
+      "layout": "stat",
+      "kicker": "WEEK 7 AWARDS",
+      "title": "HIGH / LOW",
+      "titleGold": "MARKS",
+      "statBoxes": [
+        {
+          "label": "HIGH",
+          "value": "187.82",
+          "sub": "Steven"
+        },
+        {
+          "label": "LOW",
+          "value": "87.97",
+          "sub": "Kayser"
+        }
+      ],
+      "body": [
+        "Closest: Matt by 4.15.",
+        "Runner-up score: Jamil 163.40."
+      ]
+    },
+    {
+      "id": "w7-slide-16",
+      "layout": "cover",
+      "title": "WEEK 8",
+      "titleGold": "WE RUN IT BACK",
+      "body": [
+        "Crooke (4-3) vs Frankie (2-5)",
+        "Eric (3-4) vs Jamil (3-4)",
+        "Manny (2-5) vs Matt (3-4)",
+        "Kayser (3-4) vs Steven (6-1)",
+        "Danny (3-4) vs Mauricio (4-3)",
+        "Narking (3-4) vs Hady (6-1)"
+      ],
+      "footnote": "ENTERING RECORDS FROM SLEEPER"
+    }
+  ]
+}

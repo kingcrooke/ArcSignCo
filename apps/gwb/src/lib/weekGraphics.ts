@@ -38,7 +38,9 @@ export function getWeekGraphicsSections(week: number): WeekGraphicsSection[] {
     11: publish(WEEK_11_MATCHUPS),
     12: publish(WEEK_12_MATCHUPS),
     13: publish(WEEK_13_MATCHUPS),
+    14: publish(WEEK_14_MATCHUPS),
     15: publish(WEEK_15_MATCHUPS),
+    16: publish(WEEK_16_MATCHUPS),
   }
   const resultsByWeek: Record<number, PublishedSlide[]> = {
     1: publish(RESULTS_W1),
@@ -68,6 +70,16 @@ export function getWeekGraphicsSections(week: number): WeekGraphicsSection[] {
     3: publish(WEEK_3_REPORT),
     4: publish(WEEK_4_REPORT),
     5: publish(WEEK_5_REPORT),
+    6: publish(WEEK_6_REPORT),
+    7: publish(WEEK_7_REPORT),
+    8: publish(WEEK_8_REPORT),
+    9: publish(WEEK_9_REPORT),
+    10: publish(WEEK_10_REPORT),
+    11: publish(WEEK_11_REPORT),
+    12: publish(WEEK_12_REPORT),
+    13: publish(WEEK_13_REPORT),
+    14: publish(WEEK_14_REPORT),
+    15: publish(WEEK_15_REPORT),
   }
   const report = reportByWeek[week]
   if (report?.length) {
@@ -296,6 +308,26 @@ const WEEK_13_MATCHUPS: PublishedSlide[] = [
   vs('vs-w13-m6', 'Eric vs Frankie'),
 ]
 
+
+
+const WEEK_14_MATCHUPS: PublishedSlide[] = [
+  vs('vs-w14-m1', 'Narking vs Crooke'),
+  vs('vs-w14-m2', 'Danny vs Hady'),
+  vs('vs-w14-m3', 'Mauricio vs Steven'),
+  vs('vs-w14-m4', 'Kayser vs Manny'),
+  vs('vs-w14-m5', 'Eric vs Matt'),
+  vs('vs-w14-m6', 'Jamil vs Frankie'),
+]
+
+const WEEK_16_MATCHUPS: PublishedSlide[] = [
+  vs('vs-w16-m1', 'Hady vs Manny'),
+  vs('vs-w16-m2', 'Steven vs Matt'),
+  vs('vs-w16-m3', 'Mauricio vs Eric'),
+  vs('vs-w16-m4', 'Danny vs Kayser'),
+  vs('vs-w16-m5', 'Crooke vs Frankie'),
+  vs('vs-w16-m6', 'Narking vs Jamil'),
+]
+
 const WEEK_15_MATCHUPS: PublishedSlide[] = [
   vs('vs-w15-m1', 'Manny vs Mauricio'),
   vs('vs-w15-m2', 'Matt vs Eric'),
@@ -421,6 +453,197 @@ const RESULTS_W9: PublishedSlide[] = [
   result('results-w9-m5', 'Hady beats Steven 132.83-114.13'),
   result('results-w9-m6', 'Danny beats Narking 156.01-118.34'),
 ]
+
+const WEEK_6_REPORT: PublishedSlide[] = [
+  w4('w6-slide-01', "NO MORE UNDEFEATEDS AFTER WEEK 6"),
+  w4('w6-slide-02', "CROOKE 128.80"),
+  w4('w6-slide-03', "STEVEN 119.93"),
+  w4('w6-slide-04', "DANNY 131.40"),
+  w4('w6-slide-05', "NARKING 137.59"),
+  w4('w6-slide-06', "HADY 144.85"),
+  w4('w6-slide-07', "MAURICIO 143.21"),
+  w4('w6-slide-08', "LEFT ON THE PINE"),
+  w4('w6-slide-09', "STILL OPEN"),
+  w4('w6-slide-10', "WEEK 6 LEADERS"),
+  w4('w6-slide-11', "FINAL WEEK 6 SCORING"),
+  w4('w6-slide-12', "CLOSEST: 2.61 BLOWOUT: 49.94"),
+  w4('w6-slide-13', "STANDINGS AFTER WEEK 6"),
+  w4('w6-slide-14', "MAURICIO 143.21 KAYSER 93.27"),
+  w4('w6-slide-15', "HIGH / LOW MARKS"),
+  w4('w6-slide-16', "WEEK 7 WE RUN IT BACK"),
+]
+
+const WEEK_7_REPORT: PublishedSlide[] = [
+  w4('w7-slide-01', "STEVEN HITS 187 WEEK 7 FINAL"),
+  w4('w7-slide-02', "CROOKE 136.45"),
+  w4('w7-slide-03', "FRANKIE 161.66"),
+  w4('w7-slide-04', "STEVEN 187.82"),
+  w4('w7-slide-05', "MATT 139.98"),
+  w4('w7-slide-06', "NARKING 129.70"),
+  w4('w7-slide-07', "HADY 141.51"),
+  w4('w7-slide-08', "LEFT ON THE PINE"),
+  w4('w7-slide-09', "STILL OPEN"),
+  w4('w7-slide-10', "WEEK 7 LEADERS"),
+  w4('w7-slide-11', "FINAL WEEK 7 SCORING"),
+  w4('w7-slide-12', "CLOSEST: 4.15 BLOWOUT: 41.73"),
+  w4('w7-slide-13', "STANDINGS AFTER WEEK 7"),
+  w4('w7-slide-14', "NARKING 129.70 KAYSER 87.97"),
+  w4('w7-slide-15', "HIGH / LOW MARKS"),
+  w4('w7-slide-16', "WEEK 8 WE RUN IT BACK"),
+]
+
+const WEEK_8_REPORT: PublishedSlide[] = [
+  w4('w8-slide-01', "FRANKIE EXPLODES 234.85 WEEK 8"),
+  w4('w8-slide-02', "FRANKIE 234.85"),
+  w4('w8-slide-03', "ERIC 162.00"),
+  w4('w8-slide-04', "MATT 151.46"),
+  w4('w8-slide-05', "STEVEN 137.64"),
+  w4('w8-slide-06', "MAURICIO 121.69"),
+  w4('w8-slide-07', "HADY 179.93"),
+  w4('w8-slide-08', "LEFT ON THE PINE"),
+  w4('w8-slide-09', "STILL OPEN"),
+  w4('w8-slide-10', "WEEK 8 LEADERS"),
+  w4('w8-slide-11', "FINAL WEEK 8 SCORING"),
+  w4('w8-slide-12', "CLOSEST: 9.42 BLOWOUT: 118.02"),
+  w4('w8-slide-13', "STANDINGS AFTER WEEK 8"),
+  w4('w8-slide-14', "FRANKIE 234.85 CROOKE 116.83"),
+  w4('w8-slide-15', "HIGH / LOW MARKS"),
+  w4('w8-slide-16', "WEEK 9 WE RUN IT BACK"),
+]
+
+const WEEK_9_REPORT: PublishedSlide[] = [
+  w4('w9-slide-01', "CROOKE GOES OFF 212.03 WEEK 9"),
+  w4('w9-slide-02', "CROOKE 212.03"),
+  w4('w9-slide-03', "MATT 151.58"),
+  w4('w9-slide-04', "ERIC 127.45"),
+  w4('w9-slide-05', "MANNY 136.11"),
+  w4('w9-slide-06', "HADY 132.83"),
+  w4('w9-slide-07', "DANNY 156.01"),
+  w4('w9-slide-08', "LEFT ON THE PINE"),
+  w4('w9-slide-09', "STILL OPEN"),
+  w4('w9-slide-10', "WEEK 9 LEADERS"),
+  w4('w9-slide-11', "FINAL WEEK 9 SCORING"),
+  w4('w9-slide-12', "CLOSEST: 18.70 BLOWOUT: 43.85"),
+  w4('w9-slide-13', "STANDINGS AFTER WEEK 9"),
+  w4('w9-slide-14', "CROOKE 212.03 JAMIL 168.18"),
+  w4('w9-slide-15', "HIGH / LOW MARKS"),
+  w4('w9-slide-16', "WEEK 10 WE RUN IT BACK"),
+]
+
+const WEEK_10_REPORT: PublishedSlide[] = [
+  w4('w10-slide-01', "MATT DROPS 198 WEEK 10 FINAL"),
+  w4('w10-slide-02', "MATT 198.73"),
+  w4('w10-slide-03', "KAYSER 108.58"),
+  w4('w10-slide-04', "MAURICIO 195.10"),
+  w4('w10-slide-05', "HADY 187.16"),
+  w4('w10-slide-06', "MANNY 188.22"),
+  w4('w10-slide-07', "STEVEN 147.78"),
+  w4('w10-slide-08', "LEFT ON THE PINE"),
+  w4('w10-slide-09', "STILL OPEN"),
+  w4('w10-slide-10', "WEEK 10 LEADERS"),
+  w4('w10-slide-11', "FINAL WEEK 10 SCORING"),
+  w4('w10-slide-12', "CLOSEST: 2.60 BLOWOUT: 59.70"),
+  w4('w10-slide-13', "STANDINGS AFTER WEEK 10"),
+  w4('w10-slide-14', "MAURICIO 195.10 FRANKIE 135.40"),
+  w4('w10-slide-15', "HIGH / LOW MARKS"),
+  w4('w10-slide-16', "WEEK 11 WE RUN IT BACK"),
+]
+
+const WEEK_11_REPORT: PublishedSlide[] = [
+  w4('w11-slide-01', "ERIC WINS THE WEEK 170.68 FINAL"),
+  w4('w11-slide-02', "CROOKE 143.00"),
+  w4('w11-slide-03', "MAURICIO 153.42"),
+  w4('w11-slide-04', "HADY 113.49"),
+  w4('w11-slide-05', "NARKING 142.38"),
+  w4('w11-slide-06', "ERIC 170.68"),
+  w4('w11-slide-07', "MANNY 154.61"),
+  w4('w11-slide-08', "LEFT ON THE PINE"),
+  w4('w11-slide-09', "STILL OPEN"),
+  w4('w11-slide-10', "WEEK 11 LEADERS"),
+  w4('w11-slide-11', "FINAL WEEK 11 SCORING"),
+  w4('w11-slide-12', "CLOSEST: 9.55 BLOWOUT: 63.91"),
+  w4('w11-slide-13', "STANDINGS AFTER WEEK 11"),
+  w4('w11-slide-14', "ERIC 170.68 DANNY 106.77"),
+  w4('w11-slide-15', "HIGH / LOW MARKS"),
+  w4('w11-slide-16', "WEEK 12 WE RUN IT BACK"),
+]
+
+const WEEK_12_REPORT: PublishedSlide[] = [
+  w4('w12-slide-01', "JAMIL RESURRECTED WEEK 12 FINAL"),
+  w4('w12-slide-02', "MAURICIO 142.07"),
+  w4('w12-slide-03', "HADY 190.66"),
+  w4('w12-slide-04', "MATT 159.53"),
+  w4('w12-slide-05', "JAMIL 195.14"),
+  w4('w12-slide-06', "STEVEN 184.92"),
+  w4('w12-slide-07', "MANNY 166.92"),
+  w4('w12-slide-08', "LEFT ON THE PINE"),
+  w4('w12-slide-09', "NEW FLOOR ALERT"),
+  w4('w12-slide-10', "WEEK 12 LEADERS"),
+  w4('w12-slide-11', "FINAL WEEK 12 SCORING"),
+  w4('w12-slide-12', "CLOSEST: 24.59 BLOWOUT: 141.37"),
+  w4('w12-slide-13', "STANDINGS AFTER WEEK 12"),
+  w4('w12-slide-14', "STEVEN 184.92 FRANKIE 43.55"),
+  w4('w12-slide-15', "HIGH / LOW MARKS"),
+  w4('w12-slide-16', "WEEK 13 WE RUN IT BACK"),
+]
+
+const WEEK_13_REPORT: PublishedSlide[] = [
+  w4('w13-slide-01', "THE STREAK DIES AT ELEVEN WINS"),
+  w4('w13-slide-02', "CROOKE 91.45"),
+  w4('w13-slide-03', "NARKING 172.74"),
+  w4('w13-slide-04', "DANNY 102.98"),
+  w4('w13-slide-05', "MATT 144.34"),
+  w4('w13-slide-06', "MANNY 174.98"),
+  w4('w13-slide-07', "ERIC 157.75"),
+  w4('w13-slide-08', "LEFT ON THE PINE"),
+  w4('w13-slide-09', "STILL OPEN"),
+  w4('w13-slide-10', "WEEK 13 LEADERS"),
+  w4('w13-slide-11', "FINAL WEEK 13 SCORING"),
+  w4('w13-slide-12', "CLOSEST: 4.20 BLOWOUT: 90.34"),
+  w4('w13-slide-13', "STANDINGS AFTER WEEK 13"),
+  w4('w13-slide-14', "MATT 144.34 STEVEN 54.00"),
+  w4('w13-slide-15', "HIGH / LOW MARKS"),
+  w4('w13-slide-16', "WEEK 14 WE RUN IT BACK"),
+]
+
+const WEEK_14_REPORT: PublishedSlide[] = [
+  w4('w14-slide-01', "REGULAR SEASON LOCKED"),
+  w4('w14-slide-02', "NARKING 182.38"),
+  w4('w14-slide-03', "HADY 173.34"),
+  w4('w14-slide-04', "STEVEN 175.94"),
+  w4('w14-slide-05', "MANNY 180.17"),
+  w4('w14-slide-06', "ERIC 177.79"),
+  w4('w14-slide-07', "FRANKIE 116.84"),
+  w4('w14-slide-08', "LEFT ON THE PINE"),
+  w4('w14-slide-09', "STILL OPEN"),
+  w4('w14-slide-10', "WEEK 14 LEADERS"),
+  w4('w14-slide-11', "FINAL WEEK 14 SCORING"),
+  w4('w14-slide-12', "CLOSEST: 0.26 BLOWOUT: 92.06"),
+  w4('w14-slide-13', "STANDINGS AFTER WEEK 14"),
+  w4('w14-slide-14', "NARKING 182.38 CROOKE 90.32"),
+  w4('w14-slide-15', "HIGH / LOW MARKS"),
+  w4('w14-slide-16', "WEEK 15 PLAYOFFS BEGIN"),
+]
+
+const WEEK_15_REPORT: PublishedSlide[] = [
+  w4('w15-slide-01', "PLAYOFF ROUND 1 0.52 MARGIN"),
+  w4('w15-slide-02', "MANNY 153.90"),
+  w4('w15-slide-03', "MATT 199.33"),
+  w4('w15-slide-04', "NARKING 126.71"),
+  w4('w15-slide-05', "JAMIL 157.71"),
+  w4('w15-slide-06', "FOUR TEAMS NO MATCHUP"),
+  w4('w15-slide-07', "REGULAR SEASON RECORDS HELD"),
+  w4('w15-slide-08', "LEFT ON THE PINE"),
+  w4('w15-slide-09', "STILL OPEN"),
+  w4('w15-slide-10', "WEEK 15 LEADERS"),
+  w4('w15-slide-11', "FINAL WEEK 15 SCORING"),
+  w4('w15-slide-12', "CLOSEST: 0.52 BLOWOUT: 72.82"),
+  w4('w15-slide-13', "STANDINGS AFTER WEEK 15"),
+  w4('w15-slide-14', "MATT 199.33 ERIC 126.51"),
+  w4('w15-slide-15', "HIGH / LOW MARKS"),
+  w4('w15-slide-16', "WEEK 16 WE RUN IT BACK"),
+]
+
 
 const RESULTS_W10: PublishedSlide[] = [
   result('results-w10-m1', 'Matt beats Crooke 198.73-166.04'),

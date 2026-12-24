@@ -1,0 +1,377 @@
+{
+  "week": 11,
+  "ordered": [
+    {
+      "id": "w11-slide-01",
+      "layout": "cover",
+      "title": "ERIC WINS THE WEEK",
+      "titleGold": "170.68 FINAL",
+      "body": [
+        "Week 11 is OFFICIALLY over.",
+        "Sleeper scores reviewed. Monday night reviewed.",
+        "Eric posted 170.68 — top score of the week.",
+        "",
+        "ERIC WINS THE WEEK 170.68 FINAL"
+      ],
+      "hero": "results-w11-m5",
+      "heroManager": "Eric"
+    },
+    {
+      "id": "w11-slide-02",
+      "layout": "matchup",
+      "kicker": "MATCHUP 1",
+      "title": "CROOKE 143.00",
+      "titleGold": "DEF. KAYSER 115.88",
+      "body": [
+        "Margin: 27.12 points.",
+        "C.J. Stroud #7 — 33.70.",
+        "Crooke over Kayser."
+      ],
+      "hero": "results-w11-m1",
+      "heroManager": "Crooke"
+    },
+    {
+      "id": "w11-slide-03",
+      "layout": "matchup",
+      "kicker": "MATCHUP 2",
+      "title": "MAURICIO 153.42",
+      "titleGold": "DEF. MATT 143.87",
+      "body": [
+        "Margin: 9.55 points.",
+        "Jonah Coleman #20 — 36.90.",
+        "Mauricio over Matt."
+      ],
+      "hero": "results-w11-m2",
+      "heroManager": "Mauricio"
+    },
+    {
+      "id": "w11-slide-04",
+      "layout": "matchup",
+      "kicker": "MATCHUP 3",
+      "title": "HADY 113.49",
+      "titleGold": "DEF. JAMIL 83.91",
+      "body": [
+        "Margin: 29.58 points.",
+        "Chuba Hubbard #30 — 28.00.",
+        "Hady over Jamil."
+      ],
+      "hero": "results-w11-m3",
+      "heroManager": "Hady"
+    },
+    {
+      "id": "w11-slide-05",
+      "layout": "matchup",
+      "kicker": "MATCHUP 4",
+      "title": "NARKING 142.38",
+      "titleGold": "DEF. FRANKIE 84.40",
+      "body": [
+        "Margin: 57.98 points.",
+        "Ashton Jeanty #2 — 30.90.",
+        "Narking over Frankie."
+      ],
+      "hero": "results-w11-m4",
+      "heroManager": "Narking"
+    },
+    {
+      "id": "w11-slide-06",
+      "layout": "matchup",
+      "kicker": "WEEK 11 HIGH SCORE",
+      "title": "ERIC 170.68",
+      "titleGold": "DEF. DANNY 106.77",
+      "body": [
+        "Margin: 63.91 points.",
+        "Dak Prescott #4 — 54.68.",
+        "Eric over Danny."
+      ],
+      "hero": "results-w11-m5",
+      "heroManager": "Eric"
+    },
+    {
+      "id": "w11-slide-07",
+      "layout": "matchup",
+      "kicker": "MATCHUP 6",
+      "title": "MANNY 154.61",
+      "titleGold": "DEF. STEVEN 114.96",
+      "body": [
+        "Margin: 39.65 points.",
+        "Patrick Mahomes #15 — 40.71.",
+        "Manny over Steven."
+      ],
+      "hero": "results-w11-m6",
+      "heroManager": "Manny"
+    },
+    {
+      "id": "w11-slide-08",
+      "layout": "stat",
+      "kicker": "BENCH WATCH",
+      "title": "LEFT ON THE",
+      "titleGold": "PINE",
+      "statBoxes": [
+        {
+          "label": "TOP BENCH",
+          "value": "Brock Purdy #13",
+          "sub": "34.09 (Narking)"
+        },
+        {
+          "label": "RUNNER UP",
+          "value": "Fernando Mendoza #15",
+          "sub": "34.09 (Hady)"
+        }
+      ],
+      "body": [
+        "#3 Jared Goff #16 — 33.89 (Mauricio)"
+      ],
+      "footnote": "BENCH POINTS FROM SLEEPER WEEK 11"
+    },
+    {
+      "id": "w11-slide-09",
+      "layout": "stat",
+      "kicker": "FRANKIE ZONE",
+      "title": "STILL",
+      "titleGold": "OPEN",
+      "body": [
+        "Frankie scored 84.40 this week.",
+        "The zone signage remains operational."
+      ],
+      "hero": "results-w11-m4",
+      "heroSide": "winner",
+      "heroManager": "Frankie"
+    },
+    {
+      "id": "w11-slide-10",
+      "layout": "stat",
+      "kicker": "TOP SCORERS",
+      "title": "WEEK 11",
+      "titleGold": "LEADERS",
+      "statBoxes": [
+        {
+          "label": "#1",
+          "value": "Dak Prescott #4",
+          "sub": "54.68 (Eric)"
+        },
+        {
+          "label": "#2",
+          "value": "Patrick Mahomes #15",
+          "sub": "40.71 (Manny)"
+        }
+      ],
+      "body": [
+        "#3 Jonah Coleman #20 — 36.90 (Mauricio)",
+        "#4 C.J. Stroud #7 — 33.70 (Crooke)"
+      ],
+      "footnote": "STARTERS ONLY · SLEEPER WEEK 11"
+    },
+    {
+      "id": "w11-slide-11",
+      "layout": "table",
+      "title": "FINAL WEEK 11",
+      "titleGold": "SCORING",
+      "table": [
+        {
+          "rank": 1,
+          "name": "Eric",
+          "pts": "170.68"
+        },
+        {
+          "rank": 2,
+          "name": "Manny",
+          "pts": "154.61"
+        },
+        {
+          "rank": 3,
+          "name": "Mauricio",
+          "pts": "153.42"
+        },
+        {
+          "rank": 4,
+          "name": "Matt",
+          "pts": "143.87"
+        },
+        {
+          "rank": 5,
+          "name": "Crooke",
+          "pts": "143.00"
+        },
+        {
+          "rank": 6,
+          "name": "Narking",
+          "pts": "142.38"
+        },
+        {
+          "rank": 7,
+          "name": "Kayser",
+          "pts": "115.88"
+        },
+        {
+          "rank": 8,
+          "name": "Steven",
+          "pts": "114.96"
+        },
+        {
+          "rank": 9,
+          "name": "Hady",
+          "pts": "113.49"
+        },
+        {
+          "rank": 10,
+          "name": "Danny",
+          "pts": "106.77"
+        },
+        {
+          "rank": 11,
+          "name": "Frankie",
+          "pts": "84.40"
+        },
+        {
+          "rank": 12,
+          "name": "Jamil",
+          "pts": "83.91"
+        }
+      ],
+      "footnote": "High: Eric 170.68 · Low: Jamil 83.91"
+    },
+    {
+      "id": "w11-slide-12",
+      "layout": "stat",
+      "kicker": "STAT OF THE WEEK",
+      "title": "CLOSEST: 9.55",
+      "titleGold": "BLOWOUT: 63.91",
+      "body": [
+        "Mauricio over Matt",
+        "Eric over Danny",
+        "Low score: Jamil 83.91."
+      ],
+      "footnote": "ALL MARGINS FROM SLEEPER FINALS"
+    },
+    {
+      "id": "w11-slide-13",
+      "layout": "table",
+      "title": "STANDINGS AFTER",
+      "titleGold": "WEEK 11",
+      "table": [
+        {
+          "rank": 1,
+          "name": "Hady",
+          "pf": "10-1 · 1656.19 PF"
+        },
+        {
+          "rank": 2,
+          "name": "Steven",
+          "pf": "8-3 · 1657.10 PF"
+        },
+        {
+          "rank": 3,
+          "name": "Mauricio",
+          "pf": "7-4 · 1548.77 PF"
+        },
+        {
+          "rank": 4,
+          "name": "Matt",
+          "pf": "6-5 · 1665.90 PF"
+        },
+        {
+          "rank": 5,
+          "name": "Crooke",
+          "pf": "6-5 · 1599.53 PF"
+        },
+        {
+          "rank": 6,
+          "name": "Eric",
+          "pf": "6-5 · 1510.99 PF"
+        },
+        {
+          "rank": 7,
+          "name": "Manny",
+          "pf": "5-6 · 1529.70 PF"
+        },
+        {
+          "rank": 8,
+          "name": "Danny",
+          "pf": "4-7 · 1470.58 PF"
+        },
+        {
+          "rank": 9,
+          "name": "Narking",
+          "pf": "4-7 · 1429.71 PF"
+        },
+        {
+          "rank": 10,
+          "name": "Kayser",
+          "pf": "4-7 · 1329.33 PF"
+        },
+        {
+          "rank": 11,
+          "name": "Jamil",
+          "pf": "3-8 · 1528.58 PF"
+        },
+        {
+          "rank": 12,
+          "name": "Frankie",
+          "pf": "3-8 · 1435.07 PF"
+        }
+      ],
+      "footnote": "Sorted wins, then points for · Week 11"
+    },
+    {
+      "id": "w11-slide-14",
+      "layout": "stat",
+      "kicker": "BIGGEST BLOWOUT",
+      "title": "ERIC 170.68",
+      "titleGold": "DANNY 106.77",
+      "statBoxes": [
+        {
+          "label": "PRESCOTT",
+          "value": "54.68",
+          "sub": "Eric starter"
+        },
+        {
+          "label": "LAMB",
+          "value": "32.20",
+          "sub": "Danny starter"
+        }
+      ],
+      "body": [
+        "Margin: 63.91 points."
+      ],
+      "footnote": "SLEEPER WEEK 11 MATCHUP 5"
+    },
+    {
+      "id": "w11-slide-15",
+      "layout": "stat",
+      "kicker": "WEEK 11 AWARDS",
+      "title": "HIGH / LOW",
+      "titleGold": "MARKS",
+      "statBoxes": [
+        {
+          "label": "HIGH",
+          "value": "170.68",
+          "sub": "Eric"
+        },
+        {
+          "label": "LOW",
+          "value": "83.91",
+          "sub": "Jamil"
+        }
+      ],
+      "body": [
+        "Closest: Mauricio by 9.55.",
+        "Runner-up score: Manny 154.61."
+      ]
+    },
+    {
+      "id": "w11-slide-16",
+      "layout": "cover",
+      "title": "WEEK 12",
+      "titleGold": "WE RUN IT BACK",
+      "body": [
+        "Mauricio (7-4) vs Crooke (6-5)",
+        "Kayser (4-7) vs Hady (10-1)",
+        "Narking (4-7) vs Matt (6-5)",
+        "Danny (4-7) vs Jamil (3-8)",
+        "Steven (8-3) vs Frankie (3-8)",
+        "Eric (6-5) vs Manny (5-6)"
+      ],
+      "footnote": "ENTERING RECORDS FROM SLEEPER"
+    }
+  ]
+}

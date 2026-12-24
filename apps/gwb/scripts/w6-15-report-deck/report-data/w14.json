@@ -1,0 +1,375 @@
+{
+  "week": 14,
+  "ordered": [
+    {
+      "id": "w14-slide-01",
+      "layout": "cover",
+      "title": "REGULAR SEASON",
+      "titleGold": "LOCKED",
+      "body": [
+        "Week 14 is OFFICIALLY over.",
+        "Sleeper scores reviewed. Monday night reviewed.",
+        "Narking posted 182.38 — top score of the week.",
+        "",
+        "REGULAR SEASON LOCKED"
+      ],
+      "hero": "results-w14-m1",
+      "heroManager": "Narking"
+    },
+    {
+      "id": "w14-slide-02",
+      "layout": "matchup",
+      "kicker": "WEEK 14 HIGH SCORE",
+      "title": "NARKING 182.38",
+      "titleGold": "DEF. CROOKE 90.32",
+      "body": [
+        "Margin: 92.06 points.",
+        "Jameson Williams #1 — 33.50.",
+        "Narking over Crooke."
+      ],
+      "hero": "results-w14-m1",
+      "heroManager": "Narking"
+    },
+    {
+      "id": "w14-slide-03",
+      "layout": "matchup",
+      "kicker": "MATCHUP 2",
+      "title": "HADY 173.34",
+      "titleGold": "DEF. DANNY 132.43",
+      "body": [
+        "Margin: 40.91 points.",
+        "Jaxon Smith-Njigba #11 — 47.10.",
+        "Hady over Danny."
+      ],
+      "hero": "results-w14-m2",
+      "heroManager": "Hady"
+    },
+    {
+      "id": "w14-slide-04",
+      "layout": "matchup",
+      "kicker": "MATCHUP 3",
+      "title": "STEVEN 175.94",
+      "titleGold": "DEF. MAURICIO 154.25",
+      "body": [
+        "Margin: 21.69 points.",
+        "Chris Olave #12 — 29.60.",
+        "Steven over Mauricio."
+      ],
+      "hero": "results-w14-m3",
+      "heroManager": "Steven"
+    },
+    {
+      "id": "w14-slide-05",
+      "layout": "matchup",
+      "kicker": "MATCHUP 4",
+      "title": "MANNY 180.17",
+      "titleGold": "DEF. KAYSER 97.45",
+      "body": [
+        "Margin: 82.72 points.",
+        "Caleb Williams #18 — 28.87.",
+        "Manny over Kayser."
+      ],
+      "hero": "results-w14-m4",
+      "heroManager": "Manny"
+    },
+    {
+      "id": "w14-slide-06",
+      "layout": "matchup",
+      "kicker": "MATCHUP 5",
+      "title": "ERIC 177.79",
+      "titleGold": "DEF. MATT 171.55",
+      "body": [
+        "Margin: 6.24 points.",
+        "Jordan Love #10 — 42.89.",
+        "Eric over Matt."
+      ],
+      "hero": "results-w14-m5",
+      "heroManager": "Eric"
+    },
+    {
+      "id": "w14-slide-07",
+      "layout": "matchup",
+      "kicker": "MATCHUP 6",
+      "title": "FRANKIE 116.84",
+      "titleGold": "DEF. JAMIL 116.58",
+      "body": [
+        "Margin: 0.26 points.",
+        "Joe Burrow #9 — 18.54.",
+        "Frankie over Jamil."
+      ],
+      "hero": "results-w14-m6",
+      "heroManager": "Frankie"
+    },
+    {
+      "id": "w14-slide-08",
+      "layout": "stat",
+      "kicker": "BENCH WATCH",
+      "title": "LEFT ON THE",
+      "titleGold": "PINE",
+      "statBoxes": [
+        {
+          "label": "TOP BENCH",
+          "value": "Bryce Young #9",
+          "sub": "47.60 (Frankie)"
+        },
+        {
+          "label": "RUNNER UP",
+          "value": "Baker Mayfield #6",
+          "sub": "40.50 (Jamil)"
+        }
+      ],
+      "body": [
+        "#3 Jared Goff #16 — 36.56 (Mauricio)"
+      ],
+      "footnote": "BENCH POINTS FROM SLEEPER WEEK 14"
+    },
+    {
+      "id": "w14-slide-09",
+      "layout": "stat",
+      "kicker": "FRANKIE ZONE",
+      "title": "STILL",
+      "titleGold": "OPEN",
+      "body": [
+        "Frankie scored 116.84 this week.",
+        "The zone signage remains operational."
+      ],
+      "hero": "results-w14-m6",
+      "heroSide": "winner",
+      "heroManager": "Frankie"
+    },
+    {
+      "id": "w14-slide-10",
+      "layout": "stat",
+      "kicker": "TOP SCORERS",
+      "title": "WEEK 14",
+      "titleGold": "LEADERS",
+      "statBoxes": [
+        {
+          "label": "#1",
+          "value": "Josh Allen #17",
+          "sub": "50.05 (Matt)"
+        },
+        {
+          "label": "#2",
+          "value": "Jaxon Smith-Njigba #11",
+          "sub": "47.10 (Hady)"
+        }
+      ],
+      "body": [
+        "#3 Sam Darnold #14 — 46.68 (Jamil)",
+        "#4 Jordan Love #10 — 42.89 (Eric)"
+      ],
+      "footnote": "STARTERS ONLY · SLEEPER WEEK 14"
+    },
+    {
+      "id": "w14-slide-11",
+      "layout": "table",
+      "title": "FINAL WEEK 14",
+      "titleGold": "SCORING",
+      "table": [
+        {
+          "rank": 1,
+          "name": "Narking",
+          "pts": "182.38"
+        },
+        {
+          "rank": 2,
+          "name": "Manny",
+          "pts": "180.17"
+        },
+        {
+          "rank": 3,
+          "name": "Eric",
+          "pts": "177.79"
+        },
+        {
+          "rank": 4,
+          "name": "Steven",
+          "pts": "175.94"
+        },
+        {
+          "rank": 5,
+          "name": "Hady",
+          "pts": "173.34"
+        },
+        {
+          "rank": 6,
+          "name": "Matt",
+          "pts": "171.55"
+        },
+        {
+          "rank": 7,
+          "name": "Mauricio",
+          "pts": "154.25"
+        },
+        {
+          "rank": 8,
+          "name": "Danny",
+          "pts": "132.43"
+        },
+        {
+          "rank": 9,
+          "name": "Frankie",
+          "pts": "116.84"
+        },
+        {
+          "rank": 10,
+          "name": "Jamil",
+          "pts": "116.58"
+        },
+        {
+          "rank": 11,
+          "name": "Kayser",
+          "pts": "97.45"
+        },
+        {
+          "rank": 12,
+          "name": "Crooke",
+          "pts": "90.32"
+        }
+      ],
+      "footnote": "High: Narking 182.38 · Low: Crooke 90.32"
+    },
+    {
+      "id": "w14-slide-12",
+      "layout": "stat",
+      "kicker": "STAT OF THE WEEK",
+      "title": "CLOSEST: 0.26",
+      "titleGold": "BLOWOUT: 92.06",
+      "body": [
+        "Frankie over Jamil",
+        "Narking over Crooke",
+        "Low score: Crooke 90.32."
+      ],
+      "footnote": "ALL MARGINS FROM SLEEPER FINALS"
+    },
+    {
+      "id": "w14-slide-13",
+      "layout": "table",
+      "title": "STANDINGS AFTER",
+      "titleGold": "WEEK 14",
+      "table": [
+        {
+          "rank": 1,
+          "name": "Hady",
+          "pf": "12-2 · 2107.44 PF"
+        },
+        {
+          "rank": 2,
+          "name": "Steven",
+          "pf": "10-4 · 2071.96 PF"
+        },
+        {
+          "rank": 3,
+          "name": "Matt",
+          "pf": "8-6 · 2141.32 PF"
+        },
+        {
+          "rank": 4,
+          "name": "Manny",
+          "pf": "8-6 · 2051.77 PF"
+        },
+        {
+          "rank": 5,
+          "name": "Mauricio",
+          "pf": "8-6 · 2011.28 PF"
+        },
+        {
+          "rank": 6,
+          "name": "Eric",
+          "pf": "8-6 · 1972.13 PF"
+        },
+        {
+          "rank": 7,
+          "name": "Crooke",
+          "pf": "7-7 · 1898.78 PF"
+        },
+        {
+          "rank": 8,
+          "name": "Narking",
+          "pf": "6-8 · 1912.42 PF"
+        },
+        {
+          "rank": 9,
+          "name": "Danny",
+          "pf": "5-9 · 1862.38 PF"
+        },
+        {
+          "rank": 10,
+          "name": "Jamil",
+          "pf": "4-10 · 1957.28 PF"
+        },
+        {
+          "rank": 11,
+          "name": "Frankie",
+          "pf": "4-10 · 1724.86 PF"
+        },
+        {
+          "rank": 12,
+          "name": "Kayser",
+          "pf": "4-10 · 1611.80 PF"
+        }
+      ],
+      "footnote": "Sorted wins, then points for · Week 14"
+    },
+    {
+      "id": "w14-slide-14",
+      "layout": "stat",
+      "kicker": "BIGGEST BLOWOUT",
+      "title": "NARKING 182.38",
+      "titleGold": "CROOKE 90.32",
+      "statBoxes": [
+        {
+          "label": "WILLIAMS",
+          "value": "33.50",
+          "sub": "Narking starter"
+        },
+        {
+          "label": "STROUD",
+          "value": "21.12",
+          "sub": "Crooke starter"
+        }
+      ],
+      "body": [
+        "Margin: 92.06 points."
+      ],
+      "footnote": "SLEEPER WEEK 14 MATCHUP 1"
+    },
+    {
+      "id": "w14-slide-15",
+      "layout": "stat",
+      "kicker": "WEEK 14 AWARDS",
+      "title": "HIGH / LOW",
+      "titleGold": "MARKS",
+      "statBoxes": [
+        {
+          "label": "HIGH",
+          "value": "182.38",
+          "sub": "Narking"
+        },
+        {
+          "label": "LOW",
+          "value": "90.32",
+          "sub": "Crooke"
+        }
+      ],
+      "body": [
+        "Closest: Frankie by 0.26.",
+        "Runner-up score: Manny 180.17."
+      ]
+    },
+    {
+      "id": "w14-slide-16",
+      "layout": "cover",
+      "title": "WEEK 15",
+      "titleGold": "PLAYOFFS BEGIN",
+      "body": [
+        "Mauricio (8-6) vs Manny (8-6)",
+        "Eric (8-6) vs Matt (8-6)",
+        "Danny (5-9) vs Narking (6-8)",
+        "Crooke (7-7) vs Jamil (4-10)"
+      ],
+      "footnote": "ENTERING RECORDS FROM SLEEPER"
+    }
+  ]
+}

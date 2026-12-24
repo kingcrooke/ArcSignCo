@@ -1,0 +1,44 @@
+[
+  {
+    "matchupNum": 1,
+    "left": { "name": "Hady", "record": "12-2 #1", "panel": "lv-15-mendoza.jpg" },
+    "right": { "name": "Manny", "record": "8-6 #4", "panel": "manny-caleb.jpg" },
+    "title": "SEMIFINAL 1",
+    "tagline": "MENDOZA VS WILLIAMS · #1 VS #4"
+  },
+  {
+    "matchupNum": 2,
+    "left": { "name": "Steven", "record": "10-4 #2", "panel": "den-10-nix.jpg" },
+    "right": { "name": "Matt", "record": "8-6 #3", "panel": "matt-allen.jpg" },
+    "title": "SEMIFINAL 2",
+    "tagline": "NIX VS ALLEN · #2 VS #3"
+  },
+  {
+    "matchupNum": 3,
+    "left": { "name": "Mauricio", "record": "8-6 #5", "panel": "mauricio-goff.jpg" },
+    "right": { "name": "Eric", "record": "8-6 #6", "panel": "gb-10-love.jpg" },
+    "title": "5TH PLACE GAME",
+    "tagline": "GOFF VS LOVE · #5 VS #6"
+  },
+  {
+    "matchupNum": 4,
+    "left": { "name": "Danny", "record": "5-9", "panel": "danny-lawrence.jpg" },
+    "right": { "name": "Kayser", "record": "4-10", "panel": "kayser-stafford.jpg" },
+    "title": "CONSOLATION BOWL",
+    "tagline": "LAWRENCE VS STAFFORD · 5-9 VS 4-10"
+  },
+  {
+    "matchupNum": 5,
+    "left": { "name": "Crooke", "record": "7-7", "panel": "crooke-stroud.jpg" },
+    "right": { "name": "Frankie", "record": "4-10", "panel": "frankie-burrow.jpg" },
+    "title": "CONSOLATION BRAWL",
+    "tagline": "STROUD VS BURROW · 7-7 VS 4-10"
+  },
+  {
+    "matchupNum": 6,
+    "left": { "name": "Narking", "record": "6-8", "panel": "sf-13-purdy.jpg" },
+    "right": { "name": "Jamil", "record": "4-10", "panel": "sea-14-darnold.jpg" },
+    "title": "PLACEMENT MATCH",
+    "tagline": "PURDY VS DARNOLD · 6-8 VS 4-10"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "matchupNum": 1,
+    "left": { "name": "Narking", "record": "5-8", "panel": "sf-13-purdy.jpg" },
+    "right": { "name": "Crooke", "record": "7-6", "panel": "crooke-stroud.jpg" },
+    "title": "NARKING'S PLAYOFF PUSH",
+    "tagline": "PURDY VS STROUD · 5-8 VS 7-6"
+  },
+  {
+    "matchupNum": 2,
+    "left": { "name": "Danny", "record": "5-8", "panel": "danny-lawrence.jpg" },
+    "right": { "name": "Hady", "record": "11-2", "panel": "lv-15-mendoza.jpg" },
+    "title": "HADY LOCKS THE ONE SEED",
+    "tagline": "LAWRENCE VS MENDOZA · 5-8 VS 11-2"
+  },
+  {
+    "matchupNum": 3,
+    "left": { "name": "Mauricio", "record": "8-5", "panel": "ten-1-ward.jpg" },
+    "right": { "name": "Steven", "record": "9-4", "panel": "den-10-nix.jpg" },
+    "title": "FIGHT FOR THE BYE",
+    "tagline": "WARD VS NIX · 8-5 VS 9-4"
+  },
+  {
+    "matchupNum": 4,
+    "left": { "name": "Kayser", "record": "4-9", "panel": "cle-2-sanders.jpg" },
+    "right": { "name": "Manny", "record": "7-6", "panel": "manny-caleb.jpg" },
+    "title": "STREAK VS CANCUN",
+    "tagline": "SANDERS VS WILLIAMS · 4-9 VS 7-6"
+  },
+  {
+    "matchupNum": 5,
+    "left": { "name": "Eric", "record": "7-6", "panel": "gb-10-love.jpg" },
+    "right": { "name": "Matt", "record": "8-5", "panel": "matt-allen.jpg" },
+    "title": "PLAYOFF TIEBREAKER SHOOTOUT",
+    "tagline": "LOVE VS ALLEN · 7-6 VS 8-5"
+  },
+  {
+    "matchupNum": 6,
+    "left": { "name": "Jamil", "record": "4-9", "panel": "sea-14-darnold.jpg" },
+    "right": { "name": "Frankie", "record": "3-10", "panel": "frankie-burrow.jpg" },
+    "title": "THE 0.26 SHOWDOWN",
+    "tagline": "DARNOLD VS BURROW · 4-9 VS 3-10"
+  }
+]
