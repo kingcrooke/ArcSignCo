@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+@font-face { font-family: "BarlowX"; src: url("file:///agent/repos/ArcSignCo/apps/gwb/scripts/fonts-local/BarlowCondensed-ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "BarlowB"; src: url("file:///agent/repos/ArcSignCo/apps/gwb/scripts/fonts-local/BarlowCondensed-Bold.ttf"); font-weight: 700; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1000px; height: 1400px; overflow: hidden; background: #0B0E13; }
+.card { position: relative; width: 1000px; height: 1400px; background: #0B0E13; font-family: "BarlowX", "Arial Narrow", Impact, sans-serif; }
+.kicker {
+  position: absolute; left: 62px; top: 46px;
+  color: #E6B81C; font-size: 22px; letter-spacing: 1.6px;
+  line-height: 1; text-transform: uppercase;
+}
+.rule {
+  position: absolute; left: 62px; top: 98px; width: 876px; height: 3px;
+  background: #E6B81C;
+}
+.title {
+  position: absolute; left: 62px; top: 128px; right: 40px;
+  color: #fff; font-size: 92px; line-height: 0.92; letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.title .vs {
+  font-size: 58px; letter-spacing: 0; margin: 0 10px; position: relative; top: -6px;
+  font-family: "BarlowB", sans-serif;
+}
+.sub {
+  position: absolute; left: 62px; top: 246px;
+  color: #E6B81C; font-size: 34px; letter-spacing: 0.4px; line-height: 1;
+  white-space: nowrap;
+}
+.panel {
+  position: absolute; top: 316px; width: 426px; height: 648px;
+  border: 5px solid #E6B81C; border-radius: 22px; overflow: hidden;
+  background: #111;
+}
+.panel.left { left: 56px; }
+.panel.right { left: 536px; }
+.panel img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
+  display: block;
+}
+.chip {
+  position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+  background: #0B0E13; color: #E6B81C;
+  border: 3px solid #E6B81C; border-radius: 999px;
+  padding: 6px 16px 4px;
+  font-size: 22px; letter-spacing: 0.6px; line-height: 1;
+  white-space: nowrap;
+}
+.vsdisc {
+  position: absolute; left: 458px; top: 588px; width: 104px; height: 104px;
+  border-radius: 50%; background: #E6B81C; color: #0B0E13;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; letter-spacing: 0.5px; line-height: 1;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+  z-index: 3;
+}
+.hook {
+  position: absolute; left: 62px; top: 988px; right: 40px;
+  color: #E6B81C; font-size: 48px; letter-spacing: 0.4px; line-height: 1;
+  white-space: nowrap;
+}
+.names {
+  position: absolute; left: 62px; top: 1072px; width: 876px;
+  display: flex; justify-content: space-between; align-items: flex-end;
+}
+.name-l { color: #E6B81C; font-size: 34px; letter-spacing: 0.6px; line-height: 1; }
+.name-r { color: #fff; font-size: 34px; letter-spacing: 0.6px; line-height: 1; }
+.bar {
+  position: absolute; left: 60px; top: 1128px; width: 880px; height: 14px;
+  border-radius: 2px; overflow: hidden; display: flex; background: #2C3749;
+}
+.bar .gold { width: 50%; background: #E6B81C; }
+.bar .slate { width: 50%; background: #2C3749; }
+.stakes {
+  position: absolute; left: 62px; top: 1162px; right: 40px;
+  color: #A3A7B2; font-family: "BarlowB", sans-serif;
+  font-size: 22px; letter-spacing: 0.6px; line-height: 1;
+  white-space: nowrap;
+}
+.foot {
+  position: absolute; left: 62px; top: 1320px; width: 876px;
+  display: flex; justify-content: space-between;
+  color: #A3A7B2; font-family: "BarlowB", sans-serif;
+  font-size: 20px; letter-spacing: 1.2px; line-height: 1;
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="kicker">GWB · WEEK 16</div>
+  <div class="rule"></div>
+  <div class="title">NARKING <span class="vs">vs</span> JAMIL</div>
+  <div class="sub">NARKING (6-8) VS JAMIL (4-10)</div>
+  <div class="panel left">
+    <img src="file:///agent/repos/ArcSignCo/apps/gwb/scripts/w16-preview-cards/assets/sf-13-purdy.jpg" alt="" />
+    <div class="chip">NARKING 6-8</div>
+  </div>
+  <div class="panel right">
+    <img src="file:///agent/repos/ArcSignCo/apps/gwb/scripts/w16-preview-cards/assets/sea-14-darnold.jpg" alt="" />
+    <div class="chip">JAMIL 4-10</div>
+  </div>
+  <div class="vsdisc">VS</div>
+  <div class="hook">PLACEMENT MATCH</div>
+  <div class="names">
+    <div class="name-l">NARKING</div>
+    <div class="name-r">JAMIL</div>
+  </div>
+  <div class="bar"><div class="gold"></div><div class="slate"></div></div>
+  <div class="stakes">PURDY VS DARNOLD · 6-8 VS 4-10</div>
+  <div class="foot"><span>GWB_FANTASY_FOOTBALL</span><span>PREVIEW · W16M6</span></div>
+</div>
+</body>
+</html>

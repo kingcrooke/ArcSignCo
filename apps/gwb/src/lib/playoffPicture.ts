@@ -91,7 +91,7 @@ function gamesFrom(
     if (t2From) game.t2From = t2From
     if (row.w != null) game.winner = row.w
     if (row.l != null) game.loser = row.l
-    if (row.w != null && matchupsByWeek && t1 != null && t2 != null) {
+    if (matchupsByWeek && t1 != null && t2 != null) {
       const weekRows = matchupsByWeek.get(week) ?? []
       const s1 = weekRows.find((m) => m.roster_id === t1)
       const s2 = weekRows.find((m) => m.roster_id === t2)
@@ -199,4 +199,27 @@ export function winnerPlaysRoster(
     next.t2From?.w === game.match ? next.t1 : next.t2
   if (opponentId == null) return null
   return { rosterId: opponentId, week: next.week }
+}
+
+/** Human label for an unfilled bracket slot. */
+export function playoffSlotLabel(
+  from: PlayoffSlotFrom | undefined,
+  bracket: PlayoffBracketName,
+): string {
+  if (!from) return 'TBD'
+  if (from.w != null) return `Winner of M${from.w}`
+  if (from.l != null) {
+    return bracket === 'losers'
+      ? `Loser of M${from.l}`
+      : `Loser of winners M${from.l}`
+  }
+  return 'TBD'
+}
+
+export function playoffPlaceLabel(place: number | undefined): string | null {
+  if (place == null) return null
+  if (place === 1) return 'Championship'
+  if (place === 3) return '3rd place'
+  if (place === 5) return '5th place'
+  return `${place}th place`
 }

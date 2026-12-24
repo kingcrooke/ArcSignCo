@@ -1,0 +1,377 @@
+{
+  "week": 10,
+  "ordered": [
+    {
+      "id": "w10-slide-01",
+      "layout": "cover",
+      "title": "MATT DROPS 198",
+      "titleGold": "WEEK 10 FINAL",
+      "body": [
+        "Week 10 is OFFICIALLY over.",
+        "Sleeper scores reviewed. Monday night reviewed.",
+        "Matt posted 198.73 — top score of the week.",
+        "",
+        "MATT DROPS 198 WEEK 10 FINAL"
+      ],
+      "hero": "results-w10-m1",
+      "heroManager": "Matt"
+    },
+    {
+      "id": "w10-slide-02",
+      "layout": "matchup",
+      "kicker": "WEEK 10 HIGH SCORE",
+      "title": "MATT 198.73",
+      "titleGold": "DEF. CROOKE 166.04",
+      "body": [
+        "Margin: 32.69 points.",
+        "Jahmyr Gibbs #0 — 46.20.",
+        "Matt over Crooke."
+      ],
+      "hero": "results-w10-m1",
+      "heroManager": "Matt"
+    },
+    {
+      "id": "w10-slide-03",
+      "layout": "matchup",
+      "kicker": "MATCHUP 2",
+      "title": "KAYSER 108.58",
+      "titleGold": "DEF. JAMIL 105.98",
+      "body": [
+        "Margin: 2.60 points.",
+        "Matthew Stafford #9 — 30.48.",
+        "Kayser over Jamil."
+      ],
+      "hero": "results-w10-m2",
+      "heroManager": "Kayser"
+    },
+    {
+      "id": "w10-slide-04",
+      "layout": "matchup",
+      "kicker": "MATCHUP 3",
+      "title": "MAURICIO 195.10",
+      "titleGold": "DEF. FRANKIE 135.40",
+      "body": [
+        "Margin: 59.70 points.",
+        "Christian McCaffrey #23 — 54.30.",
+        "Mauricio over Frankie."
+      ],
+      "hero": "results-w10-m3",
+      "heroManager": "Mauricio"
+    },
+    {
+      "id": "w10-slide-05",
+      "layout": "matchup",
+      "kicker": "MATCHUP 4",
+      "title": "HADY 187.16",
+      "titleGold": "DEF. ERIC 168.88",
+      "body": [
+        "Margin: 18.28 points.",
+        "George Pickens #3 — 45.50.",
+        "Hady over Eric."
+      ],
+      "hero": "results-w10-m4",
+      "heroManager": "Hady"
+    },
+    {
+      "id": "w10-slide-06",
+      "layout": "matchup",
+      "kicker": "MATCHUP 5",
+      "title": "MANNY 188.22",
+      "titleGold": "DEF. NARKING 139.86",
+      "body": [
+        "Margin: 48.36 points.",
+        "Patrick Mahomes #15 — 58.82.",
+        "Manny over Narking."
+      ],
+      "hero": "results-w10-m5",
+      "heroManager": "Manny"
+    },
+    {
+      "id": "w10-slide-07",
+      "layout": "matchup",
+      "kicker": "MATCHUP 6",
+      "title": "STEVEN 147.78",
+      "titleGold": "DEF. DANNY 111.08",
+      "body": [
+        "Margin: 36.70 points.",
+        "Jayden Daniels #5 — 32.48.",
+        "Steven over Danny."
+      ],
+      "hero": "results-w10-m6",
+      "heroManager": "Steven"
+    },
+    {
+      "id": "w10-slide-08",
+      "layout": "stat",
+      "kicker": "BENCH WATCH",
+      "title": "LEFT ON THE",
+      "titleGold": "PINE",
+      "statBoxes": [
+        {
+          "label": "TOP BENCH",
+          "value": "Deebo Samuel Sr. #19",
+          "sub": "28.90 (Steven)"
+        },
+        {
+          "label": "RUNNER UP",
+          "value": "Drew Lock #2",
+          "sub": "26.08 (Steven)"
+        }
+      ],
+      "body": [
+        "#3 Kirk Cousins #8 — 21.97 (Manny)"
+      ],
+      "footnote": "BENCH POINTS FROM SLEEPER WEEK 10"
+    },
+    {
+      "id": "w10-slide-09",
+      "layout": "stat",
+      "kicker": "FRANKIE ZONE",
+      "title": "STILL",
+      "titleGold": "OPEN",
+      "body": [
+        "Frankie scored 135.40 this week.",
+        "The zone signage remains operational."
+      ],
+      "hero": "results-w10-m3",
+      "heroSide": "winner",
+      "heroManager": "Frankie"
+    },
+    {
+      "id": "w10-slide-10",
+      "layout": "stat",
+      "kicker": "TOP SCORERS",
+      "title": "WEEK 10",
+      "titleGold": "LEADERS",
+      "statBoxes": [
+        {
+          "label": "#1",
+          "value": "Patrick Mahomes #15",
+          "sub": "58.82 (Manny)"
+        },
+        {
+          "label": "#2",
+          "value": "Joe Burrow #9",
+          "sub": "56.20 (Frankie)"
+        }
+      ],
+      "body": [
+        "#3 Dak Prescott #4 — 54.68 (Eric)",
+        "#4 Christian McCaffrey #23 — 54.30 (Mauricio)"
+      ],
+      "footnote": "STARTERS ONLY · SLEEPER WEEK 10"
+    },
+    {
+      "id": "w10-slide-11",
+      "layout": "table",
+      "title": "FINAL WEEK 10",
+      "titleGold": "SCORING",
+      "table": [
+        {
+          "rank": 1,
+          "name": "Matt",
+          "pts": "198.73"
+        },
+        {
+          "rank": 2,
+          "name": "Mauricio",
+          "pts": "195.10"
+        },
+        {
+          "rank": 3,
+          "name": "Manny",
+          "pts": "188.22"
+        },
+        {
+          "rank": 4,
+          "name": "Hady",
+          "pts": "187.16"
+        },
+        {
+          "rank": 5,
+          "name": "Eric",
+          "pts": "168.88"
+        },
+        {
+          "rank": 6,
+          "name": "Crooke",
+          "pts": "166.04"
+        },
+        {
+          "rank": 7,
+          "name": "Steven",
+          "pts": "147.78"
+        },
+        {
+          "rank": 8,
+          "name": "Narking",
+          "pts": "139.86"
+        },
+        {
+          "rank": 9,
+          "name": "Frankie",
+          "pts": "135.40"
+        },
+        {
+          "rank": 10,
+          "name": "Danny",
+          "pts": "111.08"
+        },
+        {
+          "rank": 11,
+          "name": "Kayser",
+          "pts": "108.58"
+        },
+        {
+          "rank": 12,
+          "name": "Jamil",
+          "pts": "105.98"
+        }
+      ],
+      "footnote": "High: Matt 198.73 · Low: Jamil 105.98"
+    },
+    {
+      "id": "w10-slide-12",
+      "layout": "stat",
+      "kicker": "STAT OF THE WEEK",
+      "title": "CLOSEST: 2.60",
+      "titleGold": "BLOWOUT: 59.70",
+      "body": [
+        "Kayser over Jamil",
+        "Mauricio over Frankie",
+        "Low score: Jamil 105.98."
+      ],
+      "footnote": "ALL MARGINS FROM SLEEPER FINALS"
+    },
+    {
+      "id": "w10-slide-13",
+      "layout": "table",
+      "title": "STANDINGS AFTER",
+      "titleGold": "WEEK 10",
+      "table": [
+        {
+          "rank": 1,
+          "name": "Hady",
+          "pf": "9-1 · 1542.70 PF"
+        },
+        {
+          "rank": 2,
+          "name": "Steven",
+          "pf": "8-2 · 1542.14 PF"
+        },
+        {
+          "rank": 3,
+          "name": "Matt",
+          "pf": "6-4 · 1522.03 PF"
+        },
+        {
+          "rank": 4,
+          "name": "Mauricio",
+          "pf": "6-4 · 1395.35 PF"
+        },
+        {
+          "rank": 5,
+          "name": "Crooke",
+          "pf": "5-5 · 1456.53 PF"
+        },
+        {
+          "rank": 6,
+          "name": "Eric",
+          "pf": "5-5 · 1340.31 PF"
+        },
+        {
+          "rank": 7,
+          "name": "Manny",
+          "pf": "4-6 · 1375.09 PF"
+        },
+        {
+          "rank": 8,
+          "name": "Danny",
+          "pf": "4-6 · 1363.81 PF"
+        },
+        {
+          "rank": 9,
+          "name": "Kayser",
+          "pf": "4-6 · 1213.45 PF"
+        },
+        {
+          "rank": 10,
+          "name": "Jamil",
+          "pf": "3-7 · 1444.67 PF"
+        },
+        {
+          "rank": 11,
+          "name": "Frankie",
+          "pf": "3-7 · 1350.67 PF"
+        },
+        {
+          "rank": 12,
+          "name": "Narking",
+          "pf": "3-7 · 1287.33 PF"
+        }
+      ],
+      "footnote": "Sorted wins, then points for · Week 10"
+    },
+    {
+      "id": "w10-slide-14",
+      "layout": "stat",
+      "kicker": "BIGGEST BLOWOUT",
+      "title": "MAURICIO 195.10",
+      "titleGold": "FRANKIE 135.40",
+      "statBoxes": [
+        {
+          "label": "MCCAFFREY",
+          "value": "54.30",
+          "sub": "Mauricio starter"
+        },
+        {
+          "label": "BURROW",
+          "value": "56.20",
+          "sub": "Frankie starter"
+        }
+      ],
+      "body": [
+        "Margin: 59.70 points."
+      ],
+      "footnote": "SLEEPER WEEK 10 MATCHUP 3"
+    },
+    {
+      "id": "w10-slide-15",
+      "layout": "stat",
+      "kicker": "WEEK 10 AWARDS",
+      "title": "HIGH / LOW",
+      "titleGold": "MARKS",
+      "statBoxes": [
+        {
+          "label": "HIGH",
+          "value": "198.73",
+          "sub": "Matt"
+        },
+        {
+          "label": "LOW",
+          "value": "105.98",
+          "sub": "Jamil"
+        }
+      ],
+      "body": [
+        "Closest: Kayser by 2.60.",
+        "Runner-up score: Mauricio 195.10."
+      ]
+    },
+    {
+      "id": "w10-slide-16",
+      "layout": "cover",
+      "title": "WEEK 11",
+      "titleGold": "WE RUN IT BACK",
+      "body": [
+        "Kayser (4-6) vs Crooke (5-5)",
+        "Mauricio (6-4) vs Matt (6-4)",
+        "Hady (9-1) vs Jamil (3-7)",
+        "Narking (3-7) vs Frankie (3-7)",
+        "Danny (4-6) vs Eric (5-5)",
+        "Steven (8-2) vs Manny (4-6)"
+      ],
+      "footnote": "ENTERING RECORDS FROM SLEEPER"
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "week": 8,
+  "ordered": [
+    {
+      "id": "w8-slide-01",
+      "layout": "cover",
+      "title": "FRANKIE EXPLODES",
+      "titleGold": "234.85 WEEK 8",
+      "body": [
+        "Week 8 is OFFICIALLY over.",
+        "Sleeper scores reviewed. Monday night reviewed.",
+        "Frankie posted 234.85 — top score of the week.",
+        "",
+        "FRANKIE EXPLODES 234.85 WEEK 8"
+      ],
+      "hero": "results-w8-m1",
+      "heroManager": "Frankie"
+    },
+    {
+      "id": "w8-slide-02",
+      "layout": "matchup",
+      "kicker": "WEEK 8 HIGH SCORE",
+      "title": "FRANKIE 234.85",
+      "titleGold": "DEF. CROOKE 116.83",
+      "body": [
+        "Margin: 118.02 points.",
+        "Joe Burrow #9 — 63.95.",
+        "Frankie over Crooke."
+      ],
+      "hero": "results-w8-m1",
+      "heroManager": "Frankie"
+    },
+    {
+      "id": "w8-slide-03",
+      "layout": "matchup",
+      "kicker": "MATCHUP 2",
+      "title": "ERIC 162.00",
+      "titleGold": "DEF. JAMIL 141.62",
+      "body": [
+        "Margin: 20.38 points.",
+        "Jordan Love #10 — 35.30.",
+        "Eric over Jamil."
+      ],
+      "hero": "results-w8-m2",
+      "heroManager": "Eric"
+    },
+    {
+      "id": "w8-slide-04",
+      "layout": "matchup",
+      "kicker": "MATCHUP 3",
+      "title": "MATT 151.46",
+      "titleGold": "DEF. MANNY 97.85",
+      "body": [
+        "Margin: 53.61 points.",
+        "Josh Allen #17 — 37.36.",
+        "Matt over Manny."
+      ],
+      "hero": "results-w8-m3",
+      "heroManager": "Matt"
+    },
+    {
+      "id": "w8-slide-05",
+      "layout": "matchup",
+      "kicker": "MATCHUP 4",
+      "title": "STEVEN 137.64",
+      "titleGold": "DEF. KAYSER 94.32",
+      "body": [
+        "Margin: 43.32 points.",
+        "Tony Pollard #20 — 33.70.",
+        "Steven over Kayser."
+      ],
+      "hero": "results-w8-m4",
+      "heroManager": "Steven"
+    },
+    {
+      "id": "w8-slide-06",
+      "layout": "matchup",
+      "kicker": "MATCHUP 5",
+      "title": "MAURICIO 121.69",
+      "titleGold": "DEF. DANNY 112.27",
+      "body": [
+        "Margin: 9.42 points.",
+        "JAX #null — 22.00.",
+        "Mauricio over Danny."
+      ],
+      "hero": "results-w8-m5",
+      "heroManager": "Mauricio"
+    },
+    {
+      "id": "w8-slide-07",
+      "layout": "matchup",
+      "kicker": "MATCHUP 6",
+      "title": "HADY 179.93",
+      "titleGold": "DEF. NARKING 97.97",
+      "body": [
+        "Margin: 81.96 points.",
+        "Drake Maye #10 — 34.83.",
+        "Hady over Narking."
+      ],
+      "hero": "results-w8-m6",
+      "heroManager": "Hady"
+    },
+    {
+      "id": "w8-slide-08",
+      "layout": "stat",
+      "kicker": "BENCH WATCH",
+      "title": "LEFT ON THE",
+      "titleGold": "PINE",
+      "statBoxes": [
+        {
+          "label": "TOP BENCH",
+          "value": "Patrick Mahomes #15",
+          "sub": "43.11 (Manny)"
+        },
+        {
+          "label": "RUNNER UP",
+          "value": "Tyler Allgeier #22",
+          "sub": "41.10 (Frankie)"
+        }
+      ],
+      "body": [
+        "#3 Kirk Cousins #8 — 39.85 (Manny)"
+      ],
+      "footnote": "BENCH POINTS FROM SLEEPER WEEK 8"
+    },
+    {
+      "id": "w8-slide-09",
+      "layout": "stat",
+      "kicker": "FRANKIE ZONE",
+      "title": "STILL",
+      "titleGold": "OPEN",
+      "body": [
+        "Frankie scored 234.85 this week.",
+        "The zone signage remains operational."
+      ],
+      "hero": "results-w8-m1",
+      "heroSide": "winner",
+      "heroManager": "Frankie"
+    },
+    {
+      "id": "w8-slide-10",
+      "layout": "stat",
+      "kicker": "TOP SCORERS",
+      "title": "WEEK 8",
+      "titleGold": "LEADERS",
+      "statBoxes": [
+        {
+          "label": "#1",
+          "value": "Joe Burrow #9",
+          "sub": "63.95 (Frankie)"
+        },
+        {
+          "label": "#2",
+          "value": "Tee Higgins #5",
+          "sub": "39.50 (Frankie)"
+        }
+      ],
+      "body": [
+        "#3 Josh Allen #17 — 37.36 (Matt)",
+        "#4 Jordan Love #10 — 35.30 (Eric)"
+      ],
+      "footnote": "STARTERS ONLY · SLEEPER WEEK 8"
+    },
+    {
+      "id": "w8-slide-11",
+      "layout": "table",
+      "title": "FINAL WEEK 8",
+      "titleGold": "SCORING",
+      "table": [
+        {
+          "rank": 1,
+          "name": "Frankie",
+          "pts": "234.85"
+        },
+        {
+          "rank": 2,
+          "name": "Hady",
+          "pts": "179.93"
+        },
+        {
+          "rank": 3,
+          "name": "Eric",
+          "pts": "162.00"
+        },
+        {
+          "rank": 4,
+          "name": "Matt",
+          "pts": "151.46"
+        },
+        {
+          "rank": 5,
+          "name": "Jamil",
+          "pts": "141.62"
+        },
+        {
+          "rank": 6,
+          "name": "Steven",
+          "pts": "137.64"
+        },
+        {
+          "rank": 7,
+          "name": "Mauricio",
+          "pts": "121.69"
+        },
+        {
+          "rank": 8,
+          "name": "Crooke",
+          "pts": "116.83"
+        },
+        {
+          "rank": 9,
+          "name": "Danny",
+          "pts": "112.27"
+        },
+        {
+          "rank": 10,
+          "name": "Narking",
+          "pts": "97.97"
+        },
+        {
+          "rank": 11,
+          "name": "Manny",
+          "pts": "97.85"
+        },
+        {
+          "rank": 12,
+          "name": "Kayser",
+          "pts": "94.32"
+        }
+      ],
+      "footnote": "High: Frankie 234.85 · Low: Kayser 94.32"
+    },
+    {
+      "id": "w8-slide-12",
+      "layout": "stat",
+      "kicker": "STAT OF THE WEEK",
+      "title": "CLOSEST: 9.42",
+      "titleGold": "BLOWOUT: 118.02",
+      "body": [
+        "Mauricio over Danny",
+        "Frankie over Crooke",
+        "Low score: Kayser 94.32."
+      ],
+      "footnote": "ALL MARGINS FROM SLEEPER FINALS"
+    },
+    {
+      "id": "w8-slide-13",
+      "layout": "table",
+      "title": "STANDINGS AFTER",
+      "titleGold": "WEEK 8",
+      "table": [
+        {
+          "rank": 1,
+          "name": "Steven",
+          "pf": "7-1 · 1280.23 PF"
+        },
+        {
+          "rank": 2,
+          "name": "Hady",
+          "pf": "7-1 · 1222.71 PF"
+        },
+        {
+          "rank": 3,
+          "name": "Mauricio",
+          "pf": "5-3 · 1089.36 PF"
+        },
+        {
+          "rank": 4,
+          "name": "Matt",
+          "pf": "4-4 · 1171.72 PF"
+        },
+        {
+          "rank": 5,
+          "name": "Crooke",
+          "pf": "4-4 · 1078.46 PF"
+        },
+        {
+          "rank": 6,
+          "name": "Eric",
+          "pf": "4-4 · 1043.98 PF"
+        },
+        {
+          "rank": 7,
+          "name": "Jamil",
+          "pf": "3-5 · 1170.51 PF"
+        },
+        {
+          "rank": 8,
+          "name": "Danny",
+          "pf": "3-5 · 1096.72 PF"
+        },
+        {
+          "rank": 9,
+          "name": "Frankie",
+          "pf": "3-5 · 1090.01 PF"
+        },
+        {
+          "rank": 10,
+          "name": "Narking",
+          "pf": "3-5 · 1029.13 PF"
+        },
+        {
+          "rank": 11,
+          "name": "Kayser",
+          "pf": "3-5 · 1015.79 PF"
+        },
+        {
+          "rank": 12,
+          "name": "Manny",
+          "pf": "2-6 · 1050.76 PF"
+        }
+      ],
+      "footnote": "Sorted wins, then points for · Week 8"
+    },
+    {
+      "id": "w8-slide-14",
+      "layout": "stat",
+      "kicker": "BIGGEST BLOWOUT",
+      "title": "FRANKIE 234.85",
+      "titleGold": "CROOKE 116.83",
+      "statBoxes": [
+        {
+          "label": "BURROW",
+          "value": "63.95",
+          "sub": "Frankie starter"
+        },
+        {
+          "label": "CHASE",
+          "value": "33.10",
+          "sub": "Crooke starter"
+        }
+      ],
+      "body": [
+        "Margin: 118.02 points."
+      ],
+      "footnote": "SLEEPER WEEK 8 MATCHUP 1"
+    },
+    {
+      "id": "w8-slide-15",
+      "layout": "stat",
+      "kicker": "WEEK 8 AWARDS",
+      "title": "HIGH / LOW",
+      "titleGold": "MARKS",
+      "statBoxes": [
+        {
+          "label": "HIGH",
+          "value": "234.85",
+          "sub": "Frankie"
+        },
+        {
+          "label": "LOW",
+          "value": "94.32",
+          "sub": "Kayser"
+        }
+      ],
+      "body": [
+        "Closest: Mauricio by 9.42.",
+        "Runner-up score: Hady 179.93."
+      ]
+    },
+    {
+      "id": "w8-slide-16",
+      "layout": "cover",
+      "title": "WEEK 9",
+      "titleGold": "WE RUN IT BACK",
+      "body": [
+        "Crooke (4-4) vs Jamil (3-5)",
+        "Frankie (3-5) vs Matt (4-4)",
+        "Kayser (3-5) vs Eric (4-4)",
+        "Mauricio (5-3) vs Manny (2-6)",
+        "Hady (7-1) vs Steven (7-1)",
+        "Danny (3-5) vs Narking (3-5)"
+      ],
+      "footnote": "ENTERING RECORDS FROM SLEEPER"
+    }
+  ]
+}

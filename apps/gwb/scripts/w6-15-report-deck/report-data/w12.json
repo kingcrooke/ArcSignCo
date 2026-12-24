@@ -1,0 +1,377 @@
+{
+  "week": 12,
+  "ordered": [
+    {
+      "id": "w12-slide-01",
+      "layout": "cover",
+      "title": "JAMIL RESURRECTED",
+      "titleGold": "WEEK 12 FINAL",
+      "body": [
+        "Week 12 is OFFICIALLY over.",
+        "Sleeper scores reviewed. Monday night reviewed.",
+        "Jamil posted 195.14 — top score of the week.",
+        "",
+        "JAMIL RESURRECTED WEEK 12 FINAL"
+      ],
+      "hero": "results-w12-m4",
+      "heroManager": "Jamil"
+    },
+    {
+      "id": "w12-slide-02",
+      "layout": "matchup",
+      "kicker": "MATCHUP 1",
+      "title": "MAURICIO 142.07",
+      "titleGold": "DEF. CROOKE 117.48",
+      "body": [
+        "Margin: 24.59 points.",
+        "Jared Goff #16 — 27.27.",
+        "Mauricio over Crooke."
+      ],
+      "hero": "results-w12-m1",
+      "heroManager": "Mauricio"
+    },
+    {
+      "id": "w12-slide-03",
+      "layout": "matchup",
+      "kicker": "MATCHUP 2",
+      "title": "HADY 190.66",
+      "titleGold": "DEF. KAYSER 112.78",
+      "body": [
+        "Margin: 77.88 points.",
+        "Chuba Hubbard #30 — 46.00.",
+        "Hady over Kayser."
+      ],
+      "hero": "results-w12-m2",
+      "heroManager": "Hady"
+    },
+    {
+      "id": "w12-slide-04",
+      "layout": "matchup",
+      "kicker": "MATCHUP 3",
+      "title": "MATT 159.53",
+      "titleGold": "DEF. NARKING 127.59",
+      "body": [
+        "Margin: 31.94 points.",
+        "Jahmyr Gibbs #0 — 56.20.",
+        "Matt over Narking."
+      ],
+      "hero": "results-w12-m3",
+      "heroManager": "Matt"
+    },
+    {
+      "id": "w12-slide-05",
+      "layout": "matchup",
+      "kicker": "WEEK 12 HIGH SCORE",
+      "title": "JAMIL 195.14",
+      "titleGold": "DEF. DANNY 156.39",
+      "body": [
+        "Margin: 38.75 points.",
+        "DeVonta Smith #6 — 54.00.",
+        "Jamil over Danny."
+      ],
+      "hero": "results-w12-m4",
+      "heroManager": "Jamil"
+    },
+    {
+      "id": "w12-slide-06",
+      "layout": "matchup",
+      "kicker": "MATCHUP 5",
+      "title": "STEVEN 184.92",
+      "titleGold": "DEF. FRANKIE 43.55",
+      "body": [
+        "Margin: 141.37 points.",
+        "D'Andre Swift #4 — 29.20.",
+        "Steven over Frankie."
+      ],
+      "hero": "results-w12-m5",
+      "heroManager": "Steven"
+    },
+    {
+      "id": "w12-slide-07",
+      "layout": "matchup",
+      "kicker": "MATCHUP 6",
+      "title": "MANNY 166.92",
+      "titleGold": "DEF. ERIC 125.60",
+      "body": [
+        "Margin: 41.32 points.",
+        "Caleb Williams #18 — 39.62.",
+        "Manny over Eric."
+      ],
+      "hero": "results-w12-m6",
+      "heroManager": "Manny"
+    },
+    {
+      "id": "w12-slide-08",
+      "layout": "stat",
+      "kicker": "BENCH WATCH",
+      "title": "LEFT ON THE",
+      "titleGold": "PINE",
+      "statBoxes": [
+        {
+          "label": "TOP BENCH",
+          "value": "Rhamondre Stevenson #38",
+          "sub": "44.00 (Matt)"
+        },
+        {
+          "label": "RUNNER UP",
+          "value": "Bryce Young #9",
+          "sub": "32.37 (Frankie)"
+        }
+      ],
+      "body": [
+        "#3 Cam Ward #1 — 31.25 (Mauricio)"
+      ],
+      "footnote": "BENCH POINTS FROM SLEEPER WEEK 12"
+    },
+    {
+      "id": "w12-slide-09",
+      "layout": "stat",
+      "kicker": "FRANKIE ZONE",
+      "title": "NEW FLOOR",
+      "titleGold": "ALERT",
+      "body": [
+        "Frankie scored 43.55 this week.",
+        "Lowest score of the week."
+      ],
+      "hero": "results-w12-m5",
+      "heroSide": "loser",
+      "heroManager": "Frankie"
+    },
+    {
+      "id": "w12-slide-10",
+      "layout": "stat",
+      "kicker": "TOP SCORERS",
+      "title": "WEEK 12",
+      "titleGold": "LEADERS",
+      "statBoxes": [
+        {
+          "label": "#1",
+          "value": "Jahmyr Gibbs #0",
+          "sub": "56.20 (Matt)"
+        },
+        {
+          "label": "#2",
+          "value": "DeVonta Smith #6",
+          "sub": "54.00 (Jamil)"
+        }
+      ],
+      "body": [
+        "#3 Chuba Hubbard #30 — 46.00 (Hady)",
+        "#4 Caleb Williams #18 — 39.62 (Manny)"
+      ],
+      "footnote": "STARTERS ONLY · SLEEPER WEEK 12"
+    },
+    {
+      "id": "w12-slide-11",
+      "layout": "table",
+      "title": "FINAL WEEK 12",
+      "titleGold": "SCORING",
+      "table": [
+        {
+          "rank": 1,
+          "name": "Jamil",
+          "pts": "195.14"
+        },
+        {
+          "rank": 2,
+          "name": "Hady",
+          "pts": "190.66"
+        },
+        {
+          "rank": 3,
+          "name": "Steven",
+          "pts": "184.92"
+        },
+        {
+          "rank": 4,
+          "name": "Manny",
+          "pts": "166.92"
+        },
+        {
+          "rank": 5,
+          "name": "Matt",
+          "pts": "159.53"
+        },
+        {
+          "rank": 6,
+          "name": "Danny",
+          "pts": "156.39"
+        },
+        {
+          "rank": 7,
+          "name": "Mauricio",
+          "pts": "142.07"
+        },
+        {
+          "rank": 8,
+          "name": "Narking",
+          "pts": "127.59"
+        },
+        {
+          "rank": 9,
+          "name": "Eric",
+          "pts": "125.60"
+        },
+        {
+          "rank": 10,
+          "name": "Crooke",
+          "pts": "117.48"
+        },
+        {
+          "rank": 11,
+          "name": "Kayser",
+          "pts": "112.78"
+        },
+        {
+          "rank": 12,
+          "name": "Frankie",
+          "pts": "43.55"
+        }
+      ],
+      "footnote": "High: Jamil 195.14 · Low: Frankie 43.55"
+    },
+    {
+      "id": "w12-slide-12",
+      "layout": "stat",
+      "kicker": "STAT OF THE WEEK",
+      "title": "CLOSEST: 24.59",
+      "titleGold": "BLOWOUT: 141.37",
+      "body": [
+        "Mauricio over Crooke",
+        "Steven over Frankie",
+        "Low score: Frankie 43.55."
+      ],
+      "footnote": "ALL MARGINS FROM SLEEPER FINALS"
+    },
+    {
+      "id": "w12-slide-13",
+      "layout": "table",
+      "title": "STANDINGS AFTER",
+      "titleGold": "WEEK 12",
+      "table": [
+        {
+          "rank": 1,
+          "name": "Hady",
+          "pf": "11-1 · 1846.85 PF"
+        },
+        {
+          "rank": 2,
+          "name": "Steven",
+          "pf": "9-3 · 1842.02 PF"
+        },
+        {
+          "rank": 3,
+          "name": "Mauricio",
+          "pf": "8-4 · 1690.84 PF"
+        },
+        {
+          "rank": 4,
+          "name": "Matt",
+          "pf": "7-5 · 1825.43 PF"
+        },
+        {
+          "rank": 5,
+          "name": "Crooke",
+          "pf": "6-6 · 1717.01 PF"
+        },
+        {
+          "rank": 6,
+          "name": "Manny",
+          "pf": "6-6 · 1696.62 PF"
+        },
+        {
+          "rank": 7,
+          "name": "Eric",
+          "pf": "6-6 · 1636.59 PF"
+        },
+        {
+          "rank": 8,
+          "name": "Jamil",
+          "pf": "4-8 · 1723.72 PF"
+        },
+        {
+          "rank": 9,
+          "name": "Danny",
+          "pf": "4-8 · 1626.97 PF"
+        },
+        {
+          "rank": 10,
+          "name": "Narking",
+          "pf": "4-8 · 1557.30 PF"
+        },
+        {
+          "rank": 11,
+          "name": "Kayser",
+          "pf": "4-8 · 1442.11 PF"
+        },
+        {
+          "rank": 12,
+          "name": "Frankie",
+          "pf": "3-9 · 1478.62 PF"
+        }
+      ],
+      "footnote": "Sorted wins, then points for · Week 12"
+    },
+    {
+      "id": "w12-slide-14",
+      "layout": "stat",
+      "kicker": "BIGGEST BLOWOUT",
+      "title": "STEVEN 184.92",
+      "titleGold": "FRANKIE 43.55",
+      "statBoxes": [
+        {
+          "label": "SWIFT",
+          "value": "29.20",
+          "sub": "Steven starter"
+        },
+        {
+          "label": "BURROW",
+          "value": "22.95",
+          "sub": "Frankie starter"
+        }
+      ],
+      "body": [
+        "Margin: 141.37 points."
+      ],
+      "footnote": "SLEEPER WEEK 12 MATCHUP 5"
+    },
+    {
+      "id": "w12-slide-15",
+      "layout": "stat",
+      "kicker": "WEEK 12 AWARDS",
+      "title": "HIGH / LOW",
+      "titleGold": "MARKS",
+      "statBoxes": [
+        {
+          "label": "HIGH",
+          "value": "195.14",
+          "sub": "Jamil"
+        },
+        {
+          "label": "LOW",
+          "value": "43.55",
+          "sub": "Frankie"
+        }
+      ],
+      "body": [
+        "Closest: Mauricio by 24.59.",
+        "Runner-up score: Hady 190.66."
+      ]
+    },
+    {
+      "id": "w12-slide-16",
+      "layout": "cover",
+      "title": "WEEK 13",
+      "titleGold": "WE RUN IT BACK",
+      "body": [
+        "Hady (11-1) vs Crooke (6-6)",
+        "Mauricio (8-4) vs Narking (4-8)",
+        "Danny (4-8) vs Kayser (4-8)",
+        "Steven (9-3) vs Matt (7-5)",
+        "Manny (6-6) vs Jamil (4-8)",
+        "Eric (6-6) vs Frankie (3-9)"
+      ],
+      "footnote": "ENTERING RECORDS FROM SLEEPER"
+    }
+  ]
+}

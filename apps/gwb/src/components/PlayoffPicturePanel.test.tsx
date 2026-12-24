@@ -89,7 +89,7 @@ describe('PlayoffPicturePanel', () => {
     const consolation = document.querySelector(
       '[data-bracket="consolation-bracket"]',
     )
-    expect(winners?.textContent).toContain('Winners bracket - Week 15')
+    expect(winners?.textContent).toContain('Winners bracket — Week 15')
     expect(winners?.textContent).toContain(
       'Bye: #1 Hady (El Campeon de la Liga) 12-2',
     )
@@ -101,7 +101,7 @@ describe('PlayoffPicturePanel', () => {
     expect(winners?.textContent).toContain('winner plays #1 Hady in Week 16')
     expect(winners?.textContent).toContain('winner plays #2 Steven in Week 16')
 
-    expect(consolation?.textContent).toContain('Consolation bracket - Week 15')
+    expect(consolation?.textContent).toContain('Consolation bracket — Week 15')
     expect(consolation?.textContent).toContain(
       'Bye: Kayser (The Special One) 4-10',
     )
@@ -120,8 +120,13 @@ describe('PlayoffPicturePanel', () => {
     expect(document.body.textContent).not.toContain('Hadi')
     expect(
       screen.getByText(
-        'Consolation winner picks a 7-12 draft slot; last place in the consolation bracket is Sacko.',
+        /Consolation winner picks a 7–12 draft slot/,
       ),
     ).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Playoff bracket' })).toBeTruthy()
+    expect(document.getElementById('playoff-bracket-panel')?.textContent).toContain(
+      'Winners bracket — later rounds',
+    )
+    expect(document.body.textContent).toContain('Winner of M')
   })
 })

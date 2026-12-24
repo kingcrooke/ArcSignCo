@@ -1,0 +1,377 @@
+{
+  "week": 9,
+  "ordered": [
+    {
+      "id": "w9-slide-01",
+      "layout": "cover",
+      "title": "CROOKE GOES OFF",
+      "titleGold": "212.03 WEEK 9",
+      "body": [
+        "Week 9 is OFFICIALLY over.",
+        "Sleeper scores reviewed. Monday night reviewed.",
+        "Crooke posted 212.03 — top score of the week.",
+        "",
+        "CROOKE GOES OFF 212.03 WEEK 9"
+      ],
+      "hero": "results-w9-m1",
+      "heroManager": "Crooke"
+    },
+    {
+      "id": "w9-slide-02",
+      "layout": "matchup",
+      "kicker": "WEEK 9 HIGH SCORE",
+      "title": "CROOKE 212.03",
+      "titleGold": "DEF. JAMIL 168.18",
+      "body": [
+        "Margin: 43.85 points.",
+        "C.J. Stroud #7 — 62.73.",
+        "Crooke over Jamil."
+      ],
+      "hero": "results-w9-m1",
+      "heroManager": "Crooke"
+    },
+    {
+      "id": "w9-slide-03",
+      "layout": "matchup",
+      "kicker": "MATCHUP 2",
+      "title": "MATT 151.58",
+      "titleGold": "DEF. FRANKIE 125.26",
+      "body": [
+        "Margin: 26.32 points.",
+        "Matthew Golden #0 — 34.40.",
+        "Matt over Frankie."
+      ],
+      "hero": "results-w9-m2",
+      "heroManager": "Matt"
+    },
+    {
+      "id": "w9-slide-04",
+      "layout": "matchup",
+      "kicker": "MATCHUP 3",
+      "title": "ERIC 127.45",
+      "titleGold": "DEF. KAYSER 89.08",
+      "body": [
+        "Margin: 38.37 points.",
+        "Dak Prescott #4 — 34.55.",
+        "Eric over Kayser."
+      ],
+      "hero": "results-w9-m3",
+      "heroManager": "Eric"
+    },
+    {
+      "id": "w9-slide-05",
+      "layout": "matchup",
+      "kicker": "MATCHUP 4",
+      "title": "MANNY 136.11",
+      "titleGold": "DEF. MAURICIO 110.89",
+      "body": [
+        "Margin: 25.22 points.",
+        "Patrick Mahomes #15 — 25.01.",
+        "Manny over Mauricio."
+      ],
+      "hero": "results-w9-m4",
+      "heroManager": "Manny"
+    },
+    {
+      "id": "w9-slide-06",
+      "layout": "matchup",
+      "kicker": "MATCHUP 5",
+      "title": "HADY 132.83",
+      "titleGold": "DEF. STEVEN 114.13",
+      "body": [
+        "Margin: 18.70 points.",
+        "Drake Maye #10 — 28.33.",
+        "Hady over Steven."
+      ],
+      "hero": "results-w9-m5",
+      "heroManager": "Hady"
+    },
+    {
+      "id": "w9-slide-07",
+      "layout": "matchup",
+      "kicker": "MATCHUP 6",
+      "title": "DANNY 156.01",
+      "titleGold": "DEF. NARKING 118.34",
+      "body": [
+        "Margin: 37.67 points.",
+        "CeeDee Lamb #88 — 38.50.",
+        "Danny over Narking."
+      ],
+      "hero": "results-w9-m6",
+      "heroManager": "Danny"
+    },
+    {
+      "id": "w9-slide-08",
+      "layout": "stat",
+      "kicker": "BENCH WATCH",
+      "title": "LEFT ON THE",
+      "titleGold": "PINE",
+      "statBoxes": [
+        {
+          "label": "TOP BENCH",
+          "value": "Jordan Love #10",
+          "sub": "51.22 (Eric)"
+        },
+        {
+          "label": "RUNNER UP",
+          "value": "Bryce Young #9",
+          "sub": "30.79 (Frankie)"
+        }
+      ],
+      "body": [
+        "#3 Caleb Williams #18 — 26.29 (Manny)"
+      ],
+      "footnote": "BENCH POINTS FROM SLEEPER WEEK 9"
+    },
+    {
+      "id": "w9-slide-09",
+      "layout": "stat",
+      "kicker": "FRANKIE ZONE",
+      "title": "STILL",
+      "titleGold": "OPEN",
+      "body": [
+        "Frankie scored 125.26 this week.",
+        "The zone signage remains operational."
+      ],
+      "hero": "results-w9-m2",
+      "heroSide": "winner",
+      "heroManager": "Frankie"
+    },
+    {
+      "id": "w9-slide-10",
+      "layout": "stat",
+      "kicker": "TOP SCORERS",
+      "title": "WEEK 9",
+      "titleGold": "LEADERS",
+      "statBoxes": [
+        {
+          "label": "#1",
+          "value": "C.J. Stroud #7",
+          "sub": "62.73 (Crooke)"
+        },
+        {
+          "label": "#2",
+          "value": "Joe Burrow #9",
+          "sub": "43.86 (Frankie)"
+        }
+      ],
+      "body": [
+        "#3 CeeDee Lamb #88 — 38.50 (Danny)",
+        "#4 Kenneth Walker III #9 — 38.30 (Jamil)"
+      ],
+      "footnote": "STARTERS ONLY · SLEEPER WEEK 9"
+    },
+    {
+      "id": "w9-slide-11",
+      "layout": "table",
+      "title": "FINAL WEEK 9",
+      "titleGold": "SCORING",
+      "table": [
+        {
+          "rank": 1,
+          "name": "Crooke",
+          "pts": "212.03"
+        },
+        {
+          "rank": 2,
+          "name": "Jamil",
+          "pts": "168.18"
+        },
+        {
+          "rank": 3,
+          "name": "Danny",
+          "pts": "156.01"
+        },
+        {
+          "rank": 4,
+          "name": "Matt",
+          "pts": "151.58"
+        },
+        {
+          "rank": 5,
+          "name": "Manny",
+          "pts": "136.11"
+        },
+        {
+          "rank": 6,
+          "name": "Hady",
+          "pts": "132.83"
+        },
+        {
+          "rank": 7,
+          "name": "Eric",
+          "pts": "127.45"
+        },
+        {
+          "rank": 8,
+          "name": "Frankie",
+          "pts": "125.26"
+        },
+        {
+          "rank": 9,
+          "name": "Narking",
+          "pts": "118.34"
+        },
+        {
+          "rank": 10,
+          "name": "Steven",
+          "pts": "114.13"
+        },
+        {
+          "rank": 11,
+          "name": "Mauricio",
+          "pts": "110.89"
+        },
+        {
+          "rank": 12,
+          "name": "Kayser",
+          "pts": "89.08"
+        }
+      ],
+      "footnote": "High: Crooke 212.03 · Low: Kayser 89.08"
+    },
+    {
+      "id": "w9-slide-12",
+      "layout": "stat",
+      "kicker": "STAT OF THE WEEK",
+      "title": "CLOSEST: 18.70",
+      "titleGold": "BLOWOUT: 43.85",
+      "body": [
+        "Hady over Steven",
+        "Crooke over Jamil",
+        "Low score: Kayser 89.08."
+      ],
+      "footnote": "ALL MARGINS FROM SLEEPER FINALS"
+    },
+    {
+      "id": "w9-slide-13",
+      "layout": "table",
+      "title": "STANDINGS AFTER",
+      "titleGold": "WEEK 9",
+      "table": [
+        {
+          "rank": 1,
+          "name": "Hady",
+          "pf": "8-1 · 1355.54 PF"
+        },
+        {
+          "rank": 2,
+          "name": "Steven",
+          "pf": "7-2 · 1394.36 PF"
+        },
+        {
+          "rank": 3,
+          "name": "Matt",
+          "pf": "5-4 · 1323.30 PF"
+        },
+        {
+          "rank": 4,
+          "name": "Crooke",
+          "pf": "5-4 · 1290.49 PF"
+        },
+        {
+          "rank": 5,
+          "name": "Mauricio",
+          "pf": "5-4 · 1200.25 PF"
+        },
+        {
+          "rank": 6,
+          "name": "Eric",
+          "pf": "5-4 · 1171.43 PF"
+        },
+        {
+          "rank": 7,
+          "name": "Danny",
+          "pf": "4-5 · 1252.73 PF"
+        },
+        {
+          "rank": 8,
+          "name": "Jamil",
+          "pf": "3-6 · 1338.69 PF"
+        },
+        {
+          "rank": 9,
+          "name": "Frankie",
+          "pf": "3-6 · 1215.27 PF"
+        },
+        {
+          "rank": 10,
+          "name": "Manny",
+          "pf": "3-6 · 1186.87 PF"
+        },
+        {
+          "rank": 11,
+          "name": "Narking",
+          "pf": "3-6 · 1147.47 PF"
+        },
+        {
+          "rank": 12,
+          "name": "Kayser",
+          "pf": "3-6 · 1104.87 PF"
+        }
+      ],
+      "footnote": "Sorted wins, then points for · Week 9"
+    },
+    {
+      "id": "w9-slide-14",
+      "layout": "stat",
+      "kicker": "BIGGEST BLOWOUT",
+      "title": "CROOKE 212.03",
+      "titleGold": "JAMIL 168.18",
+      "statBoxes": [
+        {
+          "label": "STROUD",
+          "value": "62.73",
+          "sub": "Crooke starter"
+        },
+        {
+          "label": "III",
+          "value": "38.30",
+          "sub": "Jamil starter"
+        }
+      ],
+      "body": [
+        "Margin: 43.85 points."
+      ],
+      "footnote": "SLEEPER WEEK 9 MATCHUP 1"
+    },
+    {
+      "id": "w9-slide-15",
+      "layout": "stat",
+      "kicker": "WEEK 9 AWARDS",
+      "title": "HIGH / LOW",
+      "titleGold": "MARKS",
+      "statBoxes": [
+        {
+          "label": "HIGH",
+          "value": "212.03",
+          "sub": "Crooke"
+        },
+        {
+          "label": "LOW",
+          "value": "89.08",
+          "sub": "Kayser"
+        }
+      ],
+      "body": [
+        "Closest: Hady by 18.70.",
+        "Runner-up score: Jamil 168.18."
+      ]
+    },
+    {
+      "id": "w9-slide-16",
+      "layout": "cover",
+      "title": "WEEK 10",
+      "titleGold": "WE RUN IT BACK",
+      "body": [
+        "Crooke (5-4) vs Matt (5-4)",
+        "Kayser (3-6) vs Jamil (3-6)",
+        "Mauricio (5-4) vs Frankie (3-6)",
+        "Eric (5-4) vs Hady (8-1)",
+        "Narking (3-6) vs Manny (3-6)",
+        "Danny (4-5) vs Steven (7-2)"
+      ],
+      "footnote": "ENTERING RECORDS FROM SLEEPER"
+    }
+  ]
+}

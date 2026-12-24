@@ -2,7 +2,12 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { buildPlayoffPicture, winnerPlaysRoster } from './playoffPicture'
+import {
+  buildPlayoffPicture,
+  playoffPlaceLabel,
+  playoffSlotLabel,
+  winnerPlaysRoster,
+} from './playoffPicture'
 import type {
   SleeperBracketMatch,
   SleeperMatchup,
@@ -132,7 +137,7 @@ describe('buildPlayoffPicture', () => {
     expect(final.t1From).toEqual({ w: 3 })
   })
 
-  it('attaches final scores when the bracket game has a winner', () => {
+  it('attaches matchup scores from Sleeper whenever both teams are set', () => {
     const played = winners.map((row) =>
       row.m === 1 && row.r === 1 ? { ...row, w: 9, l: 2 } : row,
     )
@@ -172,5 +177,12 @@ describe('buildPlayoffPicture', () => {
     expect(m1.loser).toBe(2)
     expect(m1.score1).toBe(140.2)
     expect(m1.score2).toBe(121.5)
+  })
+
+  it('labels unfilled slots and placement games', () => {
+    expect(playoffSlotLabel({ w: 2 }, 'winners')).toBe('Winner of M2')
+    expect(playoffSlotLabel({ l: 1 }, 'losers')).toBe('Loser of M1')
+    expect(playoffPlaceLabel(1)).toBe('Championship')
+    expect(playoffPlaceLabel(5)).toBe('5th place')
   })
 })
