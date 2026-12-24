@@ -435,7 +435,7 @@ export default function App() {
                 Waiver Wire Champion
                 <span className="ml-2 text-sm font-normal text-[var(--dyn-muted)]">
                   {' '}
-                  through Week {data.standingsThroughWeek}
+                  through Week {data.waiverBoard.scoringThrough}
                 </span>
               </h2>
               <WaiverPanel

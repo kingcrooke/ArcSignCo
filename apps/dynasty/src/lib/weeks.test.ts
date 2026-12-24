@@ -3,6 +3,7 @@ import {
   bestGamesWeekChip,
   cumulativeDeferralNote,
   currentNflWeek,
+  scoringDeferralNote,
   defaultBestGamesWeek,
   isWeekComplete,
   isWeekLive,
@@ -78,6 +79,16 @@ describe('cumulativeDeferralNote', () => {
     expect(isWeekLive(16, lg, state)).toBe(true)
     expect(cumulativeDeferralNote(16, lg, state, 'standings')).toBe(
       'Week 16 in progress, standings through Week 14.',
+    )
+  })
+})
+
+describe('scoringDeferralNote', () => {
+  it('uses the last scored leg for playoff-inclusive tabs during a live week', () => {
+    const lg = league(15, 15)
+    const state = nfl(16)
+    expect(scoringDeferralNote(16, lg, state, 'waiver scores')).toBe(
+      'Week 16 in progress, waiver scores through Week 15.',
     )
   })
 })

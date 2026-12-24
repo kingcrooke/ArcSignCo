@@ -37,8 +37,8 @@ import { faabByRoster, leagueFaabBudget, type FaabSnapshot } from '../lib/faab'
 import { computeWaiverBoard, type WaiverBoard } from '../lib/waiverWire'
 import { computeWeeklyAwards, type WeeklyAwardsWeek } from '../lib/weeklyAwards'
 import {
-  cumulativeDeferralNote,
   currentNflWeek,
+  scoringDeferralNote,
   isWeekLive,
   lastCompletedWeek,
   regularSeasonLastWeek,
@@ -324,7 +324,7 @@ export function useLeagueData(leagueId: string): {
       selectedWeekComplete: !isSelectedWeekLive,
       faabBudget: leagueFaabBudget(league),
     })
-    const waiverDeferralNote = cumulativeDeferralNote(
+    const waiverDeferralNote = scoringDeferralNote(
       selectedWeek,
       league,
       nflState,
