@@ -201,16 +201,38 @@ export function winnerPlaysRoster(
   return { rosterId: opponentId, week: next.week }
 }
 
+/** Placement games in the losers bracket (5th / consolation finish), not Sacko toilet matchups. */
+export function isLosersPlacementGame(game: PlayoffGame): boolean {
+  return game.bracket === 'losers' && game.place != null
+}
+
+/** Sleeper toilet-bowl losers games: `w` is the lower scorer advancing toward Sacko. */
+export function isToiletBowlConsolationGame(game: PlayoffGame): boolean {
+  return game.bracket === 'losers' && !isLosersPlacementGame(game)
+}
+
+/** Roster with the higher fantasy score in a played matchup (head-to-head winner by points). */
+export function playoffMatchHigherScorer(game: PlayoffGame): number | null {
+  if (game.t1 == null || game.t2 == null) return null
+  if (game.score1 == null || game.score2 == null) return null
+  if (game.score1 === game.score2) return null
+  return game.score1 > game.score2 ? game.t1 : game.t2
+}
+
 /** Human label for an unfilled bracket slot. */
 export function playoffSlotLabel(
   from: PlayoffSlotFrom | undefined,
   bracket: PlayoffBracketName,
 ): string {
   if (!from) return 'TBD'
-  if (from.w != null) return `Winner of M${from.w}`
+  if (from.w != null) {
+    return bracket === 'losers'
+      ? `Advances in Sacko bracket (M${from.w})`
+      : `Winner of M${from.w}`
+  }
   if (from.l != null) {
     return bracket === 'losers'
-      ? `Loser of M${from.l}`
+      ? `Higher score from M${from.l}`
       : `Loser of winners M${from.l}`
   }
   return 'TBD'

@@ -1,5 +1,7 @@
 import { managerNickname } from '../lib/nicknames'
 import {
+  isToiletBowlConsolationGame,
+  playoffMatchHigherScorer,
   playoffPlaceLabel,
   playoffSlotLabel,
   winnerPlaysRoster,
@@ -149,9 +151,18 @@ function GameRow({
     ? standings.find((s) => s.rosterId === next.rosterId)
     : undefined
   const nextSeed = nextRow ? `#${nextRow.rank} ` : ''
-  const winnerName =
-    game.winner != null ? rosterName(game.winner, teams) : null
   const placeLabel = playoffPlaceLabel(game.place)
+  const toilet = isToiletBowlConsolationGame(game)
+  const sackoAdvancerId = toilet && game.winner != null ? game.winner : null
+  const sackoAdvancerName =
+    sackoAdvancerId != null ? rosterName(sackoAdvancerId, teams) : null
+  const higherScorerId = toilet ? playoffMatchHigherScorer(game) : null
+  const higherScorerName =
+    higherScorerId != null ? rosterName(higherScorerId, teams) : null
+  const higherScorerPts =
+    higherScorerId != null ? scoreFor(game, higherScorerId) : undefined
+  const placementWinnerName =
+    !toilet && game.winner != null ? rosterName(game.winner, teams) : null
 
   if (leftId == null && rightId == null && !game.t1From && !game.t2From) {
     return null
@@ -183,9 +194,19 @@ function GameRow({
         showSeed={showSeed}
         score={rightScore}
       />
-      {winnerName && (
+      {sackoAdvancerName && (
         <p className="mt-2 text-xs text-[var(--gwb-text)]">
-          Winner: {winnerName}
+          Advances in Sacko bracket: {sackoAdvancerName}
+        </p>
+      )}
+      {toilet && higherScorerName != null && higherScorerPts != null && (
+        <p className="mt-1 text-xs text-[var(--gwb-muted)]">
+          Higher score: {higherScorerName} ({higherScorerPts.toFixed(2)})
+        </p>
+      )}
+      {placementWinnerName && (
+        <p className="mt-2 text-xs text-[var(--gwb-text)]">
+          Winner: {placementWinnerName}
         </p>
       )}
       {next && (

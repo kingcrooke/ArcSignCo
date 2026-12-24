@@ -114,9 +114,8 @@ describe('PlayoffPicturePanel', () => {
     )
     expect(consolation?.textContent).toContain('Crooke (Darkseid Jackson) 7-7')
     expect(consolation?.textContent).toContain('Jamil (BigBlue) 4-10')
-    expect(consolation?.textContent ?? '').not.toMatch(/advanc/i)
+    expect(consolation?.textContent ?? '').not.toMatch(/^Winner:/m)
     expect(consolation?.textContent ?? '').not.toMatch(/winner plays/i)
-    expect(consolation?.textContent ?? '').not.toMatch(/higher score|lower score/i)
     expect(document.body.textContent).not.toContain('Hadi')
     expect(
       screen.getByText(
@@ -128,5 +127,52 @@ describe('PlayoffPicturePanel', () => {
       'Winners bracket — later rounds',
     )
     expect(document.body.textContent).toContain('Winner of M')
+    expect(document.body.textContent).toContain(
+      'Advances in Sacko bracket (M1)',
+    )
+    expect(document.body.textContent).toContain('Higher score from M1')
+  })
+
+  it('shows Sacko advancer and higher score for completed toilet-bowl R1', () => {
+    const withResults = buildPlayoffPicture({
+      winnersBracket: load<SleeperBracketMatch[]>('winners_bracket.json'),
+      losersBracket: load<SleeperBracketMatch[]>('losers_bracket.json').map(
+        (row) => {
+          if (row.r === 1 && row.m === 1) return { ...row, w: 1, l: 3 }
+          if (row.r === 1 && row.m === 2) return { ...row, w: 8, l: 10 }
+          return row
+        },
+      ),
+      standings,
+      teams,
+      playoffWeekStart: 15,
+      matchupsByWeek: new Map([
+        [
+          15,
+          [
+            { roster_id: 1, matchup_id: 1, points: 112.59 },
+            { roster_id: 3, matchup_id: 1, points: 126.71 },
+            { roster_id: 8, matchup_id: 2, points: 119.85 },
+            { roster_id: 10, matchup_id: 2, points: 157.71 },
+          ],
+        ],
+      ]),
+    })
+    render(
+      <PlayoffPicturePanel
+        picture={withResults}
+        teams={teams}
+        standings={standings}
+      />,
+    )
+    const consolation = document.querySelector(
+      '[data-bracket="consolation-bracket"]',
+    )
+    expect(consolation?.textContent).toContain('Advances in Sacko bracket: Danny')
+    expect(consolation?.textContent).toContain('Higher score: Narking (126.71)')
+    expect(consolation?.textContent).toContain('Advances in Sacko bracket: Crooke')
+    expect(consolation?.textContent).toContain('Higher score: Jamil (157.71)')
+    expect(consolation?.textContent).not.toMatch(/Winner: Danny/)
+    expect(consolation?.textContent).not.toMatch(/Winner: Crooke/)
   })
 })
