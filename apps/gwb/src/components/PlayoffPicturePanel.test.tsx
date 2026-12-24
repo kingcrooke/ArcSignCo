@@ -175,4 +175,22 @@ describe('PlayoffPicturePanel', () => {
     expect(consolation?.textContent).not.toMatch(/Winner: Danny/)
     expect(consolation?.textContent).not.toMatch(/Winner: Crooke/)
   })
+
+  it('shows toilet-bowl placement badges in consolation later rounds', () => {
+    render(
+      <PlayoffPicturePanel
+        picture={picture}
+        teams={teams}
+        standings={standings}
+      />,
+    )
+    const later = document.querySelector('[data-bracket="losers-later"]')
+    expect(later?.textContent).toContain('7th place')
+    expect(later?.textContent).toContain('Sacko Bowl')
+    expect(later?.textContent).toContain('9th place')
+    const winnersLater = document.querySelector('[data-bracket="winners-later"]')
+    expect(winnersLater?.textContent).toContain('5th place')
+    expect(winnersLater?.textContent).toContain('Championship')
+    expect(winnersLater?.textContent).toContain('3rd place')
+  })
 })

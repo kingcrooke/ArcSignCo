@@ -402,10 +402,7 @@ export function useLeagueData(): {
       playoffTeams: league.settings.playoff_teams ?? 6,
       regularSeasonLastWeek: regLast,
     })
-    const powerRankingsThroughWeek = regularSeasonRecordThroughWeek(
-      completedWeek,
-      league.settings.playoff_week_start ?? 15,
-    )
+    const powerRankingsThroughWeek = standingsThrough
     const powerRankings = computePowerRankings({
       matchupsByWeek,
       teams,

@@ -245,3 +245,16 @@ export function playoffPlaceLabel(place: number | undefined): string | null {
   if (place === 5) return '5th place'
   return `${place}th place`
 }
+
+/**
+ * Placement badge for a bracket game. Sleeper reuses winners semantics (`p`: 1 / 3 / 5)
+ * on consolation placement games — map those to toilet-bowl finish labels.
+ */
+export function playoffGamePlaceLabel(game: PlayoffGame): string | null {
+  if (game.place == null) return null
+  if (game.bracket === 'winners') return playoffPlaceLabel(game.place)
+  if (game.round === 2 && game.place === 5) return '7th place'
+  if (game.round === 3 && game.place === 1) return 'Sacko Bowl'
+  if (game.round === 3 && game.place === 3) return '9th place'
+  return playoffPlaceLabel(game.place)
+}
