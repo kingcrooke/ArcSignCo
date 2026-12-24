@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import {
   bestGamesWeekChip,
+  cumulativeDeferralNote,
   currentNflWeek,
   defaultBestGamesWeek,
   isWeekComplete,
+  isWeekLive,
   lastCompletedWeek,
+  regularSeasonRecordThroughWeek,
   standingsThroughWeek,
 } from './weeks'
 import type { NflState, SleeperLeague } from './types'
@@ -56,6 +59,26 @@ describe('standingsThroughWeek', () => {
     const state = nfl(16)
     expect(standingsThroughWeek(16, lg, state, false)).toBe(13)
     expect(standingsThroughWeek(5, lg, state, false)).toBe(5)
+  })
+})
+
+describe('regularSeasonRecordThroughWeek', () => {
+  it('stops at the last regular-season week during playoffs', () => {
+    expect(regularSeasonRecordThroughWeek(10, 15)).toBe(10)
+    expect(regularSeasonRecordThroughWeek(14, 15)).toBe(14)
+    expect(regularSeasonRecordThroughWeek(15, 15)).toBe(14)
+    expect(regularSeasonRecordThroughWeek(16, 15)).toBe(14)
+  })
+})
+
+describe('cumulativeDeferralNote', () => {
+  it('uses regular-season scoring cap during live playoff weeks', () => {
+    const lg = league(15, 15)
+    const state = nfl(16)
+    expect(isWeekLive(16, lg, state)).toBe(true)
+    expect(cumulativeDeferralNote(16, lg, state, 'standings')).toBe(
+      'Week 16 in progress, standings through Week 14.',
+    )
   })
 })
 

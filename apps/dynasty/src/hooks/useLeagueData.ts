@@ -30,7 +30,8 @@ import {
   fetchUsers,
   fetchWinnersBracket,
 } from '../lib/sleeperApi'
-import { standingsForView } from '../lib/standings'
+import { buildPlayoffPicture, type PlayoffPicture } from '../lib/playoffPicture'
+import { computeStandingsThroughWeek, standingsForView } from '../lib/standings'
 import { buildTeamMap } from '../lib/teams'
 import { faabByRoster, leagueFaabBudget, type FaabSnapshot } from '../lib/faab'
 import { computeWaiverBoard, type WaiverBoard } from '../lib/waiverWire'
@@ -98,6 +99,8 @@ export interface LeagueData {
   faabByRoster: Map<number, FaabSnapshot>
   winnersBracket: SleeperBracketMatch[] | null
   losersBracket: SleeperBracketMatch[] | null
+  playoffPicture: PlayoffPicture | null
+  playoffStandings: StandingRow[]
 }
 
 export function useLeagueData(leagueId: string): {
@@ -345,6 +348,22 @@ export function useLeagueData(leagueId: string): {
       league.season,
     )
     const faabSnapshot = faabByRoster(league, rosters)
+    const playoffStandings = computeStandingsThroughWeek(
+      matchupsByWeek,
+      teams,
+      regLast,
+    )
+    const playoffPicture =
+      winnersBracket && losersBracket && throughForCumulative >= regLast
+        ? buildPlayoffPicture({
+            winnersBracket,
+            losersBracket,
+            standings: playoffStandings,
+            teams,
+            playoffWeekStart: league.settings.playoff_week_start ?? 15,
+            matchupsByWeek,
+          })
+        : null
 
     return {
       league,
@@ -381,6 +400,8 @@ export function useLeagueData(leagueId: string): {
       faabByRoster: faabSnapshot,
       winnersBracket,
       losersBracket,
+      playoffPicture,
+      playoffStandings,
     }
   }, [base, selectedWeek, load, players, playersLoading, ensurePlayers, updateWeekMatchups])
 
