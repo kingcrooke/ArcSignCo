@@ -117,10 +117,22 @@ export function cumulativeDeferralNote(
   subject: string,
 ): string | null {
   if (!isWeekLive(selectedWeek, league, nflState)) return null
-  const through = lastCompletedWeek(league, nflState)
+  const through = regularSeasonRecordThroughWeek(
+    lastCompletedWeek(league, nflState),
+    league.settings.playoff_week_start ?? 15,
+  )
   return `Week ${selectedWeek} in progress, ${subject} through Week ${through}.`
 }
 
 export function regularSeasonLastWeek(playoffWeekStart: number): number {
   return Math.max(1, playoffWeekStart - 1)
+}
+
+/** Regular-season records stop at playoff_week_start - 1 once playoff weeks are scored. */
+export function regularSeasonRecordThroughWeek(
+  throughWeek: number,
+  playoffWeekStart: number,
+): number {
+  const lastRegular = Math.max(1, playoffWeekStart - 1)
+  return Math.min(throughWeek, lastRegular)
 }

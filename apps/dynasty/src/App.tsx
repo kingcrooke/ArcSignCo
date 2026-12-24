@@ -7,6 +7,7 @@ import { DynastyManagerPanel } from './components/DynastyManagerPanel'
 import { DynastyWeekGraphicsPanel } from './components/DynastyWeekGraphicsPanel'
 import { LiveScoreboardPanel } from './components/LiveScoreboardPanel'
 import { PlayoffOddsPanel } from './components/PlayoffOddsPanel'
+import { PlayoffPicturePanel } from './components/PlayoffPicturePanel'
 import { SeasonPicker } from './components/SeasonPicker'
 import { SoundToggle } from './components/SoundToggle'
 import { StandingsPanel } from './components/StandingsPanel'
@@ -367,12 +368,31 @@ export default function App() {
                   data.league.league_id,
                 )}
               />
-              {!data.isHistoricalSeason && (
-                <div className="mt-8">
-                  <h3 className="mb-3 text-base font-semibold">Playoff odds</h3>
-                  <PlayoffOddsPanel rows={data.playoffOdds} />
-                </div>
-              )}
+              {!data.isHistoricalSeason &&
+                (data.standingsThroughWeek >= data.regularSeasonLastWeek ? (
+                  data.playoffPicture ? (
+                    <PlayoffPicturePanel
+                      picture={data.playoffPicture}
+                      teams={data.teams}
+                      standings={data.playoffStandings}
+                    />
+                  ) : (
+                    <div className="mt-8">
+                      <h3 className="mb-3 text-base font-semibold">
+                        Playoff picture
+                      </h3>
+                      <p className="text-sm text-[var(--dyn-muted)]">
+                        Seeds locked after Week {data.regularSeasonLastWeek}. The
+                        bracket has not loaded.
+                      </p>
+                    </div>
+                  )
+                ) : (
+                  <div className="mt-8">
+                    <h3 className="mb-3 text-base font-semibold">Playoff odds</h3>
+                    <PlayoffOddsPanel rows={data.playoffOdds} />
+                  </div>
+                ))}
             </section>
           )}
           {tab === 'drafts' && (
