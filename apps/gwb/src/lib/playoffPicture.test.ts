@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import {
   buildPlayoffPicture,
+  playoffGamePlaceLabel,
   playoffMatchHigherScorer,
   playoffPlaceLabel,
   playoffSlotLabel,
@@ -188,6 +189,22 @@ describe('buildPlayoffPicture', () => {
     expect(playoffSlotLabel({ l: 1 }, 'losers')).toBe('Higher score from M1')
     expect(playoffPlaceLabel(1)).toBe('Championship')
     expect(playoffPlaceLabel(5)).toBe('5th place')
+  })
+
+  it('maps consolation placement games to toilet-bowl finish labels', () => {
+    const later = picture.games.filter(
+      (g) => g.bracket === 'losers' && g.round > 1,
+    )
+    const m5 = later.find((g) => g.match === 5)!
+    const m6 = later.find((g) => g.match === 6)!
+    const m7 = later.find((g) => g.match === 7)!
+    expect(playoffGamePlaceLabel(m5)).toBe('7th place')
+    expect(playoffGamePlaceLabel(m6)).toBe('Sacko Bowl')
+    expect(playoffGamePlaceLabel(m7)).toBe('9th place')
+    const winnersFive = picture.games.find(
+      (g) => g.bracket === 'winners' && g.place === 5,
+    )
+    expect(playoffGamePlaceLabel(winnersFive!)).toBe('5th place')
   })
 
   it('finds higher fantasy scorer in a toilet-bowl game', () => {

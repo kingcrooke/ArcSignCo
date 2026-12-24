@@ -1,8 +1,8 @@
 import { managerNickname } from '../lib/nicknames'
 import {
   isToiletBowlConsolationGame,
+  playoffGamePlaceLabel,
   playoffMatchHigherScorer,
-  playoffPlaceLabel,
   playoffSlotLabel,
   winnerPlaysRoster,
   type PlayoffGame,
@@ -151,7 +151,7 @@ function GameRow({
     ? standings.find((s) => s.rosterId === next.rosterId)
     : undefined
   const nextSeed = nextRow ? `#${nextRow.rank} ` : ''
-  const placeLabel = playoffPlaceLabel(game.place)
+  const placeLabel = playoffGamePlaceLabel(game)
   const toilet = isToiletBowlConsolationGame(game)
   const sackoAdvancerId = toilet && game.winner != null ? game.winner : null
   const sackoAdvancerName =

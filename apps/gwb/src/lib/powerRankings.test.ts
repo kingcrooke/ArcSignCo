@@ -76,6 +76,15 @@ describe('computePowerRankings', () => {
       teams,
       throughWeek: 5,
     })
+    const w3 = computePowerRankings({
+      matchupsByWeek,
+      teams,
+      throughWeek: 3,
+    })
+    expect(Math.max(...w3.map((r) => r.wins))).toBeLessThan(
+      Math.max(...w5.map((r) => r.wins)),
+    )
+
     const w4Rank = new Map(w4.map((r) => [r.rosterId, r.rank]))
     for (const row of w5) {
       if (row.movement == null) continue
