@@ -15,8 +15,18 @@ function concat(parts) {
   return out;
 }
 
+/** Helvetica Type1 in minimal PDFs lacks middot and em dash glyphs; normalize punctuation. */
+export function pdfAscii(value) {
+  return String(value ?? "")
+    .replace(/\u00b7/g, " | ")
+    .replace(/[\u2014\u2013]/g, " - ")
+    .replace(/\u2026/g, "...")
+    .replace(/ {2,}/g, " ")
+    .trim();
+}
+
 function pdfEscape(value) {
-  return String(value ?? "").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+  return pdfAscii(value).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
 }
 
 /** Rough wrap for Helvetica 11pt within the page text column (~532pt). */

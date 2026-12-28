@@ -890,20 +890,27 @@ function currentConcept() {
   return state.concepts[state.index] || null;
 }
 
+function logoNameShift() {
+  const len = (state.business.name || "").trim().length;
+  if (len <= 14) return 0;
+  return Math.min(0.1, (len - 14) * 0.006);
+}
+
 function placeFor(concept, img) {
   if (state.placements[concept.id]) return state.placements[concept.id];
-  const zone = concept.zone || { x: 0.68, y: 0.54, w: 0.14, h: 0.16 };
+  const zone = concept.zone || { x: 0.76, y: 0.56, w: 0.12, h: 0.14 };
   const box = concept.vehicleBox;
-  if (!state.logoPixels || !img?.naturalWidth) return clampPlace({ ...zone }, box);
+  const rear = { ...zone, x: Math.min(zone.x + logoNameShift(), (box?.x ?? 0) + (box?.w ?? 1) - zone.w - 0.02) };
+  if (!state.logoPixels || !img?.naturalWidth) return clampPlace({ ...rear }, box);
   const normAspect = (state.logoPixels.width / state.logoPixels.height) * (img.naturalHeight / img.naturalWidth);
-  let h = Math.max(zone.h, 0.12);
+  let h = Math.min(Math.max(rear.h, 0.1), 0.16);
   let w = h * normAspect;
-  const maxW = (box?.w || 0.5) * 0.42;
+  const maxW = (box?.w || 0.5) * 0.32;
   if (w > maxW) {
     w = maxW;
     h = w / normAspect;
   }
-  return clampPlace({ x: zone.x + zone.w / 2 - w / 2, y: zone.y + zone.h / 2 - h / 2, w, h }, box);
+  return clampPlace({ x: rear.x + rear.w / 2 - w / 2, y: rear.y + rear.h / 2 - h / 2, w, h }, box);
 }
 
 function frameMetrics() {

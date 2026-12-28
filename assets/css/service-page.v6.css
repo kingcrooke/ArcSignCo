@@ -85,7 +85,7 @@ body.nav-open .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 22px;
+  gap: 12px;
 }
 .brand {
   display: inline-flex;
@@ -97,8 +97,13 @@ body.nav-open .topbar {
 }
 .brand picture { display: block; width: min(265px, 38vw); max-width: 100%; line-height: 0; }
 .brand-logo { display: block; width: 100%; height: auto; max-width: 265px; object-fit: contain; object-position: left center; }
-.navlinks { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
-.navlinks, .navmenu { display: flex; align-items: center; gap: 4px; }
+.navlinks {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+.navlinks, .navmenu { display: flex; align-items: center; gap: 2px; flex-shrink: 1; min-width: 0; }
 .navlinks a {
   display: inline-flex;
   align-items: center;
@@ -609,9 +614,13 @@ footer p { color: #cfd9e6; font-size: 13px; }
   .nav-call .call-long { display: none; }
   .nav-call .call-short { display: inline; }
 }
-@media (min-width: 1041px) and (max-width: 1320px) {
+/* Above the mobile drawer (881px), keep link sizing tight so nav never rides over the lockup (1280 is OK, 1440+ was not). */
+@media (min-width: 881px) {
   .navlinks a { padding: 10px 7px; font-size: 12px; }
   .navlinks a.nav-call { display: none; }
+  .brand { max-width: min(232px, 30vw); }
+  .brand picture { width: min(232px, 30vw); }
+  .brand-logo { max-width: 232px; }
 }
 @media (min-width: 721px) and (max-width: 960px) {
   .navlinks a { padding: 10px 8px; }
