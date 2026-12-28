@@ -4,7 +4,7 @@
 import { vehiclePhrase } from "./body.mjs";
 
 const ZONES = {
-  vehicle: { x: 0.7, y: 0.54, w: 0.12, h: 0.16, name: "lower rear of the side panel" },
+  vehicle: { x: 0.78, y: 0.56, w: 0.11, h: 0.14, name: "rear cargo-door panel only" },
   sign: { x: 0.78, y: 0.16, w: 0.14, h: 0.16, name: "right end of the sign face" },
   window: { x: 0.7, y: 0.58, w: 0.14, h: 0.16, name: "lower-right window pane" },
 };
@@ -70,7 +70,7 @@ function colorsOf(colors) {
 function layoutLine(variant, services) {
   if (variant === 1 && services) return "Layout B: a short column listing only the services written above, with the company name as the headline.";
   if (variant === 1) return "Layout B: the company name as the headline, with the phone and website underneath. There is no services column.";
-  if (variant === 2) return "Layout C: the company name as a large side wordmark, with the phone and website in a lower band.";
+  if (variant === 2) return "Layout C: company name on the front hood and front door only — never a continuous side wordmark into the rear half. Phone and website in a lower band on the front door.";
   return "Layout A: company name as the largest line, phone and website smaller beneath it.";
 }
 
@@ -94,7 +94,7 @@ function lettering(business) {
   if (!phone) omit.push("phone numbers");
   if (!web) omit.push("websites");
   const guard = omit.length ? ` Do not show ${omit.join(" or ")}.` : "";
-  return `Render only this lettering, spelled exactly: ${bits.join(", ")}.${guard} Place the company name across the middle or upper side of the body, not in the lower-rear door area reserved for a later logo.`;
+  return `Render only this lettering, spelled exactly: ${bits.join(", ")}.${guard} Place the company name on the hood and front door (front half of the side only). Do not letter the rear half of the side or rear quarter — that area stays open for a logo added later. Long names must not extend past the front door line.`;
 }
 
 function styleLine(style) {

@@ -250,7 +250,7 @@ body.studio-body { overflow-x: hidden; }
 .logo-hint { margin: 0; padding: 0 18px 4px; text-align: center; color: #d7e4d6; font-size: 12px; background: #0B1F3A; }
 .stage-card.is-busy .stage-frame img { filter: blur(10px) brightness(.72); }
 .stage-wm {
-  position: absolute; right: 18px; bottom: 16px; z-index: 2;
+  position: absolute; left: 14px; top: 14px; z-index: 2;
   color: rgba(255, 255, 255, .92);
   background: rgba(11, 31, 58, .38);
   border-radius: 8px;

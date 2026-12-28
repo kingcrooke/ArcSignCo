@@ -13,7 +13,7 @@ import { renderPrompt, editPrompt, vehiclePrompt, coverageClause } from "../netl
 import { loadTemplate } from "../netlify/lib/visualizer/templates.mjs";
 import { assertPublicUrl, extractBusiness, isPrivateAddress } from "../netlify/lib/visualizer/scrape.mjs";
 import { blankScene, toPng, imageBackend, imageChain, xaiImagePlan, generateImage, identifyVehicle, XAI_IMAGE_MODEL } from "../netlify/lib/visualizer/images.mjs";
-import { buildProofPdf, wrapProofLines } from "../visualize/js/proof.js";
+import { buildProofPdf, wrapProofLines, pdfAscii } from "../visualize/js/proof.js";
 import { stampConcept } from "../netlify/lib/visualizer/watermark.mjs";
 import { renderEmail, renderNotifyTo, sendRenderEmail, visualizerEmailFailedLine, visualizerEmailSentLine } from "../netlify/lib/visualizer/email.mjs";
 import { ENV_KEYS, handleVisualizer, runRenderJob } from "../netlify/lib/visualizer/handle.mjs";
@@ -667,7 +667,12 @@ test("the logo panel sits on the vehicle and not on a person beside it", () => {
   assert.ok(cx > 55 && cx < 185, `logo center x ${cx}`);
   assert.ok(cy > 36 && cy < 100, `logo center y ${cy}`);
   assert.ok(box.x * image.width > 30, "vehicle box includes the person");
-  assert.ok(zone.x > 0.45, "logo sits in the rear-quarter panel");
+  assert.ok(zone.x > 0.55, "logo sits in the rear-quarter panel");
+});
+
+test("proof PDF uses ASCII separators for Helvetica", () => {
+  assert.equal(pdfAscii("arc@arcsignco.com · (347) 450-2110"), "arc@arcsignco.com | (347) 450-2110");
+  assert.match(pdfAscii("Visual only — not a proof"), /Visual only - not a proof/);
 });
 
 test("a pale vehicle is not reduced to its dark lower stripe", () => {

@@ -367,12 +367,12 @@ export function buildKind(type, env, kit) {
       const film = frostFilm(src, opts.frost || "etched");
       layer(film, rect(0, 0, W, H, 0), { tint: [0.94, 0.96, 0.97], mul: amb(1), alpha: 0.72 });
     } else if (glass && night && art.cutout) {
-      const M = maskOf(art.letters);
+      const M = maskOf(src);
       const mk = M.width / W;
-      const bleed = Math.max(1.2, 0.14 * mk);
+      const bleed = Math.max(1, 0.08 * mk);
       const shade = morph(M, bleed);
-      layer(shade, rect(0, 0, W, H, -0.02), { tint: [0.06, 0.09, 0.14], mul: [1, 1, 1], alpha: 0.62 });
-      layer(src, rect(0, 0, W, H, 0), { mul: [0.96, 0.97, 1], alpha: 1 });
+      layer(shade, rect(0, 0, W, H, -0.02), { tint: [0.06, 0.09, 0.14], mul: [1, 1, 1], alpha: 0.55 });
+      layer(src, rect(0, 0, W, H, 0), { mul: [1.02, 1.02, 1.04], alpha: 1 });
     } else {
       const b = layer(src, rect(0, 0, W, H, 0), { mul: amb(glass ? 0.98 : 1), alpha: 0.95 });
       if (!glass) b.paint = true;
