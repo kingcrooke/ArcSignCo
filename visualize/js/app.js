@@ -1225,8 +1225,8 @@ async function proofLines() {
     `Phone on the wrap: ${state.business.phone || "Not set"}`,
     `Website on the wrap: ${state.business.web || "Not set"}`,
     "Contact Arc: arc@arcsignco.com · (347) 450-2110",
-    "This is an AI-generated concept, not a measured proof or a quote.",
-    "Color, fit, and lettering can change after Arc reviews the vehicle.",
+    "Visual reference only — AI-generated concept, not a measured proof, shop drawing, or quote. Final pricing comes in a written estimate (base price plus applicable sales tax) after confirming vehicle dimensions and artwork.",
+    "Concept preview only — not a measured proof, shop drawing, or NYC DOB/LPC/zoning or commercial-vehicle (USDOT/NYSDOT/window-visibility) compliance check.",
   ];
 }
 

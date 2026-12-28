@@ -357,8 +357,8 @@ export function awningMesh(type, rawOpts, W, D) {
       if (bands > 0.5) {
         const L = valance(m, [[0, Ra, 0], [0, Ra, P], [W, Ra, P], [W, Ra, 0]], bands, { step: 24 });
         if (hasVal) tex.valance = { w: L, h: bands, edge: o.valance, letter: valanceLetter(frontOf(P, W)) };
-        else {
-          tex.valance = { w: L, h: bands, edge: "straight", letter: null };
+        else if (bands > 0.5) {
+          tex.valance = { w: L, h: bands, edge: o.valance !== "none" ? o.valance : "straight", letter: null };
         }
       }
       if (type.posts) {

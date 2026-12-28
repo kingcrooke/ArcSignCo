@@ -38,7 +38,7 @@
     {
       "@type": "Question",
       "name": "What to send with the preview",
-      "acceptedAnswer": { "@type": "Answer", "text": "Your name, phone, email, and when you want to talk. Arc follows up from arc@arcsignco.com. For a measured storefront drawing without AI, use the Free Sign Preview, or email arc@arcsignco.com, or call or text (347) 450-2110." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Your name, phone, email, and when you want to talk. Arc follows up from arc@arcsignco.com. For a scaled storefront mockup without AI, use the Sign Mockup Tool (/tools/sign-mockup/), email arc@arcsignco.com, or call or text (347) 450-2110." }
     }
   ]
 }
@@ -99,7 +99,8 @@
     </div>
     <div class="stage-dots" id="dots" hidden></div>
     <p class="logo-hint" id="logoHint" hidden>Drag the logo onto the vehicle. Drag the gold corner to resize it.</p>
-    <p class="stage-note" id="discStage">This is a visual reference only. Previews are AI-generated — the exact color, finish and final result can differ.</p>
+    <p class="stage-note" id="discStage">Visual reference only — AI-generated concept, not a measured proof, shop drawing, or quote. Final pricing comes in a written estimate (base price plus applicable sales tax) after confirming vehicle dimensions and artwork.</p>
+    <p class="stage-note" id="discCompliance">Concept preview only — not a measured proof, shop drawing, or NYC DOB/LPC/zoning or commercial-vehicle (USDOT/NYSDOT/window-visibility) compliance check.</p>
   </section>
   <aside class="chat" id="chat" aria-live="polite">
     <div id="log"></div>
@@ -123,7 +124,7 @@
   <h3>Does the visualizer show a price?</h3>
   <p>No. Pricing comes in a written estimate after a site survey. This preview is a concept only.</p>
   <h3>What to send with the preview</h3>
-  <p>Your name, phone, email, and when you want to talk. Arc follows up from <a href="mailto:arc@arcsignco.com">arc@arcsignco.com</a>. For a measured storefront drawing without AI, use the <a href="/tools/sign-mockup/">Free Sign Preview</a>, or email <a href="mailto:arc@arcsignco.com">arc@arcsignco.com</a>, or call or text <a href="tel:+13474502110">(347) 450-2110</a>.</p>
+  <p>Your name, phone, email, and when you want to talk. Arc follows up from <a href="mailto:arc@arcsignco.com">arc@arcsignco.com</a>. For a scaled storefront mockup without AI, use the <a href="/tools/sign-mockup/">Sign Mockup Tool</a>, email <a href="mailto:arc@arcsignco.com">arc@arcsignco.com</a>, or call or text <a href="tel:+13474502110">(347) 450-2110</a>.</p>
 </section>
 
 <form id="leadForm" name="visualizer-lead" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field" hidden>
@@ -143,6 +144,17 @@
   <input type="hidden" name="colors" id="leadColors">
   <input type="hidden" name="designs" id="leadDesigns">
   <input type="hidden" name="message" id="leadMessage">
+  <label class="field">Vehicle count / fleet size <small>(optional)</small>
+    <select name="fleet-size" id="leadFleetSize">
+      <option value="">—</option>
+      <option value="1">1</option>
+      <option value="2–5">2–5</option>
+      <option value="6+">6+</option>
+    </select>
+  </label>
+  <label class="field">Install city / ZIP <small>(optional, NY / NJ / CT)</small>
+    <input name="install-location" id="leadInstallLocation" type="text" maxlength="80" placeholder="Bronx, NY 10457">
+  </label>
   <textarea name="notes" id="leadNotes" hidden></textarea>
   <textarea name="image-links" id="imageLinks" hidden></textarea>
   <div id="designPicks"></div>
@@ -152,7 +164,8 @@
   <p class="fine">By checking, you agree to receive SMS from Arc Signage Co. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. Consent is not required to get a quote. <a href="#sms-terms">SMS terms</a> · <a href="/privacy/">Privacy</a></p>
   <div id="turnstileLeadMount" class="turnstile-mount" hidden></div>
   <button class="gold-btn" type="submit">Request a follow-up</button>
-  <p class="fine">By submitting, you agree to our <a href="/privacy/">Privacy Policy</a>.</p>
+  <p class="fine">By submitting, you agree to <a href="/privacy/">Arc's Privacy Policy</a>.</p>
+  <p class="fine">COI on request.</p>
   <p class="fine">Arc will email back from arc@arcsignco.com (check spam or promotions).</p>
 </form>
 

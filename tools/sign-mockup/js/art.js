@@ -384,12 +384,13 @@ export function pixelFace(content, cols, rows, { color = [1, 1, 1], cutout = tru
       for (let x = 0; x < cols; x++) {
         const i = (y * cols + x) * 4;
         const cov = d[i + 3] / 255;
-        const on = Math.min(1, Math.max(0, (cov - 0.2) / 0.45));
+        const on = Math.min(1, Math.max(0, (cov - 0.08) / 0.35));
+        const lit = on ** 0.75;
         let rgb;
-        if (cutout) rgb = color.map(v => 0.11 + (v - 0.11) * on);
+        if (cutout) rgb = color.map(v => 0.04 + Math.min(1, v * 1.15) * lit);
         else {
           const src = [d[i] / 255, d[i + 1] / 255, d[i + 2] / 255];
-          rgb = src.map(v => 0.11 + (v - 0.11) * Math.max(on, 0));
+          rgb = src.map(v => 0.04 + v * 1.12 * Math.max(lit, 0.12));
         }
         g.fillStyle = `rgb(${css(rgb[0])},${css(rgb[1])},${css(rgb[2])})`;
         g.beginPath();

@@ -209,7 +209,7 @@ function surface(art, o, key, spec, back) {
   const L = letterSource(art);
   let m = surfaceCache.get(art);
   if (!m) surfaceCache.set(art, (m = new Map()));
-  const id = [key, back ? 1 : 0, bucket(spec.w), bucket(spec.h), JSON.stringify({ ...spec, w: 0, h: 0 }), o.panel, o.stripe, o.pattern, o.cover].join("|");
+  const id = [key, back ? 1 : 0, bucket(spec.w), bucket(spec.h), JSON.stringify({ ...spec, w: 0, h: 0 }), o.panel, o.stripe, o.pattern, o.cover, o.lit, o.valance].join("|");
   const hit = m.get(id);
   if (hit && hit.src === L) {
     m.delete(id);

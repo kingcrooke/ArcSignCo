@@ -131,14 +131,16 @@ export function createScene() {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(photo, photoBox.x, photoBox.y, photoBox.w, photoBox.h);
-    if (night) {
-      ctx.globalCompositeOperation = "multiply";
-      ctx.fillStyle = rgbCss(NIGHT_PHOTO);
-      ctx.fillRect(clip.x, clip.y, clip.w, clip.h);
-      ctx.globalCompositeOperation = "lighter";
-      ctx.drawImage(litWindows(photo, o.quad), photoBox.x, photoBox.y, photoBox.w, photoBox.h);
-      ctx.globalCompositeOperation = "source-over";
+    if (!o.skipPhoto) {
+      ctx.drawImage(photo, photoBox.x, photoBox.y, photoBox.w, photoBox.h);
+      if (night) {
+        ctx.globalCompositeOperation = "multiply";
+        ctx.fillStyle = rgbCss(NIGHT_PHOTO);
+        ctx.fillRect(clip.x, clip.y, clip.w, clip.h);
+        ctx.globalCompositeOperation = "lighter";
+        ctx.drawImage(litWindows(photo, o.quad), photoBox.x, photoBox.y, photoBox.w, photoBox.h);
+        ctx.globalCompositeOperation = "source-over";
+      }
     }
     if (!o.quad || !o.art || !o.type || !clip.w) { ctx.restore(); return; }
 
@@ -260,7 +262,8 @@ export function createScene() {
       for (const op of plan.ops) {
         if (op.kind === "layers") {
           let frame = runLayers(op.layers, signBox);
-          if (op.paint) frame = paintOnWall(frame, signBox, photo, view);
+          const opaque = (o.opacity ?? 1) >= 0.999;
+          if (op.paint && !opaque) frame = paintOnWall(frame, signBox, photo, view);
           ctx.drawImage(frame, signBox.x, signBox.y, signBox.w, signBox.h);
         } else drawPath(ctx, op, P);
       }

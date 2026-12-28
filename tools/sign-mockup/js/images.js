@@ -87,8 +87,14 @@ export const FONTS = {
   sans: { label: "Bold sans", ...font("Arc Montserrat", "montserrat-800.v1.woff2", 800, `"Arial Black", Arial, sans-serif`) },
   wide: { label: "Wide sans", ...font("Arc Archivo Wide", "archivo-wide-800.v1.woff2", 800, `"Arial Black", Arial, sans-serif`) },
   condensed: { label: "Condensed", ...font("Arc Oswald", "oswald-600.v1.woff2", 600, `"Arial Narrow", Impact, sans-serif`) },
+  grotesque: { label: "Condensed grotesque", ...font("Arc Barlow Condensed", "barlow-condensed-700.v1.woff2", 700, `"Arial Narrow", Impact, sans-serif`) },
   block: { label: "Tall block", ...font("Arc Anton", "anton-400.v1.woff2", 400, `Impact, "Arial Narrow", sans-serif`) },
+  slab: { label: "Bold slab", ...font("Arc Roboto Slab", "roboto-slab-700.v1.woff2", 700, `Georgia, "Times New Roman", serif`) },
   serif: { label: "Classic serif", ...font("Arc Source Serif", "sourceserif4-700.v1.woff2", 700, `Georgia, "Times New Roman", serif`) },
+  architectural: { label: "Architectural serif", ...font("Arc Cormorant", "cormorant-garamond-700.v1.woff2", 700, `Georgia, "Times New Roman", serif`) },
+  geometric: { label: "Modern geometric", ...font("Arc Work Sans", "work-sans-800.v1.woff2", 800, `"Arial Black", Arial, sans-serif`) },
+  marquee: { label: "Retro marquee", ...font("Arc Bebas Neue", "bebas-neue-400.v1.woff2", 400, `Impact, "Arial Narrow", sans-serif`) },
+  display: { label: "Tall display", ...font("Arc Alumni Sans", "alumni-sans-800.v1.woff2", 800, `"Arial Narrow", Impact, sans-serif`) },
   script: { label: "Script", ...font("Arc Pacifico", "pacifico-400.v1.woff2", 400, `"Brush Script MT", cursive`) },
 };
 
@@ -109,19 +115,31 @@ export function loadSignFonts() {
 
 // Renders a one-line text sign. Returns a canvas whose size defines the sign's aspect ratio.
 // Only the letters are drawn: no shadow or glow, since depth and lighting come from the renderer.
-export function renderTextSign({ text, font = "sans", color = "#ffffff", background = "#0b1d33", transparent = false }) {
-  const label = (text || "").trim() || "Your Business";
+export function renderTextSign({ text, font = "sans", color = "#ffffff", lineColors, background = "#0b1d33", transparent = false }) {
+  const raw = (text || "").trim() || "Your Business";
+  const lines = raw.split(/\n/).map(l => l.trim()).filter((l, i, a) => l || a.length === 1);
+  if (!lines.length) lines.push("Your Business");
+  const colors = Array.isArray(lineColors) && lineColors.length ? lineColors : [color];
   const px = 220;
+  const lineGap = Math.round(px * 0.2);
   const pad = Math.round(px * 0.42);
   const measure = document.createElement("canvas").getContext("2d");
   const fontCss = (FONTS[font] || FONTS.sans).css(px);
   measure.font = fontCss;
-  const m = measure.measureText(label);
-  const ascent = m.actualBoundingBoxAscent || px * 0.75, descent = m.actualBoundingBoxDescent || px * 0.2;
-  const tw = Math.ceil(Math.max(m.width, (m.actualBoundingBoxLeft || 0) + (m.actualBoundingBoxRight || 0)));
+  let maxW = 0, totalH = 0;
+  const metrics = lines.map(line => {
+    const m = measure.measureText(line || " ");
+    const ascent = m.actualBoundingBoxAscent || px * 0.75;
+    const descent = m.actualBoundingBoxDescent || px * 0.2;
+    const tw = Math.ceil(Math.max(m.width, (m.actualBoundingBoxLeft || 0) + (m.actualBoundingBoxRight || 0)));
+    maxW = Math.max(maxW, tw);
+    totalH += ascent + descent;
+    return { line, ascent, descent, tw };
+  });
+  totalH += lineGap * Math.max(0, lines.length - 1);
   const canvas = document.createElement("canvas");
-  canvas.width = Math.min(4096, tw + pad * 2);
-  canvas.height = Math.ceil(ascent + descent + pad * 1.4);
+  canvas.width = Math.min(4096, maxW + pad * 2);
+  canvas.height = Math.ceil(totalH + pad * 1.4);
   const ctx = canvas.getContext("2d");
   if (!transparent) {
     ctx.fillStyle = background;
@@ -130,10 +148,17 @@ export function renderTextSign({ text, font = "sans", color = "#ffffff", backgro
   ctx.font = fontCss;
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "center";
-  const scaleX = Math.min(1, (canvas.width - pad * 2) / tw);
-  ctx.translate(canvas.width / 2, (canvas.height + ascent - descent) / 2);
-  ctx.scale(scaleX, 1);
-  ctx.fillStyle = color;
-  ctx.fillText(label, 0, 0);
+  let y = pad + metrics[0].ascent;
+  for (let i = 0; i < metrics.length; i++) {
+    const { line, ascent, descent, tw } = metrics[i];
+    const scaleX = Math.min(1, (canvas.width - pad * 2) / tw);
+    ctx.save();
+    ctx.translate(canvas.width / 2, y);
+    ctx.scale(scaleX, 1);
+    ctx.fillStyle = colors[i] || colors[0] || color;
+    ctx.fillText(line, 0, 0);
+    ctx.restore();
+    if (i < metrics.length - 1) y += ascent + descent + lineGap;
+  }
   return canvas;
 }

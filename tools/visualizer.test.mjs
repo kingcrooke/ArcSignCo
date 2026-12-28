@@ -626,7 +626,7 @@ test("docs name every env key and the page does not invent a price", () => {
   assert.match(page, /name="visualizer-lead"/);
   assert.match(page, /data-netlify="true"/);
   assert.match(page, /netlify-honeypot="bot-field"/);
-  for (const field of ["name", "email", "phone", "notes", "image-links", "form-name"]) {
+  for (const field of ["name", "email", "phone", "notes", "image-links", "fleet-size", "install-location", "form-name"]) {
     assert.match(page, new RegExp(`name="${field}"`));
   }
   const handler = fs.readFileSync(path.join(root, "netlify/lib/visualizer/handle.mjs"), "utf8");

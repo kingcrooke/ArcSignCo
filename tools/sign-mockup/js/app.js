@@ -11,6 +11,9 @@ import {
 } from "./catalog.js";
 import { estimatePrice, priceView, PRICES_LIVE } from "./pricing.js";
 import { mountEstimateForm } from "./estimate-form.js";
+import {
+  snapshotFromState, applyLayerToState, layersToRender, layerDescriptor, summarizeLayers, newElementId,
+} from "./elements.js";
 import { DISCLAIMER } from "./pdf.js";
 import { buildSignPdf, flatArtwork, jpegBlob } from "./proof-pdf.js";
 import {
@@ -56,6 +59,13 @@ const state = {
   proof: null,        // { id, url } once an approval link exists for the current design
   src: "",            // the link's ?src= tag, carried into approval links
   test: false,        // ?test=1: approval links are marked as tests and never notify Arc
+  layers: [],
+  activeLayerId: null,
+  showHandles: true,
+  _signText: "",
+  _signFont: "sans",
+  _lineColors: ["#ffffff"],
+  _syncWidth: false,
 };
 
 const scene = createScene();
@@ -108,20 +118,219 @@ function sceneSize() {
   const sp = quadSpans(state.quad);
   return { width: ASSUMED_WIDTH_IN, height: ASSUMED_WIDTH_IN * (sp.height / Math.max(1, sp.width)) };
 }
+function persistActiveLayer() {
+  const snap = snapshotFromState(state);
+  if (!snap) return;
+  state.layers ||= [];
+  const i = state.layers.findIndex(l => l.id === snap.id);
+  if (i >= 0) state.layers[i] = snap;
+  else state.layers.push(snap);
+  state.activeLayerId = snap.id;
+}
+
+function syncTextFieldsFromState() {
+  $("signTextInput").value = state._signText || "Your Business";
+  $("signFont").value = state._signFont || "sans";
+  $("signColor").value = state._lineColors[0] || "#ffffff";
+  renderLineColorFields();
+}
+
+function renderLineColorFields() {
+  const box = $("lineColors");
+  if (!box) return;
+  const lines = ($("signTextInput").value || "X").split("\n");
+  const n = Math.max(1, lines.length);
+  if (!state._lineColors.length) state._lineColors = [$("signColor").value];
+  while (state._lineColors.length < n) state._lineColors.push(state._lineColors[state._lineColors.length - 1]);
+  box.replaceChildren();
+  for (let i = 0; i < n; i++) {
+    const label = document.createElement("label");
+    label.className = "sm-field sm-color sm-line-color";
+    label.append(`Line ${i + 1} `);
+    const input = document.createElement("input");
+    input.type = "color";
+    input.value = state._lineColors[i] || "#ffffff";
+    input.addEventListener("input", () => {
+      state._lineColors[i] = input.value;
+      updateTextSign();
+    });
+    label.append(input);
+    box.append(label);
+  }
+}
+
+function layerActionButton(label, fn) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "btn white sm-layer-btn";
+  b.textContent = label;
+  b.addEventListener("click", fn);
+  return b;
+}
+
+function renderLayersPanel() {
+  const list = $("layerList");
+  if (!list || state.step !== "sign") return;
+  persistActiveLayer();
+  const stack = [...(state.layers || [])];
+  list.replaceChildren();
+  for (let idx = 0; idx < stack.length; idx++) {
+    const layer = stack[idx];
+    const type = getType(layer.typeId);
+    const cat = categoryOf(type);
+    const row = document.createElement("div");
+    row.className = "sm-layer-row";
+    if (layer.id === state.activeLayerId) row.classList.add("is-active");
+    const pick = document.createElement("button");
+    pick.type = "button";
+    pick.className = "sm-layer-pick";
+    pick.textContent = `${idx + 1}. ${cat.label}: ${type.name}`;
+    pick.addEventListener("click", () => selectLayer(layer.id));
+    row.append(pick);
+    const actions = document.createElement("span");
+    actions.className = "sm-layer-actions";
+    if (idx > 0) actions.append(layerActionButton("↑", () => moveLayer(idx, -1)));
+    if (idx < stack.length - 1) actions.append(layerActionButton("↓", () => moveLayer(idx, 1)));
+    if (stack.length > 1) actions.append(layerActionButton("Remove", () => removeLayer(layer.id)));
+    row.append(actions);
+    list.append(row);
+  }
+}
+
+function moveLayer(index, delta) {
+  persistActiveLayer();
+  const j = index + delta;
+  if (j < 0 || j >= state.layers.length) return;
+  [state.layers[index], state.layers[j]] = [state.layers[j], state.layers[index]];
+  requestRender();
+  renderLayersPanel();
+}
+
+function removeLayer(id) {
+  persistActiveLayer();
+  const i = state.layers.findIndex(l => l.id === id);
+  if (i < 0 || state.layers.length <= 1) return;
+  state.layers.splice(i, 1);
+  if (state.activeLayerId === id) {
+    applyLayerToState(state, state.layers[Math.max(0, i - 1)]);
+    syncTextFieldsFromState();
+    renderTypeCard();
+  }
+  updateUI();
+  requestRender();
+  renderLayersPanel();
+}
+
+function selectLayer(id) {
+  if (id === state.activeLayerId) return;
+  persistActiveLayer();
+  const layer = state.layers.find(l => l.id === id);
+  if (!layer) return;
+  applyLayerToState(state, layer);
+  syncTextFieldsFromState();
+  renderTypeCard();
+  updateUI();
+  requestRender();
+  renderLayersPanel();
+}
+
+function addNewLayer() {
+  if (!state.photo || !calibrated()) {
+    setStatus("Set the scale in step 2 before adding another element.", true);
+    return;
+  }
+  persistActiveLayer();
+  state.activeLayerId = newElementId();
+  state.sign = null;
+  state.art = null;
+  state.quad = null;
+  state.cover = null;
+  state.quadEdited = false;
+  state.opacity = 1;
+  state.touchedSign = false;
+  setSignMode(state.signMode);
+  renderLayersPanel();
+  setStatus("Added a new element. Place it on the facade.");
+}
+
+function stackHasSign() {
+  const stack = layersToRender(state);
+  return stack.some(l => l.sign && l.quad);
+}
+
+function setWidthFields(inches) {
+  if (!inches || state._syncWidth) return;
+  state._syncWidth = true;
+  const ft = Math.floor(inches / 12);
+  const rem = inches - ft * 12;
+  $("wFt").value = ft ? String(ft) : "";
+  $("wIn").value = rem ? String(Math.round(rem * 1000) / 1000) : "";
+  state._syncWidth = false;
+}
+
+function exportNotes() {
+  const parts = [];
+  const user = $("notes").value.trim();
+  if (user) parts.push(user);
+  persistActiveLayer();
+  const stack = (state.layers || []).filter(l => l.sign && l.quad);
+  if (stack.length > 1) {
+    parts.push(
+      `Stacked elements (${stack.length}): ${summarizeLayers(stack).join("; ")}. Combined surface area across stacked wall signs, awnings, and window graphics is subject to local zoning, DOB, and LPC/landmark limits.`,
+    );
+  }
+  const seen = new Set();
+  const ppi = pxPerInch();
+  for (const layer of stack) {
+    const type = getType(layer.typeId);
+    const sizeIn = ppi && layer.quad ? quadSizeInches(layer.quad, ppi) : null;
+    for (const w of codeWarnings(type, layer.typeOptions, sizeIn)) {
+      if (!seen.has(w.text)) { seen.add(w.text); parts.push(w.text); }
+    }
+  }
+  return parts.join("\n\n");
+}
+
 function drawScene(target, view, clip, { mode = state.mode, quality = "full" } = {}) {
-  scene.render(target, {
-    photo: coveredPhoto(state.photo.canvas, state.cover),
-    view,
-    clip,
-    quad: state.art ? state.quad : null,
-    art: state.art,
-    type: currentType(),
-    options: optionsFor(),
-    mode,
-    quality,
-    sizeIn: state.quad ? sceneSize() : null,
-    opacity: state.opacity,
-  });
+  const ppi = pxPerInch();
+  const stack = layersToRender(state).filter(l => l.sign && l.art && l.quad);
+  const basePhoto = state.photo.canvas;
+  if (!stack.length) {
+    scene.render(target, {
+      photo: coveredPhoto(basePhoto, state.cover),
+      view,
+      clip,
+      quad: null,
+      art: null,
+      type: currentType(),
+      options: optionsFor(),
+      mode,
+      quality,
+      sizeIn: null,
+      opacity: state.opacity,
+    });
+    return;
+  }
+  let first = true;
+  for (const layer of stack) {
+    const desc = layerDescriptor(layer, ppi);
+    const cover = first ? (state.cover || layer.cover) : null;
+    scene.render(target, {
+      photo: first ? coveredPhoto(basePhoto, cover) : basePhoto,
+      skipPhoto: !first,
+      view,
+      clip,
+      quad: desc.quad,
+      art: desc.art,
+      type: desc.type,
+      options: desc.options,
+      mode,
+      quality,
+      sizeIn: desc.sizeIn || { width: ASSUMED_WIDTH_IN, height: ASSUMED_WIDTH_IN },
+      opacity: desc.opacity ?? 1,
+    });
+    first = false;
+  }
 }
 
 // ---------- view ----------
@@ -175,9 +384,9 @@ function render() {
   if (sq && size && $("showDims").checked && (state.step === "sign" || state.step === "export")) {
     drawDimensions(ctx, sq, size.w, size.h, 1);
   }
-  if (state.cal && (state.step === "scale" || state.step === "sign")) drawCal(state.step === "scale");
-  if (state.cover && state.step === "sign") drawCoverHandles(state.cover.quad.map(toScreen));
-  if (sq && state.step === "sign") drawQuadHandles(sq);
+  if (state.showHandles && state.cal && (state.step === "scale" || state.step === "sign")) drawCal(state.step === "scale");
+  if (state.showHandles && state.cover && state.step === "sign") drawCoverHandles(state.cover.quad.map(toScreen));
+  if (state.showHandles && sq && state.step === "sign") drawQuadHandles(sq);
   updateChip(size);
   placeChip(sq);
   if (drag && drag.type === "point") drawLoupe();
@@ -755,6 +964,7 @@ const signAspect = () => aspectFor(currentType(), state.art, optionsFor());
 
 function setSign(source, { text = false } = {}) {
   const prev = state.art ? signAspect() : null;
+  if (!state.activeLayerId) state.activeLayerId = newElementId();
   state.sign = source;
   state.art = makeArtwork(source, { text });
   artVersion++;
@@ -989,10 +1199,14 @@ function placeSign(aspect = signAspect(), keepCenter = false) {
 
 // Text becomes cut-out letters; the sign type supplies any panel, cabinet or fabric behind them.
 function textSignOptions() {
-  return { text: $("signTextInput").value, font: $("signFont").value, color: $("signColor").value, transparent: true };
+  state._signText = $("signTextInput").value;
+  state._signFont = $("signFont").value;
+  const colors = state._lineColors?.length ? state._lineColors : [$("signColor").value];
+  return { text: state._signText, font: state._signFont, color: colors[0], lineColors: colors, transparent: true };
 }
 function updateTextSign() {
   if (state.signMode !== "text" || !state.photo) return;
+  renderLineColorFields();
   setSign(renderTextSign(textSignOptions()), { text: true });
 }
 
@@ -1367,6 +1581,15 @@ document.querySelectorAll('input[name="signMode"]').forEach(r => r.addEventListe
   $(id).addEventListener("input", updateTextSign);
   $(id).addEventListener("change", updateTextSign);
 });
+$("signColor")?.addEventListener("input", () => {
+  state._lineColors[0] = $("signColor").value;
+});
+$("addLayer")?.addEventListener("click", addNewLayer);
+$("toggleHandles")?.addEventListener("click", () => {
+  state.showHandles = !state.showHandles;
+  updateUI();
+  requestRender();
+});
 $("signInput").addEventListener("change", e => { loadSignFile(e.target.files[0]); e.target.value = ""; });
 $("opacity").addEventListener("input", e => {
   state.opacity = Number(e.target.value) / 100;
@@ -1380,6 +1603,19 @@ $("resetSign").addEventListener("click", () => {
   updateUI();
   requestRender();
 });
+const onWidthFieldInput = () => {
+  if (state._syncWidth) return;
+  const target = toInches($("wFt").value, $("wIn").value);
+  const size = sizeInfo();
+  if (!size || !target || !state.quad) return;
+  state.quad = scaleQuad(state.quad, target / size.width);
+  state.quadEdited = true;
+  requestRender();
+  const next = sizeInfo();
+  if (next) setStatus(`Width ≈ ${next.w}.`);
+};
+$("wFt").addEventListener("input", onWidthFieldInput);
+$("wIn").addEventListener("input", onWidthFieldInput);
 $("applyWidth").addEventListener("click", () => {
   const target = toInches($("wFt").value, $("wIn").value);
   const size = sizeInfo();
@@ -1389,6 +1625,7 @@ $("applyWidth").addEventListener("click", () => {
   }
   if (target < 1) return setStatus("Enter a width of at least 1 inch.", true);
   state.quad = scaleQuad(state.quad, target / size.width);
+  state.quadEdited = true;
   setStatus(`Resized to about ${formatFeetInches(target)} wide.`);
   updateUI();
   requestRender();
@@ -1472,7 +1709,7 @@ async function makePdf() {
     reference: referenceText(),
     project: $("project").value.trim(),
     preparedFor: $("preparedFor").value.trim(),
-    notes: $("notes").value.trim(),
+    notes: exportNotes(),
     price: priceInfo(),
     proofUrl: state.proof && state.proof.key === designKey() ? state.proof.url : "",
   });
@@ -1531,10 +1768,12 @@ try {
 // Anything that changes what the client would see; a link made for an older design is not offered.
 function designKey() {
   const r = v => Math.round(v);
+  persistActiveLayer();
   return JSON.stringify([
     artVersion, state.typeId, optionsFor(), state.quad && state.quad.map(p => [r(p.x), r(p.y)]), state.calInches,
     state.cal && [r(state.cal.a.x), r(state.cal.a.y), r(state.cal.b.x), r(state.cal.b.y)], state.opacity, $("showDims").checked,
     state.cover && [state.cover.color, state.cover.quad.map(p => [r(p.x), r(p.y)])],
+    state.layers?.map(l => [l.id, l.typeId, l.quad?.map(p => [r(p.x), r(p.y)])]),
     $("project").value, $("preparedFor").value, $("notes").value, $("calLabel").value,
   ]);
 }
@@ -1557,7 +1796,7 @@ async function createProof() {
     options: cleanOptions(currentType(), optionsFor()),
     project: $("project").value.trim(),
     preparedFor: $("preparedFor").value.trim(),
-    notes: $("notes").value.trim(),
+    notes: exportNotes(),
     reference: referenceText(),
     size: size ? { width: size.width, height: size.height } : null,
     sizeText: size ? { width: size.w, height: size.h, area: size.area } : null,
@@ -1627,13 +1866,14 @@ $("showDims").addEventListener("change", renderProofLink);
 // ---------- steps & panel state ----------
 function canGo(step) {
   if (step === "photo") return true;
-  if (step === "export") return !!(state.photo && state.sign);
+  if (step === "export") return !!(state.photo && (state.sign || stackHasSign()));
   return !!state.photo;
 }
 
 function setStep(step) {
   if (!canGo(step)) return;
   if (step !== state.step) setStatus("");
+  if (step === "export") persistActiveLayer();
   state.step = step;
   if (step === "sign" && !state.sign) setSignMode(state.signMode);
   document.querySelectorAll("[data-panel]").forEach(p => { p.hidden = p.dataset.panel !== step; });
@@ -1705,10 +1945,16 @@ function updateUI() {
     : needsScale
       ? `<span>${escapeHtml(p.label)}</span><small>Set the scale in step 2 to see a preliminary estimate for this size and type.</small>`
       : p.withheld
-        ? `<span>${escapeHtml(p.label)}</span><strong class="sm-noprice">${escapeHtml(p.message)}</strong><small>${escapeHtml(p.disclaimer)}</small>`
-        : `<span>${escapeHtml(p.label)}</span><strong>${escapeHtml(p.range)}</strong>${p.perFoot ? `<b class="sm-perfoot">${escapeHtml(p.perFoot)}</b>` : ""}<ul class="sm-plines">${p.lines.map(l => `<li>${escapeHtml(l)}</li>`).join("")}</ul><small>${escapeHtml(p.tax)} ${escapeHtml(p.valid)}</small><small>${escapeHtml(p.disclaimer)}</small>`;
+        ? `<span>${escapeHtml(p.label)}</span><strong class="sm-noprice">${escapeHtml(p.message)}</strong>`
+        : `<span>${escapeHtml(p.label)}</span><strong>${escapeHtml(p.range)}</strong>${p.perFoot ? `<b class="sm-perfoot">${escapeHtml(p.perFoot)}</b>` : ""}<ul class="sm-plines">${p.lines.map(l => `<li>${escapeHtml(l)}</li>`).join("")}</ul><small>${escapeHtml(p.tax)} ${escapeHtml(p.valid)}</small>`;
 
-  $("dayNight").hidden = !(state.photo && state.sign && (state.step === "sign" || state.step === "export"));
+  $("toExport").disabled = !stackHasSign();
+  if (size && document.activeElement !== $("wFt") && document.activeElement !== $("wIn")) setWidthFields(size.width);
+  renderLayersPanel();
+  const handleBtn = $("toggleHandles");
+  if (handleBtn) handleBtn.textContent = state.showHandles ? "Hide handles" : "Show handles";
+
+  $("dayNight").hidden = !(state.photo && (state.sign || stackHasSign()) && (state.step === "sign" || state.step === "export"));
   renderProofLink();
 
   showHint(hintText());

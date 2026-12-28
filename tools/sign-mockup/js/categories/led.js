@@ -6,7 +6,8 @@ import {
 } from "./led/options.js";
 import { kindAspect } from "../kinds.js";
 
-const ELECTRICAL_NOTICE = "Power, data and any battery backup may require electrical coordination. Arc confirms feeds and mounting during the site survey.";
+const ELECTRICAL_NOTICE = "Digital, flashing, and illuminated signs are restricted or prohibited in many NYC zoning and landmark districts and require a NYC Licensed Electrical Contractor for electrical permitting.";
+const ELECTRICAL_TYPES = new Set(["led-video-board", "led-open-neon", "led-message-center", "led-ticker", "led-window"]);
 
 export default defineCategory({
   id: "led",
@@ -88,6 +89,7 @@ export default defineCategory({
   sanitizeOptions: sanitizeLedOptions,
   optionFields: ledOptionFields,
   details: (type, opts) => ledDetails(type, opts),
+  warnings: type => (ELECTRICAL_TYPES.has(type.id) ? [{ text: ELECTRICAL_NOTICE, over: false }] : []),
   lightingOf: (type, opts) => type.lighting,
   aspect(type, art, opts) {
     const preset = parseSize(sanitizeLedOptions(type, opts).size);
