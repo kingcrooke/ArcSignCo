@@ -163,6 +163,7 @@
         <h1>Preview a sign on your storefront photo</h1>
         <p class="answer">Use this free sign mockup to upload a storefront photo, set scale from one measurement, and place a sign or awning on the facade in day and night. The preview shows typical construction and rough size for discussion before you request a quote from Arc Signage Co. Photos stay on your device unless you create a phone approval link.</p>
         <p class="note"><strong>Visual preview only — not shop drawings or a permit/code check.</strong></p>
+        <p class="note sm-visualize-cta">Previewing a vehicle wrap or fleet graphic? Use the <a href="/visualize/">Arc Visualizer</a> to upload a vehicle photo and logo.</p>
       </div>
     </div>
   </section>
@@ -194,6 +195,7 @@
           <button type="button" id="zoomOut" aria-label="Zoom out">&minus;</button>
           <button type="button" id="zoomFit">Fit</button>
           <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+          <button type="button" class="btn white sm-handles-btn" id="toggleHandles">Hide handles</button>
         </div>
         <div class="sm-busy" id="busy" hidden><span class="sm-spinner" aria-hidden="true"></span><span id="busyText">Working…</span></div>
       </div>
@@ -237,6 +239,7 @@
 
         <section class="sm-card" data-panel="sign" aria-labelledby="p-sign" hidden>
           <h2 id="p-sign"><b>3</b> <span>Choose and place the <span id="placeNoun">sign</span></span></h2>
+          <p class="note sm-visualize-cta">Previewing a vehicle wrap or fleet graphic? Use the <a href="/visualize/">Arc Visualizer</a> to upload a vehicle photo and logo.</p>
           <div class="sm-cattabs-wrap">
             <p class="sm-cattabs-hint" aria-hidden="true">Swipe or scroll for all categories</p>
             <div class="sm-cattabs" id="category" role="radiogroup" aria-label="What to place"></div>
@@ -266,9 +269,16 @@
             <label><input type="radio" name="signMode" value="text" checked><span>Type text</span></label>
             <label><input type="radio" name="signMode" value="file"><span>Upload artwork</span></label>
           </div>
+          <div class="sm-layers" id="layerPanel">
+            <p class="sm-tip sm-layer-hint">Add another element to layer a sign, awning, and window vinyl on the same storefront photo.</p>
+            <div class="sm-actions">
+              <button type="button" class="btn white" id="addLayer">Add another element</button>
+            </div>
+            <div id="layerList" class="sm-layer-list" aria-live="polite"></div>
+          </div>
           <div id="signText">
             <label class="sm-field"><span id="textLabel">Sign text</span>
-              <input type="text" id="signTextInput" maxlength="40" value="Your Business">
+              <textarea id="signTextInput" rows="2" maxlength="120" placeholder="Your Business">Your Business</textarea>
             </label>
             <div class="sm-row">
               <label class="sm-field">Style
@@ -276,6 +286,7 @@
               </label>
               <label class="sm-field sm-color">Letters <input type="color" id="signColor" value="#ffffff"></label>
             </div>
+            <div class="sm-line-colors" id="lineColors" aria-label="Per-line letter colors"></div>
           </div>
           <div id="signFile" hidden>
             <div class="sm-actions">

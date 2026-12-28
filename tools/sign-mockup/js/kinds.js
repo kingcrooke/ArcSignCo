@@ -348,12 +348,13 @@ export function buildKind(type, env, kit) {
     const glass = mulc([0.92, 0.96, 1], night ? NIGHT_UNLIT : [1, 1, 1]);
     path({ pts: [[-m, -m, zf], [W + m, -m, zf], [W + m, H + m, zf], [-m, H + m, zf]], close: true, width: 0.3, stroke: glass, alpha: 0.55 });
     caps(cornerSpots(-m, -m, W + m, H + m), zf + 0.3, 0.45);
-    const tc = night ? mix(color, [1, 1, 1], 0.55) : mix(color, [1, 1, 1], 0.42);
-    layer(T, rect(0, 0, W, H, zf + 0.3), { tint: tc, mul: night ? 1 : amb(0.98) });
+    const tc = night ? mix(color, [1, 1, 1], 0.35) : mix(color, [1, 1, 1], 0.28);
+    layer(T, rect(0, 0, W, H, zf + 0.3), { tint: tc, mul: night ? 1.15 : amb(1.02) });
+    path({ pts: [[0, 0, zf + 0.32], [W, 0, zf + 0.32], [W, H, zf + 0.32], [0, H, zf + 0.32]], close: true, width: Math.max(0.22, (r.tube || 0.5) * 0.35), stroke: night ? mix(color, [1, 1, 1], 0.5) : mix(color, [0, 0, 0], 0.25) });
     if (night) {
-      emit.push({ tex: T, pts: rect(0, 0, W, H, zf + 0.3), tint: color, mul: 1.6 });
-      const g = blur(T, Math.max(1, 0.8 * mk)), p = g.pad / mk;
-      layer(g.canvas, rect(-p, -p, W + p, H + p, zf + 0.25), { tint: color, mul: 0.8, add: true });
+      emit.push({ tex: T, pts: rect(0, 0, W, H, zf + 0.3), tint: color, mul: 2.1 });
+      const g = blur(T, Math.max(2, 1.1 * mk)), p = g.pad / mk;
+      layer(g.canvas, rect(-p, -p, W + p, H + p, zf + 0.25), { tint: color, mul: 1.25, add: true });
     }
   } else if (kind === "flat") {
     const glass = r.surface === "glass", aspect = H / W, pad = r.pad ?? 0.1;

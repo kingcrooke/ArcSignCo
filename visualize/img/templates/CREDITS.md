@@ -4,7 +4,7 @@ These photographs are the starter images on `/visualize/`. The page shows them b
 
 | File | Subject | Source | Author | License |
 | --- | --- | --- | --- | --- |
-| `cargo-van.jpg` | 2003–2008 Chevrolet Express cargo van, College Park, Maryland | [File:Chevrolet-Express-Van.jpg](https://commons.wikimedia.org/wiki/File:Chevrolet-Express-Van.jpg) | IFCAR | Public domain (author's own work, released to the public domain) |
+| `cargo-van.jpg` | Studio side-profile white commercial work van (default starter on `/visualize/`) | Generated for Arc Signage Co visualizer starter | Arc Signage Co | Internal site asset for concept previews |
 | `box-truck.jpg` | GMC Savana cutaway with a box body, Montreal | [File:GMC Savana Cutaway (Orange Julep).jpg](https://commons.wikimedia.org/wiki/File:GMC_Savana_Cutaway_(Orange_Julep).jpg) | Bull-Doser | Public domain (author's own work, released to the public domain) |
 | `pickup.jpg` | 1997–2003 Ford F-150 XL regular cab, College Park, Maryland | [File:Ford F-150 XL regular cab.jpg](https://commons.wikimedia.org/wiki/File:Ford_F-150_XL_regular_cab.jpg) | IFCAR | Public domain (author's own work, released to the public domain) |
 | `sedan.jpg` | 2012 Toyota Camry SE, College Park, Maryland | [File:2012 Toyota Camry SE -- 02-29-2012.JPG](https://commons.wikimedia.org/wiki/File:2012_Toyota_Camry_SE_--_02-29-2012.JPG) | IFCAR | Public domain (author's own work, released to the public domain) |
