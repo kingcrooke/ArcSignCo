@@ -19,6 +19,30 @@ function pdfEscape(value) {
   return String(value ?? "").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
 }
 
+/** Rough wrap for Helvetica 11pt within the page text column (~532pt). */
+export function wrapProofLines(lines, maxChars = 88) {
+  const out = [];
+  for (const line of lines) {
+    const text = String(line ?? "").replace(/\s+/g, " ").trim();
+    if (!text) continue;
+    const words = text.split(" ");
+    let cur = "";
+    for (const word of words) {
+      const next = cur ? `${cur} ${word}` : word;
+      if (next.length > maxChars && cur) {
+        out.push(cur);
+        cur = word;
+      } else cur = next;
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+}
+
+const NAVY = "0.043 0.114 0.2";
+const NAVY_MUTED = "0.19 0.25 0.34";
+const GOLD = "0.831 0.659 0.235";
+
 export function jpegSize(jpeg) {
   const bytes = jpeg instanceof Uint8Array ? jpeg : new Uint8Array(jpeg);
   let i = 2;
@@ -44,7 +68,8 @@ export function buildProofPdf({ jpeg, lines = [] }) {
   const pageW = 612;
   const pageH = 792;
   const margin = 40;
-  const maxW = pageW - margin * 2;
+  const textW = pageW - margin * 2;
+  const maxW = textW;
   const maxH = 460;
   const scale = Math.min(maxW / Math.max(iw, 1), maxH / Math.max(ih, 1));
   const dw = Math.round(iw * scale * 100) / 100;
@@ -53,24 +78,27 @@ export function buildProofPdf({ jpeg, lines = [] }) {
   const imgTop = 96;
   const imgY = Math.round((pageH - imgTop - dh) * 100) / 100;
   const commands = [
-    "0.83 0.65 0.24 rg",
-    "40 760 96 4 re f",
-    "BT /F1 18 Tf 40 740 Td (Arc Signage Co.) Tj ET",
-    "BT /F1 11 Tf 40 722 Td (Vehicle wrap concept) Tj ET",
+    `${GOLD} rg`,
+    `${margin} 760 96 4 re f`,
+    `BT /F1 18 Tf ${NAVY} rg ${margin} 740 Td (Arc Signage Co.) Tj ET`,
+    `BT /F1 11 Tf ${NAVY_MUTED} rg ${margin} 722 Td (Vehicle wrap concept) Tj ET`,
+    `BT /F1 9 Tf ${NAVY_MUTED} rg ${margin + 2} ${(imgY + dh * 0.06).toFixed(1)} Td (ARC SIGN CO  CONCEPT ONLY) Tj ET`,
     `q ${dw} 0 0 ${dh} ${imgX} ${imgY} cm /Im1 Do Q`,
   ];
   let y = imgY - 22;
-  for (const line of lines) {
-    if (y < 36) break;
-    commands.push(`BT /F1 11 Tf 40 ${y.toFixed(1)} Td (${pdfEscape(line)}) Tj ET`);
-    y -= 16;
+  const body = wrapProofLines(lines);
+  for (const line of body) {
+    if (y < 56) break;
+    commands.push(`BT /F1 10 Tf ${NAVY} rg ${margin} ${y.toFixed(1)} Td (${pdfEscape(line)}) Tj ET`);
+    y -= 13.5;
   }
   const stream = commands.join("\n");
+  const streamBytes = encode(stream);
   const objects = [
     "<< /Type /Catalog /Pages 2 0 R >>",
     "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
     `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /Font << /F1 6 0 R >> /XObject << /Im1 5 0 R >> >> /Contents 4 0 R >>`,
-    `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`,
+    null,
     null,
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
   ];
@@ -85,7 +113,11 @@ export function buildProofPdf({ jpeg, lines = [] }) {
   for (let n = 1; n <= 6; n++) {
     offsets[n] = length;
     push(`${n} 0 obj\n`);
-    if (n === 5) {
+    if (n === 4) {
+      push(`<< /Length ${streamBytes.length} >>\nstream\n`);
+      push(streamBytes);
+      push("\nendstream");
+    } else if (n === 5) {
       push(`<< /Type /XObject /Subtype /Image /Width ${iw} /Height ${ih} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n`);
       push(bytes);
       push("\nendstream");

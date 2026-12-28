@@ -151,7 +151,7 @@ function clamp01(rect) {
 
 export function fallbackPanel() {
   return {
-    zone: { x: 0.4, y: 0.42, w: 0.2, h: 0.22 },
+    zone: { x: 0.68, y: 0.54, w: 0.14, h: 0.16 },
     box: { x: 0.1, y: 0.18, w: 0.8, h: 0.64 },
   };
 }
@@ -180,8 +180,8 @@ function panelFromMask(mask, gw, gh) {
   const w = Math.min(Math.max(inner.w * 0.24, 0.08), inner.w * 0.42);
   const h = Math.min(Math.max(inner.h * 0.28, 0.08), inner.h * 0.46);
   const zone = clamp01({
-    x: inner.x + inner.w * 0.5 - w / 2,
-    y: inner.y + inner.h * 0.52 - h / 2,
+    x: inner.x + inner.w * 0.74 - w / 2,
+    y: inner.y + inner.h * 0.58 - h / 2,
     w,
     h,
   });

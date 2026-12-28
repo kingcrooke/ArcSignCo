@@ -892,7 +892,7 @@ function currentConcept() {
 
 function placeFor(concept, img) {
   if (state.placements[concept.id]) return state.placements[concept.id];
-  const zone = concept.zone || { x: 0.4, y: 0.42, w: 0.2, h: 0.22 };
+  const zone = concept.zone || { x: 0.68, y: 0.54, w: 0.14, h: 0.16 };
   const box = concept.vehicleBox;
   if (!state.logoPixels || !img?.naturalWidth) return clampPlace({ ...zone }, box);
   const normAspect = (state.logoPixels.width / state.logoPixels.height) * (img.naturalHeight / img.naturalWidth);

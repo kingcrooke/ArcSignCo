@@ -151,6 +151,16 @@
 .sm-zoom button + button { border-left: 1px solid rgba(255,255,255,.16); }
 .sm-zoom #zoomFit { font-size: 13px; padding: 0 12px; }
 .sm-zoom button:hover { background: rgba(255,255,255,.1); }
+.sm-zoom .sm-handles-btn {
+  background: #fff !important;
+  color: var(--navy) !important;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 0 12px;
+  min-width: auto;
+  border-left: 1px solid rgba(255,255,255,.16) !important;
+}
+.sm-zoom .sm-handles-btn:hover { background: #f4f7fb !important; }
 .sm-busy {
   position: absolute;
   inset: 0;

@@ -45,7 +45,7 @@ export function stampConcept(image, avoid = null) {
             const py = y + row * scale + sy;
             if (px < 0 || py < 0 || px >= image.width || py >= image.height || inside(px, py)) continue;
             const i = (py * image.width + px) * 4;
-            data[i] = 240; data[i + 1] = 208; data[i + 2] = 128; data[i + 3] = 255;
+            data[i] = 28; data[i + 1] = 42; data[i + 2] = 62; data[i + 3] = 200;
           }
         }
       }
