@@ -46,7 +46,8 @@ const WINDOWS = {
 };
 
 const PHOTO = "Photorealistic photograph from a real camera. Real paint, glass, metal, and rubber, with natural shadows. Not an illustration, not a cartoon, not a vector drawing, not a diagram, and not a 3D render.";
-const CLEAN = "Do not draw a logo, icon, or emblem. Do not draw blank rectangles, white boxes, empty frames, or placeholder panels. Do not invent services, slogans, phone numbers, websites, or any other text.";
+const CLEAN =
+  "Do not draw a logo, icon, emblem, or brand mark. A separate logo file is added later in the lower-rear door area — keep that zone empty of words and icons. Do not draw blank rectangles, white boxes, empty frames, or placeholder panels. Do not invent services, slogans, taglines, phone numbers, websites, or any other text. If phone or website are not listed in the lettering above, omit them entirely — never use placeholder numbers like 555-0190.";
 
 export function zoneFor(category) {
   return { ...(ZONES[category] || ZONES.vehicle) };
@@ -88,8 +89,12 @@ function lettering(business) {
   if (phone) bits.push(`phone '${phone}'`);
   if (web) bits.push(`website '${web}'`);
   if (services) bits.push(`services '${services}'`);
-  if (!bits.length) return "Do not add any words.";
-  return `Render only this lettering, spelled exactly: ${bits.join(", ")}.`;
+  if (!bits.length) return "Do not add any words or numbers on the vehicle.";
+  const omit = [];
+  if (!phone) omit.push("phone numbers");
+  if (!web) omit.push("websites");
+  const guard = omit.length ? ` Do not show ${omit.join(" or ")}.` : "";
+  return `Render only this lettering, spelled exactly: ${bits.join(", ")}.${guard} Place the company name across the middle or upper side of the body, not in the lower-rear door area reserved for a later logo.`;
 }
 
 function styleLine(style) {

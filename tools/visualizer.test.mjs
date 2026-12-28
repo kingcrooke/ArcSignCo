@@ -13,7 +13,8 @@ import { renderPrompt, editPrompt, vehiclePrompt, coverageClause } from "../netl
 import { loadTemplate } from "../netlify/lib/visualizer/templates.mjs";
 import { assertPublicUrl, extractBusiness, isPrivateAddress } from "../netlify/lib/visualizer/scrape.mjs";
 import { blankScene, toPng, imageBackend, imageChain, xaiImagePlan, generateImage, identifyVehicle, XAI_IMAGE_MODEL } from "../netlify/lib/visualizer/images.mjs";
-import { buildProofPdf } from "../visualize/js/proof.js";
+import { buildProofPdf, wrapProofLines } from "../visualize/js/proof.js";
+import { stampConcept } from "../netlify/lib/visualizer/watermark.mjs";
 import { renderEmail, renderNotifyTo, sendRenderEmail, visualizerEmailFailedLine, visualizerEmailSentLine } from "../netlify/lib/visualizer/email.mjs";
 import { ENV_KEYS, handleVisualizer, runRenderJob } from "../netlify/lib/visualizer/handle.mjs";
 import { blobRecords, memoryBlobs, memoryRecords } from "../netlify/lib/visualizer/records.mjs";
@@ -666,7 +667,7 @@ test("the logo panel sits on the vehicle and not on a person beside it", () => {
   assert.ok(cx > 55 && cx < 185, `logo center x ${cx}`);
   assert.ok(cy > 36 && cy < 100, `logo center y ${cy}`);
   assert.ok(box.x * image.width > 30, "vehicle box includes the person");
-  assert.ok(zone.x > 0.15, "logo is still in the old rear-quarter box");
+  assert.ok(zone.x > 0.45, "logo sits in the rear-quarter panel");
 });
 
 test("a pale vehicle is not reduced to its dark lower stripe", () => {
@@ -779,4 +780,32 @@ test("proof pdf names the vehicle, colors, and Arc contact", () => {
   assert.match(text, /arc@arcsignco.com/);
   assert.match(text, /450-2110/);
   assert.match(text, /not a measured proof/);
+});
+
+test("proof pdf stream length matches bytes for multibyte disclaimer text", () => {
+  const jpeg = Buffer.from("ffd8ffe000104a46494600010100000100010000ffdb004300080606070605080707070909080a0c140d0c0b0b0c1912130f141d1a1f1e1d1a1c1c20242e2720222c231c1c2837292c30313434341f27393d38323c2e333432ffc0000b080001000101011100ffc4001f0000010501010101010100000000000000000102030405060708090a0bffda00080001000100003f00fbffd9", "hex");
+  const long =
+    "Concept preview only — not a measured proof, shop drawing, or NYC DOB/LPC/zoning or commercial-vehicle (USDOT/NYSDOT/window-visibility) compliance check.";
+  const pdf = Buffer.from(buildProofPdf({ jpeg, lines: [long, long] }));
+  const body = pdf.toString("latin1");
+  const lenMatch = body.match(/<< \/Length (\d+) >>\s*stream/g);
+  assert.ok(lenMatch?.length >= 1, "content stream Length present");
+  for (const m of body.matchAll(/(\d+) 0 obj\n<< \/Length (\d+) >>\nstream\n([\s\S]*?)\nendstream/g)) {
+    const declared = Number(m[2]);
+    const actual = Buffer.byteLength(m[3], "latin1");
+    assert.equal(declared, actual, `object ${m[1]} stream length`);
+  }
+  const wrapped = wrapProofLines([long]);
+  assert.ok(wrapped.length >= 2, "long disclaimer wraps to multiple lines");
+});
+
+test("concept watermark uses high-contrast navy pixels", () => {
+  const base = solid(400, 240, [220, 220, 220, 255]);
+  const out = stampConcept(base);
+  let navy = 0;
+  for (let i = 0; i < out.data.length; i += 4) {
+    if (out.data[i + 3] < 200) continue;
+    if (out.data[i] < 80 && out.data[i + 1] < 80 && out.data[i + 2] > 40) navy += 1;
+  }
+  assert.ok(navy > 40, "watermark stamps readable navy glyphs");
 });

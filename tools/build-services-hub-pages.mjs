@@ -166,6 +166,23 @@ const OVERRIDES = {
       ],
     ],
   },
+  "/services/vehicle-wraps": {
+    included: [
+      ["Lettering and decals", "Company name, phone, and service lines on factory paint for vans and box trucks when a full color wrap is not needed."],
+      ["Partial wraps", "Color panels and graphics on doors and the lower side body while the factory paint stays visible on the upper panels and roof."],
+      ["Full and half wraps", "Scaled layouts for the whole side or the front half, including hood and rear treatments when the vehicle is in frame."],
+      ["DOT and carrier markings", "Legal name and USDOT number placement on both sides in contrasting type when the operating carrier provides the required text."],
+      ["Fleet packages", "Consistent layouts across multiple units from one master file set, with vehicle-by-vehicle dimension checks."],
+      ["Print files and proofs", "Print-ready artwork, laminate specs, and scaled placement proofs from photos and confirmed dimensions before print release."],
+    ],
+    uses:
+      "Commercial vans, box trucks, and service fleets across New York / Tri-State. Arc plans wrap layouts from logo files and vehicle dimensions, prepares print files, and coordinates application through install partners.",
+    materials: [
+      ["Cast and calendared vinyl", "Outdoor-rated films selected for contour wrapping, with laminate matched to the expected service life and wash routine."],
+      ["Laminate finishes", "Gloss, matte, and satin face films for color, abrasion resistance, and UV stability on long fleet deployments."],
+      ["Perforated rear window film", "See-out graphics on rear glass where sightlines and local rules allow, laid out from window dimensions you provide."],
+    ],
+  },
   "/services/3d-printed-custom-parts": {
     glance: [
       "STL, STEP, or sketch-based modeling for small parts",

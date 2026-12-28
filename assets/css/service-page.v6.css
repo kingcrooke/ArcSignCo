@@ -87,9 +87,16 @@ body.nav-open .topbar {
   justify-content: space-between;
   gap: 22px;
 }
-.brand { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 48px; max-width: min(265px, 34vw); }
-.brand picture { display: block; width: min(265px, 34vw); max-width: 100%; }
-.brand-logo { width: 100%; height: auto; max-width: 265px; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-height: 48px;
+  min-width: 0;
+  max-width: min(265px, 38vw);
+}
+.brand picture { display: block; width: min(265px, 38vw); max-width: 100%; line-height: 0; }
+.brand-logo { display: block; width: 100%; height: auto; max-width: 265px; object-fit: contain; object-position: left center; }
 .navlinks { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
 .navlinks, .navmenu { display: flex; align-items: center; gap: 4px; }
 .navlinks a {

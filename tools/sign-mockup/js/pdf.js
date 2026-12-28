@@ -521,8 +521,17 @@ export function buildProofPdf(p) {
     const col = column(pg, M, W - 2 * M, 156 + wellH + 6, CONTENT_BOTTOM);
     col.rows(flat.caption || "This is the flat artwork used for the mockup. Colors on screen and in print vary from finished materials.", { size: 9, color: C.muted });
     for (const d of deferred.splice(0)) { col.gap(8); col.label(d.label); col.rows(d.items.join(" · "), { size: 8.5 }); }
-    if (deferredNotes) { col.gap(8); col.label("Notes"); col.rows(deferredNotes, { size: 9.5 }); deferredNotes = ""; }
-    if (!linkPlaced) { col.gap(8); col.rows(`Approval link: ${proofUrl}`, { size: 8, color: C.muted, link: proofUrl }); linkPlaced = true; }
+    if (deferredNotes) {
+      const wrapped = wrapText(deferredNotes, false, 9.5, W - 2 * M);
+      const notesNeed = 16 + wrapped.length * 12.35 + 4;
+      if (col.room >= notesNeed) {
+        col.gap(8);
+        col.label("Notes");
+        col.rows(deferredNotes, { size: 9.5 });
+        deferredNotes = "";
+      }
+    }
+    if (!linkPlaced && col.room >= 28) { col.gap(8); col.rows(`Approval link: ${proofUrl}`, { size: 8, color: C.muted, link: proofUrl }); linkPlaced = true; }
   }
   if (deferredNotes || deferred.length) {
     // No artwork page: the notes and estimate lines go on a page of their own rather than being cut off.
