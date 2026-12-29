@@ -11,7 +11,7 @@ const weeks =
     ?.slice('--weeks='.length)
     .split(',')
     .map((s) => Number(s.trim()))
-    .filter((n) => n >= 6 && n <= 15) ?? [6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    .filter((n) => n >= 6 && n <= 16) ?? [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
 
 function runWeek(week) {
   return new Promise((resolve, reject) => {

@@ -409,11 +409,38 @@ describe('getWeekGraphicsSections week 4', () => {
     expect(getWeekGraphicsSlides(15)[0]?.id).toBe('results-w15-m1')
   })
 
-  it('lists Week 16 preview matchups only (playoffs in progress)', () => {
+  it('lists Results, Report, and Matchups for finished Week 16 at Muse card size', () => {
     const sections = getWeekGraphicsSections(16)
-    expect(sections.map((s) => s.kind)).toEqual(['matchups'])
-    expect(sections.find((s) => s.kind === 'matchups')?.slides).toHaveLength(6)
-    expect(getWeekGraphicsSlides(16)[0]?.id).toBe('vs-w16-m1')
+    expect(sections.map((s) => s.kind)).toEqual(['results', 'report', 'matchups'])
+    expect(sections.map((s) => s.heading)).toEqual([
+      'Results',
+      'Report',
+      'Matchups',
+    ])
+    const results = sections.find((s) => s.kind === 'results')
+    expect(results?.slides.map((s) => [s.id, s.basename, s.title])).toEqual([
+      ['results-w16-m1', 'results-w16-m1', 'Hady beats Manny 157.95-142.84'],
+      ['results-w16-m2', 'results-w16-m2', 'Matt beats Steven 149.00-138.44'],
+      ['results-w16-m3', 'results-w16-m3', 'Eric beats Mauricio 142.59-121.63'],
+      ['results-w16-m4', 'results-w16-m4', 'Kayser beats Danny 109.20-107.15'],
+      ['results-w16-m5', 'results-w16-m5', 'Crooke beats Frankie 146.54-131.94'],
+      ['results-w16-m6', 'results-w16-m6', 'Jamil beats Narking 115.59-94.70'],
+    ])
+    expect(results?.slides[0]).toMatchObject(MUSE_CARD_SLIDE_SIZE)
+    const report = sections.find((s) => s.kind === 'report')
+    expect(report?.slides).toHaveLength(16)
+    expect(report?.slides[0]?.id).toBe('w16-slide-01')
+    const matchups = sections.find((s) => s.kind === 'matchups')
+    expect(matchups?.slides.map((s) => [s.id, s.basename, s.title])).toEqual([
+      ['vs-w16-m1', 'vs-w16-m1', 'Hady vs Manny'],
+      ['vs-w16-m2', 'vs-w16-m2', 'Steven vs Matt'],
+      ['vs-w16-m3', 'vs-w16-m3', 'Mauricio vs Eric'],
+      ['vs-w16-m4', 'vs-w16-m4', 'Danny vs Kayser'],
+      ['vs-w16-m5', 'vs-w16-m5', 'Crooke vs Frankie'],
+      ['vs-w16-m6', 'vs-w16-m6', 'Narking vs Jamil'],
+    ])
+    expect(sections[0]?.slides[0]?.id).toBe('results-w16-m1')
+    expect(getWeekGraphicsSlides(16)[0]?.id).toBe('results-w16-m1')
   })
 
   it('includes 16 report slides for finished weeks 6–14', () => {

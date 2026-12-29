@@ -21,6 +21,7 @@ const RESULTS_BASENAMES = [
     [1, 2, 3, 4, 5, 6].map((m) => `results-w${w}-m${m}`),
   ),
   ...[1, 2, 4, 5].map((m) => `results-w15-m${m}`),
+  ...[1, 2, 3, 4, 5, 6].map((m) => `results-w16-m${m}`),
 ]
 
 const VS_PREVIEW_BASENAMES = [
@@ -35,7 +36,7 @@ const VS_PREVIEW_BASENAMES = [
   ...[1, 2, 3, 4, 5, 6].map((m) => `vs-w16-m${m}`),
 ]
 
-const REPORT_WEEKS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+const REPORT_WEEKS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
 
 const SLIDE_BASENAMES = [
   ...REPORT_WEEKS.flatMap((w) =>
