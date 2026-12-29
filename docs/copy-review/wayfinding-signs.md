@@ -115,7 +115,7 @@ Plans and a survey come first. Then Arc names the routes and rooms, builds the m
 - **04 Fabricate:** Directories, floor IDs, corridor signs, and room signs through licensed partners, including tactile signs the drawings call for.
 - **05 Install:** Installation through licensed partners and punch list, including updates when a floor opens later.
 
-Fabrication and installation are through Arc's licensed partners. Arc does not file permits or stamp drawings. Exterior sign filings are covered on [sign permits and shop drawings](/sign-permits-shop-drawings/).
+Fabrication and installation are through Arc's licensed partners. Exterior sign filings are covered on [sign permits and shop drawings](/services/code-submittal-packages/).
 
 _Label: Quote_
 
@@ -195,11 +195,11 @@ _Label: Related services_
 
 Permit questions, including exterior sign filings, stay on the sign permits and shop drawings page.
 
-- [ADA & tactile signs](/ada-signs/): Permanent room and restroom tactile IDs, stair floor signs, and egress exit signs on separate rules
-- [Sign permits & shop drawings](/sign-permits-shop-drawings/): Shop drawings, schedules, and permit coordination
-- [Channel letters](/channel-letters/): Front-lit, halo-lit, and reverse letters for storefronts
-- [Storefront awnings](/awnings/): Layout, recover, sign text, and shop drawings
-- [Construction site signs](/construction-signs/): Project information panels, jobsite, and temporary signs
+- [ADA & tactile signs](/services/ada-braille-signage/): Permanent room and restroom tactile IDs, stair floor signs, and egress exit signs on separate rules
+- [Sign permits & shop drawings](/services/code-submittal-packages/): Shop drawings, schedules, and permit coordination
+- [Channel letters](/services/channel-letters-illuminated/): Front-lit, halo-lit, and reverse letters for storefronts
+- [Storefront awnings](/services/awnings-canopies/): Layout, recover, sign text, and shop drawings
+- [Construction site signs](/services/construction-site-signs/): Project information panels, jobsite, and temporary signs
 - [Request a quote](/?type=wayfinding-signs#quote): Send plans, a schedule, or photos
 
 _Label: Request a quote_

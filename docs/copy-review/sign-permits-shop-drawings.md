@@ -20,7 +20,7 @@ _Label: Permits & Submittals | New York / Tri-State_
 
 # Sign permit coordination and shop drawings for New York projects
 
-Most business signs in New York City need a Department of Buildings (DOB) sign permit. A non-illuminated wall sign of not more than six square feet does not need a sign permit (AC §28-105.4.5). Other signs, including illuminated and non-wall signs, still need one unless another exception applies. Zoning and LPC still apply. Illuminated signs also need a separate electrical permit filed by a licensed electrician. A Licensed Sign Hanger or a registered engineer or architect files the sign permit, depending on the sign. Arc prepares the drawings and schedules, and coordinates with the licensed applicant. Larger fabrication and installation are through Arc's licensed partners. Arc does not file permits or stamp drawings.
+Most business signs in New York City need a Department of Buildings (DOB) sign permit. A non-illuminated wall sign of not more than six square feet does not need a sign permit (AC §28-105.4.5). Other signs, including illuminated and non-wall signs, still need one unless another exception applies. Zoning and LPC still apply. Illuminated signs also need a separate electrical permit filed by a licensed electrician. A Licensed Sign Hanger or a registered engineer or architect files the sign permit, depending on the sign. Arc prepares the drawings and schedules, and coordinates with the licensed applicant. Larger fabrication and installation are through Arc's licensed partners.
 
 [Button: Request a quote](/?type=sign-permits-shop-drawings#quote)
 
@@ -86,9 +86,9 @@ Depending on the job, the architect, owner, landlord, GC, and any licensed appli
 
 If the building is an individual landmark or in a historic district, you need an LPC permit before installing or replacing signs, awnings, or related lighting. LPC applications are filed through Portico, LPC's online permit portal. You can check a building's status on LPC's Discover NYC Landmarks map. LPC's Permit Guidebook has separate chapters for signage and awnings that list what a complete application needs.
 
-[Storefront awnings: layout, recover, and sign text](/awnings/)
+[Storefront awnings: layout, recover, and sign text](/services/awnings-canopies/)
 
-[Interior wayfinding and directory packages](/wayfinding-signs/)
+[Interior wayfinding and directory packages](/services/wayfinding-directories/)
 
 ### Landlord sign criteria
 
@@ -179,11 +179,11 @@ _Label: Related services_
 
 ## Other Arc services
 
-- [ADA & tactile signs](/ada-signs/): Room, restroom, stair, and exit signs with tactile text and Braille
-- [Channel letters](/channel-letters/): Front-lit, halo-lit, and reverse letters for storefronts
-- [Construction site signs](/construction-signs/): Project information panels, jobsite, and temporary signs
-- [Interior wayfinding](/wayfinding-signs/): Lobby directories, floor IDs, room signs, and directional packages
-- [Storefront awnings](/awnings/): Layout, recover, sign text, and shop drawings
+- [ADA & tactile signs](/services/ada-braille-signage/): Room, restroom, stair, and exit signs with tactile text and Braille
+- [Channel letters](/services/channel-letters-illuminated/): Front-lit, halo-lit, and reverse letters for storefronts
+- [Construction site signs](/services/construction-site-signs/): Project information panels, jobsite, and temporary signs
+- [Interior wayfinding](/services/wayfinding-directories/): Lobby directories, floor IDs, room signs, and directional packages
+- [Storefront awnings](/services/awnings-canopies/): Layout, recover, sign text, and shop drawings
 
 _Label: Request a quote_
 

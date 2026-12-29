@@ -17,6 +17,19 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 /** Legacy service folders that 301 to /services/* are not checked here. */
 export const SERVICE_SLUGS = ["digital-signage", "sign-repair-maintenance", "restaurant-storefront-signs", "agencies-institutions"];
 const NON_SERVICE_PAGES = new Set(["contact", "about"]);
+const BUYER_PAGES = [
+  "contractors",
+  "healthcare-signage",
+  "schools-campuses",
+  "multi-location-retail",
+  "permits",
+  "guides",
+  "guides/sign-cost",
+  "guides/nyc-permit-timing",
+  "guides/ada-basics",
+  "guides/channel-letters",
+  "service-area",
+];
 const SERVICES_HUB_PAGES = [
   { slug: "services", file: "services/index.html", kind: "hub" },
   ...SERVICES_HUB_SLUGS.map(slug => ({
@@ -31,6 +44,7 @@ const pages = [
   { slug: "about", file: "about/index.html", kind: "about" },
   ...SERVICE_SLUGS.map(slug => ({ slug, file: `${slug}/index.html`, kind: "legacy-service" })),
   ...SERVICES_HUB_PAGES,
+  ...BUYER_PAGES.map(slug => ({ slug, file: `${slug}/index.html`, kind: "buyer" })),
 ];
 
 const BUSINESS_ID = "https://arcsignco.com/#business";
@@ -182,10 +196,10 @@ for (const { slug, file, kind = "legacy-service" } of pages) {
     if (!crumbs || crumbs.itemListElement?.at(-1)?.item !== url) fail(label, "BreadcrumbList missing or last item is not this page");
     else pass(label, "services hub breadcrumb ok");
     pass(label, "services hub skips Service and FAQ blocks");
-  } else if (NON_SERVICE_PAGES.has(slug)) {
+  } else if (NON_SERVICE_PAGES.has(slug) || kind === "buyer") {
     const crumbs = nodes.find(b => b["@type"] === "BreadcrumbList");
     if (!crumbs || crumbs.itemListElement?.at(-1)?.item !== url) fail(label, "BreadcrumbList missing or last item is not this page");
-    else pass(label, "contact page breadcrumb ok");
+    else pass(label, "breadcrumb ok");
   } else {
     const service = nodes.find(b => b["@type"] === "Service");
     if (!service) fail(label, "no Service block");
@@ -280,6 +294,8 @@ for (const href of [
   "/services/window-graphics/",
   "/services/vehicle-wraps/",
   "/visualize/",
+  "/permits/",
+  "/guides/",
 ]) {
   if (!homeNav.includes(`href="${href}"`)) fail("/", `homepage missing link to ${href}`);
 }
