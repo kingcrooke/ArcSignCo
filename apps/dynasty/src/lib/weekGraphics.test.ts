@@ -589,17 +589,47 @@ describe('weekGraphics manifest', () => {
     const week15 = getWeekGraphicsSlides(2026, 15)
     expect(week15[0].id).toMatch(/^results-w15/)
     expect(week15[4].id).toMatch(/^vs-w16/)
+    const week16 = getWeekGraphicsSlides(2026, 16)
+    expect(week16[0].id).toMatch(/^results-w16/)
+    expect(week16[6].id).toMatch(/^vs-w17/)
   })
 
-  it('empty state for 2026 week 16 and 2025 week 5', () => {
-    expect(getWeekGraphicsSections(2026, 16)).toEqual([])
+  it('week 16 has results and week 17 matchup previews', () => {
+    const sections = getWeekGraphicsSections(2026, 16)
+    expect(sections.map((s) => s.kind)).toEqual(['results', 'matchups'])
+    expect(sections[0].slides.map((s) => s.id)).toEqual([
+      'results-w16-m1',
+      'results-w16-m2',
+      'results-w16-m3',
+      'results-w16-m4',
+      'results-w16-m5',
+      'results-w16-m6',
+    ])
+    expect(sections[0].slides[0].title).toBe(
+      'Saints & Sinners 139.20 - ramonguaraguao 119.64',
+    )
+    expect(sections[1].slides.map((s) => s.id)).toEqual([
+      'vs-w17-m1',
+      'vs-w17-m2',
+      'vs-w17-m3',
+      'vs-w17-m4',
+    ])
+    expect(sections[1].slides[0].title).toBe(
+      'Saints & Sinners vs MahomiesRidley4MooreJeffe',
+    )
+    expect(sections[1].heading).toBe('Week 17 matchup previews')
+    expect(sections[1].previewWeek).toBe(17)
+  })
+
+  it('empty state for 2026 week 17 and 2025 week 5', () => {
+    expect(getWeekGraphicsSections(2026, 17)).toEqual([])
     expect(getWeekGraphicsSections(2025, 5)).toEqual([])
-    expect(weekGraphicsEmptyMessage(16)).toBe("Week 16 cards aren't posted yet.")
+    expect(weekGraphicsEmptyMessage(17)).toBe("Week 17 cards aren't posted yet.")
     expect(weekGraphicsEmptyMessage(5)).toBe("Week 5 cards aren't posted yet.")
   })
 
   it('defaults the graphics week to the latest week with a report or cards', () => {
-    expect(latestGraphicsContentWeek(2026)).toBe(15)
+    expect(latestGraphicsContentWeek(2026)).toBe(16)
     expect(weekHasPublishedGraphics(2026, 8)).toBe(true)
     expect(weekHasPublishedGraphics(2026, 9)).toBe(true)
     expect(weekHasPublishedGraphics(2026, 10)).toBe(true)
@@ -608,6 +638,7 @@ describe('weekGraphics manifest', () => {
     expect(weekHasPublishedGraphics(2026, 13)).toBe(true)
     expect(weekHasPublishedGraphics(2026, 14)).toBe(true)
     expect(weekHasPublishedGraphics(2026, 15)).toBe(true)
+    expect(weekHasPublishedGraphics(2026, 16)).toBe(true)
     expect(latestGraphicsContentWeek(2025)).toBeNull()
     expect(
       resolveGraphicsWeek({
@@ -643,17 +674,24 @@ describe('weekGraphics manifest', () => {
         pinnedWeek: null,
         season: 2026,
       }),
-    ).toBe(15)
+    ).toBe(16)
+    expect(
+      resolveGraphicsWeek({
+        selectedWeek: 17,
+        pinnedWeek: null,
+        season: 2026,
+      }),
+    ).toBe(16)
   })
 
   it('keeps an explicit empty week so the empty state can link back', () => {
     expect(
       resolveGraphicsWeek({
         selectedWeek: 6,
-        pinnedWeek: 15,
+        pinnedWeek: 16,
         season: 2026,
       }),
-    ).toBe(15)
+    ).toBe(16)
     expect(
       resolveGraphicsWeek({
         selectedWeek: 7,

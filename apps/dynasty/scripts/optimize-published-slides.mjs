@@ -36,6 +36,8 @@ const DEFAULT_BASENAMES = [
   ...[1, 2, 3, 4, 5, 6].map((m) => `vs-w15-m${m}`),
   ...[1, 2, 3, 4, 5, 6].map((m) => `results-w15-m${m}`),
   ...[1, 2, 3, 4, 5, 6].map((m) => `vs-w16-m${m}`),
+  ...[1, 2, 3, 4, 5, 6].map((m) => `results-w16-m${m}`),
+  ...[1, 2, 3, 4].map((m) => `vs-w17-m${m}`),
 ]
 
 async function findSource(basename) {

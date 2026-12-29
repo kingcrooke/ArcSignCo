@@ -6,7 +6,7 @@ import {
 } from './weeklyReport'
 
 describe('weekly reports', () => {
-  it('has a Sleeper-backed report for 2026 weeks 1–15 and none after', () => {
+  it('has a Sleeper-backed report for 2026 weeks 1–16 and none after', () => {
     for (const week of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]) {
       const report = getWeeklyReport(2026, week)
       expect(report?.week).toBe(week)
@@ -38,9 +38,17 @@ describe('weekly reports', () => {
       expect(game.recap).toContain(game.winner.name)
       expect(game.winner.score).toBeGreaterThanOrEqual(game.loser.score)
     }
-    expect(getWeeklyReport(2026, 16)).toBeNull()
+    const week16 = getWeeklyReport(2026, 16)
+    expect(week16?.week).toBe(16)
+    expect(week16?.matchups).toHaveLength(6)
+    expect(week16?.standings).toHaveLength(12)
+    for (const game of week16?.matchups ?? []) {
+      expect(game.recap).toContain(game.winner.name)
+      expect(game.winner.score).toBeGreaterThanOrEqual(game.loser.score)
+    }
+    expect(getWeeklyReport(2026, 17)).toBeNull()
     expect(getWeeklyReport(2025, 5)).toBeNull()
-    expect(weeklyReportEmptyMessage(16)).toBe("Week 16 report isn't posted yet.")
+    expect(weeklyReportEmptyMessage(17)).toBe("Week 17 report isn't posted yet.")
   })
 
   it('records week 5 lines that match Sleeper scores', () => {
@@ -528,5 +536,32 @@ describe('weekly reports', () => {
     ])
     const week15 = reportMatchupsBySleeperId(getWeeklyReport(2026, 15)!.matchups)
     expect(week15.map((g) => g.matchupId)).toEqual([1, 2, 4, 5])
+    const week16 = reportMatchupsBySleeperId(getWeeklyReport(2026, 16)!.matchups)
+    expect(week16.map((g) => g.matchupId)).toEqual([1, 2, 3, 4, 5, 6])
+  })
+
+  it('records week 16 final scores and league highlights', () => {
+    const report = getWeeklyReport('2026', 16)
+    expect(report?.highScore).toMatchObject({
+      name: 'Saints & Sinners',
+      points: 139.2,
+    })
+    expect(report?.lowScore).toMatchObject({ name: 'BigBlue', points: 79.1 })
+    expect(report?.topPlayer).toMatchObject({
+      name: 'George Pickens',
+      points: 31.3,
+      manager: 'Love Thy Nabers',
+      started: true,
+    })
+    expect(report?.mostBench).toMatchObject({
+      name: 'Rubuilding',
+      points: 84.92,
+    })
+    expect(report?.closest).toMatchObject({ margin: 9.12, matchupId: 4 })
+    expect(report?.blowout).toMatchObject({ margin: 48.34, matchupId: 6 })
+    expect(report?.waivers).toHaveLength(10)
+    expect(report?.trades).toHaveLength(0)
+    const upsets = report?.matchups.filter((g) => g.upset).map((g) => g.matchupId)
+    expect(upsets?.sort()).toEqual([1, 2, 5])
   })
 })
