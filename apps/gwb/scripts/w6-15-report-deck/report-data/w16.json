@@ -1,0 +1,278 @@
+{
+  "week": 16,
+  "ordered": [
+    {
+      "id": "w16-slide-01",
+      "layout": "cover",
+      "title": "PLAYOFF ROUND 2",
+      "titleGold": "2.05 MARGIN",
+      "body": [
+        "Week 16 is OFFICIALLY over.",
+        "Sleeper scores reviewed. Monday night reviewed.",
+        "Hady posted 157.95 — top score of the week.",
+        "",
+        "PLAYOFF ROUND 2 2.05 MARGIN"
+      ],
+      "hero": "results-w16-m1",
+      "heroManager": "Hady"
+    },
+    {
+      "id": "w16-slide-02",
+      "layout": "matchup",
+      "kicker": "WEEK 16 HIGH SCORE",
+      "title": "HADY 157.95",
+      "titleGold": "DEF. MANNY 142.84",
+      "body": [
+        "Margin: 15.11 points.",
+        "George Pickens #3 — 31.30.",
+        "Hady over Manny."
+      ],
+      "hero": "results-w16-m1",
+      "heroManager": "Hady"
+    },
+    {
+      "id": "w16-slide-03",
+      "layout": "matchup",
+      "kicker": "MATCHUP 2",
+      "title": "MATT 149.00",
+      "titleGold": "DEF. STEVEN 138.44",
+      "body": [
+        "Margin: 10.56 points.",
+        "Josh Allen #17 — 39.00.",
+        "Matt over Steven."
+      ],
+      "hero": "results-w16-m2",
+      "heroManager": "Matt"
+    },
+    {
+      "id": "w16-slide-04",
+      "layout": "matchup",
+      "kicker": "MATCHUP 3",
+      "title": "ERIC 142.59",
+      "titleGold": "DEF. MAURICIO 121.63",
+      "body": [
+        "Margin: 20.96 points.",
+        "Khalil Shakir #10 — 25.30.",
+        "Eric over Mauricio."
+      ],
+      "hero": "results-w16-m3",
+      "heroManager": "Eric"
+    },
+    {
+      "id": "w16-slide-05",
+      "layout": "matchup",
+      "kicker": "MATCHUP 4",
+      "title": "KAYSER 109.20",
+      "titleGold": "DEF. DANNY 107.15",
+      "body": [
+        "Margin: 2.05 points.",
+        "Garrett Wilson #5 — 27.60.",
+        "Kayser over Danny."
+      ],
+      "hero": "results-w16-m4",
+      "heroManager": "Kayser"
+    },
+    {
+      "id": "w16-slide-06",
+      "layout": "matchup",
+      "kicker": "MATCHUP 5",
+      "title": "CROOKE 146.54",
+      "titleGold": "DEF. FRANKIE 131.94",
+      "body": [
+        "Margin: 14.60 points.",
+        "Caleb Douglas #7 — 28.00.",
+        "Crooke over Frankie."
+      ],
+      "hero": "results-w16-m5",
+      "heroManager": "Crooke"
+    },
+    {
+      "id": "w16-slide-07",
+      "layout": "matchup",
+      "kicker": "MATCHUP 6",
+      "title": "JAMIL 115.59",
+      "titleGold": "DEF. NARKING 94.70",
+      "body": [
+        "Margin: 20.89 points.",
+        "Kenneth Walker III #9 — 17.10.",
+        "Jamil over Narking."
+      ],
+      "hero": "results-w16-m6",
+      "heroManager": "Jamil"
+    },
+    {
+      "id": "w16-slide-08",
+      "layout": "stat",
+      "kicker": "BENCH WATCH",
+      "title": "LEFT ON THE",
+      "titleGold": "PINE",
+      "statBoxes": [
+        {
+          "label": "TOP BENCH",
+          "value": "Samaje Perine #34",
+          "sub": "33.60 (Narking)"
+        },
+        {
+          "label": "RUNNER UP",
+          "value": "Dak Prescott #4",
+          "sub": "31.63 (Eric)"
+        }
+      ],
+      "body": [
+        "#3 Patrick Mahomes #15 — 22.13 (Manny)"
+      ],
+      "footnote": "BENCH POINTS FROM SLEEPER WEEK 16"
+    },
+    {
+      "id": "w16-slide-09",
+      "layout": "stat",
+      "kicker": "FRANKIE ZONE",
+      "title": "STILL",
+      "titleGold": "OPEN",
+      "body": [
+        "Frankie scored 131.94 this week.",
+        "The zone signage remains operational."
+      ],
+      "hero": "results-w16-m5",
+      "heroSide": "loser",
+      "heroManager": "Frankie"
+    },
+    {
+      "id": "w16-slide-10",
+      "layout": "stat",
+      "kicker": "TOP SCORERS",
+      "title": "WEEK 16",
+      "titleGold": "LEADERS",
+      "statBoxes": [
+        {
+          "label": "#1",
+          "value": "Josh Allen #17",
+          "sub": "39.00 (Matt)"
+        },
+        {
+          "label": "#2",
+          "value": "Joe Burrow #9",
+          "sub": "31.64 (Frankie)"
+        }
+      ],
+      "body": [
+        "#3 George Pickens #3 — 31.30 (Hady)",
+        "#4 Bo Nix #10 — 30.84 (Steven)"
+      ],
+      "footnote": "STARTERS ONLY · SLEEPER WEEK 16"
+    },
+    {
+      "id": "w16-slide-11",
+      "layout": "table",
+      "title": "FINAL WEEK 16",
+      "titleGold": "SCORING",
+      "table": [
+        { "rank": 1, "name": "Hady", "pts": "157.95" },
+        { "rank": 2, "name": "Matt", "pts": "149.00" },
+        { "rank": 3, "name": "Crooke", "pts": "146.54" },
+        { "rank": 4, "name": "Manny", "pts": "142.84" },
+        { "rank": 5, "name": "Eric", "pts": "142.59" },
+        { "rank": 6, "name": "Steven", "pts": "138.44" },
+        { "rank": 7, "name": "Frankie", "pts": "131.94" },
+        { "rank": 8, "name": "Mauricio", "pts": "121.63" },
+        { "rank": 9, "name": "Jamil", "pts": "115.59" },
+        { "rank": 10, "name": "Kayser", "pts": "109.20" },
+        { "rank": 11, "name": "Danny", "pts": "107.15" },
+        { "rank": 12, "name": "Narking", "pts": "94.70" }
+      ],
+      "footnote": "High: Hady 157.95 · Low: Narking 94.70"
+    },
+    {
+      "id": "w16-slide-12",
+      "layout": "stat",
+      "kicker": "STAT OF THE WEEK",
+      "title": "CLOSEST: 2.05",
+      "titleGold": "BLOWOUT: 20.96",
+      "body": [
+        "Kayser over Danny",
+        "Eric over Mauricio",
+        "Low score: Narking 94.70."
+      ],
+      "footnote": "ALL MARGINS FROM SLEEPER FINALS"
+    },
+    {
+      "id": "w16-slide-13",
+      "layout": "table",
+      "title": "STANDINGS AFTER",
+      "titleGold": "WEEK 16",
+      "table": [
+        { "rank": 1, "name": "Hady", "pf": "12-2 · 2107.44 PF" },
+        { "rank": 2, "name": "Steven", "pf": "10-4 · 2071.96 PF" },
+        { "rank": 3, "name": "Matt", "pf": "8-6 · 2141.32 PF" },
+        { "rank": 4, "name": "Manny", "pf": "8-6 · 2051.77 PF" },
+        { "rank": 5, "name": "Mauricio", "pf": "8-6 · 2011.28 PF" },
+        { "rank": 6, "name": "Eric", "pf": "8-6 · 1972.13 PF" },
+        { "rank": 7, "name": "Crooke", "pf": "7-7 · 1898.78 PF" },
+        { "rank": 8, "name": "Narking", "pf": "6-8 · 1912.42 PF" },
+        { "rank": 9, "name": "Danny", "pf": "5-9 · 1862.38 PF" },
+        { "rank": 10, "name": "Jamil", "pf": "4-10 · 1957.28 PF" },
+        { "rank": 11, "name": "Frankie", "pf": "4-10 · 1724.86 PF" },
+        { "rank": 12, "name": "Kayser", "pf": "4-10 · 1611.80 PF" }
+      ],
+      "footnote": "Week 16 is playoff round 2; regular-season records stay as after Week 14."
+    },
+    {
+      "id": "w16-slide-14",
+      "layout": "stat",
+      "kicker": "BIGGEST BLOWOUT",
+      "title": "ERIC 142.59",
+      "titleGold": "MAURICIO 121.63",
+      "statBoxes": [
+        {
+          "label": "SHAKIR",
+          "value": "25.30",
+          "sub": "Eric starter"
+        },
+        {
+          "label": "LIKELY",
+          "value": "25.60",
+          "sub": "Mauricio starter"
+        }
+      ],
+      "body": [
+        "Margin: 20.96 points."
+      ],
+      "footnote": "SLEEPER WEEK 16 MATCHUP 3"
+    },
+    {
+      "id": "w16-slide-15",
+      "layout": "stat",
+      "kicker": "WEEK 16 AWARDS",
+      "title": "HIGH / LOW",
+      "titleGold": "MARKS",
+      "statBoxes": [
+        {
+          "label": "HIGH",
+          "value": "157.95",
+          "sub": "Hady"
+        },
+        {
+          "label": "LOW",
+          "value": "94.70",
+          "sub": "Narking"
+        }
+      ],
+      "body": [
+        "Closest: Kayser by 2.05.",
+        "Runner-up score: Matt 149.00."
+      ]
+    },
+    {
+      "id": "w16-slide-16",
+      "layout": "cover",
+      "title": "WEEK 17",
+      "titleGold": "NOT POSTED",
+      "body": [
+        "Sleeper matchups/17 have no matchup_id pairings yet.",
+        "Winners bracket round 3 slots are still empty.",
+        "Losers bracket round 3 slots are still empty."
+      ],
+      "footnote": "SLEEPER WEEK 17 · NO PREVIEW CARDS"
+    }
+  ]
+}

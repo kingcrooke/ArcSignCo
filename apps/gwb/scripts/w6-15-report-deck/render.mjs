@@ -13,7 +13,7 @@ async function main() {
   const weekArg = process.argv.find((a) => a.startsWith('--week='))
   const week = weekArg ? Number(weekArg.slice('--week='.length)) : 6
   if (!weekArg || Number.isNaN(week)) {
-    console.error('Pass --week=6..15')
+    console.error('Pass --week=6..16')
     process.exit(1)
   }
   const { ordered } = loadReport(week)

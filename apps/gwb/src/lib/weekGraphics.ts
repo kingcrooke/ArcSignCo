@@ -58,6 +58,7 @@ export function getWeekGraphicsSections(week: number): WeekGraphicsSection[] {
     13: publish(RESULTS_W13),
     14: publish(RESULTS_W14),
     15: publish(RESULTS_W15),
+    16: publish(RESULTS_W16),
   }
   const results = resultsByWeek[week]
   if (results?.length) {
@@ -80,6 +81,7 @@ export function getWeekGraphicsSections(week: number): WeekGraphicsSection[] {
     13: publish(WEEK_13_REPORT),
     14: publish(WEEK_14_REPORT),
     15: publish(WEEK_15_REPORT),
+    16: publish(WEEK_16_REPORT),
   }
   const report = reportByWeek[week]
   if (report?.length) {
@@ -644,6 +646,25 @@ const WEEK_15_REPORT: PublishedSlide[] = [
   w4('w15-slide-16', "WEEK 16 WE RUN IT BACK"),
 ]
 
+const WEEK_16_REPORT: PublishedSlide[] = [
+  w4('w16-slide-01', "PLAYOFF ROUND 2 2.05 MARGIN"),
+  w4('w16-slide-02', "HADY 157.95"),
+  w4('w16-slide-03', "MATT 149.00"),
+  w4('w16-slide-04', "ERIC 142.59"),
+  w4('w16-slide-05', "KAYSER 109.20"),
+  w4('w16-slide-06', "CROOKE 146.54"),
+  w4('w16-slide-07', "JAMIL 115.59"),
+  w4('w16-slide-08', "LEFT ON THE PINE"),
+  w4('w16-slide-09', "STILL OPEN"),
+  w4('w16-slide-10', "WEEK 16 LEADERS"),
+  w4('w16-slide-11', "FINAL WEEK 16 SCORING"),
+  w4('w16-slide-12', "CLOSEST: 2.05 BLOWOUT: 20.96"),
+  w4('w16-slide-13', "STANDINGS AFTER WEEK 16"),
+  w4('w16-slide-14', "ERIC 142.59 MAURICIO 121.63"),
+  w4('w16-slide-15', "HIGH / LOW MARKS"),
+  w4('w16-slide-16', "WEEK 17 NOT POSTED"),
+]
+
 
 const RESULTS_W10: PublishedSlide[] = [
   result('results-w10-m1', 'Matt beats Crooke 198.73-166.04'),
@@ -695,4 +716,13 @@ const RESULTS_W15: PublishedSlide[] = [
   result('results-w15-m2', 'Matt beats Eric 199.33-126.51'),
   result('results-w15-m4', 'Narking beats Danny 126.71-112.59'),
   result('results-w15-m5', 'Jamil beats Crooke 157.71-119.85'),
+]
+
+const RESULTS_W16: PublishedSlide[] = [
+  result('results-w16-m1', 'Hady beats Manny 157.95-142.84'),
+  result('results-w16-m2', 'Matt beats Steven 149.00-138.44'),
+  result('results-w16-m3', 'Eric beats Mauricio 142.59-121.63'),
+  result('results-w16-m4', 'Kayser beats Danny 109.20-107.15'),
+  result('results-w16-m5', 'Crooke beats Frankie 146.54-131.94'),
+  result('results-w16-m6', 'Jamil beats Narking 115.59-94.70'),
 ]
