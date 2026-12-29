@@ -517,8 +517,15 @@ footer p { color: #cfd9e6; font-size: 13px; }
   .pf-card--flip .pf-media { order: 0; }
   .pf-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-/* The Menu button takes over below 880px: under that the nav links only fit by squeezing the logo. */
-@media (max-width: 880px) {
+@media (min-width: 1181px) {
+  .navlinks a { padding: 10px 7px; font-size: 12px; }
+  .navlinks a.nav-call { display: none; }
+  .brand { max-width: min(232px, 30vw); }
+  .brand picture { width: min(232px, 30vw); }
+  .brand-logo { max-width: 232px; }
+}
+/* The Menu button takes over below 1180px: under that the nav links only fit by squeezing the logo. */
+@media (max-width: 1180px) {
   .navlinks { gap: 8px; }
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .navmenu {
@@ -683,7 +690,6 @@ footer p { color: #cfd9e6; font-size: 13px; }
         <a href="/visualize/">Arc Visualizer</a>
         <a href="/permits/">Permits</a>
         <a href="/guides/">Guides</a>
-        <a href="/contractors/">Contractors</a>
         <a href="/contact/">Contact</a>
       </div>
       <a href="tel:+13474502110" class="btn ghost nav-call" aria-label="Call or text (347) 450-2110"><span class="call-long">Call or text (347) 450-2110</span><span class="call-short">Call or text</span></a>
