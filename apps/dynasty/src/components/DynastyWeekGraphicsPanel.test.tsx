@@ -8,17 +8,17 @@ describe('DynastyWeekGraphicsPanel empty week', () => {
     render(
       <DynastyWeekGraphicsPanel
         season="2026"
-        week={16}
+        week={17}
         weekComplete={false}
-        latestContentWeek={15}
+        latestContentWeek={16}
         onSelectWeek={onSelectWeek}
       />,
     )
-    const links = screen.getAllByRole('button', { name: 'View Week 15' })
+    const links = screen.getAllByRole('button', { name: 'View Week 16' })
     expect(links.length).toBeGreaterThan(0)
-    expect(screen.getByText(/Week 16 cards aren't posted yet/)).toBeInTheDocument()
+    expect(screen.getByText(/Week 17 cards aren't posted yet/)).toBeInTheDocument()
     fireEvent.click(links[0])
-    expect(onSelectWeek).toHaveBeenCalledWith(15)
+    expect(onSelectWeek).toHaveBeenCalledWith(16)
   })
 
   it('wraps long matchup titles under Graphics thumbnails', () => {
@@ -174,6 +174,36 @@ describe('DynastyWeekGraphicsPanel empty week', () => {
     ).toBeInTheDocument()
     expect(
       screen.getByText(/Top player: Bryce Young 38\.50 \(Rubuilding, started\)/),
+    ).toBeInTheDocument()
+  })
+
+  it('labels week 16 results and week 17 matchup previews', () => {
+    render(
+      <DynastyWeekGraphicsPanel
+        season="2026"
+        week={16}
+        weekComplete
+        teams={new Map()}
+      />,
+    )
+    expect(screen.getByRole('heading', { name: 'Results' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Week 17 matchup previews' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Week 16 matchup previews' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Matchups' })).toBeNull()
+    expect(
+      screen.getByText('Saints & Sinners 139.20 - ramonguaraguao 119.64'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('Saints & Sinners vs MahomiesRidley4MooreJeffe'),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Report' })).toBeInTheDocument()
+    expect(
+      screen.getByText(/High score Saints & Sinners 139\.20/),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(/Top player: George Pickens 31\.30 \(Love Thy Nabers, started\)/),
     ).toBeInTheDocument()
   })
 
