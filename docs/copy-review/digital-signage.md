@@ -68,7 +68,7 @@ _Label: Process_
 - **04 Content:** On-screen layouts, naming, and brand rules aligned before install.
 - **05 Launch:** Walk-through with your team after the AV integrator installs and powers on displays.
 
-**Static and digital together:** Arc can coordinate digital walls with [interior wayfinding](/wayfinding-signs/) and [ADA room identification](/ada-signs/) so names, routes, and tactile signs stay consistent.
+**Static and digital together:** Arc can coordinate digital walls with [interior wayfinding](/services/wayfinding-directories/) and [ADA room identification](/services/ada-braille-signage/) so names, routes, and tactile signs stay consistent.
 
 _Label: Layouts_
 
@@ -109,6 +109,40 @@ Email arc@arcsignco.com with the project address in the subject line. Put URGENT
 
 [Button: Request a quote](/?type=digital-signage#quote)
 
+_Label: Cost_
+
+## What changes the quote
+
+Arc quotes each job from the details you send. This page does not list dollar prices.
+
+### Cost drivers
+
+- Sign size and letter height
+- Quantity and number of locations
+- Materials and finish
+- Lighting and electrical work
+- Mounting surface and access
+- Landlord, landmark, or permit review
+- Install timing, including after-hours work
+
+### Often quoted separately
+
+- Permit filing by a licensed applicant
+- PE or RA stamps
+- Electrical connection by a licensed electrician
+- Engineering or landlord revisions after the first review
+- After-hours or occupied-building access
+
+_Label: Next step_
+
+## Send Arc the drawings and bid date
+
+Email the files to [arc@arcsignco.com](mailto:arc@arcsignco.com) with the project address in the subject line, or use the quote form.
+
+[Button: Send Arc the drawings and bid date](/#quote)
+
+[Button: Email Arc](mailto:arc@arcsignco.com)
+
 _Label: FAQ_
 
 ## Digital signage questions
@@ -133,11 +167,11 @@ _Label: Related services_
 
 ## Related services
 
-- [Interior wayfinding](/wayfinding-signs/): Lobby directories, floor IDs, room signs, and directional packages
-- [Channel letters](/channel-letters/): Illuminated storefront lettering
-- [ADA & tactile signs](/ada-signs/): Room IDs coordinated with digital names
-- [Sign permits & shop drawings](/sign-permits-shop-drawings/): Exterior filings and shop drawings
-- [Construction site signs](/construction-signs/): Temporary jobsite visibility
+- [Interior wayfinding](/services/wayfinding-directories/): Lobby directories, floor IDs, room signs, and directional packages
+- [Channel letters](/services/channel-letters-illuminated/): Illuminated storefront lettering
+- [ADA & tactile signs](/services/ada-braille-signage/): Room IDs coordinated with digital names
+- [Sign permits & shop drawings](/services/code-submittal-packages/): Exterior filings and shop drawings
+- [Construction site signs](/services/construction-site-signs/): Temporary jobsite visibility
 - [Request a quote](/?type=digital-signage#quote): Send plans, photos, or a screen list
 
 _Label: Request a quote_

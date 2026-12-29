@@ -217,7 +217,7 @@ Five steps. Arc does not publish a week count. Timing depends on the storefront,
 
 - **01 Photos and site visit:** Storefront photos, measurements, frame condition, and the project address.
 - **02 Design and rendering:** Shape, color, valance, and the name, drawn for that opening.
-- **03 Permit coordination:** Drawings for the licensed partners who file. Arc does not file permits.
+- **03 Permit coordination:** Drawings for the licensed partners who file.
 - **04 Fabrication:** Frame and cover through fabrication partners, from the drawings.
 - **05 Install:** Installation through Arc's licensed partners, after the survey confirms the path.
 
@@ -272,6 +272,8 @@ Leave this field empty:
 
 Fields marked optional can be skipped. One photo, up to 8 MB. Email more files to arc@arcsignco.com with the project address in the subject line.
 
+By submitting, you agree to our [Privacy Policy](/privacy/).
+
 Arc replies from arc@arcsignco.com. Texts are fine at (347) 450-2110. The homepage quote form is still at [Request a quote](/?type=awnings#quote).
 
 _Label: Graphics_
@@ -282,7 +284,7 @@ The business name usually sits on the valance, where it reads from the sidewalk.
 
 **Try the layout on the facade.** [Preview your awning](/tools/sign-mockup/) in the Free Sign Preview: choose an awning shape, set scale, and place lettering on a storefront photo. It is a concept preview, not a shop drawing or a filing.
 
-Arc does not file permits. Licensed partners file.
+Licensed partners file.
 
 Letters, a logo, or both can sit on a rigid valance or on a loose skirt. A light name on a dark valance, or the reverse, is the usual way to keep the words readable. A long line of text sits poorly on the roof slope. At a landmark, the guidance generally puts the lettering on the skirt only.
 
@@ -290,7 +292,7 @@ In commercial and manufacturing districts, non-illuminated copy on an awning the
 
 Illuminated copy, or copy past the non-illuminated name-or-address allowance, is a sign. In most commercial districts, including C7, that sign may project only 12 inches, or 18 inches if it is double-faced. C6-5 and C6-7 allow up to 8 feet. Filing the sign does not raise the projection limit.
 
-A tall front face, sometimes called a waterfall or a box, is one way to light the graphics from inside. That face is a sign, so it needs electrical coordination. It is not a plain fabric recover. When the front needs a separate lit sign, that sign is [channel letters](/channel-letters/).
+A tall front face, sometimes called a waterfall or a box, is one way to light the graphics from inside. That face is a sign, so it needs electrical coordination. It is not a plain fabric recover. When the front needs a separate lit sign, that sign is [channel letters](/services/channel-letters-illuminated/).
 
 - **Department of Buildings.** DOB describes an awning or a replacement canopy under General Construction. DOB treats awning lettering as a separate or later Sign work type. Arc prepares drawings and information for the licensed applicant.
 - **Building Code clearances.** For a storefront awning over the sidewalk, the provisions describe a projection of no more than 8 feet beyond the street line, frame clearance of at least 8 feet, a flexible valance that may come down to 7 feet, and an awning box or cover of no more than 12 inches. An awning over a window or door may project no more than 5 feet beyond the street line, and no part may be less than 8 feet above the sidewalk (BC §3202.2.3.2). The awning has to be supported from the building to use those allowances. Confirm the current text for the address.
@@ -300,9 +302,9 @@ A tall front face, sometimes called a waterfall or a box, is one way to light th
 - Staff criteria for a new fixed storefront awning generally call for a slope, open sides, an open underside, a matte cover in a solid color or vertical stripes, and an unframed skirt no more than 12 inches with the lettering on that skirt. A retractable awning may be straight or curved. These are review criteria, not an approval.
 - **Landlord and landmark coordination.** Drawings for the licensed applicant. Arc does not file.
 
-Installation is through Arc's licensed partners. §28-415.2 lists cases that may be exempt; whether one applies is confirmed with the licensed applicant during survey. Filing details are on [sign permits and shop drawings](/sign-permits-shop-drawings/).
+Installation is through Arc's licensed partners. §28-415.2 lists cases that may be exempt; whether one applies is confirmed with the licensed applicant during survey. Filing details are on [sign permits and shop drawings](/services/code-submittal-packages/).
 
-Fabrication and installation are through Arc's licensed partners. Arc does not file permits or stamp drawings.
+Fabrication and installation are through Arc's licensed partners.
 
 _Label: Fabrication_
 
@@ -332,7 +334,7 @@ _Label: FAQ_
 
 ### How are awnings and awning lettering reviewed in NYC?
 
-DOB NOW uses General Construction for an awning and for replacement of an existing canopy, and a Sign filing for lettering that needs a permit. Non-illuminated name or address on a Building Code awning can be up to 12 square feet, with letters up to 12 inches (ZR §32-653 in commercial districts and §42-642 in manufacturing districts). That is a zoning allowance, not the wall-sign permit exemption. Whether the awning and the lettering need DOB filings is confirmed with the licensed applicant. Marquees are filed in BIS. A lit awning also needs the electrical permit, and an illuminated sign that extends past the building line needs the annual illuminated-sign permit. Arc coordinates drawings and the licensed parties the job needs, and does not file as the licensed applicant. Filing details are on the [sign permits and shop drawings](/sign-permits-shop-drawings/) page.
+DOB NOW uses General Construction for an awning and for replacement of an existing canopy, and a Sign filing for lettering that needs a permit. Non-illuminated name or address on a Building Code awning can be up to 12 square feet, with letters up to 12 inches (ZR §32-653 in commercial districts and §42-642 in manufacturing districts). That is a zoning allowance, not the wall-sign permit exemption. Whether the awning and the lettering need DOB filings is confirmed with the licensed applicant. Marquees are filed in BIS. A lit awning also needs the electrical permit, and an illuminated sign that extends past the building line needs the annual illuminated-sign permit. Arc coordinates drawings and the licensed parties the job needs, and does not file as the licensed applicant. Filing details are on the [sign permits and shop drawings](/services/code-submittal-packages/) page.
 
 ### What is the difference between an awning and a sidewalk canopy?
 
@@ -399,12 +401,12 @@ _Label: Related services_
 
 The sign permits and shop drawings page is where filing questions belong, including lettering filed apart from the awning.
 
-- [Sign permits & shop drawings](/sign-permits-shop-drawings/): Shop drawings, schedules, and permit coordination
-- [Channel letters](/channel-letters/): Front-lit, halo-lit, and reverse letters for storefronts
-- [ADA & tactile signs](/ada-signs/): Room, restroom, stair, and exit signs with tactile text and Braille
-- [Interior wayfinding](/wayfinding-signs/): Lobby directories, floor IDs, room signs, and directional packages
+- [Sign permits & shop drawings](/services/code-submittal-packages/): Shop drawings, schedules, and permit coordination
+- [Channel letters](/services/channel-letters-illuminated/): Front-lit, halo-lit, and reverse letters for storefronts
+- [ADA & tactile signs](/services/ada-braille-signage/): Room, restroom, stair, and exit signs with tactile text and Braille
+- [Interior wayfinding](/services/wayfinding-directories/): Lobby directories, floor IDs, room signs, and directional packages
 - [Digital signage](/digital-signage/): Directories, room boards, and video walls
-- [Construction site signs](/construction-signs/): Project information panels, jobsite, and temporary signs
+- [Construction site signs](/services/construction-site-signs/): Project information panels, jobsite, and temporary signs
 - [Request a quote](/?type=awnings#quote): Send photos, dimensions, or drawings
 
 _Label: Request a quote_

@@ -20,7 +20,7 @@ _Label: Construction Signs | New York / Tri-State_
 
 # Jobsite and temporary signage for New York construction projects
 
-NYC Building Code §3301.9 requires specific signs on construction and demolition sites. These include a project information panel on fences facing a public street and a parapet panel wherever a sidewalk shed is up. Other signs and advertising on fences and sheds are prohibited unless the law allows them. Illuminated business signs aren't allowed on them at all. Arc lays out the site package to the code's content and material rules, for GC and owner review. Production and installation are through Arc's licensed partners. Arc does not file permits or stamp drawings. The permit holder stays responsible for posting and maintaining the signs.
+NYC Building Code §3301.9 requires specific signs on construction and demolition sites. These include a project information panel on fences facing a public street and a parapet panel wherever a sidewalk shed is up. Other signs and advertising on fences and sheds are prohibited unless the law allows them. Illuminated business signs aren't allowed on them at all. Arc lays out the site package to the code's content and material rules, for GC and owner review. Production and installation are through Arc's licensed partners. The permit holder stays responsible for posting and maintaining the signs.
 
 [Button: Request a quote](/?type=construction-signs#quote)
 
@@ -174,11 +174,11 @@ _Label: Related services_
 
 ## Other Arc services
 
-- [Sign permits & shop drawings](/sign-permits-shop-drawings/): Shop drawings, schedules, and permit coordination
-- [ADA & tactile signs](/ada-signs/): Room, restroom, stair, and exit signs with tactile text and Braille
-- [Channel letters](/channel-letters/): Front-lit, halo-lit, and reverse letters for storefronts
-- [Interior wayfinding](/wayfinding-signs/): Lobby directories, floor IDs, room signs, and directional packages
-- [Storefront awnings](/awnings/): Layout, recover, sign text, and shop drawings
+- [Sign permits & shop drawings](/services/code-submittal-packages/): Shop drawings, schedules, and permit coordination
+- [ADA & tactile signs](/services/ada-braille-signage/): Room, restroom, stair, and exit signs with tactile text and Braille
+- [Channel letters](/services/channel-letters-illuminated/): Front-lit, halo-lit, and reverse letters for storefronts
+- [Interior wayfinding](/services/wayfinding-directories/): Lobby directories, floor IDs, room signs, and directional packages
+- [Storefront awnings](/services/awnings-canopies/): Layout, recover, sign text, and shop drawings
 
 _Label: Request a quote_
 

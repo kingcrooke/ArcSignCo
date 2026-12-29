@@ -104,7 +104,7 @@
     {
       "@type": "Question",
       "name": "Does Arc file sign permits?",
-      "acceptedAnswer": { "@type": "Answer", "text": "We manage the permit package and coordination. Arc prepares code-aware shop drawings, sign schedules, and submittal documentation tailored for NYC DOB, FDNY, and landlord review. Actual permit filing, PE/RA stamping, electrical hookups, and structural installs are performed by the project's licensed sign hangers, engineers, expediters, and electricians—and we coordinate directly with them so nothing stalls between design and installation." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Arc manages the permit package and coordination. Arc prepares code-aware shop drawings, sign schedules, and submittal documentation tailored for NYC DOB, FDNY, and landlord review. Actual permit filing, PE/RA stamping, electrical hookups, and structural installs are performed by the project's licensed sign hangers, engineers, expediters, and electricians—and Arc coordinates directly with them so nothing stalls between design and installation." }
     },
     {
       "@type": "Question",
@@ -468,6 +468,18 @@ h1 {
   overflow: hidden;
 }
 .hero-visual img { width: 100%; height: auto; }
+.hero-job-photo { margin: 0; }
+.hero-job-photo img { width: 100%; height: auto; display: block; }
+.hero-job-photo figcaption { padding: 10px 14px 14px; color: #d8e1ec; font-size: 13px; }
+.hero-job-photo a { color: var(--gold-2); }
+.founder-intro { display: grid; gap: 12px; max-width: 720px; }
+.arc-testimonials .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.arc-testimonial-card { border: 1px solid var(--line); background: var(--white); border-radius: 8px; padding: 18px; }
+.arc-testimonial-card blockquote { margin: 0 0 10px; color: var(--ink); font-size: 16px; line-height: 1.5; }
+.arc-testimonial-attribution { margin: 0; color: var(--muted); font-size: 14px; }
+.next-steps { margin: 12px 0 0 20px; color: var(--ink); font-size: 14px; }
+.next-steps li { margin-bottom: 8px; }
+@media (max-width: 720px) { .arc-testimonials .card-grid { grid-template-columns: 1fr; } }
 .lifecycle-card {
   position: relative;
   padding: 16px;
@@ -1134,7 +1146,7 @@ footer p { color: #cfd9e6; font-size: 13px; }
   .arc-feature { grid-template-columns: 1fr; }
   .arc-feature-media img { max-height: none; min-height: 240px; }
   .project-collage img { min-height: 0; aspect-ratio: 2 / 1; height: auto; }
-  .hero-visual { display: none; }
+  .hero-visual { display: block; margin-top: 22px; }
   .section { padding: 56px 0; }
   .section-head { display: block; }
   .section-head .lead { margin-top: 12px; }
@@ -1243,10 +1255,13 @@ footer p { color: #cfd9e6; font-size: 13px; }
           </div>
         </div>
         <a href="#work">Scopes</a>
-        <a href="/portfolio">Prior signage work</a>
+        <a href="/portfolio">Signage work</a>
         <a href="#selector">Scope Finder</a>
         <a href="/tools/sign-mockup/">Free Sign Preview</a>
         <a href="/visualize/">Arc Visualizer</a>
+        <a href="/permits/">Permits</a>
+        <a href="/guides/">Guides</a>
+        <a href="/contractors/">Contractors</a>
         <a href="/contact/">Contact</a>
       </div>
       <a href="tel:+13474502110" class="btn ghost nav-call" aria-label="Call or text (347) 450-2110"><span class="call-long">Call or text (347) 450-2110</span><span class="call-short">Call or text</span></a>
@@ -1261,8 +1276,8 @@ footer p { color: #cfd9e6; font-size: 13px; }
     <div class="wrap">
       <div>
         <span class="eyebrow">NYC Five Boroughs, New Jersey &amp; Connecticut</span>
-        <h1>Commercial signage for NYC &amp; the Tri-State&nbsp;&mdash; from shop drawings to install.</h1>
-        <p class="hero-copy">Whether you're launching a single storefront or managing a multi-floor ADA and wayfinding package, Arc Signage Co. gives you one point of contact across design, code-aware drawings, and field coordination.</p>
+        <h1>Storefront signs and drawings for New York jobs.</h1>
+        <p class="hero-copy">Arc plans the sign, prepares the drawings, and coordinates licensed partners when a permit, stamp, or licensed install is required.</p>
         <div class="hero-actions" id="heroActions">
           <a class="btn gold lg" href="#quote">Request a Quote</a>
           <a class="btn outline lg" href="/tools/sign-mockup/">Free Sign Preview</a>
@@ -1279,12 +1294,13 @@ footer p { color: #cfd9e6; font-size: 13px; }
           <div class="proof"><strong>24h</strong><span>Quote target for small storefront jobs once the job details are in. Bids follow their own due dates.</span></div>
         </div>
       </div>
-      <div class="hero-visual" aria-label="Arc Signage package lifecycle infographic">
-        <div class="lifecycle-card">
-          <img src="/assets/img/signage-package-lifecycle.v1.svg" width="920" height="760" alt="Arc Signage package lifecycle from intake through installation closeout">
-          <span class="lifecycle-logo-overlay" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/img/logo-icon-white-240.v1.webp"><img src="/assets/img/logo-icon-white-240.v1.png" width="240" height="240" loading="lazy" decoding="async" alt="" role="presentation"></picture></span>
-        </div>
-        <p class="lifecycle-note">Intake, survey, design, permit coordination, fabrication, and install run on one schedule.</p>
+      <div class="hero-visual">
+        <figure class="hero-job-photo">
+          <a href="/portfolio/tursian/">
+            <img src="/assets/portfolio/tursian-9-bleecker-after-panes-pair-800.v2.jpg" srcset="/assets/portfolio/tursian-9-bleecker-after-panes-pair-480.v2.jpg 480w, /assets/portfolio/tursian-9-bleecker-after-panes-pair-800.v2.jpg 800w, /assets/portfolio/tursian-9-bleecker-after-panes-pair-1200.v2.jpg 1200w" sizes="(max-width: 720px) 100vw, 42vw" width="1200" height="1000" fetchpriority="high" decoding="async" alt="TURSIAN storefront windows after Arc installed second-surface graphics at 9 Bleecker Street.">
+          </a>
+          <figcaption>Completed Arc job: TURSIAN window graphics at 9 Bleecker Street. <a href="/portfolio/tursian/">Read the case study</a>.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -1323,9 +1339,24 @@ footer p { color: #cfd9e6; font-size: 13px; }
         <p class="lead">Arc Signage Co handles signage for restaurant, bar, and storefront owners, then GCs, architects, and property managers, across the five boroughs and all of New Jersey and Connecticut. <a href="/about/">About Arc</a></p>
       </div>
       <div class="revision-list">
-        <article class="revision"><b>1</b><h3>One point of contact. Licensed execution.</h3><p>Arc handles signage design, shop drawings, ADA schedules, vinyl, window graphics, and small 3D-printed parts in-house. When your scope requires large-scale fabrication, PE-stamped engineering, DOB permit filing, licensed sign-hanger installation, or electrical work, we coordinate directly with licensed trade partners—keeping your drawings, approvals, and install schedule moving under one roof.</p></article>
+        <article class="revision"><b>1</b><h3>One point of contact. Licensed execution.</h3><p>Arc handles signage design, shop drawings, ADA schedules, vinyl, window graphics, and small 3D-printed parts in-house. When your scope requires large-scale fabrication, PE-stamped engineering, DOB permit filing, licensed sign-hanger installation, or electrical work, Arc coordinates directly with licensed trade partners—keeping your drawings, approvals, and install schedule moving under one roof.</p></article>
         <article class="revision"><b>2</b><h3>Code-aware from day one</h3><p>ADA, DOB, FDNY, landlord, and architect requirements are reviewed early, before drawings go out for approval.</p></article>
         <article class="revision"><b>3</b><h3>Field-ready execution</h3><p>Shop drawings, message schedules, materials, mounting details, access planning, and install coordination are planned around the actual jobsite.</p></article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="founder">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Founder</span>
+          <h2>Jesus Crooke leads Arc</h2>
+        </div>
+      </div>
+      <div class="founder-intro">
+        <p class="lead">Jesus Crooke is the founder of Arc Signage Co. LLC. Arc was founded in 2025 and gives each job one point of contact from intake through install coordination. <a href="/about/">About Arc</a></p>
       </div>
     </div>
   </section>
@@ -1497,6 +1528,25 @@ footer p { color: #cfd9e6; font-size: 13px; }
     </div>
   </section>
 
+
+  <section class="section" id="package-diagram">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">How a package moves</span>
+          <h2>From intake to install closeout</h2>
+        </div>
+        <p class="lead">Intake, survey, design, permit coordination, fabrication, and install run on one schedule.</p>
+      </div>
+      <div class="hero-visual" aria-label="Arc Signage package lifecycle infographic">
+        <div class="lifecycle-card">
+          <img src="/assets/img/signage-package-lifecycle.v1.svg" width="920" height="760" loading="lazy" decoding="async" alt="Arc Signage package lifecycle from intake through installation closeout">
+          <span class="lifecycle-logo-overlay" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/img/logo-icon-white-240.v1.webp"><img src="/assets/img/logo-icon-white-240.v1.png" width="240" height="240" loading="lazy" decoding="async" alt="" role="presentation"></picture></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section dark">
     <div class="wrap">
       <div class="section-head">
@@ -1515,6 +1565,8 @@ footer p { color: #cfd9e6; font-size: 13px; }
       </div>
     </div>
   </section>
+
+  <div data-arc-testimonials hidden></div>
 
   <section class="section alt" id="faq">
     <div class="wrap">
@@ -1535,7 +1587,7 @@ footer p { color: #cfd9e6; font-size: 13px; }
         </article>
         <article class="faq-item">
           <h3>Does Arc file sign permits?</h3>
-          <p><strong>We manage the permit package and coordination.</strong> Arc prepares code-aware shop drawings, sign schedules, and submittal documentation tailored for NYC DOB, FDNY, and landlord review. Actual permit filing, PE/RA stamping, electrical hookups, and structural installs are performed by the project's licensed sign hangers, engineers, expediters, and electricians—and we coordinate directly with them so nothing stalls between design and installation.</p>
+          <p><strong>Arc manages the permit package and coordination.</strong> Arc prepares code-aware shop drawings, sign schedules, and submittal documentation tailored for NYC DOB, FDNY, and landlord review. Actual permit filing, PE/RA stamping, electrical hookups, and structural installs are performed by the project's licensed sign hangers, engineers, expediters, and electricians—and Arc coordinates directly with them so nothing stalls between design and installation.</p>
         </article>
         <article class="faq-item">
           <h3>Does Arc make ADA and Braille signs?</h3>
@@ -1590,6 +1642,17 @@ footer p { color: #cfd9e6; font-size: 13px; }
             <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" placeholder="Best number for questions" autocomplete="tel" aria-describedby="contactEither"></div>
             <div class="field"><label for="type">Sign / project type</label><select id="type" name="type" required><option value="" disabled selected>Select one</option><option>Not sure</option><option>Exterior sign</option><option>Channel letters</option><option>Blade signs</option><option>Interior wayfinding</option><option>ADA signage</option><option>LED and illuminated</option><option>Permits and code questions</option><option>Awnings</option><option>Construction / temporary site signs</option><option>Window graphics</option><option>Vehicle wraps</option><option>Sign repair</option><option>Winter enclosures</option><option>Digital signage</option><option>Traffic signs</option><option>Restaurant storefront signs</option><option>Design consulting</option><option>Agencies &amp; institutions</option><option>Orientation stickers</option><option>Several of these</option></select></div>
             <div class="field full"><label for="message">Message</label><textarea id="message" name="message" required placeholder="Scope and sign count, site access (occupied, active jobsite, after-hours), existing signs to replace, power for illuminated signs, and the GC's name if you're not the GC."></textarea></div>
+            <div class="field"><label for="size">Approximate size <span class="opt">(optional)</span></label><input id="size" name="size" placeholder="Width and height, if known"></div>
+            <div class="field"><label for="lighting">Lighting <span class="opt">(optional)</span></label><select id="lighting" name="lighting"><option value="" selected>Select one</option><option>Lit</option><option>Non-lit</option><option>Mixed</option><option>Not sure</option></select></div>
+            <fieldset class="field full choice-group">
+              <legend>What Arc should include <span class="opt">(optional)</span></legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="needs[]" value="Design"> Design</label>
+                <label class="choice"><input type="checkbox" name="needs[]" value="Installation"> Installation</label>
+                <label class="choice"><input type="checkbox" name="needs[]" value="Permit coordination"> Permit coordination</label>
+              </div>
+            </fieldset>
+
             <details class="more-details">
               <summary>More project details (optional)</summary>
               <div class="formgrid">
@@ -1622,6 +1685,11 @@ footer p { color: #cfd9e6; font-size: 13px; }
             <button class="btn gold lg submit" type="submit">Send quote request</button>
             <p class="form-note">By submitting, you agree to <a href="/privacy/">Arc's Privacy Policy</a>.</p>
             <p class="form-note">Arc replies from arc@arcsignco.com. Texts are fine at (347) 450-2110.</p>
+            <ol class="next-steps">
+              <li>Arc reads the request and replies from arc@arcsignco.com.</li>
+              <li>If photos, measurements, or drawings are still needed, Arc asks for those files.</li>
+              <li>For small storefront jobs, the 24-hour quote target starts once Arc has the job details: photos with measurements, or drawings if you have them. Bids follow their own due dates.</li>
+            </ol>
           </div>
         </form>
       </div>
@@ -1646,11 +1714,15 @@ footer p { color: #cfd9e6; font-size: 13px; }
       <a href="/about/">About</a>
       <a href="#services">Services</a>
       <a href="#work">Scopes</a>
-      <a href="/portfolio">Prior signage work</a>
+      <a href="/portfolio">Signage work</a>
       <a href="#faq">FAQ</a>
       <a href="#selector">Scope Finder</a>
       <a href="/tools/sign-mockup/">Free Sign Preview</a>
       <a href="/visualize/">Arc Visualizer</a>
+      <a href="/contractors/">Contractors</a>
+      <a href="/permits/">Permits</a>
+      <a href="/guides/">Buyer guides</a>
+      <a href="/service-area/">Service area</a>
       <a href="/contact/">Contact</a>
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>
@@ -1680,6 +1752,13 @@ footer p { color: #cfd9e6; font-size: 13px; }
     <a href="/sign-repair-maintenance/">Sign repair</a>
     <a href="/restaurant-storefront-signs/">Restaurant storefronts</a>
     <a href="/agencies-institutions/">Agencies &amp; institutions</a>
+    <a href="/contractors/">Contractors</a>
+    <a href="/healthcare-signage/">Healthcare</a>
+    <a href="/schools-campuses/">Schools &amp; campuses</a>
+    <a href="/multi-location-retail/">Multi-location retail</a>
+    <a href="/permits/">Permits</a>
+    <a href="/guides/">Buyer guides</a>
+    <a href="/service-area/">Service area</a>
   </nav>
                           <div class="wrap footer-meta">
     <span>&copy; 2026 Arc Signage Co. LLC &mdash; New York / Tri-State</span>
@@ -1963,6 +2042,8 @@ backBtn.addEventListener("click", () => {
 renderQuestion();
 updateResult();
 </script>
+<script src="/assets/js/testimonials-data.js"></script>
+<script src="/assets/js/testimonials.js"></script>
 <script src="/assets/js/before-after.js"></script>
 <script data-goatcounter="https://arcsignco.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>

@@ -164,11 +164,11 @@ _Label: Related services_
 
 ## Other Arc services
 
-- [Sign permits & shop drawings](/sign-permits-shop-drawings/): Shop drawings, schedules, and permit coordination
-- [Channel letters](/channel-letters/): Front-lit, halo-lit, and reverse letters for storefronts
-- [Construction site signs](/construction-signs/): Project information panels, jobsite, and temporary signs
-- [Interior wayfinding](/wayfinding-signs/): Lobby directories, floor IDs, room signs, and directional packages
-- [Storefront awnings](/awnings/): Layout, recover, sign text, and shop drawings
+- [Sign permits & shop drawings](/services/code-submittal-packages/): Shop drawings, schedules, and permit coordination
+- [Channel letters](/services/channel-letters-illuminated/): Front-lit, halo-lit, and reverse letters for storefronts
+- [Construction site signs](/services/construction-site-signs/): Project information panels, jobsite, and temporary signs
+- [Interior wayfinding](/services/wayfinding-directories/): Lobby directories, floor IDs, room signs, and directional packages
+- [Storefront awnings](/services/awnings-canopies/): Layout, recover, sign text, and shop drawings
 
 _Label: Request a quote_
 

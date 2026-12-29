@@ -20,7 +20,7 @@ _Label: LED & Illuminated | New York / Tri-State_
 
 # Front-lit, halo-lit, and reverse channel letters for New York storefronts
 
-Channel letters are individual three-dimensional letters, usually aluminum with acrylic faces, lit from inside by LEDs. Front-lit letters glow through the face. Halo-lit, or reverse, letters throw light onto the wall behind them. Some letters do both. In New York City, an illuminated storefront sign typically needs a DOB sign permit plus a separate electrical permit filed by a licensed electrician. Arc does the design and shop drawings in-house (third-party PE stamping when required), coordinates fabrication and installation through Arc's licensed partners, coordinates the sign permit with the licensed applicant, and coordinates the power handoff with the project's electrician. Arc does not file permits or stamp drawings.
+Channel letters are individual three-dimensional letters, usually aluminum with acrylic faces, lit from inside by LEDs. Front-lit letters glow through the face. Halo-lit, or reverse, letters throw light onto the wall behind them. Some letters do both. In New York City, an illuminated storefront sign typically needs a DOB sign permit plus a separate electrical permit filed by a licensed electrician. Arc does the design and shop drawings in-house (third-party PE stamping when required), coordinates fabrication and installation through Arc's licensed partners, coordinates the sign permit with the licensed applicant, and coordinates the power handoff with the project's electrician.
 
 [Button: Request a quote](/?type=channel-letters#quote)
 
@@ -90,7 +90,7 @@ _Label: Approvals_
 - **Annual illuminated sign permit.** If an illuminated sign extends beyond the building line, DOB says an annual illuminated sign permit may also be required. This comes up more with projecting and blade signs than with wall-mounted letters.
 - **Zoning, landmarks, and landlords.** The Zoning Resolution limits sign size, location, and lighting by zoning district. Landmarked buildings and historic districts need a Landmarks Preservation Commission (LPC) permit for signs and related lighting. Most leases and buildings also have their own sign criteria.
 
-[Who files what: sign permits and shop drawings](/sign-permits-shop-drawings/)
+[Who files what: sign permits and shop drawings](/services/code-submittal-packages/)
 
 ### Electrical coordination
 
@@ -174,11 +174,11 @@ _Label: Related services_
 
 ## Other Arc services
 
-- [Sign permits & shop drawings](/sign-permits-shop-drawings/): Shop drawings, schedules, and permit coordination
-- [ADA & tactile signs](/ada-signs/): Room, restroom, stair, and exit signs with tactile text and Braille
-- [Construction site signs](/construction-signs/): Project information panels, jobsite, and temporary signs
-- [Interior wayfinding](/wayfinding-signs/): Lobby directories, floor IDs, room signs, and directional packages
-- [Storefront awnings](/awnings/): Layout, recover, sign text, and shop drawings
+- [Sign permits & shop drawings](/services/code-submittal-packages/): Shop drawings, schedules, and permit coordination
+- [ADA & tactile signs](/services/ada-braille-signage/): Room, restroom, stair, and exit signs with tactile text and Braille
+- [Construction site signs](/services/construction-site-signs/): Project information panels, jobsite, and temporary signs
+- [Interior wayfinding](/services/wayfinding-directories/): Lobby directories, floor IDs, room signs, and directional packages
+- [Storefront awnings](/services/awnings-canopies/): Layout, recover, sign text, and shop drawings
 
 _Label: Request a quote_
 

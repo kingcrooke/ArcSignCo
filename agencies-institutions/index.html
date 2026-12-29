@@ -21,7 +21,8 @@
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/service-page.v6.css">
+<link rel="stylesheet" href="/assets/css/service-page.v7.css">
+<link rel="stylesheet" href="/assets/css/quote-form.v2.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -154,10 +155,13 @@
           </div>
         </div>
         <a href="/#work">Scopes</a>
-        <a href="/portfolio">Prior signage work</a>
+        <a href="/portfolio">Signage work</a>
         <a href="/#selector">Scope Finder</a>
         <a href="/tools/sign-mockup/">Free Sign Preview</a>
         <a href="/visualize/">Arc Visualizer</a>
+        <a href="/permits/">Permits</a>
+        <a href="/guides/">Guides</a>
+        <a href="/contractors/">Contractors</a>
         <a href="/contact/">Contact</a>
       </div>
       <a href="tel:+13474502110" class="btn ghost nav-call" aria-label="Call or text (347) 450-2110"><span class="call-long">Call or text (347) 450-2110</span><span class="call-short">Call or text</span></a>
@@ -224,6 +228,95 @@
       </div>
     </div>
   </section>
+  
+  <section class="section alt" id="cost">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Cost</span>
+        <h2>What changes the quote</h2>
+        <p class="lead">Arc quotes each job from the details you send. This page does not list dollar prices.</p>
+      </div>
+      <h3>Cost drivers</h3>
+      <ul class="cost-list">
+          <li>Number of signs and sign types</li>
+          <li>Tactile letters, Braille, and pictogram fields</li>
+          <li>Substrate and finish</li>
+          <li>Door and wall conditions</li>
+          <li>Phased install or punch-list timing</li>
+      </ul>
+      <h3>Often quoted separately</h3>
+      <ul class="cost-list">
+          <li>Architect revisions after the first drawing issue</li>
+          <li>Signs added after the schedule is approved</li>
+          <li>After-hours install in an occupied building</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="mid-cta">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Next step</span>
+        <h2>Send Arc the sign schedule</h2>
+        <p class="lead">Email the files to <a href="mailto:arc@arcsignco.com">arc@arcsignco.com</a> with the project address in the subject line, or use the quote form.</p>
+      </div>
+      <div class="mid-cta">
+        <a class="btn gold" href="/#quote">Send Arc the sign schedule</a>
+        <a class="btn outline" href="mailto:arc@arcsignco.com">Email Arc</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt quote-embed" id="quote">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Quote form</span>
+        <h2>Request a quote</h2>
+        <p class="lead">Email or phone is required. Size, lighting, and design, installation, or permit needs are optional.</p>
+      </div>
+      <form class="quote-card" id="quoteForm" name="quote-request" method="POST" action="/thank-you" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="quote-request">
+        <input type="hidden" name="scope-finder" id="scopeField" value="">
+        <input type="hidden" name="source-page" id="source-page" value="/agencies-institutions/">
+        <p class="hp-field" aria-hidden="true"><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="field full quote-upload-field">
+          <label for="quote-photos">Photos or drawings (optional)</label>
+          <input id="quote-photos" name="quote-photos" type="file" accept="image/*,.pdf,application/pdf" multiple>
+        </div>
+        <p class="form-note" id="contactEither">Email or phone is required.</p>
+        <div class="formgrid">
+          <div class="field"><label for="name">Name</label><input id="name" name="name" placeholder="Your name" autocomplete="name" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="email@company.com" autocomplete="email" aria-describedby="contactEither"></div>
+          <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" placeholder="Best number for questions" autocomplete="tel" aria-describedby="contactEither"></div>
+          <div class="field"><label for="type">Sign / project type</label><select id="type" name="type" required><option value="" disabled selected>Select one</option><option>Not sure</option><option>Exterior sign</option><option>Channel letters</option><option>Blade signs</option><option>Interior wayfinding</option><option>ADA signage</option><option>LED and illuminated</option><option>Permits and code questions</option><option>Awnings</option><option>Construction / temporary site signs</option><option>Window graphics</option><option>Vehicle wraps</option><option>Sign repair</option><option>Winter enclosures</option><option>Digital signage</option><option>Traffic signs</option><option>Restaurant storefront signs</option><option>Design consulting</option><option>Agencies &amp; institutions</option><option>Orientation stickers</option><option>Several of these</option></select></div>
+          <div class="field full"><label for="message">Message</label><textarea id="message" name="message" required placeholder="Scope, site access, existing signs, and the project address."></textarea></div>
+          
+            <div class="field"><label for="size">Approximate size <span class="opt">(optional)</span></label><input id="size" name="size" placeholder="Width and height, if known"></div>
+            <div class="field"><label for="lighting">Lighting <span class="opt">(optional)</span></label><select id="lighting" name="lighting"><option value="" selected>Select one</option><option>Lit</option><option>Non-lit</option><option>Mixed</option><option>Not sure</option></select></div>
+            <fieldset class="field full choice-group">
+              <legend>What Arc should include <span class="opt">(optional)</span></legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="needs[]" value="Design"> Design</label>
+                <label class="choice"><input type="checkbox" name="needs[]" value="Installation"> Installation</label>
+                <label class="choice"><input type="checkbox" name="needs[]" value="Permit coordination"> Permit coordination</label>
+              </div>
+            </fieldset>
+
+          <button class="btn gold lg submit" type="submit">Send quote request</button>
+          <p class="form-note">By submitting, you agree to <a href="/privacy/">Arc's Privacy Policy</a>.</p>
+          <p class="form-note">Arc replies from arc@arcsignco.com.</p>
+          
+          <ol class="next-steps">
+            <li>Arc reads the request and replies from arc@arcsignco.com.</li>
+            <li>If photos, measurements, or drawings are still needed, Arc asks for those files.</li>
+            <li>For small storefront jobs, the 24-hour quote target starts once Arc has the job details: photos with measurements, or drawings if you have them. Bids follow their own due dates.</li>
+          </ol>
+
+        </div>
+      </form>
+    </div>
+  </section>
+
   <section class="section" id="faq">
     <div class="wrap">
       <div class="section-head">
@@ -263,7 +356,11 @@
     <div class="footer-links">
       <a href="/about/">About</a>
       <a href="/#services">Services</a>
-      <a href="/portfolio">Prior signage work</a>
+      <a href="/portfolio">Signage work</a>
+      <a href="/contractors/">Contractors</a>
+      <a href="/permits/">Permits</a>
+      <a href="/guides/">Buyer guides</a>
+      <a href="/service-area/">Service area</a>
       <a href="/contact/">Contact</a>
       <a id="gbpLink" href="" rel="noopener" target="_blank" hidden>Google Business Profile</a>
     </div>
@@ -290,6 +387,13 @@
     <a href="/sign-repair-maintenance/">Sign repair</a>
     <a href="/restaurant-storefront-signs/">Restaurant storefronts</a>
     <a href="/agencies-institutions/">Agencies &amp; institutions</a>
+    <a href="/contractors/">Contractors</a>
+    <a href="/healthcare-signage/">Healthcare</a>
+    <a href="/schools-campuses/">Schools &amp; campuses</a>
+    <a href="/multi-location-retail/">Multi-location retail</a>
+    <a href="/permits/">Permits</a>
+    <a href="/guides/">Buyer guides</a>
+    <a href="/service-area/">Service area</a>
   </nav>
                           <div class="wrap footer-meta">
     <span>&copy; 2026 Arc Signage Co. LLC &mdash; New York / Tri-State</span>
@@ -327,5 +431,6 @@ navToggle.addEventListener("click", () => {
 });
 </script>
 <script data-goatcounter="https://arcsignco.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/js/quote-form.js"></script>
 </body>
 </html>
